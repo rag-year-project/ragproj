@@ -1,10 +1,9 @@
 """Компоненты лексического поиска по физическим страницам PDF.
 
-Загрузчик или тест передаёт готовые записи Page. Этот модуль
-токенизирует их, строит индекс BM25 и возвращает ранжированные
-SearchResult. LexicalRetriever описывает узкий контракт поиска,
-которым смогут пользоваться TF-IDF и компонент оценки качества.
-Индекс создаётся при инициализации ретривера.
+Загрузчик или тест передаёт готовые записи Page. Общая подготовка
+страниц и сортировка используются BM25 и TF-IDF. Здесь реализован
+BM25Retriever, а TF-IDF находится в модуле tfidf_retrieval.
+LexicalRetriever задаёт контракт поиска для компонента оценки.
 """
 
 import math
@@ -59,7 +58,7 @@ class SearchResult:
 
 
 class LexicalRetriever(Protocol):
-    """Контракт поиска, общий для BM25 и будущего TF-IDF.
+    """Контракт поиска, общий для BM25 и TF-IDF.
 
     Оценке качества достаточно метода search. Выбор реализации,
     индексация и подготовка страниц происходят вне оценки.
@@ -85,6 +84,98 @@ class LexicalRetriever(Protocol):
             ValueError: Указан неизвестный doc_id или неверный top_k.
         """
         ...
+
+
+@dataclass(frozen=True)
+class _LexicalCorpus:
+    """Общее представление страниц и фильтров для лексических индексов.
+
+    Attributes:
+        pages: Токенизируемые страницы в порядке строк индекса.
+        document_ids: ID всех входных документов, включая документы
+            без токенизируемых страниц.
+        excluded_page_count: Число входных страниц без токенов.
+    """
+
+    pages: tuple[Page, ...]
+    document_ids: frozenset[str]
+    excluded_page_count: int
+
+    def candidates(self, top_k: int, doc_id: str | None) -> list[int]:
+        """Проверить аргументы и получить номера строк для поиска.
+
+        Args:
+            top_k: Положительный целочисленный лимит результатов.
+            doc_id: Точный ID документа или None для глобального поиска.
+
+        Returns:
+            Индексы допустимых строк в глобальном представлении.
+
+        Raises:
+            ValueError: Некорректный лимит или неизвестный ID.
+        """
+        # Проверяем аргументы даже для запроса, который даст пустую
+        # выдачу. bool не является допустимым лимитом.
+        if type(top_k) is not int or top_k < 1:
+            raise ValueError("top_k должен быть положительным целым числом")
+        if doc_id is not None and doc_id not in self.document_ids:
+            raise ValueError(f"Неизвестный doc_id: {doc_id!r}")
+
+        # Фильтр выбирает строки уже построенного глобального индекса.
+        return [
+            index
+            for index, page in enumerate(self.pages)
+            if doc_id is None or page.doc_id == doc_id
+        ]
+
+
+def _prepare_corpus(
+    pages: Iterable[Page],
+) -> tuple[_LexicalCorpus, list[list[str]]]:
+    """Проверить страницы и токенизировать общий набор для индексации.
+
+    Args:
+        pages: Страницы из загрузчика или синтетического корпуса.
+
+    Returns:
+        Корпус с метаданными и список токенов для построения индекса.
+        Порядок списка совпадает с порядком индексируемых страниц.
+
+    Raises:
+        ValueError: Повторный ключ, неканонический ID или пустой словарь.
+    """
+    document_ids: set[str] = set()
+    seen: set[tuple[str, int]] = set()
+    indexed_pages: list[Page] = []
+    tokenized_pages: list[list[str]] = []
+    for page in pages:
+        # Числовой MAN ID нужен для общей сортировки при равных оценках.
+        if not re.fullmatch(r"MAN-[1-9][0-9]*", page.doc_id):
+            raise ValueError(f"Неканонический doc_id: {page.doc_id!r}")
+        key = (page.doc_id, page.page_num)
+        if key in seen:
+            raise ValueError(f"Повторный ключ страницы: {key!r}")
+        seen.add(key)
+        document_ids.add(page.doc_id)
+
+        # Документ остаётся известным даже без страниц в индексе.
+        tokens = tokenize(page.text)
+        if tokens:
+            indexed_pages.append(page)
+            tokenized_pages.append(tokens)
+
+    excluded_page_count = len(seen) - len(indexed_pages)
+    # При пустом словаре ни одна модель не может построить индекс.
+    if not tokenized_pages:
+        raise ValueError(
+            "Корпус не содержит токенизируемых страниц "
+            f"(исключено страниц: {excluded_page_count})"
+        )
+
+    corpus = _LexicalCorpus(
+        tuple(indexed_pages), frozenset(document_ids), excluded_page_count
+    )
+    return corpus, tokenized_pages
 
 
 def _rank_pages(
@@ -183,37 +274,9 @@ class BM25Retriever:
         if not math.isfinite(epsilon) or epsilon < 0:
             raise ValueError("epsilon должен быть конечным числом от нуля")
 
-        self._document_ids: set[str] = set()
-        seen: set[tuple[str, int]] = set()
-        indexed_pages: list[Page] = []
-        tokenized_pages: list[list[str]] = []
-        for page in pages:
-            # Результаты используют числовой MAN ID как ключ сортировки.
-            if not re.fullmatch(r"MAN-[1-9][0-9]*", page.doc_id):
-                raise ValueError(f"Неканонический doc_id: {page.doc_id!r}")
-            key = (page.doc_id, page.page_num)
-            if key in seen:
-                raise ValueError(f"Повторный ключ страницы: {key!r}")
-            seen.add(key)
-            self._document_ids.add(page.doc_id)
-
-            # Порядок двух списков связывает страницу с индексом
-            # оценки. Известный PDF учитывается даже без страниц в индексе.
-            tokens = tokenize(page.text)
-            if tokens:
-                indexed_pages.append(page)
-                tokenized_pages.append(tokens)
-
-        self.excluded_page_count = len(seen) - len(indexed_pages)
-        # BM25Okapi делит на размер словаря и среднюю длину. Без токенов
-        # индекс математически не определён, поэтому сообщаем об этом явно.
-        if not tokenized_pages:
-            raise ValueError(
-                "Корпус не содержит токенизируемых страниц "
-                f"(исключено страниц: {self.excluded_page_count})"
-            )
-
-        self._pages = tuple(indexed_pages)
+        # Общий отбор страниц оставляет статистику BM25 без изменений.
+        self._corpus, tokenized_pages = _prepare_corpus(pages)
+        self.excluded_page_count = self._corpus.excluded_page_count
         self._index = BM25Okapi(tokenized_pages, k1=k1, b=b, epsilon=epsilon)
 
     def search(
@@ -236,20 +299,8 @@ class BM25Retriever:
         Raises:
             ValueError: Некорректный top_k или неизвестный doc_id.
         """
-        # Проверяем аргументы даже для запроса, который даст пустую
-        # выдачу. bool не является допустимым лимитом.
-        if type(top_k) is not int or top_k < 1:
-            raise ValueError("top_k должен быть положительным целым числом")
-        if doc_id is not None and doc_id not in self._document_ids:
-            raise ValueError(f"Неизвестный doc_id: {doc_id!r}")
-
-        # Точное ограничение кандидатов оставляет глобальную статистику
-        # IDF и длин страниц общей для обоих режимов поиска.
-        candidates = [
-            index
-            for index, page in enumerate(self._pages)
-            if doc_id is None or page.doc_id == doc_id
-        ]
+        # Фильтр ограничивает выдачу, а BM25 использует глобальный IDF.
+        candidates = self._corpus.candidates(top_k, doc_id)
         query_tokens = tokenize(query)
         query_terms = set(query_tokens)
         # doc_freqs 0.2.2 хранит словарь частот для каждой страницы.
@@ -267,7 +318,7 @@ class BM25Retriever:
         scores = self._index.get_scores(query_tokens)
         return _rank_pages(
             (
-                (self._pages[index], float(scores[index]))
+                (self._corpus.pages[index], float(scores[index]))
                 for index in candidates
             ),
             top_k,
