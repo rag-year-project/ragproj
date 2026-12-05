@@ -98,7 +98,7 @@ uv run --extra eda python scripts/update_eda_review.py
 
 Для каждого вопроса заполните:
 
-1. `q_id`: уникальный ID; `question`: вопрос; `doc_id`: точное имя PDF без `.pdf`.
+1. `q_id`: уникальный ID; `question`: вопрос; `doc_id`: короткий идентификатор из манифеста, например `MAN-1`. Он совпадает с `doc_id` в корпусе. Длинные `page_id` и пути к PNG по-прежнему используют имя PDF без расширения.
 2. `target_page`: физическая страница PDF с 1; `answer`: проверенный ответ.
 3. `question_type`: `text`, `table`, `schematic`, `mixed` или `unknown`.
 4. `requires_visual`: `yes`, если PDF подтверждает ответ, а извлечённого текста страницы

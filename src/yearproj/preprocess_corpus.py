@@ -29,20 +29,23 @@ def build_corpus(pdf_dir: Path, manifest_path: Path, output: Path, render: bool)
                 if digest != entry["sha256"]:
                     raise ValueError(f"SHA-256 mismatch: {path}")
 
-                doc_id = path.stem
+                doc_id = entry["doc_id"]
+                page_prefix = path.stem
                 with pymupdf.open(path) as document:
                     if len(document) != entry["pages_count"]:
                         raise ValueError(f"Page count mismatch: {path}")
                     for page_num, page in enumerate(document, start=1):
                         text = page.get_text("text").strip()
-                        image_path = image_root / doc_id / f"page_{page_num:03}.png"
+                        image_path = (
+                            image_root / page_prefix / f"page_{page_num:03}.png"
+                        )
                         if render:
                             image_file = ROOT / image_path
                             if not image_file.is_file():
                                 image_file.parent.mkdir(parents=True, exist_ok=True)
                                 page.get_pixmap(dpi=150, alpha=False).save(image_file)
                         row = {
-                            "page_id": f"{doc_id}_p{page_num:03}",
+                            "page_id": f"{page_prefix}_p{page_num:03}",
                             "doc_id": doc_id,
                             "page_num": page_num,
                             "text": text,

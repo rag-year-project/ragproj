@@ -11,28 +11,31 @@
 Требования:
     pip install rank_bm25 tqdm
 Запуск:
-    python evaluate_text_baseline.py
+    python -m yearproj.evaluate_text_baseline
 """
 
 import json
 import os
 import re
+import sys
 
 from rank_bm25 import BM25Okapi
 from tqdm import tqdm
+
+from yearproj.document_ids import canonical_doc_id
 
 PAGES_JSONL = "./corpus_pages.jsonl"
 BENCHMARK_JSON = "./benchmark_qa.json"
 
 if not os.path.exists(PAGES_JSONL):
     print(f"[!] Файл {PAGES_JSONL} не найден. Сначала запустите preprocess_corpus.py!")
-    exit(1)
+    sys.exit(1)
 
 if not os.path.exists(BENCHMARK_JSON):
     print(
         f"[!] Файл {BENCHMARK_JSON} не найден. Разметьте вопросы через labeling_tool.html!"
     )
-    exit(1)
+    sys.exit(1)
 
 
 # Простая токенизация
@@ -44,7 +47,9 @@ print("[*] Загрузка страниц корпуса...")
 corpus_pages = []
 with open(PAGES_JSONL, "r", encoding="utf-8") as f:
     for line in f:
-        corpus_pages.append(json.loads(line))
+        page = json.loads(line)
+        page["doc_id"] = canonical_doc_id(page["doc_id"])
+        corpus_pages.append(page)
 
 print(f"[*] Загружено {len(corpus_pages)} страниц. Построение BM25 индекса...")
 tokenized_corpus = [tokenize(p["text"]) for p in tqdm(corpus_pages, desc="Токенизация")]
@@ -64,7 +69,7 @@ category_stats = {}
 for q in queries:
     q_text = q["question"]
     target_page = q["target_page"]
-    doc_id = q.get("doc_id", "")
+    doc_id = canonical_doc_id(q.get("doc_id") or "")
     q_type = q.get("question_type", "general")
 
     if q_type not in category_stats:
@@ -82,10 +87,11 @@ for q in queries:
     rank = None
     for r_idx, r_page in enumerate(retrieved_pages, start=1):
         # Совпадение по номеру страницы и doc_id (если указан)
-        if r_page["page_num"] == target_page:
-            if not doc_id or doc_id in r_page["doc_id"]:
-                rank = r_idx
-                break
+        if r_page["page_num"] == target_page and (
+            not doc_id or doc_id == r_page["doc_id"]
+        ):
+            rank = r_idx
+            break
 
     if rank is not None:
         mrr_sum += 1.0 / rank
