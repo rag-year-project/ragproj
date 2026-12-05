@@ -18,13 +18,16 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 from rank_bm25 import BM25Okapi
 from tqdm import tqdm
 
 from yearproj.document_ids import canonical_doc_id
 
-PAGES_JSONL = "./corpus_pages.jsonl"
+PAGES_JSONL = Path("corpus_pages.jsonl")
+if not PAGES_JSONL.is_file():
+    PAGES_JSONL = Path(__file__).resolve().parents[2] / "data/jsons/corpus_pages.jsonl"
 BENCHMARK_JSON = "./benchmark_qa.json"
 
 if not os.path.exists(PAGES_JSONL):
