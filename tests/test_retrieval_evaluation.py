@@ -190,6 +190,9 @@ class RetrievalEvaluationTest(unittest.TestCase):
             "--manifest", str(self.manifest), "--pages", str(self.pages),
             "--benchmark", str(self.csv), "--output", str(self.output),
             "--corpus-revision", "corpus-revision", "--code-revision", "code-revision",
+            "--manifest-sha256", hashlib.sha256(self.manifest.read_bytes()).hexdigest(),
+            "--pages-sha256", hashlib.sha256(self.pages.read_bytes()).hexdigest(),
+            "--benchmark-sha256", hashlib.sha256(self.csv.read_bytes()).hexdigest(),
         ]
         main(args)
         first_bytes = self.output.read_bytes()
@@ -200,3 +203,13 @@ class RetrievalEvaluationTest(unittest.TestCase):
         with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
             main(args)
         self.assertEqual(first_bytes, self.output.read_bytes())
+
+    def test_accepted_csv_with_mismatching_hash_blocks_output(self) -> None:
+        """Иное содержимое CSV отклоняется даже при корректном формате."""
+        self.write_csv(("q1", "пар", "MAN-10", "1", "", "confirmed"))
+        expected = self.corpus.report.sha256 | {
+            "benchmark": hashlib.sha256(self.csv.read_bytes()).hexdigest(),
+        }
+        self.write_csv(("q1", "панель", "MAN-10", "1", "", "confirmed"))
+        with self.assertRaisesRegex(ValueError, "SHA-256 benchmark"):
+            run_evaluation(self.corpus, self.csv, expected_sha256=expected)

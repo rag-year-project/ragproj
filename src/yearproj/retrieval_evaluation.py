@@ -8,7 +8,7 @@
 import argparse
 import json
 import platform
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, version
@@ -102,6 +102,7 @@ def run_evaluation(
     score_confirmed: bool = False,
     corpus_revision: str | None = None,
     code_revision: str | None = None,
+    expected_sha256: Mapping[str, str] | None = None,
 ) -> dict[str, object]:
     """Построить оба индекса и выполнить сопоставимый глобальный прогон.
 
@@ -112,12 +113,14 @@ def run_evaluation(
         score_confirmed: Явно разрешить оценку только подтверждённых строк.
         corpus_revision: Идентификатор версии корпуса для отчёта.
         code_revision: Идентификатор версии кода для отчёта.
+        expected_sha256: Ожидаемые хеши входов по ключам manifest, pages,
+            benchmark. Сверяются с прочитанными байтами перед индексацией.
 
     Returns:
         Машиночитаемый отчёт с параметрами, хешами и выдачами моделей.
 
     Raises:
-        ValueError: Некорректный корпус, глубина или пустой бенчмарк.
+        ValueError: Некорректный корпус, бенчмарк, глубина или несовпадение хешей.
     """
     if type(top_k) is not int or top_k < 10:
         raise ValueError("top_k должен быть целым числом не меньше 10")
@@ -127,6 +130,11 @@ def run_evaluation(
     benchmark = load_benchmark(benchmark_path, corpus.documents)
     if not benchmark.questions:
         raise ValueError("Бенчмарк не содержит вопросов")
+    hashes = {**corpus.report.sha256, "benchmark": benchmark.sha256}
+    if expected_sha256 is not None:
+        for name, expected in expected_sha256.items():
+            if hashes.get(name) != expected:
+                raise ValueError(f"SHA-256 {name} не совпадает с ожидаемым")
 
     started_at = datetime.now(UTC).isoformat(timespec="seconds")
     start = perf_counter_ns()
@@ -144,7 +152,7 @@ def run_evaluation(
         "top_k": top_k,
         "corpus_revision": corpus_revision,
         "code_revision": code_revision,
-        "hashes": {**corpus.report.sha256, "benchmark": benchmark.sha256},
+        "hashes": hashes,
         "versions": _versions(),
         "documents": len(corpus.documents),
         "pages": len(corpus.pages),
@@ -172,6 +180,23 @@ def run_evaluation(
     }
 
 
+def save_evaluation(result: Mapping[str, object], path: str | Path) -> None:
+    """Записать JSON-отчёт в новый файл.
+
+    Args:
+        result: Отчёт парного запуска.
+        path: Путь к новому файлу.
+
+    Raises:
+        FileExistsError: По указанному пути уже есть файл.
+        ValueError: В отчёте есть нечисловые оценки NaN или бесконечности.
+    """
+    # Сериализация перед открытием файла исключает частичный вывод при NaN.
+    payload = json.dumps(dict(result), ensure_ascii=False, indent=2, allow_nan=False)
+    with Path(path).open("x", encoding="utf-8") as output:
+        output.write(payload + "\n")
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     """Выполнить прогон из CLI и сохранить JSON без перезаписи отчёта.
 
@@ -186,6 +211,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--corpus-revision")
     parser.add_argument("--code-revision")
+    inputs = ("manifest", "pages", "benchmark")
+    for name in inputs:
+        parser.add_argument(f"--{name}-sha256", help="Ожидаемый SHA-256 входа")
     parser.add_argument(
         "--score-confirmed", action="store_true",
         help="Посчитать метрики только по подтверждённым вопросам",
@@ -194,15 +222,17 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     try:
         corpus = load_corpus(args.manifest, args.pages)
+        expected = {
+            name: digest for name in inputs
+            if (digest := getattr(args, f"{name}_sha256")) is not None
+        }
         result = run_evaluation(
             corpus, args.benchmark, top_k=args.top_k,
             score_confirmed=args.score_confirmed,
             corpus_revision=args.corpus_revision, code_revision=args.code_revision,
+            expected_sha256=expected,
         )
-        # Формируем JSON до открытия файла. Режим x защищает старые отчёты.
-        payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
-        with args.output.open("x", encoding="utf-8") as output:
-            output.write(payload + "\n")
+        save_evaluation(result, args.output)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
