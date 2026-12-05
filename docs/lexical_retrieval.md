@@ -14,28 +14,17 @@
 
 ## Окружение
 
-Проект использует Python 3.12 и `uv` с закреплённым `rank-bm25==0.2.2`.
-Для TF-IDF нужен `scikit-learn`. Полный набор тестов проверен на
-Python 3.12 со `scikit-learn==1.8.0`, `scipy==1.17.0` и
-`numpy==2.3.5`. В текущем Draft PR lock-файл устанавливает зависимости
-BM25, а `scikit-learn` в нём отсутствует. До слияния нужно согласовать
-его добавление, обновить lock-файл и повторить проверку в чистой среде.
-
-Локальный прогон использовал уже установленный `scikit-learn` системного
-Python и модуль `rank_bm25.py` из проектной `.venv`. Если интерпретатор
-с `scikit-learn` доступен как `python`, из корня репозитория:
+Проект использует Python 3.12 и `uv`. Из корня репозитория выполните:
 
 ```sh
-uv sync --locked --no-install-project
-rank_overlay=$(mktemp -d)
-rank_module=$(.venv/bin/python -B -c 'import rank_bm25; print(rank_bm25.__file__)')
-ln -s "$rank_module" "$rank_overlay/rank_bm25.py"
-export PYTHONPATH="$PWD/src:$rank_overlay"
-python -B -m unittest discover -s tests
+uv sync --locked --python 3.12
+uv run --locked python -I -B -m unittest discover -s tests
 ```
 
-Если обе библиотеки уже доступны одному интерпретатору, достаточно
-`PYTHONPATH=src python -B -m unittest discover -s tests`.
+Команды работают после установки проекта из `pyproject.toml` и `uv.lock`.
+Ручная установка библиотек и настройка `PYTHONPATH` не требуются.
+В проверенном окружении используются `rank-bm25==0.2.2`,
+`scikit-learn==1.8.0`, `numpy==2.5.4` и `scipy==1.18.1`.
 
 ## Загрузка и поиск
 

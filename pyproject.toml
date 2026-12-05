@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "rank-bm25>=0.2.2",
+    "scikit-learn==1.8.0",
 ]
 
 [project.scripts]
