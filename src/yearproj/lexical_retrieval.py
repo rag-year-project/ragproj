@@ -1,0 +1,274 @@
+"""Компоненты лексического поиска по физическим страницам PDF.
+
+Загрузчик или тест передаёт готовые записи Page. Этот модуль
+токенизирует их, строит индекс BM25 и возвращает ранжированные
+SearchResult. LexicalRetriever описывает узкий контракт поиска,
+которым смогут пользоваться TF-IDF и компонент оценки качества.
+Индекс создаётся при инициализации ретривера.
+"""
+
+import math
+import re
+from collections.abc import Iterable
+from dataclasses import dataclass
+from typing import Protocol
+
+from rank_bm25 import BM25Okapi
+
+from .corpus_loader import Page
+
+
+def tokenize(text: str) -> list[str]:
+    """Выделить последовательности Unicode-символов слова.
+
+    Одинаковое правило действует на страницах и в запросах.
+    Словоформы и слова на разных языках совпадают только лексически.
+    F.49 разделяется на f и 49, F49 остаётся f49, а дефис делит
+    составной термин. OCR и написание технических кодов сохраняются
+    в исходном тексте страницы.
+
+    Args:
+        text: Текст страницы или поискового запроса.
+
+    Returns:
+        Токены в нижнем регистре с исходным порядком и повторами.
+    """
+    # Регулярное выражение сохраняет числа и работает с кириллицей.
+    return re.findall(r"\w+", text.lower())
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    """Страница с оценкой модели и позицией в выдаче.
+
+    Attributes:
+        doc_id: Канонический идентификатор документа.
+        page_num: Физический номер страницы, начиная с 1.
+        page_id: Дополнительная метка исходной страницы, если она есть.
+        text: Исходный текст страницы целиком.
+        score: Числовая оценка текущей поисковой модели.
+        rank: Позиция после фильтрации и сортировки, начиная с 1.
+    """
+
+    doc_id: str
+    page_num: int
+    page_id: str | None
+    text: str
+    score: float
+    rank: int
+
+
+class LexicalRetriever(Protocol):
+    """Контракт поиска, общий для BM25 и будущего TF-IDF.
+
+    Оценке качества достаточно метода search. Выбор реализации,
+    индексация и подготовка страниц происходят вне оценки.
+    """
+
+    def search(
+        self, query: str, top_k: int = 10, doc_id: str | None = None
+    ) -> list[SearchResult]:
+        """Ранжировать доступные страницы по запросу.
+
+        Args:
+            query: Исходный вопрос или поисковая фраза.
+            top_k: Максимальное число результатов, целое от 1.
+            doc_id: Точный ID известного документа или None для
+                глобального поиска.
+
+        Returns:
+            До top_k результатов с уникальными ключами страниц.
+            При отсутствии общих токенов с кандидатами выдача пуста.
+            Равные оценки упорядочены по номеру MAN ID и страницы.
+
+        Raises:
+            ValueError: Указан неизвестный doc_id или неверный top_k.
+        """
+        ...
+
+
+def _rank_pages(
+    scored_pages: Iterable[tuple[Page, float]], top_k: int
+) -> list[SearchResult]:
+    """Сформировать детерминированную выдачу по оценкам модели.
+
+    Args:
+        scored_pages: Допустимые уникальные страницы и их оценки.
+        top_k: Проверенный положительный лимит результатов.
+
+    Returns:
+        Результаты с рангом от 1. При равенстве оценок порядок
+        задаётся числовым MAN ID, затем физическим номером страницы.
+    """
+    # Числовой ключ ставит MAN-2 раньше MAN-10 независимо от порядка
+    # входных страниц. Знак минус задаёт убывание оценки.
+    ordered = sorted(
+        scored_pages,
+        key=lambda item: (
+            -item[1],
+            int(item[0].doc_id.removeprefix("MAN-")),
+            item[0].page_num,
+        ),
+    )
+    # Копируем поля в результат, сохраняя неизменными записи корпуса.
+    return [
+        SearchResult(
+            doc_id=page.doc_id,
+            page_num=page.page_num,
+            page_id=page.page_id,
+            text=page.text,
+            score=score,
+            rank=rank,
+        )
+        for rank, (page, score) in enumerate(ordered[:top_k], start=1)
+    ]
+
+
+class BM25Retriever:
+    """Построить один глобальный индекс BM25 и переиспользовать его.
+
+    BM25Okapi суммирует вклады токенов запроса. Вклад равен IDF
+    токена, умноженной на насыщаемую функцию частоты этого токена
+    на странице с поправкой на длину. IDF учитывает число страниц
+    с токеном относительно объёма индекса. Поправка на длину
+    использует отношение числа токенов страницы к среднему по индексу.
+
+    Исходная IDF равна log((N - df + 0.5) / (df + 0.5)), где N —
+    число индексируемых страниц, df — число страниц с токеном.
+    Множитель частоты равен f * (k1 + 1) / (f + k1 * L),
+    где f — частота на странице и L = 1 - b + b * dl / avgdl.
+    dl и avgdl — длина страницы и средняя длина в токенах.
+
+    В rank-bm25 0.2.2 IDF для слишком частых токенов заменяется
+    произведением epsilon на среднюю IDF. Если средняя IDF
+    отрицательна, такая замена тоже может быть отрицательной.
+    Значение score служит для ранжирования и не является вероятностью.
+
+    Attributes:
+        excluded_page_count: Число входных страниц без токенов.
+            Эти страницы остаются в корпусе и могут быть эталонными
+            страницами при будущей оценке.
+    """
+
+    def __init__(
+        self,
+        pages: Iterable[Page],
+        *,
+        k1: float = 1.5,
+        b: float = 0.75,
+        epsilon: float = 0.25,
+    ) -> None:
+        """Построить глобальную статистику по токенизируемым страницам.
+
+        Args:
+            pages: Страницы с уникальной парой doc_id и page_num.
+            k1: Положительный параметр насыщения частоты термина.
+                Чем больше k1, тем медленнее насыщается множитель.
+            b: Вес поправки на длину от 0 до 1. При 0 длина игнорируется,
+                при 1 полностью учитывается отношение к средней длине.
+            epsilon: Неотрицательный множитель средней IDF для замены
+                отрицательных исходных IDF частых токенов.
+
+        Raises:
+            ValueError: Параметры вне допустимых диапазонов, повторный
+                ключ страницы, неканонический MAN ID или отсутствие
+                токенизируемых страниц, в том числе при пустом корпусе.
+        """
+        # Положительный k1 сохраняет ненулевой знаменатель у страниц
+        # без искомого термина. b задаёт вес, epsilon — множитель.
+        if not math.isfinite(k1) or k1 <= 0:
+            raise ValueError("k1 должен быть конечным числом больше нуля")
+        if not 0 <= b <= 1:
+            raise ValueError("b должен быть в диапазоне [0, 1]")
+        if not math.isfinite(epsilon) or epsilon < 0:
+            raise ValueError("epsilon должен быть конечным числом от нуля")
+
+        self._document_ids: set[str] = set()
+        seen: set[tuple[str, int]] = set()
+        indexed_pages: list[Page] = []
+        tokenized_pages: list[list[str]] = []
+        for page in pages:
+            # Результаты используют числовой MAN ID как ключ сортировки.
+            if not re.fullmatch(r"MAN-[1-9][0-9]*", page.doc_id):
+                raise ValueError(f"Неканонический doc_id: {page.doc_id!r}")
+            key = (page.doc_id, page.page_num)
+            if key in seen:
+                raise ValueError(f"Повторный ключ страницы: {key!r}")
+            seen.add(key)
+            self._document_ids.add(page.doc_id)
+
+            # Порядок двух списков связывает страницу с индексом
+            # оценки. Известный PDF учитывается даже без страниц в индексе.
+            tokens = tokenize(page.text)
+            if tokens:
+                indexed_pages.append(page)
+                tokenized_pages.append(tokens)
+
+        self.excluded_page_count = len(seen) - len(indexed_pages)
+        # BM25Okapi делит на размер словаря и среднюю длину. Без токенов
+        # индекс математически не определён, поэтому сообщаем об этом явно.
+        if not tokenized_pages:
+            raise ValueError(
+                "Корпус не содержит токенизируемых страниц "
+                f"(исключено страниц: {self.excluded_page_count})"
+            )
+
+        self._pages = tuple(indexed_pages)
+        self._index = BM25Okapi(tokenized_pages, k1=k1, b=b, epsilon=epsilon)
+
+    def search(
+        self, query: str, top_k: int = 10, doc_id: str | None = None
+    ) -> list[SearchResult]:
+        """Найти страницы по глобальному индексу BM25.
+
+        Args:
+            query: Исходный запрос. Порядок и повторы токенов
+                передаются в BM25Okapi.
+            top_k: Максимальное число результатов, целое от 1.
+            doc_id: Точный ID известного документа или None для
+                глобального поиска.
+
+        Returns:
+            Результаты по убыванию оценки BM25, включая нулевые
+            и отрицательные оценки. Если ни один кандидат не
+            содержит токенов запроса, выдача пуста.
+
+        Raises:
+            ValueError: Некорректный top_k или неизвестный doc_id.
+        """
+        # Проверяем аргументы даже для запроса, который даст пустую
+        # выдачу. bool не является допустимым лимитом.
+        if type(top_k) is not int or top_k < 1:
+            raise ValueError("top_k должен быть положительным целым числом")
+        if doc_id is not None and doc_id not in self._document_ids:
+            raise ValueError(f"Неизвестный doc_id: {doc_id!r}")
+
+        # Точное ограничение кандидатов оставляет глобальную статистику
+        # IDF и длин страниц общей для обоих режимов поиска.
+        candidates = [
+            index
+            for index, page in enumerate(self._pages)
+            if doc_id is None or page.doc_id == doc_id
+        ]
+        query_tokens = tokenize(query)
+        query_terms = set(query_tokens)
+        # doc_freqs 0.2.2 хранит словарь частот для каждой страницы.
+        # Проверяем сами токены: наличие совпадения не зависит от знака
+        # его IDF. При пустом запросе все пересечения тоже пусты.
+        if not any(
+            not query_terms.isdisjoint(self._index.doc_freqs[index])
+            for index in candidates
+        ):
+            return []
+
+        # Библиотека суммирует вклады каждого токена запроса.
+        # Страница без совпадений с нулевой оценкой может обойти
+        # страницу с отрицательной оценкой. Сохраняем этот порядок.
+        scores = self._index.get_scores(query_tokens)
+        return _rank_pages(
+            (
+                (self._pages[index], float(scores[index]))
+                for index in candidates
+            ),
+            top_k,
+        )
