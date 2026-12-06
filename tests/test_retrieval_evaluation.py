@@ -213,3 +213,45 @@ class RetrievalEvaluationTest(unittest.TestCase):
         self.write_csv(("q1", "панель", "MAN-10", "1", "", "confirmed"))
         with self.assertRaisesRegex(ValueError, "SHA-256 benchmark"):
             run_evaluation(self.corpus, self.csv, expected_sha256=expected)
+
+    def test_primary_summary_uses_only_selected_queries(self) -> None:
+        """Объединённый прогон сохраняет выдачу и отдельные знаменатели."""
+        first = ("q1", "панель", "MAN-1", "", "[1,2]", "confirmed")
+        self.write_csv(first)
+        primary = self.csv.with_name("primary.csv")
+        primary.write_bytes(self.csv.read_bytes())
+        self.write_csv(
+            first,
+            ("q2", "несуществующийлексическийтокен", "MAN-10", "1", "", "confirmed"),
+            ("q14", "пар", "MAN-10", "", "", "unverified"),
+        )
+        paired = run_evaluation(
+            self.corpus, self.csv, score_confirmed=True, primary_benchmark_path=primary,
+            expected_sha256={"primary": hashlib.sha256(primary.read_bytes()).hexdigest()},
+        )
+        independent = run_evaluation(self.corpus, primary, score_confirmed=True)
+        self.assertEqual(paired["primary_q_ids"], ["q1"])
+        self.assertEqual(paired["benchmark_size"], 3)
+        for name, model in paired["models"].items():
+            with self.subTest(model=name):
+                self.assertEqual(model["summary"]["evaluated_questions"], 2)
+                self.assertEqual(model["summary"]["unjudged_questions"], 1)
+                self.assertEqual(model["summary"]["recall_at_1"], 0.25)
+                self.assertEqual(model["primary"]["summary"],
+                                 independent["models"][name]["summary"])
+                self.assertEqual(model["primary"]["summary"]["recall_at_1"], 0.5)
+                self.assertEqual(model["queries"][0]["hits"],
+                                 independent["models"][name]["queries"][0]["hits"])
+
+    def test_rejects_diverging_primary_annotation(self) -> None:
+        """Совпадения q_id недостаточно при разном тексте или эталоне."""
+        self.write_csv(("q1", "панель", "MAN-1", "1", "", "unverified"))
+        primary = self.csv.with_name("primary.csv")
+        primary.write_bytes(self.csv.read_bytes())
+        for query, page, status in (("режим", "1", "unverified"),
+                                    ("панель", "2", "unverified"),
+                                    ("панель", "1", "confirmed")):
+            with self.subTest(query=query, page=page, status=status):
+                self.write_csv(("q1", query, "MAN-1", page, "", status))
+                with self.assertRaisesRegex(ValueError, "основного набора отличается"):
+                    run_evaluation(self.corpus, self.csv, primary_benchmark_path=primary)

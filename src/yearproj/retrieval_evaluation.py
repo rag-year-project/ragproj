@@ -42,6 +42,7 @@ def _run_model(
     benchmark: Benchmark,
     top_k: int,
     score_confirmed: bool,
+    primary_ids: frozenset[str],
 ) -> dict[str, object]:
     """Собрать выдачи, времена запросов и отчёт одной модели.
 
@@ -50,6 +51,7 @@ def _run_model(
         benchmark: Вопросы, проверенные на том же корпусе.
         top_k: Общая глубина выдачи.
         score_confirmed: Вычислять метрики по подтверждённым строкам.
+        primary_ids: Вопросы основного набора в составе расширенного.
 
     Returns:
         Индивидуальные выдачи, макроагрегация и медиана задержек в нс.
@@ -57,6 +59,8 @@ def _run_model(
     rows: list[dict[str, object]] = []
     metrics: list[QuestionMetrics | None] = []
     timings: list[int] = []
+    primary_metrics: list[QuestionMetrics | None] = []
+    primary_timings: list[int] = []
     for question in benchmark.questions:
         # Не передаём doc_id из эталона, чтобы поиск оставался глобальным.
         start = perf_counter_ns()
@@ -70,6 +74,9 @@ def _run_model(
             ranking = ((hit.doc_id, hit.page_num) for hit in hits)
             score = evaluate_question(ranking, gold)
         metrics.append(score)
+        if question.q_id in primary_ids:
+            primary_metrics.append(score)
+            primary_timings.append(elapsed)
         rows.append({
             "q_id": question.q_id,
             "question": question.question,
@@ -87,11 +94,17 @@ def _run_model(
         })
 
     # Технический режим сохраняет выдачи и времена без метрик качества.
-    return {
+    report: dict[str, object] = {
         "summary": asdict(aggregate_metrics(metrics)) if score_confirmed else None,
         "median_query_ns": median(timings),
         "queries": rows,
     }
+    if primary_ids:
+        report["primary"] = {
+            "summary": asdict(aggregate_metrics(primary_metrics)) if score_confirmed else None,
+            "median_query_ns": median(primary_timings),
+        }
+    return report
 
 
 def run_evaluation(
@@ -103,6 +116,7 @@ def run_evaluation(
     corpus_revision: str | None = None,
     code_revision: str | None = None,
     expected_sha256: Mapping[str, str] | None = None,
+    primary_benchmark_path: str | Path | None = None,
 ) -> dict[str, object]:
     """Построить оба индекса и выполнить сопоставимый глобальный прогон.
 
@@ -114,7 +128,9 @@ def run_evaluation(
         corpus_revision: Идентификатор версии корпуса для отчёта.
         code_revision: Идентификатор версии кода для отчёта.
         expected_sha256: Ожидаемые хеши входов по ключам manifest, pages,
-            benchmark. Сверяются с прочитанными байтами перед индексацией.
+            benchmark и primary. Сверяются перед индексацией.
+        primary_benchmark_path: CSV основного набора, строки которого
+            полностью совпадают с соответствующими строками расширенного.
 
     Returns:
         Машиночитаемый отчёт с параметрами, хешами и выдачами моделей.
@@ -131,6 +147,18 @@ def run_evaluation(
     if not benchmark.questions:
         raise ValueError("Бенчмарк не содержит вопросов")
     hashes = {**corpus.report.sha256, "benchmark": benchmark.sha256}
+    primary_q_ids: list[str] = []
+    if primary_benchmark_path is not None:
+        primary = load_benchmark(primary_benchmark_path, corpus.documents)
+        if not primary.questions:
+            raise ValueError("Основной бенчмарк не содержит вопросов")
+        expanded = {row.q_id: row for row in benchmark.questions}
+        for row in primary.questions:
+            if expanded.get(row.q_id) != row:
+                raise ValueError(f"Строка {row.q_id!r} основного набора отличается от расширенного")
+            primary_q_ids.append(row.q_id)
+        hashes["primary"] = primary.sha256
+    primary_ids = frozenset(primary_q_ids)
     if expected_sha256 is not None:
         for name, expected in expected_sha256.items():
             if hashes.get(name) != expected:
@@ -144,7 +172,7 @@ def run_evaluation(
     tfidf = TfidfRetriever(corpus.pages)
     tfidf_build_ns = perf_counter_ns() - start
 
-    return {
+    report: dict[str, object] = {
         "format_version": 1,
         "started_at_utc": started_at,
         "mode": "global",
@@ -165,7 +193,7 @@ def run_evaluation(
                 "parameters": dict(_BM25_PARAMETERS),
                 "index_build_ns": bm25_build_ns,
                 "indexed_pages": len(corpus.pages) - bm25.excluded_page_count,
-                **_run_model(bm25, benchmark, top_k, score_confirmed),
+                **_run_model(bm25, benchmark, top_k, score_confirmed, primary_ids),
             },
             "tfidf": {
                 "parameters": {
@@ -174,10 +202,13 @@ def run_evaluation(
                 },
                 "index_build_ns": tfidf_build_ns,
                 "indexed_pages": len(corpus.pages) - tfidf.excluded_page_count,
-                **_run_model(tfidf, benchmark, top_k, score_confirmed),
+                **_run_model(tfidf, benchmark, top_k, score_confirmed, primary_ids),
             },
         },
     }
+    if primary_ids:
+        report["primary_q_ids"] = primary_q_ids
+    return report
 
 
 def save_evaluation(result: Mapping[str, object], path: str | Path) -> None:
@@ -207,11 +238,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--pages", type=Path, required=True)
     parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--primary-benchmark", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--corpus-revision")
     parser.add_argument("--code-revision")
-    inputs = ("manifest", "pages", "benchmark")
+    inputs = ("manifest", "pages", "benchmark", "primary")
     for name in inputs:
         parser.add_argument(f"--{name}-sha256", help="Ожидаемый SHA-256 входа")
     parser.add_argument(
@@ -231,6 +263,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             score_confirmed=args.score_confirmed,
             corpus_revision=args.corpus_revision, code_revision=args.code_revision,
             expected_sha256=expected,
+            primary_benchmark_path=args.primary_benchmark,
         )
         save_evaluation(result, args.output)
     except (OSError, ValueError) as exc:
