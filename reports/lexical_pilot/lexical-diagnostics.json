@@ -1,0 +1,5248 @@
+{
+  "code_revision": "8828a9335b459976b0bc105b70f3d920fb895dd5",
+  "corpus_revision": "dfbb7cbde06b3d43cf35233b0660d0ce8f858c7f",
+  "purpose": "Отдельная диагностика полных выдач. В сводках качества использованы только первые 10 позиций.",
+  "top_k_probe": 4971,
+  "rows": [
+    {
+      "q_id": "1",
+      "doc_id": "MAN-59",
+      "page_num": 19,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 500,
+      "matching_token_counts": {
+        "очистка": 3
+      },
+      "bm25_rank_score": [
+        309,
+        4.071007653245204
+      ],
+      "tfidf_rank_score": [
+        316,
+        0.012107873104791661
+      ],
+      "query_tokens": [
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "именно",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "этой",
+          "corpus_page_df": 75
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "духового",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "шкафа",
+          "corpus_page_df": 12
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            8
+          ],
+          "length_tokens": 245,
+          "matching_token_counts": {
+            "у": 1,
+            "этой": 1,
+            "духового": 1,
+            "шкафа": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-68",
+            3
+          ],
+          "length_tokens": 285,
+          "matching_token_counts": {
+            "очистка": 16
+          }
+        }
+      }
+    },
+    {
+      "q_id": "1",
+      "doc_id": "MAN-59",
+      "page_num": 20,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 381,
+      "matching_token_counts": {
+        "очистка": 1
+      },
+      "bm25_rank_score": [
+        521,
+        2.4785460807954287
+      ],
+      "tfidf_rank_score": [
+        508,
+        0.006009136654901628
+      ],
+      "query_tokens": [
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "именно",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "этой",
+          "corpus_page_df": 75
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "духового",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "шкафа",
+          "corpus_page_df": 12
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            8
+          ],
+          "length_tokens": 245,
+          "matching_token_counts": {
+            "у": 1,
+            "этой": 1,
+            "духового": 1,
+            "шкафа": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-68",
+            3
+          ],
+          "length_tokens": 285,
+          "matching_token_counts": {
+            "очистка": 16
+          }
+        }
+      }
+    },
+    {
+      "q_id": "2",
+      "doc_id": "MAN-59",
+      "page_num": 1,
+      "text_layer_review": "Читаемая с локальным дефектом",
+      "page_length_tokens": 13,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3534,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3534,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "где",
+          "corpus_page_df": 57
+        },
+        {
+          "token": "взять",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "инструкцию",
+          "corpus_page_df": 23
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "русском",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "языке",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "можно",
+          "corpus_page_df": 411
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "использовать",
+          "corpus_page_df": 241
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "духовку",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "пока",
+          "corpus_page_df": 169
+        },
+        {
+          "token": "нет",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "кухни",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "поставив",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "ее",
+          "corpus_page_df": 219
+        },
+        {
+          "token": "столешницу",
+          "corpus_page_df": 4
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-79",
+            24
+          ],
+          "length_tokens": 76,
+          "matching_token_counts": {
+            "инструкцию": 1,
+            "на": 1,
+            "русском": 1,
+            "языке": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-79",
+            24
+          ],
+          "length_tokens": 76,
+          "matching_token_counts": {
+            "инструкцию": 1,
+            "на": 1,
+            "русском": 1,
+            "языке": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "2",
+      "doc_id": "MAN-59",
+      "page_num": 4,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 221,
+      "matching_token_counts": {
+        "инструкцию": 1,
+        "на": 2,
+        "использовать": 1
+      },
+      "bm25_rank_score": [
+        203,
+        12.777284132299929
+      ],
+      "tfidf_rank_score": [
+        369,
+        0.031139924767567533
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "где",
+          "corpus_page_df": 57
+        },
+        {
+          "token": "взять",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "инструкцию",
+          "corpus_page_df": 23
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "русском",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "языке",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "можно",
+          "corpus_page_df": 411
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "использовать",
+          "corpus_page_df": 241
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "духовку",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "пока",
+          "corpus_page_df": 169
+        },
+        {
+          "token": "нет",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "кухни",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "поставив",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "ее",
+          "corpus_page_df": 219
+        },
+        {
+          "token": "столешницу",
+          "corpus_page_df": 4
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-79",
+            24
+          ],
+          "length_tokens": 76,
+          "matching_token_counts": {
+            "инструкцию": 1,
+            "на": 1,
+            "русском": 1,
+            "языке": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-79",
+            24
+          ],
+          "length_tokens": 76,
+          "matching_token_counts": {
+            "инструкцию": 1,
+            "на": 1,
+            "русском": 1,
+            "языке": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "2",
+      "doc_id": "MAN-59",
+      "page_num": 40,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 136,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3535,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3535,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "где",
+          "corpus_page_df": 57
+        },
+        {
+          "token": "взять",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "инструкцию",
+          "corpus_page_df": 23
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "русском",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "языке",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "можно",
+          "corpus_page_df": 411
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "использовать",
+          "corpus_page_df": 241
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "духовку",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "пока",
+          "corpus_page_df": 169
+        },
+        {
+          "token": "нет",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "кухни",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "поставив",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "ее",
+          "corpus_page_df": 219
+        },
+        {
+          "token": "столешницу",
+          "corpus_page_df": 4
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-79",
+            24
+          ],
+          "length_tokens": 76,
+          "matching_token_counts": {
+            "инструкцию": 1,
+            "на": 1,
+            "русском": 1,
+            "языке": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-79",
+            24
+          ],
+          "length_tokens": 76,
+          "matching_token_counts": {
+            "инструкцию": 1,
+            "на": 1,
+            "русском": 1,
+            "языке": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "3",
+      "doc_id": "MAN-61",
+      "page_num": 6,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 398,
+      "matching_token_counts": {
+        "функция": 1
+      },
+      "bm25_rank_score": [
+        265,
+        2.4914190034062615
+      ],
+      "tfidf_rank_score": [
+        262,
+        0.012686719074727773
+      ],
+      "query_tokens": [
+        {
+          "token": "здравствуйте",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "функция",
+          "corpus_page_df": 210
+        },
+        {
+          "token": "свч",
+          "corpus_page_df": 0
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "есть": 10
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "есть": 10
+          }
+        }
+      }
+    },
+    {
+      "q_id": "3",
+      "doc_id": "MAN-61",
+      "page_num": 7,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 496,
+      "matching_token_counts": {
+        "функция": 1
+      },
+      "bm25_rank_score": [
+        281,
+        2.189204174551012
+      ],
+      "tfidf_rank_score": [
+        280,
+        0.010505185315316263
+      ],
+      "query_tokens": [
+        {
+          "token": "здравствуйте",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "функция",
+          "corpus_page_df": 210
+        },
+        {
+          "token": "свч",
+          "corpus_page_df": 0
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "есть": 10
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "есть": 10
+          }
+        }
+      }
+    },
+    {
+      "q_id": "4",
+      "doc_id": "MAN-61",
+      "page_num": 8,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 312,
+      "matching_token_counts": {
+        "по": 1,
+        "и": 4,
+        "на": 8,
+        "покрытие": 1
+      },
+      "bm25_rank_score": [
+        229,
+        11.601936016019586
+      ],
+      "tfidf_rank_score": [
+        355,
+        0.04208658364306719
+      ],
+      "query_tokens": [
+        {
+          "token": "информация",
+          "corpus_page_df": 95
+        },
+        {
+          "token": "разная",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "духовке",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "духовка",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "каких",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "стенках",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "какое",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "покрытие",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "автопилот",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "программы",
+          "corpus_page_df": 118
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            26
+          ],
+          "length_tokens": 564,
+          "matching_token_counts": {
+            "по": 1,
+            "духовка": 1,
+            "какая": 1,
+            "и": 15,
+            "на": 13,
+            "какие": 1,
+            "программы": 11
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "по": 1,
+            "на": 2,
+            "покрытие": 1,
+            "есть": 10,
+            "программы": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "4",
+      "doc_id": "MAN-61",
+      "page_num": 12,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 454,
+      "matching_token_counts": {
+        "по": 2,
+        "и": 5,
+        "на": 13,
+        "программы": 4
+      },
+      "bm25_rank_score": [
+        151,
+        12.960480983365027
+      ],
+      "tfidf_rank_score": [
+        266,
+        0.047272124386640954
+      ],
+      "query_tokens": [
+        {
+          "token": "информация",
+          "corpus_page_df": 95
+        },
+        {
+          "token": "разная",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "духовке",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "духовка",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "каких",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "стенках",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "какое",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "покрытие",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "автопилот",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "программы",
+          "corpus_page_df": 118
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            26
+          ],
+          "length_tokens": 564,
+          "matching_token_counts": {
+            "по": 1,
+            "духовка": 1,
+            "какая": 1,
+            "и": 15,
+            "на": 13,
+            "какие": 1,
+            "программы": 11
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "по": 1,
+            "на": 2,
+            "покрытие": 1,
+            "есть": 10,
+            "программы": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "4",
+      "doc_id": "MAN-61",
+      "page_num": 13,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 441,
+      "matching_token_counts": {
+        "по": 3,
+        "и": 2,
+        "на": 5,
+        "программы": 1
+      },
+      "bm25_rank_score": [
+        430,
+        9.14479761975024
+      ],
+      "tfidf_rank_score": [
+        919,
+        0.016771653932651804
+      ],
+      "query_tokens": [
+        {
+          "token": "информация",
+          "corpus_page_df": 95
+        },
+        {
+          "token": "разная",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "духовке",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "духовка",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "каких",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "стенках",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "какое",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "покрытие",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "автопилот",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "программы",
+          "corpus_page_df": 118
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            26
+          ],
+          "length_tokens": 564,
+          "matching_token_counts": {
+            "по": 1,
+            "духовка": 1,
+            "какая": 1,
+            "и": 15,
+            "на": 13,
+            "какие": 1,
+            "программы": 11
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "по": 1,
+            "на": 2,
+            "покрытие": 1,
+            "есть": 10,
+            "программы": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "4",
+      "doc_id": "MAN-61",
+      "page_num": 14,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 438,
+      "matching_token_counts": {
+        "по": 1,
+        "и": 7,
+        "на": 1,
+        "программы": 1
+      },
+      "bm25_rank_score": [
+        546,
+        7.728319321695248
+      ],
+      "tfidf_rank_score": [
+        992,
+        0.01298707091820966
+      ],
+      "query_tokens": [
+        {
+          "token": "информация",
+          "corpus_page_df": 95
+        },
+        {
+          "token": "разная",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "духовке",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "духовка",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "каких",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "стенках",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "какое",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "покрытие",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "автопилот",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "программы",
+          "corpus_page_df": 118
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            26
+          ],
+          "length_tokens": 564,
+          "matching_token_counts": {
+            "по": 1,
+            "духовка": 1,
+            "какая": 1,
+            "и": 15,
+            "на": 13,
+            "какие": 1,
+            "программы": 11
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "по": 1,
+            "на": 2,
+            "покрытие": 1,
+            "есть": 10,
+            "программы": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "4",
+      "doc_id": "MAN-61",
+      "page_num": 15,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 369,
+      "matching_token_counts": {
+        "по": 3,
+        "и": 6,
+        "на": 5,
+        "программы": 7
+      },
+      "bm25_rank_score": [
+        103,
+        14.80970199006765
+      ],
+      "tfidf_rank_score": [
+        60,
+        0.07819196272197522
+      ],
+      "query_tokens": [
+        {
+          "token": "информация",
+          "corpus_page_df": 95
+        },
+        {
+          "token": "разная",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "духовке",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "духовка",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "каких",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "стенках",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "какое",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "покрытие",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "автопилот",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "программы",
+          "corpus_page_df": 118
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            26
+          ],
+          "length_tokens": 564,
+          "matching_token_counts": {
+            "по": 1,
+            "духовка": 1,
+            "какая": 1,
+            "и": 15,
+            "на": 13,
+            "какие": 1,
+            "программы": 11
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "по": 1,
+            "на": 2,
+            "покрытие": 1,
+            "есть": 10,
+            "программы": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "4",
+      "doc_id": "MAN-61",
+      "page_num": 18,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 456,
+      "matching_token_counts": {
+        "по": 3,
+        "очистка": 2,
+        "и": 9,
+        "на": 9,
+        "покрытие": 1
+      },
+      "bm25_rank_score": [
+        90,
+        15.227192853249523
+      ],
+      "tfidf_rank_score": [
+        250,
+        0.04831969993301806
+      ],
+      "query_tokens": [
+        {
+          "token": "информация",
+          "corpus_page_df": 95
+        },
+        {
+          "token": "разная",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "духовке",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "очистка",
+          "corpus_page_df": 229
+        },
+        {
+          "token": "духовка",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "какая",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "каких",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "стенках",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "какое",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "покрытие",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "автопилот",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "программы",
+          "corpus_page_df": 118
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-59",
+            26
+          ],
+          "length_tokens": 564,
+          "matching_token_counts": {
+            "по": 1,
+            "духовка": 1,
+            "какая": 1,
+            "и": 15,
+            "на": 13,
+            "какие": 1,
+            "программы": 11
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-26",
+            5
+          ],
+          "length_tokens": 142,
+          "matching_token_counts": {
+            "по": 1,
+            "на": 2,
+            "покрытие": 1,
+            "есть": 10,
+            "программы": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "5",
+      "doc_id": "MAN-62",
+      "page_num": 10,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 307,
+      "matching_token_counts": {
+        "можно": 1,
+        "молотый": 3,
+        "кофе": 20
+      },
+      "bm25_rank_score": [
+        9,
+        15.918631924513972
+      ],
+      "tfidf_rank_score": [
+        1,
+        0.25737745101023896
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "можно",
+          "corpus_page_df": 411
+        },
+        {
+          "token": "использовать",
+          "corpus_page_df": 241
+        },
+        {
+          "token": "молотый",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            34
+          ],
+          "length_tokens": 273,
+          "matching_token_counts": {
+            "можно": 2,
+            "использовать": 1,
+            "молотый": 2,
+            "кофе": 10
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-62",
+            10
+          ],
+          "length_tokens": 307,
+          "matching_token_counts": {
+            "можно": 1,
+            "молотый": 3,
+            "кофе": 20
+          }
+        }
+      }
+    },
+    {
+      "q_id": "6",
+      "doc_id": "MAN-62",
+      "page_num": 7,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 459,
+      "matching_token_counts": {
+        "кофе": 7,
+        "или": 1,
+        "а": 1,
+        "в": 11,
+        "что": 1,
+        "и": 7,
+        "как": 1,
+        "с": 2
+      },
+      "bm25_rank_score": [
+        249,
+        18.094253169804517
+      ],
+      "tfidf_rank_score": [
+        216,
+        0.0653823813027666
+      ],
+      "query_tokens": [
+        {
+          "token": "всем",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "привет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "делает",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "горячий",
+          "corpus_page_df": 56
+        },
+        {
+          "token": "или",
+          "corpus_page_df": 734
+        },
+        {
+          "token": "теплый",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "а",
+          "corpus_page_df": 482
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "других",
+          "corpus_page_df": 113
+        },
+        {
+          "token": "моделях",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "люди",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "пишут",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "готовит",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "приходится",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "подогревать",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "интересно",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "как",
+          "corpus_page_df": 401
+        },
+        {
+          "token": "тут",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "этим",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-66",
+            2
+          ],
+          "length_tokens": 300,
+          "matching_token_counts": {
+            "или": 7,
+            "а": 3,
+            "в": 12,
+            "других": 2,
+            "моделях": 1,
+            "люди": 2,
+            "что": 1,
+            "и": 12,
+            "с": 5
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-85",
+            11
+          ],
+          "length_tokens": 69,
+          "matching_token_counts": {
+            "теплый": 2,
+            "в": 2,
+            "и": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "6",
+      "doc_id": "MAN-62",
+      "page_num": 11,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 337,
+      "matching_token_counts": {
+        "кофе": 13,
+        "или": 1,
+        "в": 4,
+        "моделях": 1,
+        "что": 1,
+        "и": 9,
+        "как": 1,
+        "с": 2
+      },
+      "bm25_rank_score": [
+        57,
+        22.810976622164432
+      ],
+      "tfidf_rank_score": [
+        42,
+        0.09411552356253294
+      ],
+      "query_tokens": [
+        {
+          "token": "всем",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "привет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "делает",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "горячий",
+          "corpus_page_df": 56
+        },
+        {
+          "token": "или",
+          "corpus_page_df": 734
+        },
+        {
+          "token": "теплый",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "а",
+          "corpus_page_df": 482
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "других",
+          "corpus_page_df": 113
+        },
+        {
+          "token": "моделях",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "люди",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "пишут",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "готовит",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "приходится",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "подогревать",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "интересно",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "как",
+          "corpus_page_df": 401
+        },
+        {
+          "token": "тут",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "этим",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-66",
+            2
+          ],
+          "length_tokens": 300,
+          "matching_token_counts": {
+            "или": 7,
+            "а": 3,
+            "в": 12,
+            "других": 2,
+            "моделях": 1,
+            "люди": 2,
+            "что": 1,
+            "и": 12,
+            "с": 5
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-85",
+            11
+          ],
+          "length_tokens": 69,
+          "matching_token_counts": {
+            "теплый": 2,
+            "в": 2,
+            "и": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "6",
+      "doc_id": "MAN-62",
+      "page_num": 26,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 309,
+      "matching_token_counts": {
+        "кофе": 17,
+        "горячий": 1,
+        "или": 2,
+        "в": 7,
+        "что": 1,
+        "и": 1,
+        "как": 1,
+        "с": 1
+      },
+      "bm25_rank_score": [
+        82,
+        21.776102235142066
+      ],
+      "tfidf_rank_score": [
+        31,
+        0.09901125738762834
+      ],
+      "query_tokens": [
+        {
+          "token": "всем",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "привет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "делает",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "горячий",
+          "corpus_page_df": 56
+        },
+        {
+          "token": "или",
+          "corpus_page_df": 734
+        },
+        {
+          "token": "теплый",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "а",
+          "corpus_page_df": 482
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "других",
+          "corpus_page_df": 113
+        },
+        {
+          "token": "моделях",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "люди",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "пишут",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "готовит",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "приходится",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "подогревать",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "интересно",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "как",
+          "corpus_page_df": 401
+        },
+        {
+          "token": "тут",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "этим",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-66",
+            2
+          ],
+          "length_tokens": 300,
+          "matching_token_counts": {
+            "или": 7,
+            "а": 3,
+            "в": 12,
+            "других": 2,
+            "моделях": 1,
+            "люди": 2,
+            "что": 1,
+            "и": 12,
+            "с": 5
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-85",
+            11
+          ],
+          "length_tokens": 69,
+          "matching_token_counts": {
+            "теплый": 2,
+            "в": 2,
+            "и": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "7",
+      "doc_id": "MAN-62",
+      "page_num": 5,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 480,
+      "matching_token_counts": {
+        "в": 11,
+        "с": 3,
+        "что": 1,
+        "кофе": 7,
+        "молоком": 1,
+        "поддоне": 1,
+        "для": 24,
+        "и": 6,
+        "а": 1,
+        "воды": 10,
+        "или": 3,
+        "обратиться": 1,
+        "по": 4,
+        "кофемашины": 1
+      },
+      "bm25_rank_score": [
+        3,
+        55.70951947699506
+      ],
+      "tfidf_rank_score": [
+        4,
+        0.13642577855688523
+      ],
+      "query_tokens": [
+        {
+          "token": "здравствуйте",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "купила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "ноябре",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "2024",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "года",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "delonghi",
+          "corpus_page_df": 35
+        },
+        {
+          "token": "380",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "85",
+          "corpus_page_df": 77
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "недавно",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "заметила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "после",
+          "corpus_page_df": 533
+        },
+        {
+          "token": "любого",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "молоком",
+          "corpus_page_df": 71
+        },
+        {
+          "token": "поддоне",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "появляется",
+          "corpus_page_df": 48
+        },
+        {
+          "token": "вода",
+          "corpus_page_df": 194
+        },
+        {
+          "token": "стакан",
+          "corpus_page_df": 42
+        },
+        {
+          "token": "для",
+          "corpus_page_df": 1065
+        },
+        {
+          "token": "помывки",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "молочника",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "стоит",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "постоянно",
+          "corpus_page_df": 19
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "тоже",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "а",
+          "corpus_page_df": 482
+        },
+        {
+          "token": "полно",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "воды",
+          "corpus_page_df": 454
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "пожалуйста",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "сделать",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "нужно",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "или",
+          "corpus_page_df": 734
+        },
+        {
+          "token": "куда",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "обратиться",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "гарантии",
+          "corpus_page_df": 20
+        },
+        {
+          "token": "кофемашины",
+          "corpus_page_df": 53
+        },
+        {
+          "token": "спасибо",
+          "corpus_page_df": 2
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-66",
+            19
+          ],
+          "length_tokens": 485,
+          "matching_token_counts": {
+            "кофемашину": 2,
+            "в": 8,
+            "но": 3,
+            "с": 2,
+            "что": 2,
+            "после": 3,
+            "кофе": 5,
+            "появляется": 1,
+            "вода": 2,
+            "для": 29,
+            "и": 13,
+            "воды": 4,
+            "или": 4,
+            "по": 2,
+            "кофемашины": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-68",
+            27
+          ],
+          "length_tokens": 252,
+          "matching_token_counts": {
+            "в": 11,
+            "delonghi": 1,
+            "с": 7,
+            "что": 1,
+            "после": 3,
+            "молоком": 5,
+            "для": 9,
+            "и": 3,
+            "или": 2,
+            "по": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "7",
+      "doc_id": "MAN-62",
+      "page_num": 16,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 511,
+      "matching_token_counts": {
+        "в": 6,
+        "с": 3,
+        "что": 2,
+        "кофе": 5,
+        "вода": 1,
+        "для": 33,
+        "и": 19,
+        "воды": 9,
+        "или": 2,
+        "по": 2,
+        "кофемашины": 2
+      },
+      "bm25_rank_score": [
+        135,
+        41.041976732182285
+      ],
+      "tfidf_rank_score": [
+        188,
+        0.09200182214273407
+      ],
+      "query_tokens": [
+        {
+          "token": "здравствуйте",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "купила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "ноябре",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "2024",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "года",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "delonghi",
+          "corpus_page_df": 35
+        },
+        {
+          "token": "380",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "85",
+          "corpus_page_df": 77
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "недавно",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "заметила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "после",
+          "corpus_page_df": 533
+        },
+        {
+          "token": "любого",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "молоком",
+          "corpus_page_df": 71
+        },
+        {
+          "token": "поддоне",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "появляется",
+          "corpus_page_df": 48
+        },
+        {
+          "token": "вода",
+          "corpus_page_df": 194
+        },
+        {
+          "token": "стакан",
+          "corpus_page_df": 42
+        },
+        {
+          "token": "для",
+          "corpus_page_df": 1065
+        },
+        {
+          "token": "помывки",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "молочника",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "стоит",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "постоянно",
+          "corpus_page_df": 19
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "тоже",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "а",
+          "corpus_page_df": 482
+        },
+        {
+          "token": "полно",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "воды",
+          "corpus_page_df": 454
+        },
+        {
+          "token": "скажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "пожалуйста",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "сделать",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "нужно",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "или",
+          "corpus_page_df": 734
+        },
+        {
+          "token": "куда",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "обратиться",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "по",
+          "corpus_page_df": 712
+        },
+        {
+          "token": "гарантии",
+          "corpus_page_df": 20
+        },
+        {
+          "token": "кофемашины",
+          "corpus_page_df": 53
+        },
+        {
+          "token": "спасибо",
+          "corpus_page_df": 2
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-66",
+            19
+          ],
+          "length_tokens": 485,
+          "matching_token_counts": {
+            "кофемашину": 2,
+            "в": 8,
+            "но": 3,
+            "с": 2,
+            "что": 2,
+            "после": 3,
+            "кофе": 5,
+            "появляется": 1,
+            "вода": 2,
+            "для": 29,
+            "и": 13,
+            "воды": 4,
+            "или": 4,
+            "по": 2,
+            "кофемашины": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-68",
+            27
+          ],
+          "length_tokens": 252,
+          "matching_token_counts": {
+            "в": 11,
+            "delonghi": 1,
+            "с": 7,
+            "что": 1,
+            "после": 3,
+            "молоком": 5,
+            "для": 9,
+            "и": 3,
+            "или": 2,
+            "по": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "8",
+      "doc_id": "MAN-70",
+      "page_num": 5,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 640,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3588,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3588,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "сдесь",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "заварочный",
+          "corpus_page_df": 46
+        },
+        {
+          "token": "блок",
+          "corpus_page_df": 129
+        },
+        {
+          "token": "сьемный",
+          "corpus_page_df": 0
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-68",
+            44
+          ],
+          "length_tokens": 268,
+          "matching_token_counts": {
+            "заварочный": 5,
+            "блок": 3
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-65",
+            81
+          ],
+          "length_tokens": 87,
+          "matching_token_counts": {
+            "заварочный": 4
+          }
+        }
+      }
+    },
+    {
+      "q_id": "8",
+      "doc_id": "MAN-70",
+      "page_num": 20,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 557,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3602,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3602,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "сдесь",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "заварочный",
+          "corpus_page_df": 46
+        },
+        {
+          "token": "блок",
+          "corpus_page_df": 129
+        },
+        {
+          "token": "сьемный",
+          "corpus_page_df": 0
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-68",
+            44
+          ],
+          "length_tokens": 268,
+          "matching_token_counts": {
+            "заварочный": 5,
+            "блок": 3
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-65",
+            81
+          ],
+          "length_tokens": 87,
+          "matching_token_counts": {
+            "заварочный": 4
+          }
+        }
+      }
+    },
+    {
+      "q_id": "9",
+      "doc_id": "MAN-70",
+      "page_num": 5,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 640,
+      "matching_token_counts": {
+        "но": 5,
+        "с": 19
+      },
+      "bm25_rank_score": [
+        1050,
+        8.379876875501433
+      ],
+      "tfidf_rank_score": [
+        982,
+        0.016195620024303668
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "хотелось",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "бы",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "уточнить",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "про",
+          "corpus_page_df": 129
+        },
+        {
+          "token": "наличие",
+          "corpus_page_df": 40
+        },
+        {
+          "token": "инструкции",
+          "corpus_page_df": 105
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "комплектацию",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "фильтры",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "кофемашины",
+          "corpus_page_df": 53
+        },
+        {
+          "token": "так",
+          "corpus_page_df": 158
+        },
+        {
+          "token": "же",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "вопрос",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "упаковку",
+          "corpus_page_df": 33
+        },
+        {
+          "token": "товара",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "делается",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "промывка",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "возможно",
+          "corpus_page_df": 54
+        },
+        {
+          "token": "покажется",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "странным",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "столкнулись",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "такой",
+          "corpus_page_df": 18
+        },
+        {
+          "token": "проблемой",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "при",
+          "corpus_page_df": 651
+        },
+        {
+          "token": "заказе",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "упаковка",
+          "corpus_page_df": 11
+        },
+        {
+          "token": "была",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "нарушена",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "продавец",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "сослался",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "какую",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "предварительную",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "промывку",
+          "corpus_page_df": 19
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "9",
+      "doc_id": "MAN-70",
+      "page_num": 6,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 531,
+      "matching_token_counts": {
+        "но": 3,
+        "с": 12,
+        "то": 1
+      },
+      "bm25_rank_score": [
+        995,
+        10.10179918838325
+      ],
+      "tfidf_rank_score": [
+        1022,
+        0.013470399365535334
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "хотелось",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "бы",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "уточнить",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "про",
+          "corpus_page_df": 129
+        },
+        {
+          "token": "наличие",
+          "corpus_page_df": 40
+        },
+        {
+          "token": "инструкции",
+          "corpus_page_df": 105
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "комплектацию",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "фильтры",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "кофемашины",
+          "corpus_page_df": 53
+        },
+        {
+          "token": "так",
+          "corpus_page_df": 158
+        },
+        {
+          "token": "же",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "вопрос",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "упаковку",
+          "corpus_page_df": 33
+        },
+        {
+          "token": "товара",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "делается",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "промывка",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "возможно",
+          "corpus_page_df": 54
+        },
+        {
+          "token": "покажется",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "странным",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "столкнулись",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "такой",
+          "corpus_page_df": 18
+        },
+        {
+          "token": "проблемой",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "при",
+          "corpus_page_df": 651
+        },
+        {
+          "token": "заказе",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "упаковка",
+          "corpus_page_df": 11
+        },
+        {
+          "token": "была",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "нарушена",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "продавец",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "сослался",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "какую",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "предварительную",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "промывку",
+          "corpus_page_df": 19
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "9",
+      "doc_id": "MAN-70",
+      "page_num": 8,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 608,
+      "matching_token_counts": {
+        "но": 2,
+        "с": 18,
+        "на": 1
+      },
+      "bm25_rank_score": [
+        1075,
+        7.411515552612678
+      ],
+      "tfidf_rank_score": [
+        1054,
+        0.011664632022711074
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "хотелось",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "бы",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "уточнить",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "про",
+          "corpus_page_df": 129
+        },
+        {
+          "token": "наличие",
+          "corpus_page_df": 40
+        },
+        {
+          "token": "инструкции",
+          "corpus_page_df": 105
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "комплектацию",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "фильтры",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "кофемашины",
+          "corpus_page_df": 53
+        },
+        {
+          "token": "так",
+          "corpus_page_df": 158
+        },
+        {
+          "token": "же",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "вопрос",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "упаковку",
+          "corpus_page_df": 33
+        },
+        {
+          "token": "товара",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "делается",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "промывка",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "возможно",
+          "corpus_page_df": 54
+        },
+        {
+          "token": "покажется",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "странным",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "столкнулись",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "такой",
+          "corpus_page_df": 18
+        },
+        {
+          "token": "проблемой",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "при",
+          "corpus_page_df": 651
+        },
+        {
+          "token": "заказе",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "упаковка",
+          "corpus_page_df": 11
+        },
+        {
+          "token": "была",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "нарушена",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "продавец",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "сослался",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "какую",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "предварительную",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "промывку",
+          "corpus_page_df": 19
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "9",
+      "doc_id": "MAN-70",
+      "page_num": 10,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 602,
+      "matching_token_counts": {
+        "но": 2,
+        "с": 12
+      },
+      "bm25_rank_score": [
+        1106,
+        6.399832547442267
+      ],
+      "tfidf_rank_score": [
+        1102,
+        0.008740667969531666
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "день",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "хотелось",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "бы",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "уточнить",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "про",
+          "corpus_page_df": 129
+        },
+        {
+          "token": "наличие",
+          "corpus_page_df": 40
+        },
+        {
+          "token": "инструкции",
+          "corpus_page_df": 105
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "комплектацию",
+          "corpus_page_df": 13
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "какие",
+          "corpus_page_df": 26
+        },
+        {
+          "token": "фильтры",
+          "corpus_page_df": 12
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "кофемашины",
+          "corpus_page_df": 53
+        },
+        {
+          "token": "так",
+          "corpus_page_df": 158
+        },
+        {
+          "token": "же",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "есть",
+          "corpus_page_df": 39
+        },
+        {
+          "token": "вопрос",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "упаковку",
+          "corpus_page_df": 33
+        },
+        {
+          "token": "товара",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "делается",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "промывка",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "возможно",
+          "corpus_page_df": 54
+        },
+        {
+          "token": "покажется",
+          "corpus_page_df": 1
+        },
+        {
+          "token": "странным",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "столкнулись",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "такой",
+          "corpus_page_df": 18
+        },
+        {
+          "token": "проблемой",
+          "corpus_page_df": 3
+        },
+        {
+          "token": "при",
+          "corpus_page_df": 651
+        },
+        {
+          "token": "заказе",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "упаковка",
+          "corpus_page_df": 11
+        },
+        {
+          "token": "была",
+          "corpus_page_df": 70
+        },
+        {
+          "token": "нарушена",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "продавец",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "сослался",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "на",
+          "corpus_page_df": 1054
+        },
+        {
+          "token": "какую",
+          "corpus_page_df": 4
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "предварительную",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "промывку",
+          "corpus_page_df": 19
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-64",
+            68
+          ],
+          "length_tokens": 327,
+          "matching_token_counts": {
+            "инструкции": 2,
+            "и": 11,
+            "у": 2,
+            "данной": 1,
+            "кофемашины": 1,
+            "есть": 2,
+            "промывка": 2,
+            "с": 1,
+            "на": 3,
+            "промывку": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "10",
+      "doc_id": "MAN-70",
+      "page_num": 13,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 576,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3705,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3705,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "как",
+          "corpus_page_df": 401
+        },
+        {
+          "token": "запрограмировать",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "чтобы",
+          "corpus_page_df": 591
+        },
+        {
+          "token": "объем",
+          "corpus_page_df": 75
+        },
+        {
+          "token": "кофейного",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "напитка",
+          "corpus_page_df": 164
+        },
+        {
+          "token": "был",
+          "corpus_page_df": 110
+        },
+        {
+          "token": "больше",
+          "corpus_page_df": 62
+        },
+        {
+          "token": "именно",
+          "corpus_page_df": 5
+        },
+        {
+          "token": "молока",
+          "corpus_page_df": 208
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            49
+          ],
+          "length_tokens": 239,
+          "matching_token_counts": {
+            "как": 1,
+            "чтобы": 3,
+            "объем": 2,
+            "напитка": 3,
+            "молока": 4
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-63",
+            30
+          ],
+          "length_tokens": 264,
+          "matching_token_counts": {
+            "как": 1,
+            "чтобы": 5,
+            "напитка": 2,
+            "больше": 1,
+            "молока": 11
+          }
+        }
+      }
+    },
+    {
+      "q_id": "11",
+      "doc_id": "MAN-70",
+      "page_num": 5,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 640,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3877,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3877,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "вечер",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "купила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "вас",
+          "corpus_page_df": 114
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "модель",
+          "corpus_page_df": 50
+        },
+        {
+          "token": "почему",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "после",
+          "corpus_page_df": 533
+        },
+        {
+          "token": "приготовления",
+          "corpus_page_df": 318
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "всегда",
+          "corpus_page_df": 122
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "поддоне",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "вода",
+          "corpus_page_df": 194
+        },
+        {
+          "token": "кружку",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "ставлю",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "правильно",
+          "corpus_page_df": 98
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "для",
+          "corpus_page_df": 1065
+        },
+        {
+          "token": "промывки",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "емкость",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "тоже",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "куда",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "обратиться",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        }
+      }
+    },
+    {
+      "q_id": "11",
+      "doc_id": "MAN-70",
+      "page_num": 18,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 434,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3887,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3887,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "вечер",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "купила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "вас",
+          "corpus_page_df": 114
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "модель",
+          "corpus_page_df": 50
+        },
+        {
+          "token": "почему",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "после",
+          "corpus_page_df": 533
+        },
+        {
+          "token": "приготовления",
+          "corpus_page_df": 318
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "всегда",
+          "corpus_page_df": 122
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "поддоне",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "вода",
+          "corpus_page_df": 194
+        },
+        {
+          "token": "кружку",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "ставлю",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "правильно",
+          "corpus_page_df": 98
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "для",
+          "corpus_page_df": 1065
+        },
+        {
+          "token": "промывки",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "емкость",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "тоже",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "куда",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "обратиться",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        }
+      }
+    },
+    {
+      "q_id": "11",
+      "doc_id": "MAN-70",
+      "page_num": 25,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 423,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3890,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3890,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "вечер",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "купила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "вас",
+          "corpus_page_df": 114
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "модель",
+          "corpus_page_df": 50
+        },
+        {
+          "token": "почему",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "после",
+          "corpus_page_df": 533
+        },
+        {
+          "token": "приготовления",
+          "corpus_page_df": 318
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "всегда",
+          "corpus_page_df": 122
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "поддоне",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "вода",
+          "corpus_page_df": 194
+        },
+        {
+          "token": "кружку",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "ставлю",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "правильно",
+          "corpus_page_df": 98
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "для",
+          "corpus_page_df": 1065
+        },
+        {
+          "token": "промывки",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "емкость",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "тоже",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "куда",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "обратиться",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        }
+      }
+    },
+    {
+      "q_id": "11",
+      "doc_id": "MAN-70",
+      "page_num": 26,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 586,
+      "matching_token_counts": {},
+      "bm25_rank_score": [
+        3891,
+        0.0
+      ],
+      "tfidf_rank_score": [
+        3891,
+        0.0
+      ],
+      "query_tokens": [
+        {
+          "token": "добрый",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "вечер",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "купила",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "кофемашину",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "вас",
+          "corpus_page_df": 114
+        },
+        {
+          "token": "эту",
+          "corpus_page_df": 31
+        },
+        {
+          "token": "модель",
+          "corpus_page_df": 50
+        },
+        {
+          "token": "почему",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "после",
+          "corpus_page_df": 533
+        },
+        {
+          "token": "приготовления",
+          "corpus_page_df": 318
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "всегда",
+          "corpus_page_df": 122
+        },
+        {
+          "token": "в",
+          "corpus_page_df": 1128
+        },
+        {
+          "token": "поддоне",
+          "corpus_page_df": 10
+        },
+        {
+          "token": "вода",
+          "corpus_page_df": 194
+        },
+        {
+          "token": "кружку",
+          "corpus_page_df": 9
+        },
+        {
+          "token": "ставлю",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "правильно",
+          "corpus_page_df": 98
+        },
+        {
+          "token": "и",
+          "corpus_page_df": 1007
+        },
+        {
+          "token": "для",
+          "corpus_page_df": 1065
+        },
+        {
+          "token": "промывки",
+          "corpus_page_df": 28
+        },
+        {
+          "token": "емкость",
+          "corpus_page_df": 111
+        },
+        {
+          "token": "тоже",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "подскажите",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "куда",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "обратиться",
+          "corpus_page_df": 15
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-69",
+            29
+          ],
+          "length_tokens": 364,
+          "matching_token_counts": {
+            "после": 4,
+            "приготовления": 3,
+            "кофе": 8,
+            "в": 5,
+            "поддоне": 1,
+            "вода": 1,
+            "правильно": 1,
+            "и": 8,
+            "для": 13,
+            "емкость": 4,
+            "что": 3
+          }
+        }
+      }
+    },
+    {
+      "q_id": "12",
+      "doc_id": "MAN-70",
+      "page_num": 11,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 541,
+      "matching_token_counts": {
+        "но": 2,
+        "2": 9
+      },
+      "bm25_rank_score": [
+        587,
+        7.059955747622504
+      ],
+      "tfidf_rank_score": [
+        1221,
+        0.008511677473657865
+      ],
+      "query_tokens": [
+        {
+          "token": "кофемашина",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "delonghi",
+          "corpus_page_df": 35
+        },
+        {
+          "token": "ecam220",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "60",
+          "corpus_page_df": 420
+        },
+        {
+          "token": "b",
+          "corpus_page_df": 518
+        },
+        {
+          "token": "перестал",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "работать",
+          "corpus_page_df": 27
+        },
+        {
+          "token": "капучинатор",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "молоко",
+          "corpus_page_df": 110
+        },
+        {
+          "token": "греет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "тену",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "не",
+          "corpus_page_df": 912
+        },
+        {
+          "token": "взбивает",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "покупке",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "2",
+          "corpus_page_df": 3127
+        },
+        {
+          "token": "недели",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-68",
+            27
+          ],
+          "length_tokens": 252,
+          "matching_token_counts": {
+            "кофемашина": 1,
+            "delonghi": 1,
+            "молоко": 3,
+            "не": 2,
+            "что": 1,
+            "2": 4
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-77",
+            5
+          ],
+          "length_tokens": 2,
+          "matching_token_counts": {
+            "b": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "12",
+      "doc_id": "MAN-70",
+      "page_num": 19,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 376,
+      "matching_token_counts": {
+        "но": 3,
+        "2": 6
+      },
+      "bm25_rank_score": [
+        381,
+        8.429065690954994
+      ],
+      "tfidf_rank_score": [
+        745,
+        0.015400540988616967
+      ],
+      "query_tokens": [
+        {
+          "token": "кофемашина",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "delonghi",
+          "corpus_page_df": 35
+        },
+        {
+          "token": "ecam220",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "60",
+          "corpus_page_df": 420
+        },
+        {
+          "token": "b",
+          "corpus_page_df": 518
+        },
+        {
+          "token": "перестал",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "работать",
+          "corpus_page_df": 27
+        },
+        {
+          "token": "капучинатор",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "молоко",
+          "corpus_page_df": 110
+        },
+        {
+          "token": "греет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "тену",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "не",
+          "corpus_page_df": 912
+        },
+        {
+          "token": "взбивает",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "покупке",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "2",
+          "corpus_page_df": 3127
+        },
+        {
+          "token": "недели",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-68",
+            27
+          ],
+          "length_tokens": 252,
+          "matching_token_counts": {
+            "кофемашина": 1,
+            "delonghi": 1,
+            "молоко": 3,
+            "не": 2,
+            "что": 1,
+            "2": 4
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-77",
+            5
+          ],
+          "length_tokens": 2,
+          "matching_token_counts": {
+            "b": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "12",
+      "doc_id": "MAN-70",
+      "page_num": 25,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 423,
+      "matching_token_counts": {
+        "но": 1,
+        "2": 10
+      },
+      "bm25_rank_score": [
+        751,
+        6.379989919846958
+      ],
+      "tfidf_rank_score": [
+        1361,
+        0.007179711364812626
+      ],
+      "query_tokens": [
+        {
+          "token": "кофемашина",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "delonghi",
+          "corpus_page_df": 35
+        },
+        {
+          "token": "ecam220",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "60",
+          "corpus_page_df": 420
+        },
+        {
+          "token": "b",
+          "corpus_page_df": 518
+        },
+        {
+          "token": "перестал",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "работать",
+          "corpus_page_df": 27
+        },
+        {
+          "token": "капучинатор",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "молоко",
+          "corpus_page_df": 110
+        },
+        {
+          "token": "греет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "тену",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "не",
+          "corpus_page_df": 912
+        },
+        {
+          "token": "взбивает",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "покупке",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "2",
+          "corpus_page_df": 3127
+        },
+        {
+          "token": "недели",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-68",
+            27
+          ],
+          "length_tokens": 252,
+          "matching_token_counts": {
+            "кофемашина": 1,
+            "delonghi": 1,
+            "молоко": 3,
+            "не": 2,
+            "что": 1,
+            "2": 4
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-77",
+            5
+          ],
+          "length_tokens": 2,
+          "matching_token_counts": {
+            "b": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "12",
+      "doc_id": "MAN-70",
+      "page_num": 26,
+      "text_layer_review": "Искажённый текст",
+      "page_length_tokens": 586,
+      "matching_token_counts": {
+        "60": 1,
+        "b": 2,
+        "но": 5,
+        "2": 9
+      },
+      "bm25_rank_score": [
+        108,
+        12.394293752701001
+      ],
+      "tfidf_rank_score": [
+        493,
+        0.020911097042336138
+      ],
+      "query_tokens": [
+        {
+          "token": "кофемашина",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "delonghi",
+          "corpus_page_df": 35
+        },
+        {
+          "token": "ecam220",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "60",
+          "corpus_page_df": 420
+        },
+        {
+          "token": "b",
+          "corpus_page_df": 518
+        },
+        {
+          "token": "перестал",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "работать",
+          "corpus_page_df": 27
+        },
+        {
+          "token": "капучинатор",
+          "corpus_page_df": 2
+        },
+        {
+          "token": "молоко",
+          "corpus_page_df": 110
+        },
+        {
+          "token": "греет",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "но",
+          "corpus_page_df": 175
+        },
+        {
+          "token": "тену",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "не",
+          "corpus_page_df": 912
+        },
+        {
+          "token": "взбивает",
+          "corpus_page_df": 0
+        },
+        {
+          "token": "что",
+          "corpus_page_df": 485
+        },
+        {
+          "token": "делать",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "покупке",
+          "corpus_page_df": 8
+        },
+        {
+          "token": "2",
+          "corpus_page_df": 3127
+        },
+        {
+          "token": "недели",
+          "corpus_page_df": 15
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-68",
+            27
+          ],
+          "length_tokens": 252,
+          "matching_token_counts": {
+            "кофемашина": 1,
+            "delonghi": 1,
+            "молоко": 3,
+            "не": 2,
+            "что": 1,
+            "2": 4
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-77",
+            5
+          ],
+          "length_tokens": 2,
+          "matching_token_counts": {
+            "b": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "13",
+      "doc_id": "MAN-71",
+      "page_num": 14,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 457,
+      "matching_token_counts": {
+        "как": 1,
+        "с": 6,
+        "машина": 1
+      },
+      "bm25_rank_score": [
+        350,
+        6.755189512336667
+      ],
+      "tfidf_rank_score": [
+        402,
+        0.02996884382902093
+      ],
+      "query_tokens": [
+        {
+          "token": "как",
+          "corpus_page_df": 401
+        },
+        {
+          "token": "заварить",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "кофе",
+          "corpus_page_df": 333
+        },
+        {
+          "token": "с",
+          "corpus_page_df": 864
+        },
+        {
+          "token": "программой",
+          "corpus_page_df": 14
+        },
+        {
+          "token": "то",
+          "corpus_page_df": 104
+        },
+        {
+          "token": "го",
+          "corpus_page_df": 64
+        },
+        {
+          "token": "машина",
+          "corpus_page_df": 247
+        },
+        {
+          "token": "450",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "55s",
+          "corpus_page_df": 0
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-64",
+            31
+          ],
+          "length_tokens": 244,
+          "matching_token_counts": {
+            "как": 1,
+            "заварить": 1,
+            "кофе": 5,
+            "с": 1,
+            "го": 1,
+            "машина": 2
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-71",
+            26
+          ],
+          "length_tokens": 281,
+          "matching_token_counts": {
+            "как": 2,
+            "кофе": 22,
+            "с": 2
+          }
+        }
+      }
+    },
+    {
+      "q_id": "15",
+      "doc_id": "MAN-71",
+      "page_num": 15,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 480,
+      "matching_token_counts": {
+        "ли": 1,
+        "от": 1
+      },
+      "bm25_rank_score": [
+        422,
+        4.402404342867381
+      ],
+      "tfidf_rank_score": [
+        470,
+        0.012471256685218271
+      ],
+      "query_tokens": [
+        {
+          "token": "нужно",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "производить",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "очистку",
+          "corpus_page_df": 115
+        },
+        {
+          "token": "от",
+          "corpus_page_df": 541
+        },
+        {
+          "token": "кофейных",
+          "corpus_page_df": 72
+        },
+        {
+          "token": "масел",
+          "corpus_page_df": 6
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-85",
+            8
+          ],
+          "length_tokens": 268,
+          "matching_token_counts": {
+            "производить": 1,
+            "очистку": 2,
+            "от": 4,
+            "масел": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-78",
+            26
+          ],
+          "length_tokens": 261,
+          "matching_token_counts": {
+            "ли": 12,
+            "от": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "15",
+      "doc_id": "MAN-71",
+      "page_num": 17,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 433,
+      "matching_token_counts": {
+        "ли": 1,
+        "очистку": 2,
+        "от": 1
+      },
+      "bm25_rank_score": [
+        97,
+        9.043990949668832
+      ],
+      "tfidf_rank_score": [
+        132,
+        0.03247375969938448
+      ],
+      "query_tokens": [
+        {
+          "token": "нужно",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "производить",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "очистку",
+          "corpus_page_df": 115
+        },
+        {
+          "token": "от",
+          "corpus_page_df": 541
+        },
+        {
+          "token": "кофейных",
+          "corpus_page_df": 72
+        },
+        {
+          "token": "масел",
+          "corpus_page_df": 6
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-85",
+            8
+          ],
+          "length_tokens": 268,
+          "matching_token_counts": {
+            "производить": 1,
+            "очистку": 2,
+            "от": 4,
+            "масел": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-78",
+            26
+          ],
+          "length_tokens": 261,
+          "matching_token_counts": {
+            "ли": 12,
+            "от": 1
+          }
+        }
+      }
+    },
+    {
+      "q_id": "15",
+      "doc_id": "MAN-71",
+      "page_num": 18,
+      "text_layer_review": "Текст пригоден по выборочной проверке",
+      "page_length_tokens": 358,
+      "matching_token_counts": {
+        "от": 1
+      },
+      "bm25_rank_score": [
+        800,
+        1.7793407246379214
+      ],
+      "tfidf_rank_score": [
+        765,
+        0.004655781133779085
+      ],
+      "query_tokens": [
+        {
+          "token": "нужно",
+          "corpus_page_df": 51
+        },
+        {
+          "token": "ли",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "производить",
+          "corpus_page_df": 22
+        },
+        {
+          "token": "у",
+          "corpus_page_df": 211
+        },
+        {
+          "token": "данной",
+          "corpus_page_df": 81
+        },
+        {
+          "token": "модели",
+          "corpus_page_df": 85
+        },
+        {
+          "token": "очистку",
+          "corpus_page_df": 115
+        },
+        {
+          "token": "от",
+          "corpus_page_df": 541
+        },
+        {
+          "token": "кофейных",
+          "corpus_page_df": 72
+        },
+        {
+          "token": "масел",
+          "corpus_page_df": 6
+        }
+      ],
+      "top_pages": {
+        "bm25": {
+          "key": [
+            "MAN-85",
+            8
+          ],
+          "length_tokens": 268,
+          "matching_token_counts": {
+            "производить": 1,
+            "очистку": 2,
+            "от": 4,
+            "масел": 1
+          }
+        },
+        "tfidf": {
+          "key": [
+            "MAN-78",
+            26
+          ],
+          "length_tokens": 261,
+          "matching_token_counts": {
+            "ли": 12,
+            "от": 1
+          }
+        }
+      }
+    }
+  ]
+}
