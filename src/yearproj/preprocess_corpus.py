@@ -17,10 +17,10 @@ import os
 import fitz  # PyMuPDF
 from tqdm import tqdm
 
-PDF_DIR = "./data/pdf_manuals"
+PDF_DIR = "./data/raw"
 OUTPUT_PAGES_DIR = "./data/corpus_pages_images"
-PROCESSED_JSONL = "./data/jsons/corpus_pages.jsonl"
-CORPUS_META_JSON = "./data/jsons/corpus_manifest.json"
+PROCESSED_JSONL = "./data/processed/corpus_pages_rebuilt.jsonl"
+CORPUS_META_JSON = "./data/processed/corpus_manifest_rebuilt.json"
 
 os.makedirs(OUTPUT_PAGES_DIR, exist_ok=True)
 
