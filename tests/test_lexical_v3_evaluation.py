@@ -1,10 +1,16 @@
 """Ручная проверка оценочного протокола нескольких допустимых мануалов."""
 
+import sys
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-from scripts.evaluate_lexical_v3 import Case, _metrics
 from test_staged_retrieval import release
 from yearproj.staged_retrieval import Query
+
+# CLI-скрипты находятся в checkout. Изолированный Python исключает cwd из sys.path.
+with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1]), *sys.path]):
+    from scripts.evaluate_lexical_v3 import Case, _metrics
 
 
 class StagedEvaluationTests(unittest.TestCase):
