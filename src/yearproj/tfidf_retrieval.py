@@ -7,15 +7,19 @@ lexical_retrieval. TfidfRetriever строит один разреженный �
 лексические модели из одного компонента оценки.
 """
 
-from collections.abc import Iterable
+import math
+from collections import Counter
+from collections.abc import Callable, Iterable, Mapping
 
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.preprocessing import normalize
 
 from .corpus_loader import Page
 from .lexical_retrieval import (
     SearchResult,
     _prepare_corpus,
     _rank_pages,
+    _weighted_query,
     tokenize,
 )
 
@@ -37,17 +41,24 @@ class TfidfRetriever:
             остаются в исходном корпусе для будущей оценки.
     """
 
-    def __init__(self, pages: Iterable[Page]) -> None:
+    def __init__(
+        self, pages: Iterable[Page], *, tokenizer: Callable[[str], list[str]] = tokenize,
+        sublinear_tf: bool = False,
+    ) -> None:
         """Обучить векторизатор на всех индексируемых страницах.
 
         Args:
             pages: Страницы с каноническими ID и уникальными ключами.
+            tokenizer: Стандартная или явно включённая предобработка.
+            sublinear_tf: Использовать 1 + ln(tf) вместо линейной частоты.
 
         Raises:
             ValueError: Неканонический ID, повторная страница или
                 отсутствие токенизируемых страниц.
         """
-        self._corpus, tokenized_pages = _prepare_corpus(pages)
+        self._tokenizer = tokenizer
+        self._sublinear_tf = sublinear_tf
+        self._corpus, tokenized_pages = _prepare_corpus(pages, tokenizer)
         self.excluded_page_count = self._corpus.excluded_page_count
         # Общий tokenize уже задал границы и регистр токенов. Пробел
         # здесь только разделитель сериализованных токенов для sklearn.
@@ -61,16 +72,19 @@ class TfidfRetriever:
             binary=False,
             use_idf=True,
             smooth_idf=True,
-            sublinear_tf=False,
+            sublinear_tf=sublinear_tf,
             norm="l2",
         )
         # fit_transform фиксирует словарь и глобальный IDF, а матрица
         # сохраняется в CSR для выбора строк и разреженного умножения.
         documents = (" ".join(tokens) for tokens in tokenized_pages)
         self._matrix = self._vectorizer.fit_transform(documents).tocsr()
+        self._features = self._vectorizer.get_feature_names_out()
 
     def search(
-        self, query: str, top_k: int = 10, doc_id: str | None = None
+        self, query: str, top_k: int = 10, doc_id: str | None = None, *,
+        allowed_docs: frozenset[str] | None = None,
+        term_weights: Mapping[str, float] | None = None,
     ) -> list[SearchResult]:
         """Ранжировать кандидатов по косинусной близости.
 
@@ -78,6 +92,8 @@ class TfidfRetriever:
             query: Исходный запрос, токенизируемый как страницы.
             top_k: Максимальное число результатов, целое от 1.
             doc_id: Точный известный ID или None для глобального поиска.
+            allowed_docs: Множество документов для фильтра по метаданным.
+            term_weights: Веса токенов в запросе, включая явные дополнения.
 
         Returns:
             Ранжированные страницы либо пустой список при отсутствии
@@ -87,15 +103,27 @@ class TfidfRetriever:
         Raises:
             ValueError: Указан неизвестный doc_id или неверный top_k.
         """
-        candidates = self._corpus.candidates(top_k, doc_id)
+        candidates = self._corpus.candidates(top_k, doc_id, allowed_docs)
         if not candidates:
             return []
 
         # Запрос использует словарь и IDF корпуса. Нулевой вектор
         # означает пустой запрос или отсутствие токенов словаря.
-        query_vector = self._vectorizer.transform(
-            [" ".join(tokenize(query))]
-        )
+        tokens = self._tokenizer(query)
+        weights = _weighted_query(tokens, term_weights)
+        query_vector = self._vectorizer.transform([" ".join(tokens if weights is None else weights)])
+        if weights is not None:
+            # Вектор содержит по одному вхождению. Домножаем координаты
+            # на эффективную TF и возвращаем единичную норму запроса.
+            counts = Counter(tokens)
+            for offset, column in enumerate(query_vector.indices):
+                term = self._features[column]
+                weight = weights[term]
+                if self._sublinear_tf:
+                    count = counts.get(term, 1)
+                    weight *= (1.0 + math.log(count)) / count
+                query_vector.data[offset] *= weight
+            query_vector = normalize(query_vector, copy=False)
         if query_vector.nnz == 0:
             return []
 

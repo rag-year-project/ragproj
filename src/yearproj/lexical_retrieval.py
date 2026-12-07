@@ -8,7 +8,8 @@ LexicalRetriever задаёт контракт поиска для компон�
 
 import math
 import re
-from collections.abc import Iterable
+from collections import Counter
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -101,12 +102,15 @@ class _LexicalCorpus:
     document_ids: frozenset[str]
     excluded_page_count: int
 
-    def candidates(self, top_k: int, doc_id: str | None) -> list[int]:
+    def candidates(
+        self, top_k: int, doc_id: str | None, allowed_docs: frozenset[str] | None = None,
+    ) -> list[int]:
         """Проверить аргументы и получить номера строк для поиска.
 
         Args:
             top_k: Положительный целочисленный лимит результатов.
             doc_id: Точный ID документа или None для глобального поиска.
+            allowed_docs: Явно выбранные документы или None без ограничения.
 
         Returns:
             Индексы допустимых строк в глобальном представлении.
@@ -120,22 +124,27 @@ class _LexicalCorpus:
             raise ValueError("top_k должен быть положительным целым числом")
         if doc_id is not None and doc_id not in self.document_ids:
             raise ValueError(f"Неизвестный doc_id: {doc_id!r}")
+        if allowed_docs is not None and not allowed_docs <= self.document_ids:
+            raise ValueError("Фильтр содержит неизвестные документы")
 
         # Фильтр выбирает строки уже построенного глобального индекса.
         return [
             index
             for index, page in enumerate(self.pages)
-            if doc_id is None or page.doc_id == doc_id
+            if (doc_id is None or page.doc_id == doc_id)
+            and (allowed_docs is None or page.doc_id in allowed_docs)
         ]
 
 
 def _prepare_corpus(
     pages: Iterable[Page],
+    tokenizer: Callable[[str], list[str]] = tokenize,
 ) -> tuple[_LexicalCorpus, list[list[str]]]:
     """Проверить страницы и токенизировать общий набор для индексации.
 
     Args:
         pages: Страницы из загрузчика или синтетического корпуса.
+        tokenizer: Одинаковая предобработка страниц и запросов.
 
     Returns:
         Корпус с метаданными и список токенов для построения индекса.
@@ -159,7 +168,7 @@ def _prepare_corpus(
         document_ids.add(page.doc_id)
 
         # Документ остаётся известным даже без страниц в индексе.
-        tokens = tokenize(page.text)
+        tokens = tokenizer(page.text)
         if tokens:
             indexed_pages.append(page)
             tokenized_pages.append(tokens)
@@ -215,6 +224,26 @@ def _rank_pages(
     ]
 
 
+def _weighted_query(
+    tokens: list[str], factors: Mapping[str, float] | None,
+) -> dict[str, float] | None:
+    """Сохранить частоты исходных токенов и применить положительные веса.
+
+    Новый токен из факторов добавляется с частотой один. Нулевой вес
+    полностью убирает токен. None оставляет исходный путь вычислений.
+    """
+    if factors is None:
+        return None
+    if any(not math.isfinite(weight) or weight < 0 for weight in factors.values()):
+        raise ValueError("Веса токенов должны быть конечными и неотрицательными")
+    counts = Counter(tokens)
+    return {
+        term: counts.get(term, 1) * factors.get(term, 1.0)
+        for term in dict.fromkeys((*counts, *factors))
+        if factors.get(term, 1.0) > 0
+    }
+
+
 class BM25Retriever:
     """Построить один глобальный индекс BM25 и переиспользовать его.
 
@@ -248,6 +277,7 @@ class BM25Retriever:
         k1: float = 1.5,
         b: float = 0.75,
         epsilon: float = 0.25,
+        tokenizer: Callable[[str], list[str]] = tokenize,
     ) -> None:
         """Построить глобальную статистику по токенизируемым страницам.
 
@@ -259,6 +289,7 @@ class BM25Retriever:
                 при 1 полностью учитывается отношение к средней длине.
             epsilon: Неотрицательный множитель средней IDF для замены
                 отрицательных исходных IDF частых токенов.
+            tokenizer: Стандартная или явно включённая предобработка.
 
         Raises:
             ValueError: Параметры вне допустимых диапазонов, повторный
@@ -275,12 +306,15 @@ class BM25Retriever:
             raise ValueError("epsilon должен быть конечным числом от нуля")
 
         # Общий отбор страниц оставляет статистику BM25 без изменений.
-        self._corpus, tokenized_pages = _prepare_corpus(pages)
+        self._tokenizer = tokenizer
+        self._corpus, tokenized_pages = _prepare_corpus(pages, tokenizer)
         self.excluded_page_count = self._corpus.excluded_page_count
         self._index = BM25Okapi(tokenized_pages, k1=k1, b=b, epsilon=epsilon)
 
     def search(
-        self, query: str, top_k: int = 10, doc_id: str | None = None
+        self, query: str, top_k: int = 10, doc_id: str | None = None, *,
+        allowed_docs: frozenset[str] | None = None,
+        term_weights: Mapping[str, float] | None = None,
     ) -> list[SearchResult]:
         """Найти страницы по глобальному индексу BM25.
 
@@ -290,6 +324,8 @@ class BM25Retriever:
             top_k: Максимальное число результатов, целое от 1.
             doc_id: Точный ID известного документа или None для
                 глобального поиска.
+            allowed_docs: Множество документов для фильтра по метаданным.
+            term_weights: Веса встреченных и явно добавленных токенов.
 
         Returns:
             Результаты по убыванию оценки BM25, включая нулевые
@@ -300,9 +336,10 @@ class BM25Retriever:
             ValueError: Некорректный top_k или неизвестный doc_id.
         """
         # Фильтр ограничивает выдачу, а BM25 использует глобальный IDF.
-        candidates = self._corpus.candidates(top_k, doc_id)
-        query_tokens = tokenize(query)
-        query_terms = set(query_tokens)
+        candidates = self._corpus.candidates(top_k, doc_id, allowed_docs)
+        query_tokens = self._tokenizer(query)
+        weights = _weighted_query(query_tokens, term_weights)
+        query_terms = set(query_tokens) if weights is None else weights.keys()
         # doc_freqs 0.2.2 хранит словарь частот для каждой страницы.
         # Проверяем сами токены: наличие совпадения не зависит от знака
         # его IDF. При пустом запросе все пересечения тоже пусты.
@@ -315,7 +352,10 @@ class BM25Retriever:
         # Библиотека суммирует вклады каждого токена запроса.
         # Страница без совпадений с нулевой оценкой может обойти
         # страницу с отрицательной оценкой. Сохраняем этот порядок.
-        scores = self._index.get_scores(query_tokens)
+        if weights is None:
+            scores = self._index.get_scores(query_tokens)
+        else:
+            scores = sum(weight * self._index.get_scores([term]) for term, weight in weights.items())
         return _rank_pages(
             (
                 (self._corpus.pages[index], float(scores[index]))
