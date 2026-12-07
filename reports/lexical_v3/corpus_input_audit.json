@@ -1,0 +1,31 @@
+{
+  "physical_documents": 85,
+  "physical_pages": 5022,
+  "v2_tokenizable_pages": 4971,
+  "v2_diagnostics_by_status": {
+    "existing": 2837,
+    "cleaned": 1480,
+    "reordered_blocks": 645,
+    "review_required": 34,
+    "ocr_replaced": 26
+  },
+  "v2_diagnostics_marked_indexable": 4971,
+  "v2_1_metadata_documents": 85,
+  "table_evidence_candidates": 688,
+  "visually_transcribed_table_rows": 6,
+  "v2_2_features_documents": 71,
+  "v2_2_outline_documents": 77,
+  "v2_2_pilot_matrix_manuals": 6,
+  "v2_2_pilot_relations": 3,
+  "v2_3_section_rows": 1982,
+  "v2_3_high_confidence_page_keys": 1103,
+  "v2_3_reconciled_manuals": 84,
+  "v2_3_matrix_diagnostics_groups": 17,
+  "v2_3_matrix_documents": 50,
+  "v2_3_applicability_status": {
+    "present": 45,
+    "absent": 3,
+    "unknown": 544
+  },
+  "v2_3_relations": 5
+}
