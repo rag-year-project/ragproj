@@ -1,0 +1,51 @@
+{
+  "version": "2.3.0",
+  "configuration": "E7",
+  "base_for_e9": null,
+  "mechanisms": [
+    "section",
+    "semantic",
+    "bilingual"
+  ],
+  "parameters": {
+    "max_concepts": 4,
+    "max_synonyms": 2,
+    "max_ratio": 0.08,
+    "max_tokens": 20,
+    "minimum_confidence": "high",
+    "section_following_pages": 4,
+    "max_section_titles": 2,
+    "max_section_tokens": 8
+  },
+  "input_sha256": {
+    "v2/corpus_pages.jsonl": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+    "v2/corpus_manifest.json": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+    "v2/page_diagnostics.jsonl": "3b85661e88323aab013cc13f1476b0f29363b9a32fc48f8e86517df97cff9862",
+    "v2/document_metadata.json": "fc913c40738947e06e68ab9e95a4730247cfd793b4845513d986c1e98d6dcb99",
+    "v2_2/manual_profiles.jsonl": "a6610d896d26db00ae06f36e4e1668648b94c6c4119f6c912f7636f9fb6113d3",
+    "v2_2/device_features.jsonl": "2b835b0b91658389cee2c3d7d334fd725451293e66c5bf5c443909049073a8d3",
+    "v2_2/manual_sections.jsonl": "947f33706d8ff2fbf0a3f88d3690c9ab84afb67600a6c8c00b19ccd1a5955cd5",
+    "v2_2/model_index.json": "29107b6648bfe695d2686c615ebd8551d8f3cf93f0c2a5bc76eff16c8d883f4f",
+    "v2_2/delonghi_pilot/feature_matrix.jsonl": "3815e8488c42b301a9365f07955363f5ef554c78e439ef413f6f553b6fed326d",
+    "v2_2/delonghi_pilot/document_relations.jsonl": "44fd2c2d2b5ee37033d4df581620530e7323c0e8b64af70e9c8d026cafcb4205"
+  },
+  "corpus_sha256": "247e3961afc707ae96bbdba5be8ea486715f1c8ff8a9ca2401438267f39638b9",
+  "manifest_sha256": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+  "lockfile_sha256": "35213832977139721ce04970068890ea49404b0c5cc35cc8d9cd7053259882f3",
+  "evidence_sha256": {
+    "lexicon": "134a10d2fb22fff4f1fd72f10c47fad1931851f509ee02b3663c4444abdf8a27",
+    "sections": "91f38d348a7ec599817994484fab39a2894ed8ab74b6ae601377f4117e7823d5",
+    "matrix": "7ae2a8e272b46094ab8ddfa065968e3e041cd91b78dccbd79c242c6a3b4834cb",
+    "applicability": "038b6b5790977de89c8b7d735cd73b8bd7f85c2be7348d41c7acc6b0503e4153",
+    "relations": "852166e1028dee8f21f52a752592bc272f5b88abb59ce1569ccfe47513ef8615"
+  },
+  "implementation_sha256": {
+    "corpus_expansion.py": "d2dfa4b14fe7a1982b4c52761bb71cf576e8242d11872fd27f6d980a255f0084",
+    "technical_lexicon.py": "a64b29b182a48320996a7bb49c85113bf1f7e0e9555b94aeaf540eaac6ca18e1",
+    "semantic_expansion.py": "0b5b85fcb7c6feb3870ecc49068a230bf3bc5e9437173ba58c5ee6cbabeb6cf5",
+    "section_mapping.py": "addba4560351cc5caca30a8a78806f8f64e881b8f2e41f31cfe315e8128bbefe",
+    "device_differentiation.py": "433b9dcb862ea84d3983c3bac40ea1bf2e87c76d91519be9f4f40a58e46a501f"
+  },
+  "original_text_boundary": "Python Unicode index in page_expansions.jsonl original_text_end",
+  "evidence_policy": "The appended suffix is searchable metadata; cite the original PDF."
+}

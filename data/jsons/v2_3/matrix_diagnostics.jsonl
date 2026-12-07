@@ -1,0 +1,18 @@
+{"brand": "Baxi", "category": "Газовый котел / Водонагреватель", "compared_documents": ["MAN-1", "MAN-2", "MAN-3", "MAN-4"], "documents_with_evidence": ["MAN-1", "MAN-2"], "observations": 6, "distinct_feature_keys": 3}
+{"brand": "Bosch", "category": "Посудомоечная машина", "compared_documents": ["MAN-13", "MAN-14"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Samsung", "category": "Холодильник", "compared_documents": ["MAN-16", "MAN-17"], "documents_with_evidence": ["MAN-16", "MAN-17"], "observations": 8, "distinct_feature_keys": 5}
+{"brand": "Prusa Research", "category": "3D-принтер", "compared_documents": ["MAN-20", "MAN-21"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "REDMOND", "category": "Мультиварка", "compared_documents": ["MAN-22", "MAN-23", "MAN-25", "MAN-26"], "documents_with_evidence": ["MAN-22", "MAN-23", "MAN-25", "MAN-26"], "observations": 72, "distinct_feature_keys": 27}
+{"brand": "Electrolux", "category": "Стиральная машина", "compared_documents": ["MAN-28", "MAN-29"], "documents_with_evidence": ["MAN-28", "MAN-29"], "observations": 2, "distinct_feature_keys": 1}
+{"brand": "Electrolux", "category": "Варочная панель / Плита", "compared_documents": ["MAN-30", "MAN-31"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Moulinex", "category": "Мясорубка", "compared_documents": ["MAN-32", "MAN-36"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Gorenje", "category": "Варочная панель / Плита", "compared_documents": ["MAN-33", "MAN-35"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Panasonic", "category": "Микроволновая печь", "compared_documents": ["MAN-37", "MAN-38", "MAN-40"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Bosch", "category": "Погружной блендер", "compared_documents": ["MAN-44", "MAN-45", "MAN-46"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Bosch", "category": "Паровой утюг", "compared_documents": ["MAN-47", "MAN-48"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Panasonic", "category": "Паровой утюг", "compared_documents": ["MAN-49", "MAN-50"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Instant Pot", "category": "Аэрогриль", "compared_documents": ["MAN-51", "MAN-52", "MAN-53"], "documents_with_evidence": ["MAN-51", "MAN-52", "MAN-53"], "observations": 11, "distinct_feature_keys": 5}
+{"brand": "Bosch", "category": "Подогревательный ящик", "compared_documents": ["MAN-57", "MAN-58"], "documents_with_evidence": [], "observations": 0, "distinct_feature_keys": 0}
+{"brand": "Bosch", "category": "Встраиваемый духовой шкаф", "compared_documents": ["MAN-59", "MAN-60", "MAN-61"], "documents_with_evidence": ["MAN-59", "MAN-60", "MAN-61"], "observations": 18, "distinct_feature_keys": 9}
+{"brand": "De'Longhi", "category": "Кофемашина", "compared_documents": ["MAN-62", "MAN-63", "MAN-64", "MAN-65", "MAN-66", "MAN-67", "MAN-68", "MAN-69", "MAN-70", "MAN-71"], "documents_with_evidence": ["MAN-62", "MAN-63", "MAN-64", "MAN-65", "MAN-66", "MAN-67", "MAN-68", "MAN-69", "MAN-70", "MAN-71"], "observations": 123, "distinct_feature_keys": 41}
+{"comparison_groups": 17, "compared_documents": 50, "pages_with_search_candidates": 12, "search_candidate_count": 12, "rejected_automatic_citations_by_document": {}, "relation_types": {"related_manuals": 1, "catalogue_name_differs": 1, "catalogue_code_conflicts_with_cover": 1, "quick_guide": 1, "documented_designation_overlap": 1}}
