@@ -243,15 +243,15 @@
     }
   ],
   "document_review": {
-    "review_file_hash": "01ef6222fc09e9fa99c0c13d10e7f96f88e25f47b719825ac748b8951fe02759",
-    "review_processing_source_hash": "3d584e33ac93d074c2a6dd5bf9603b619c3972b35537448fc18aecccfd75a6fc",
+    "review_file_hash": "2f27764377320b0e7816542319f54290eba9194b3e52e66c931afe6d8edfd717",
+    "review_processing_source_hash": "192b23506cb09b8eb2d6137139314e6deed736a644c5dcdea2954cd1ee37bc9a",
     "excluded_documents": [
-      "MAN-19_De'Longhi_Magnifica_S_(ECAM_22.110)"
+      "MAN-19"
     ],
     "excluded_pages": 2,
     "notes": [
       {
-        "doc_id": "MAN-19_De'Longhi_Magnifica_S_(ECAM_22.110)",
+        "doc_id": "MAN-19",
         "decision": "exclude",
         "reason": "Вместо инструкции рекламная веб-страница с предложением открыть обзор; вторая страница содержит только метки image. Нужна замена настоящим руководством.",
         "evidence_pages": "1;2",

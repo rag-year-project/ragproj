@@ -4,10 +4,10 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-
-from rapidfuzz.distance import Levenshtein
+from tempfile import TemporaryDirectory
 
 from yearproj.corpus_context import BASE_SHA256, context_text
+from yearproj.corpus_release_audit import materialize
 from yearproj.corpus_v2 import TOKEN, load_jsonl, sha, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +18,22 @@ def normalized(text):
     text = re.sub(r"(?<=[^\W\d_])-\s*\n\s*(?=[^\W\d_])", "", text)
     text = unicodedata.normalize("NFC", text)
     return " ".join(text.translate(str.maketrans("–—", "--")).split())
+
+
+def edit_distance(reference, prediction):
+    previous = list(range(len(prediction) + 1))
+    for i, expected in enumerate(reference, start=1):
+        current = [i]
+        for j, actual in enumerate(prediction, start=1):
+            current.append(
+                min(
+                    current[-1] + 1,
+                    previous[j] + 1,
+                    previous[j - 1] + (expected != actual),
+                )
+            )
+        previous = current
+    return previous[-1]
 
 
 def resolve_cell(grid, row, column):
@@ -33,11 +49,12 @@ def resolve_cell(grid, row, column):
 def main():
     input_path = ROOT / "data/jsons/v2/corpus_pages.jsonl"
     assert sha(input_path) == BASE_SHA256
-    assert (OUT / "corpus_manifest.json").read_bytes() == (
-        input_path.parent / "corpus_manifest.json"
-    ).read_bytes()
+    with TemporaryDirectory() as temp:
+        materialize(OUT.parent, "v2_1", Path(temp))
+        variant_path = Path(temp) / "corpus_pages_contextual.jsonl"
+        variant_hash = sha(variant_path)
+        new_pages = load_jsonl(variant_path)
     old_pages = load_jsonl(input_path)
-    new_pages = load_jsonl(OUT / "corpus_pages_contextual.jsonl")
     contexts = {
         r["doc_id"]: context_text(r)
         for r in json.loads(
@@ -96,8 +113,8 @@ def main():
         for expected, actual in zip(ref["text"], values, strict=True):
             reference = normalized(expected)
             prediction = normalized(actual)
-            char_edits = Levenshtein.distance(reference, prediction)
-            word_edits = Levenshtein.distance(reference.split(), prediction.split())
+            char_edits = edit_distance(reference, prediction)
+            word_edits = edit_distance(reference.split(), prediction.split())
             total_char_edits += char_edits
             total_word_edits += word_edits
             total_chars += len(reference)
@@ -114,7 +131,7 @@ def main():
         records.append({"page_id": ref["page_id"], "row": row_num, "cells": cells})
     report = {
         "base_sha256": BASE_SHA256,
-        "contextual_sha256": sha(OUT / "corpus_pages_contextual.jsonl"),
+        "contextual_sha256": variant_hash,
         "page_keys_and_indexability_unchanged": True,
         "table_candidates": len(tables),
         "verified_rows": len(records),
