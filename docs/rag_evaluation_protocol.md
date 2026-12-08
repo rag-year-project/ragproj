@@ -30,24 +30,26 @@
 uv run --locked python scripts/verify_lexical_v3_results.py --inputs "$INPUTS"
 ```
 
-Оценка архивной выдачи на унаследованных подтверждённых страницах, например для BM25:
+Официальный пересчёт трёх срезов на сохранённых выдачах PR №8:
+
+```sh
+uv run --locked python scripts/regrade_lexical_pilot.py --output-dir /tmp/lexical-gold-v2
+```
+
+Команда сверяет SHA-256 утверждённого снимка и его входов, затем оценивает Gold v1, Gold v2 на тех же 14 вопросах и Gold v2 на всех 15. Во всех трёх срезах действует режим подтверждённых суждений. Макрометрики, индивидуальные результаты и знаменатели публикуются в [официальных результатах](../reports/lexical_finalization/official_gold_v2/). Пустое значение обозначает `null`. У исторического Gold v1 CER не определён, поскольку этот эталон не включал утверждённые группы доказательств.
+
+При необходимости отдельно оценить архив BM25 на утверждённом Gold v2:
 
 ```sh
 uv run --locked python scripts/evaluate_checkpoint3.py \
   --predictions reports/lexical_v3/query_results.jsonl.gz --family bm25 \
   --run Final --scenario Q3 --sample pilot \
-  --gold data/meta/lexical_gold_v2/pilot.json --output /tmp/lexical-v1.json
+  --gold data/meta/lexical_gold_v2/approved_2026-12-08/pilot.json \
+  --answers data/meta/lexical_gold_v2/approved_2026-12-08/answers.json \
+  --output /tmp/lexical-bm25-gold-v2.json
 ```
 
-Для draft к этой команде добавить `--allow-proposed --answers data/meta/rag_answer_gold/pilot_proposed.json` и другой путь вывода. Для утверждённого Gold v2 использовать новую версию JSON с утверждёнными страницами и компонентами, убрать `--allow-proposed` и сохранить отдельный отчёт. Ревью должно предшествовать смене статуса. Оценка CSV PR №10 принимает отдельно выбранный набор выдач и `--gold data/meta/retrieval_pilot/benchmark.csv --split validation --annotated-only --page-corpus data/jsons/v2/corpus_pages.jsonl --allow-proposed`; эта команда требует совпадение ключей выдач и выбранного эталона. Добавляйте `--oracle` только для отдельного соответствующего файла.
-
-Три сравнимых среза пилота и индивидуальные результаты можно воспроизвести на архивной выдаче:
-
-```sh
-uv run --locked python scripts/regrade_lexical_pilot.py --output-dir /tmp/lexical-regrade
-```
-
-Исторический и первый draft используют те же 14 вопросов. Второй draft добавляет №14. Пустые ячейки CSV обозначают `null`.
+Для сверки с предыдущим ревью запустите `scripts/regrade_lexical_pilot.py` с `--draft` и отдельным каталогом вывода. Таблицы совпадают с официальными по значениям и знаменателям. Оценка CSV PR №10 принимает отдельно выбранный набор выдач и `--gold data/meta/retrieval_pilot/benchmark.csv --split validation --annotated-only --page-corpus data/jsons/v2/corpus_pages.jsonl --allow-proposed` при совпадающих ключах эталона и выдач. Статусы 146 предварительных вопросов PR №10 не перенесены в Gold v2. Добавляйте `--oracle` только для отдельного файла с выдачей при заранее заданном эталонном MAN.
 
 Будущий слепой тест требует нового набора и утверждённых суждений `independent: true, status: approved`. Зафиксируйте код, параметры, Q3, K и процедуру прежде, чем раскрывать эталон. Подготовленные ранее 32 вопроса уже входят в PR №10. Пригодный независимый набор пока пуст. Ранее измеренные holdout и пилот DeLonghi остаются диагностическими.
 
