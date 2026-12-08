@@ -12,7 +12,7 @@
 | [table_diagnostics.jsonl](table_diagnostics.jsonl) | Статус каждой предпринятой попытки извлечения сетки |
 | [verified_table_rows.jsonl](verified_table_rows.jsonl) | Шесть строк таблиц MAN-70, визуально сверенных и переписанных с PDF |
 | [validation.json](validation.json) | Проверки совместимости и сравнение автоматического OCR ячеек с визуальным эталоном |
-| [corpus_pages_contextual.jsonl](corpus_pages_contextual.jsonl) | Экспериментальный JSONL с коротким префиксом модели, бренда и категории |
+| `corpus_pages_contextual.jsonl` (восстанавливается в рабочий каталог) | Экспериментальный JSONL с коротким префиксом модели, бренда и категории |
 
 Нормализация ключей модели использует NFKC, приведение регистра и удаление разделителей. Латиница и кириллица остаются различимыми. Первичное поле модели пришло из манифеста, а подтверждённые варианты — из визуального аудита v2. У MAN-15 для поисковой категории и модели берутся наблюдаемые «Варочная панель» и `PIE...B...`. MAN-19 помечен как неподходящий для фильтра. Остальные имена и классы унаследованы из манифеста с их статусом проверки.
 
@@ -41,12 +41,13 @@
 
 ## Запуск
 
-В окружении OCR выпуска v2 из корня проекта:
+Чтобы восстановить постраничный эксперимент из уже опубликованных метаданных, выполните `uv run --locked --extra eda python -m yearproj.corpus_release_audit --variant v2_1 --output .tmp/variants/v2_1`. Контекстный JSONL и манифест сверяются с опубликованными хешами. [Подключение основного выпуска](../../../docs/corpus_final.md).
+
+Для повторного извлечения таблиц используйте окружение OCR выпуска v2:
 
 ```powershell
-.venv/Scripts/python -m yearproj.corpus_context
+.venv/Scripts/python -m yearproj.corpus_context --output .tmp/v2_1-rebuild
 .venv/Scripts/python scripts/evaluate_corpus_context.py --output .tmp/context-comparison
-Copy-Item .tmp/context-comparison/summary.json data/jsons/v2_1/retrieval_comparison.json
 .venv/Scripts/python scripts/verify_corpus_context.py
 .venv/Scripts/python -m unittest discover -s tests -q
 ```
