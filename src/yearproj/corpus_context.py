@@ -248,6 +248,19 @@ def context_text(metadata):
     return " · ".join(dict.fromkeys(value for value in fields if value))
 
 
+
+def contextual_pages(pages, metadata):
+    contexts = {row["doc_id"]: context_text(row) for row in metadata}
+    for page in pages:
+        context = contexts[page["doc_id"]]
+        text = page["text"]
+        if context and TOKEN.search(text):
+            text = context + "\n\n" + text
+            yield {**page, "text": text, "char_count": len(text)}
+        else:
+            yield page
+
+
 def enrich(args):
     input_path = args.base / "corpus_pages.jsonl"
     if sha(input_path) != BASE_SHA256:
@@ -269,7 +282,6 @@ def enrich(args):
         )
     }
     filters = [searchable_metadata(row, metadata[row["doc_id"]]) for row in manifest]
-    by_filter = {row["doc_id"]: row for row in filters}
 
     targets = defaultdict(list)
     for row in source:
@@ -302,14 +314,7 @@ def enrich(args):
             if i % 10 == 0:
                 print(f"Table grid audit {i}/{len(jobs)} manuals", flush=True)
     # Optional text index experiment. Keep source records and the original v2 files intact.
-    index_rows = []
-    for row in source:
-        context = context_text(by_filter[row["doc_id"]])
-        page = row.copy()
-        if context and TOKEN.search(page["text"]):
-            page["text"] = context + "\n\n" + page["text"]
-            page["char_count"] = len(page["text"])
-        index_rows.append(page)
+    index_rows = list(contextual_pages(source, filters))
 
     (args.output / "corpus_manifest.json").write_bytes(manifest_path.read_bytes())
     write_jsonl(args.output / "corpus_pages_contextual.jsonl", index_rows)
@@ -342,7 +347,7 @@ def enrich(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", type=Path, default=ROOT / "data/jsons/v2")
-    parser.add_argument("--output", type=Path, default=ROOT / "data/jsons/v2_1")
+    parser.add_argument("--output", type=Path, default=ROOT / ".tmp/v2_1-rebuild")
     parser.add_argument("--pdf-dir", type=Path, default=ROOT / "data/raw/drive_manuals")
     parser.add_argument("--tessdata", type=Path, default=ROOT / ".tmp/ocr/tessdata")
     parser.add_argument("--workers", type=int, default=6)

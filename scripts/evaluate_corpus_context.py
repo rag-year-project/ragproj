@@ -7,6 +7,8 @@ import os
 import subprocess
 from pathlib import Path
 
+from yearproj.corpus_release_audit import materialize
+
 ROOT = Path(__file__).resolve().parents[1]
 LEXICAL_REV = "8828a9335b459976b0bc105b70f3d920fb895dd5"
 
@@ -27,15 +29,18 @@ def compare(args):
     if revision != LEXICAL_REV:
         raise ValueError(f"Prepare the evaluator worktree at {LEXICAL_REV}")
     python = args.worktree / ".venv/Scripts/python.exe"
-    release = ROOT / "data/jsons/v2_1"
-    if args.output.resolve() == release.resolve():
+    data = ROOT / "data/jsons"
+    release = data / "v2"
+    if args.output.resolve().is_relative_to(data.resolve()):
         raise ValueError("Use a scratch directory for the raw evaluator runs.")
     args.output.mkdir(parents=True, exist_ok=True)
     pilot = args.output / "pilot.csv"
     pilot.write_bytes(git_blob("data/meta/lexical_pilot/extended.csv"))
+    variant = args.output / "v2_1"
+    materialize(data, "v2_1", variant)
     corpora = {
         "base": ROOT / "data/jsons/v2/corpus_pages.jsonl",
-        "metadata_prefix": release / "corpus_pages_contextual.jsonl",
+        "metadata_prefix": variant / "corpus_pages_contextual.jsonl",
     }
     env = {
         **os.environ,
