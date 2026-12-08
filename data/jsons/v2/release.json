@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "base_snapshot_sha256": "4b8a81a6bad0a93d8df4f19a2f798bca24b35739f57f8f670183f8bd2c9812d1",
+  "documents": 85,
+  "physical_pages": 5022,
+  "visual_review_nonindexable": {
+    "blank_or_print_marks_only": 28,
+    "diagram_with_visual_labels": 10,
+    "lined_notes_form": 13
+  },
+  "metadata_completeness": {
+    "brand": 85,
+    "model": 85,
+    "device_category": 85,
+    "device_class": 85,
+    "source_url": 85,
+    "model_alias_candidates": 14,
+    "outline": 31
+  },
+  "translation_pilot_pages": 8,
+  "compatible_page_schema": true
+}
