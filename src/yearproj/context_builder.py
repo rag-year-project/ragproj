@@ -1,0 +1,347 @@
+"""Prepare source-grounded context from ranked page or chunk hits."""
+
+import json
+import re
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
+from math import log
+from pathlib import Path
+from typing import Protocol
+
+from .corpus_loader import Page
+from .corpus_rag import DATA, load_corpus
+from .lexical_retrieval import tokenize
+from .retrieval_context import model_key
+from .retrieval_contract import EvidenceSource, RankedHit, evidence_records
+from .retrieval_metrics import PageKey
+from .retrieval_v3_data import read_jsonl
+from .staged_retrieval import Query, content_query
+
+_VISUAL_REQUEST = re.compile(
+    r"\b(?:рисунк\w*|рисунок|изображени\w*|пиктограмм\w*|символ\w*|"
+    r"схем\w*|диаграмм\w*|шкал\w*|квадрат\w*|тест[\s-]*полоск\w*|"
+    r"figure|diagram|pictogram|icon|test strip)\b",
+    re.IGNORECASE,
+)
+
+
+class Tokenizer(Protocol):
+    def encode(self, text: str, /) -> Sequence[int]: ...
+
+
+@dataclass(frozen=True)
+class _CorpusSource:
+    source: Mapping[PageKey, Page]
+
+    def evidence_text(self, doc_id: str, page_num: int) -> str:
+        return self.source[doc_id, page_num].text
+
+
+def _estimate_tokens(text: str) -> int:
+    """Fallback in UTF-8 bytes, a conservative proxy for byte-level BPE."""
+    return len(text.encode("utf-8"))
+
+
+@dataclass(frozen=True)
+class ContextSource:
+    hit: RankedHit
+    page_id: str | None
+    retrieval_rank: int
+    pdf_url: str | None
+    pdf_filename: str | None
+    pdf_sha256: str | None
+    model: str | None
+    brand: str | None
+    category: str | None
+    applicability: str
+    text_source: str | None
+    corpus_revision: str
+    method: str
+    table_num: int | None
+    table_row: int | None
+
+    def citation(self) -> dict:
+        return {
+            "doc_id": self.hit.doc_id,
+            "page_num": self.hit.page_num,
+            "page_id": self.page_id,
+            "chunk_id": self.hit.chunk_id,
+            "start_char": self.hit.start,
+            "end_char": self.hit.end,
+            "kind": self.hit.kind,
+            "pdf_url": self.pdf_url,
+            "model": self.model,
+            "applicability": self.applicability,
+            "table_num": self.table_num,
+            "table_row": self.table_row,
+        }
+
+
+@dataclass(frozen=True)
+class ContextEvidence:
+    source_text: str
+    sources: tuple[ContextSource, ...]
+
+
+@dataclass(frozen=True)
+class ContextResult:
+    question: Query
+    evidence: tuple[ContextEvidence, ...]
+    text: str
+    token_count: int
+    token_budget: int
+    token_count_is_estimate: bool
+    limits: tuple[str, ...]
+    clarification: str | None
+
+
+def _source(record: dict, hit: RankedHit, rank: int) -> ContextSource:
+    return ContextSource(
+        hit=hit,
+        page_id=record["page_id"],
+        retrieval_rank=rank,
+        pdf_url=record["pdf_url"],
+        pdf_filename=record["pdf_filename"],
+        pdf_sha256=record["pdf_sha256"],
+        model=record["model"],
+        brand=record["brand"],
+        category=record["category"],
+        applicability=record["applicability"],
+        text_source=record["text_source"],
+        corpus_revision=record["corpus_revision"],
+        method=record["method"],
+        table_num=record["table_num"],
+        table_row=record["table_row"],
+    )
+
+
+def _deduplicate(items: Sequence[ContextEvidence]) -> tuple[ContextEvidence, ...]:
+    """Union overlapping original ranges, then share identical text with all citations."""
+    pages = defaultdict(list)
+    ordered = []
+    position = {item.sources[0].hit: i for i, item in enumerate(items)}
+    for item in items:
+        hit = item.sources[0].hit
+        if hit.start is None:
+            ordered.append(item)
+        else:
+            pages[hit.key].append(item)
+    for fragments in pages.values():
+        fragments.sort(key=lambda item: item.sources[0].hit.start)
+        merged = fragments[0]
+        end = merged.sources[0].hit.end
+        for item in fragments[1:]:
+            hit = item.sources[0].hit
+            if hit.start > end:
+                ordered.append(merged)
+                merged, end = item, hit.end
+                continue
+            merged = ContextEvidence(
+                merged.source_text + item.source_text[end - hit.start :],
+                (*merged.sources, *item.sources),
+            )
+            end = max(end, hit.end)
+        ordered.append(merged)
+    ordered.sort(key=lambda item: min(position[source.hit] for source in item.sources))
+    identical = defaultdict(list)
+    for item in ordered:
+        identical[item.sources[0].hit.kind, item.source_text].extend(item.sources)
+    return tuple(
+        ContextEvidence(
+            body, tuple(sorted(sources, key=lambda source: position[source.hit]))
+        )
+        for (_, body), sources in identical.items()
+    )
+
+
+def _render(evidence: Sequence[ContextEvidence]) -> str:
+    return "\n".join(
+        json.dumps(
+            {
+                "source_text": item.source_text,
+                "sources": [s.citation() for s in item.sources],
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        for item in evidence
+    )
+
+
+class ContextBuilder:
+    """Select evidence from corpus_rag exports on retrieved physical pages."""
+
+    def __init__(
+        self,
+        source: EvidenceSource,
+        manifest: Mapping[str, dict],
+        chunks: Iterable[dict],
+        *,
+        corpus_revision: str,
+    ):
+        self.source = source
+        self.manifest = manifest
+        self.corpus_revision = corpus_revision
+        self.chunks = {}
+        self.by_page: dict[PageKey, list[RankedHit]] = defaultdict(list)
+        for row in chunks:
+            hit = RankedHit.from_corpus_chunk(row, 0)
+            if hit.chunk_id in self.chunks:
+                raise ValueError(f"Duplicate corpus chunk: {hit.chunk_id}")
+            self.chunks[hit.chunk_id] = row
+            self.by_page[hit.key].append(hit)
+
+    @classmethod
+    def from_export(cls, chunks_path: Path, *, data: Path = DATA) -> "ContextBuilder":
+        """Open a corpus_rag export against the checked canonical v2 release."""
+        pages, manifest, _ = load_corpus(data)
+        source = _CorpusSource(
+            {
+                (row["doc_id"], row["page_num"]): Page(
+                    row["doc_id"], row["page_num"], row["text"], row["page_id"]
+                )
+                for row in pages
+            }
+        )
+        return cls(source, manifest, read_jsonl(chunks_path), corpus_revision="v2")
+
+    def _candidates(self, hits: Sequence[RankedHit]) -> list[tuple[int, RankedHit]]:
+        seen = set()
+        candidates = []
+        for rank, hit in enumerate(hits, 1):
+            if (
+                hit.page_id is not None
+                and hit.page_id != self.source.source[hit.key].page_id
+            ):
+                raise ValueError(f"Invalid page_id for {hit.key}")
+            if hit.chunk_id is not None:
+                if hit.chunk_id not in self.chunks:
+                    raise ValueError(f"Chunk absent from corpus export: {hit.chunk_id}")
+                exported = RankedHit.from_corpus_chunk(
+                    self.chunks[hit.chunk_id], hit.score
+                )
+                if hit != exported and hit != replace(exported, page_id=None):
+                    raise ValueError(f"Hit differs from corpus export: {hit.chunk_id}")
+                expanded = [exported]
+            else:
+                expanded = [
+                    replace(item, score=hit.score)
+                    for item in self.by_page.get(hit.key, ())
+                ]
+            for item in expanded:
+                if item.chunk_id not in seen:
+                    seen.add(item.chunk_id)
+                    candidates.append((rank, item))
+        return candidates
+
+    def build(
+        self,
+        question: Query | str,
+        hits: Sequence[RankedHit],
+        *,
+        token_budget: int = 8192,
+        tokenizer: Tokenizer | Callable[[str], int] | None = None,
+        method: str = "unspecified",
+        clarification: str | None = None,
+    ) -> ContextResult:
+        """Count the exact rendered evidence with encode or a token-count callable."""
+        if type(token_budget) is not int or token_budget < 0:
+            raise ValueError("token_budget must be a nonnegative integer")
+        if isinstance(question, str):
+            question = Query(question)
+
+        def count(text: str) -> int:
+            if tokenizer is None:
+                return _estimate_tokens(text)
+            if hasattr(tokenizer, "encode"):
+                return len(tokenizer.encode(text))
+            return tokenizer(text)
+
+        candidates = self._candidates(hits) if question.text.strip() else []
+        records = evidence_records(
+            self.source,
+            [hit for _, hit in candidates],
+            self.manifest,
+            method=method,
+            corpus_revision=self.corpus_revision,
+            chunks=self.chunks,
+        )
+        query_terms = set(
+            tokenize(content_query(question.text, question.brand, question.category))
+        )
+        # Ignore short function words while retaining numbers and technical codes.
+        query_terms = {
+            word for word in query_terms if len(word) >= 3 or word.isnumeric()
+        }
+        matches = [
+            query_terms.intersection(tokenize(record["source_text"]))
+            for record in records
+        ]
+        frequencies = {
+            word: sum(word in terms for terms in matches) for word in query_terms
+        }
+        weights = {
+            word: log((len(records) + 1) / (frequency + 1)) + 1
+            for word, frequency in frequencies.items()
+        }
+        relevance = [sum(weights[word] for word in sorted(terms)) for terms in matches]
+        # Use the incoming rank rather than numerical scores from incompatible retrievers.
+        order = sorted(
+            range(len(records)),
+            key=lambda i: (
+                -(relevance[i] / (1 + log(candidates[i][0]))),
+                candidates[i][0],
+                i,
+            ),
+        )
+
+        selected = []
+        evidence = ()
+        text = ""
+        used = 0
+        skipped = False
+        for index in order:
+            rank, hit = candidates[index]
+            record = records[index]
+            item = ContextEvidence(record["source_text"], (_source(record, hit, rank),))
+            trial_evidence = _deduplicate([*selected, item])
+            trial_text = _render(trial_evidence)
+            cost = count(trial_text)
+            if type(cost) is not int or cost < 0:
+                raise ValueError(
+                    "Tokenizer must return a nonnegative integer token count"
+                )
+            if cost > token_budget:
+                skipped = True
+                continue
+            selected.append(item)
+            evidence, text, used = trial_evidence, trial_text, cost
+
+        limits = []
+        if not evidence:
+            limits.append("no_evidence")
+        if skipped:
+            limits.append("token_budget_exhausted")
+        if _VISUAL_REQUEST.search(question.text):
+            limits.append("visual_check_required")
+        sources = [source for item in evidence for source in item.sources]
+        model = model_key(question.model)
+        if clarification or (
+            sources
+            and (
+                not model
+                or any(model_key(source.model or "") != model for source in sources)
+            )
+        ):
+            limits.append("needs_model_confirmation")
+        return ContextResult(
+            question,
+            evidence,
+            text,
+            used,
+            token_budget,
+            tokenizer is None,
+            tuple(limits),
+            clarification,
+        )

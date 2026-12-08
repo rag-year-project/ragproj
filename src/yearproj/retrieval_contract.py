@@ -5,8 +5,9 @@ from dataclasses import asdict, dataclass
 from math import isfinite
 from typing import Protocol
 
+from .corpus_loader import Page
 from .retrieval_metrics import PageKey, _validate_page_key
-from .staged_retrieval import DocumentSelection, Query, StagedRetriever
+from .staged_retrieval import DocumentSelection, Query
 
 
 @dataclass(frozen=True)
@@ -80,8 +81,17 @@ def search_external(
     return (), selection.fallback_scopes[-1] if selection.fallback_scopes else selection.primary_scope
 
 
+class EvidenceSource(Protocol):
+    """Канонические страницы и их оригинальный текст."""
+
+    @property
+    def source(self) -> Mapping[PageKey, Page]: ...
+
+    def evidence_text(self, doc_id: str, page_num: int) -> str: ...
+
+
 def evidence_records(
-    engine: StagedRetriever, hits: Sequence[RankedHit], manifest: Mapping[str, dict], *,
+    engine: EvidenceSource, hits: Sequence[RankedHit], manifest: Mapping[str, dict], *,
     method: str, corpus_revision: str, chunking: Mapping | None = None,
     chunks: Mapping[str, dict] | None = None,
 ) -> list[dict]:
