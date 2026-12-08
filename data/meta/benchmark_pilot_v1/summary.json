@@ -1,0 +1,35 @@
+{
+  "status": "draft_pending_human_review",
+  "legacy_commit": "d1cbb98",
+  "legacy_sha256": "9bf4c92611a87c0e25a21d5746c8c2493eb5464244a57ec6e44683ecfeba776d",
+  "corpus_pages_sha256": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+  "coverage_target": 252,
+  "legacy_reused": 135,
+  "new_coverage_candidates": 117,
+  "supplemental_outcomes": 12,
+  "open_by_split": {
+    "development": 137,
+    "validation": 47
+  },
+  "sealed_draft_size": 80,
+  "sealed_by_outcome": {
+    "answerable": 68,
+    "clarify": 6,
+    "insufficient_evidence": 6
+  },
+  "sealed_by_modality": {
+    "Table": 24,
+    "Image": 12,
+    "Mixed": 9,
+    "Text": 31,
+    "not_applicable": 4
+  },
+  "combined_coverage_by_modality": {
+    "Text": 85,
+    "Table": 66,
+    "Mixed": 72,
+    "Image": 27,
+    "unknown": 2
+  },
+  "unfilled_coverage": {}
+}
