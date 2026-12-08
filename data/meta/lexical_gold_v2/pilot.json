@@ -1,0 +1,862 @@
+{
+  "version": "Gold v2 draft",
+  "status": "proposed",
+  "questions": [
+    {
+      "q_id": "1",
+      "query_version": "Q3",
+      "question_original": "Какая именно очистка у этой модели духового шкафа?",
+      "question": "Какой тип очистки предусмотрен в духовом шкафу Bosch?",
+      "strict_target_doc": "MAN-59",
+      "relevant_docs": [
+        "MAN-59"
+      ],
+      "answer_type": "Text",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-59",
+          "page_num": 19,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p019",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=19"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 20,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p020",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=20"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 18,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p018",
+          "grade": 1,
+          "status": "proposed",
+          "provenance": "V3-0001",
+          "quote": "Подходящие чистящие средства",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=18"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 31,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p031",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0003",
+          "quote": "Птица, мясо и рыба",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=31"
+        }
+      ]
+    },
+    {
+      "q_id": "2",
+      "query_version": "Q3",
+      "question_original": "Добрый день! Где взять инструкцию на русском языке? Можно ли использовать эту духовку пока нет кухни, поставив ее на столешницу?",
+      "question": "Где найти инструкцию к духовому шкафу Bosch на русском языке? Можно ли использовать духовку без встраивания, установив её на столешницу?",
+      "strict_target_doc": "MAN-59",
+      "relevant_docs": [
+        "MAN-59"
+      ],
+      "answer_type": "Text",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-59",
+          "page_num": 1,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p001",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=1"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 4,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p004",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=4"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 40,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p040",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=40"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 26,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p026",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0017",
+          "quote": "Установка программы",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=26"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 31,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p031",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0019",
+          "quote": "Запеканки и гратены",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=31"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 3,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p003",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0014",
+          "quote": "[ru] … Встраиваемый духовой шкаф",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=3"
+        },
+        {
+          "doc_id": "MAN-59",
+          "page_num": 23,
+          "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p023",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0016",
+          "quote": "Самостоятельное устранение мелких неисправностей",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view#page=23"
+        }
+      ]
+    },
+    {
+      "q_id": "3",
+      "query_version": "Q3",
+      "question_original": "Здравствуйте! Есть ли функция свч?",
+      "question": "Есть ли у духового шкафа Bosch функция СВЧ?",
+      "strict_target_doc": "MAN-61",
+      "relevant_docs": [
+        "MAN-61"
+      ],
+      "answer_type": "Table",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-61",
+          "page_num": 6,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p006",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=6"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 7,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p007",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=7"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 8,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p008",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0044",
+          "quote": "Самоочищающиеся поверхности",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=8"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 11,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p011",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0045",
+          "quote": "9 Функции времени",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=11"
+        }
+      ]
+    },
+    {
+      "q_id": "4",
+      "query_version": "Q3",
+      "question_original": "Информация разная по данной духовке. Скажите очистка духовка какая и на каких стенках какое покрытие? Автопилот есть? Какие программы?",
+      "question": "Какой тип очистки предусмотрен в духовом шкафу Bosch? Какое покрытие имеют его стенки? Есть ли автопилот и какие автоматические программы доступны?",
+      "strict_target_doc": "MAN-61",
+      "relevant_docs": [
+        "MAN-61"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-61",
+          "page_num": 8,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p008",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=8"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 12,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p012",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=12"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 13,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p013",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=13"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 14,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p014",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=14"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 15,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p015",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=15"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 18,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p018",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=18"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 19,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p019",
+          "grade": 3,
+          "status": "proposed",
+          "provenance": "V3-0058",
+          "quote": "Выберите символ Программа EcoClean",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=19"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 21,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p021",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0059",
+          "quote": "15.4 Установка стекла дверцы",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=21"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 3,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p003",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0055",
+          "quote": "ПРЕДУПРЕЖДЕНИЕ — Опасность пожара!",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=3"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 16,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p016",
+          "grade": 1,
+          "status": "proposed",
+          "provenance": "V3-0057",
+          "quote": "13 Очистка и уход",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=16"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 6,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p006",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0056",
+          "quote": "Выберите режим очистки для рабочей камеры.",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view#page=6"
+        }
+      ]
+    },
+    {
+      "q_id": "5",
+      "query_version": "Q3",
+      "question_original": "Добрый день, можно использовать молотый кофе?",
+      "question": "Можно ли использовать молотый кофе в кофемашине DeLonghi?",
+      "strict_target_doc": "MAN-62",
+      "relevant_docs": [
+        "MAN-62"
+      ],
+      "answer_type": "Text",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-62",
+          "page_num": 10,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p010",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=10"
+        }
+      ]
+    },
+    {
+      "q_id": "6",
+      "query_version": "Q3",
+      "question_original": "Всем привет. Подскажите кофе делает горячий или теплый? А то в других моделях люди пишут что теплый готовит и приходится подогревать, интересно как тут с этим",
+      "question": "Кофемашина DeLonghi готовит горячий или тёплый кофе?",
+      "strict_target_doc": "MAN-62",
+      "relevant_docs": [
+        "MAN-62"
+      ],
+      "answer_type": "Text",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-62",
+          "page_num": 7,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p007",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=7"
+        },
+        {
+          "doc_id": "MAN-62",
+          "page_num": 11,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p011",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=11"
+        },
+        {
+          "doc_id": "MAN-62",
+          "page_num": 26,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p026",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=26"
+        }
+      ]
+    },
+    {
+      "q_id": "7",
+      "query_version": "Q3",
+      "question_original": "Здравствуйте купила кофемашину в ноябре 2024 года, DeLonghi 380.85 но с недавно заметила что после любого кофе с молоком в поддоне появляется вода, стакан для помывки молочника стоит постоянно, и после молочника тоже стакан стоит, а в поддоне полно воды. Скажите пожалуйста что сделать нужно, или куда обратиться по гарантии кофемашины. Спасибо.",
+      "question": "Кофемашина DeLonghi куплена в ноябре 2024 года. После приготовления кофе с молоком в поддоне скапливается вода, хотя для промывки используется отдельная ёмкость. Что делать и куда обратиться по гарантии?",
+      "strict_target_doc": "MAN-62",
+      "relevant_docs": [
+        "MAN-62"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-62",
+          "page_num": 5,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p005",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=5"
+        },
+        {
+          "doc_id": "MAN-62",
+          "page_num": 16,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p016",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=16"
+        },
+        {
+          "doc_id": "MAN-62",
+          "page_num": 7,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p007",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0082",
+          "quote": "Чтобы остановить ополаскивание, нажмите … или дождитесь автоматической остановки.",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=7"
+        },
+        {
+          "doc_id": "MAN-62",
+          "page_num": 15,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p015",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0083",
+          "quote": "поддон для сбора капель (A15)",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view#page=15"
+        }
+      ]
+    },
+    {
+      "q_id": "8",
+      "query_version": "Q3",
+      "question_original": "подскажите, сдесь заварочный блок сьемный?",
+      "question": "Является ли заварочный блок кофемашины DeLonghi съёмным?",
+      "strict_target_doc": "MAN-70",
+      "relevant_docs": [
+        "MAN-70"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 5,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p005",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=5"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 20,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p020",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=20"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 23,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p023",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0111",
+          "quote": "Заварочный узел не был вставлен после очистки",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=23"
+        }
+      ]
+    },
+    {
+      "q_id": "9",
+      "query_version": "Q3",
+      "question_original": "Добрый день,хотелось бы уточнить про наличие инструкции и комплектацию модели. Какие фильтры у данной кофемашины. Так же есть вопрос про упаковку товара. И делается ли промывка? Возможно,вопрос покажется странным,но столкнулись с такой проблемой при заказе кофемашины. Упаковка была нарушена и продавец сослался на какую-то предварительную промывку кофемашины.",
+      "question": "Что входит в комплектацию кофемашины DeLonghi, включая инструкцию и фильтры? Выполняется ли промывка перед продажей? Может ли этим объясняться нарушенная упаковка?",
+      "strict_target_doc": "MAN-70",
+      "relevant_docs": [
+        "MAN-70"
+      ],
+      "answer_type": "Text",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 5,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p005",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=5"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 6,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p006",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=6"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 8,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p008",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=8"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 10,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p010",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=10"
+        }
+      ]
+    },
+    {
+      "q_id": "10",
+      "query_version": "Q3",
+      "question_original": "Как запрограмировать кофемашину, чтобы объем кофейного напитка был больше ? Именно молока",
+      "question": "Как запрограммировать кофемашину DeLonghi, чтобы увеличить объём молока при приготовлении кофейного напитка?",
+      "strict_target_doc": "MAN-70",
+      "relevant_docs": [
+        "MAN-70"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 13,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p013",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=13"
+        }
+      ]
+    },
+    {
+      "q_id": "11",
+      "query_version": "Q3",
+      "question_original": "добрый вечер. купила кофемашину у вас, эту модель. почему то после приготовления кофе всегда в поддоне вода. кружку ставлю правильно и для промывки емкость тоже ставлю правильно. подскажите куда обратиться и что делать?",
+      "question": "После каждого приготовления кофе в поддоне кофемашины DeLonghi скапливается вода, хотя напиток и вода для промывки собираются в отдельные ёмкости. Что делать и куда обращаться?",
+      "strict_target_doc": "MAN-70",
+      "relevant_docs": [
+        "MAN-70"
+      ],
+      "answer_type": "Text",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 5,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p005",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=5"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 18,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p018",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=18"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 25,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p025",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=25"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 26,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p026",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=26"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 10,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p010",
+          "grade": 1,
+          "status": "proposed",
+          "provenance": "V3-0179",
+          "quote": "Это нормально, что после выполнения данной функции остается вода в контейнере для кофейной гущи (A10).",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=10"
+        }
+      ]
+    },
+    {
+      "q_id": "12",
+      "query_version": "Q3",
+      "question_original": "Кофемашина DeLonghi ECAM220.60.B перестал работать капучинатор, молоко греет, но тену не взбивает. Что делать? Покупке 2 недели",
+      "question": "Капучинатор кофемашины DeLonghi нагревает молоко, но не взбивает его. Кофемашина куплена две недели назад. Что делать?",
+      "strict_target_doc": "MAN-70",
+      "relevant_docs": [
+        "MAN-70"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 11,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p011",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=11"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 19,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p019",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=19"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 25,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p025",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=25"
+        },
+        {
+          "doc_id": "MAN-70",
+          "page_num": 26,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p026",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view#page=26"
+        }
+      ]
+    },
+    {
+      "q_id": "13",
+      "query_version": "Q3",
+      "question_original": "Как заварить кофе с программой то го. Машина 450,55s.",
+      "question": "Как приготовить кофе с помощью программы To Go на кофемашине DeLonghi?",
+      "strict_target_doc": "MAN-71",
+      "relevant_docs": [
+        "MAN-71"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-71",
+          "page_num": 14,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p014",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=14"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 9,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p009",
+          "grade": 1,
+          "status": "proposed",
+          "provenance": "V3-0217",
+          "quote": "8.3 Индивидуальный подбор напитка",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=9"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 10,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p010",
+          "grade": 0,
+          "status": "proposed",
+          "provenance": "V3-0218",
+          "quote": "8.8 Графин кофе",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=10"
+        }
+      ]
+    },
+    {
+      "q_id": "14",
+      "query_version": "Q3",
+      "question_original": "Тест полоска нашей воды с крана показала четыре зеленых квадрата, какой уровень надо выставить?",
+      "question": "Тест-полоска для определения жёсткости воды показала четыре зелёных квадрата. Какой уровень жёсткости следует установить в кофемашине DeLonghi?",
+      "strict_target_doc": "MAN-71",
+      "relevant_docs": [],
+      "answer_type": "Table;Image",
+      "historical_status": "unverified",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-71",
+          "page_num": 20,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p020",
+          "grade": 3,
+          "status": "proposed",
+          "provenance": "V3-0232",
+          "quote": "Приблизительно через минуту появятся 1, 2, 3 или 4 красных квадратика",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=20"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 21,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p021",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0233",
+          "quote": "Уровень 2 / Уровень 3 / Уровень 4",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=21"
+        }
+      ]
+    },
+    {
+      "q_id": "15",
+      "query_version": "Q3",
+      "question_original": "Нужно ли производить у данной модели очистку от кофейных масел?",
+      "question": "Необходимо ли выполнять очистку кофемашины DeLonghi от кофейных масел?",
+      "strict_target_doc": "MAN-71",
+      "relevant_docs": [
+        "MAN-71"
+      ],
+      "answer_type": "Mixed",
+      "historical_status": "confirmed",
+      "graded": false,
+      "judgments": [
+        {
+          "doc_id": "MAN-71",
+          "page_num": 15,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p015",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=15"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 17,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p017",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=17"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 18,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p018",
+          "grade": 2,
+          "status": "confirmed",
+          "provenance": "Gold v1 binary positive (2 is a transport code, not a graded judgment)",
+          "applicability": "historical_target",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=18"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 25,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p025",
+          "grade": 1,
+          "status": "proposed",
+          "provenance": "V3-0259",
+          "quote": "Не забудьте выполнить очистку кувшина для молока (E) или (F).",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=25"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 16,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p016",
+          "grade": 2,
+          "status": "proposed",
+          "provenance": "V3-0258",
+          "quote": "Очистка контейнера для кофейной гущи",
+          "applicability": "historical_target_manual; verify exact model separately",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view#page=16"
+        }
+      ]
+    }
+  ]
+}
