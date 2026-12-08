@@ -61,6 +61,21 @@ class GoldQuestion:
     minimum_relevance: int = 1
     interchangeable_pages: tuple[tuple[PageKey, ...], ...] = ()
 
+    def __post_init__(self) -> None:
+        """Проверить, что классы альтернатив имеют одинаковую степень и не пересекаются."""
+        grades = {judgment.key: judgment.grade for judgment in self.judgments}
+        seen: set[PageKey] = set()
+        for options in self.interchangeable_pages:
+            for key in options:
+                _validate_page_key(key)
+            members = set(options)
+            if len(members) < 2 or len(members) != len(options) or seen & members:
+                raise ValueError("Класс заменяемых страниц должен быть уникальным и непересекающимся")
+            values = {grades.get(key) for key in members}
+            if len(values) != 1 or None in values:
+                raise ValueError("Заменяемые страницы должны иметь одну известную степень релевантности")
+            seen.update(members)
+
 
 @dataclass(frozen=True)
 class RankedRun:
@@ -114,11 +129,13 @@ def score(
     # Страницы одного класса закрывают ровно один элемент эталона.
     # Для ранговых метрик учитывается первое извлечённое доказательство.
     for options in gold.interchangeable_pages:
-        if options and all(key in grades for key in options):
-            first = min(options, key=lambda key: positions.get(key, len(pages)))
-            for key in options:
-                if key != first:
-                    del grades[key]
+        active_options = [key for key in options if key in grades]
+        if not active_options:
+            continue
+        first = min(active_options, key=lambda key: positions.get(key, len(pages)))
+        for key in active_options:
+            if key != first:
+                del grades[key]
     positive = {key for key, n in grades.items() if n >= gold.minimum_relevance}
     core = evaluate_question(pages, positive)
     known_docs = gold.relevant_docs if gold.relevant_docs is not None else {doc for doc, _ in positive}
@@ -141,7 +158,8 @@ def score(
         page_ap_10=(sum(i / rank for i, rank in enumerate(ranks, 1)) / min(10, len(positive))
                     if positive else None),
         binary_ndcg_10=_ndcg(pages, grades, binary=True, threshold=gold.minimum_relevance) if positive else None,
-        graded_ndcg_10=_ndcg(pages, grades, binary=False, threshold=gold.minimum_relevance) if positive and gold.graded else None,
+        graded_ndcg_10=(_ndcg(pages, grades, binary=False, threshold=gold.minimum_relevance)
+                        if gold.graded and any(grades.values()) else None),
         full_miss_10=not ranks if positive else None,
         full_known_gold_10=len(ranks) == len(positive) if positive else None,
     )
