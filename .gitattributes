@@ -18,3 +18,5 @@ src/yearproj/section_mapping.py text eol=lf
 src/yearproj/semantic_expansion.py text eol=lf
 src/yearproj/technical_lexicon.py text eol=lf
 data/meta/retrieval_v2_holdout.csv text eol=lf
+data/meta/retrieval_pilot/benchmark.csv text eol=lf
+reports/retrieval_followup/metrics.csv text eol=lf
