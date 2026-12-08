@@ -51,8 +51,9 @@ def _predictions(path: Path, family: str, run_name: str, scenario: str, sample: 
 
 
 def _gold(dataset: dict, answers: dict, *, draft: bool) -> list[GoldQuestion]:
-    """Допустить только утверждённые группы в официальном режиме."""
+    """Сохранять ожидающие ревью группы с неизвестной разрешимостью."""
     answer_rows = {str(row["q_id"]): row for row in answers.get("answers", [])}
+    accepted = {"confirmed", "proposed"} if draft else {"confirmed"}
     output = []
     for row in dataset["questions"]:
         q_id = str(row["q_id"])
@@ -60,12 +61,15 @@ def _gold(dataset: dict, answers: dict, *, draft: bool) -> list[GoldQuestion]:
         groups = tuple(EvidenceGroup(
             g["component_id"], tuple(frozenset((doc, page) for doc, page in keys)
                                      for keys in g["alternatives"]),
-            g["answerable"], g.get("required", True),
-        ) for g in components if draft or g.get("status") == "confirmed") if components is not None else None
+            g["answerable"] if g.get("status") in accepted else None,
+            g.get("required", True),
+        ) for g in components) if components is not None else None
         output.append(GoldQuestion(
             q_id, tuple(PageJudgment(_key(j), j.get("grade"), j["status"]) for j in row["judgments"]),
             groups, frozenset(row["relevant_docs"]) if row.get("relevant_docs") else None,
             row.get("answer_type", ""), row.get("graded", False), dataset.get("minimum_relevance", 2),
+            interchangeable_pages=tuple(tuple((doc, page) for doc, page in keys)
+                                        for keys in row.get("interchangeable_pages", ())),
         ))
     return output
 
