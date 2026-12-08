@@ -1,0 +1,41 @@
+{
+  "version": "2.2.0",
+  "inputs_sha256": {
+    "v2/corpus_pages.jsonl": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+    "v2/page_diagnostics.jsonl": "3b85661e88323aab013cc13f1476b0f29363b9a32fc48f8e86517df97cff9862",
+    "v2/document_metadata.json": "fc913c40738947e06e68ab9e95a4730247cfd793b4845513d986c1e98d6dcb99",
+    "v2_1/retrieval_metadata.json": "6eeba4db737984a7a1eb9aa802d5856e0e896f0decb36c8ddc60a8139f2ac6d9"
+  },
+  "physical_pages_checked": 5022,
+  "documents": 85,
+  "profiles_eligible_for_index": 84,
+  "documents_with_features": 71,
+  "feature_counts": {
+    "component": 41,
+    "control_panel": 12,
+    "function": 49,
+    "program_or_mode": 122,
+    "purpose": 70,
+    "technical_specification": 48
+  },
+  "documents_with_feature_kind": {
+    "component": 17,
+    "control_panel": 11,
+    "function": 30,
+    "program_or_mode": 23,
+    "purpose": 58,
+    "technical_specification": 14
+  },
+  "visually_checked_feature_count": 5,
+  "documents_with_sections": 77,
+  "section_counts": {
+    "page_heading": 1033,
+    "pdf_outline": 2694,
+    "table_of_contents": 1496
+  },
+  "normalized_model_keys": 213,
+  "profile_text_words": {
+    "max": 160,
+    "total": 5167
+  }
+}
