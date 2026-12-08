@@ -1,0 +1,33 @@
+q_id,split,review_status,measured_pr10,exact_bank_question,href,pr10_doc,pr10_target,pr10_alternatives,pdf_checked_in_this_audit,audit_source_doc,shared_pdf_pages,applicability_note,source_check,independent_eligible
+16,test,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-38,[30],,30,MAN-38,30,"Внешние габариты, отдельные от размера камеры.",original_pdf_text,False
+28,test,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-23,[12],,12,MAN-23,12,Порядок для RMC-M90; отдельные программы имеют собственные правила.,original_pdf_text,False
+39,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-29,"[27, 28]",,27;28,MAN-29,27;28,Пар не обеспечивает гигиеническую обработку.,original_pdf_text,False
+45,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-32,[22],,22,MAN-32,22,"Диаметры 2,4 и 3 мм относятся к A4a.",original_pdf_text,False
+48,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-34,[8],,8,MAN-34,8,На физической странице 8 напечатан номер 6; подпись Zakrycie dostępu do pompy.,visual_pdf,False
+52,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-2,"[7, 8]",,7;8,MAN-2,7;8,Параметры горелки из разных таблиц. Показание пользователя само по себе не диагностирует причину.,visual_pdf,False
+57,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-7,[17],,17,MAN-7,17,Артикулы 085751 и 981155 относятся к клипсе 06a и кольцу 06b.,original_pdf_text,False
+60,validation,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-10,[51],,51,MAN-10,51,Таблица даёт направление диагностики. Без описания ритма однозначной причины нет.,original_pdf_text,False
+80,validation,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-48,[2],,2,MAN-48,2,"Обозначение регулятора, без вывода точной температуры в градусах.",original_pdf_text,False
+99,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-73,[33],,33,MAN-73,33,"Физическая страница 33, печатная 74. Очистка контактов приведена как следующий шаг.",visual_pdf,False
+118,validation,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-78,[1],,1,MAN-78,1,Обозначение для девятой модели этой линейки.,original_pdf_text,False
+146,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-76,[16],,15,MAN-76,,Без точной модели и выбора узла порядок снятия не переносится на другой пылесос.,original_pdf_text,False
+149,validation,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-77,[70],,,MAN-77,,Вопрос без модели; карточка товара не подтверждает температуру воды на полу.,pdf_and_model_context_audit,False
+128,train,needs_review,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-24,,,7,MAN-24,,Блокировка крышки не отвечает на вопрос о кнопках; нужен дополнительный источник от изготовителя.,original_pdf_text,False
+129,test,needs_review,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-26,,,5,MAN-26,,Одинаковый объём не доказывает совместимость.,original_pdf_text,False
+58,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-8,[44],,44,MAN-8,44,Раздел сервисных кодов для указанной модели.,original_pdf_text,False
+61,test,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-11,[67],,67,MAN-11,67,Обозначения панели Ideal Independent+ Combi.,original_pdf_text,False
+66,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-16,[32],,32,MAN-16,32,Формулировка для конкретной сервисной матрицы.,original_pdf_text,False
+105,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-79,[4],,4;5,MAN-79,4,Отличайте шланг отвода конденсата из помещения от межблочной трассы.,visual_pdf,False
+165,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-83,[396],,36,MAN-83,,Ссылка на вопрос ведёт к U250. Инструкцию U350 нельзя переносить на U250 без сверки.,original_pdf_text,False
+21,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-39,[18],,18,MAN-39,18,Не переносить диапазон режима конвекции на Airfry.,original_pdf_text,False
+63,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-13,[38],,38,MAN-13,38,Таблица относится к сериям SHSM63/SHS863 и соответствующим условиям эксплуатации.,original_pdf_text,False
+130,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-31,[47],[49],49,MAN-31,49,Адрес производителя в Швеции не является страной производства.,original_pdf_text,False
+86,validation,pdf_checked,True,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-55,[8],,8;17,MAN-55,8,Руководство допускает приготовление одной чашки киноа за раз; страницы 8 и 17 взаимозаменяемы.,original_pdf_text,False
+71,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-21,"[14, 52]",,14,MAN-21,14,Раздел ошибки MINI+; содержимое конкретного экрана зависит от ошибки.,original_pdf_text,False
+83,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-51,[12],,12,MAN-51,12,Применимо к таблице настроек модели из вопроса.,original_pdf_text,False
+106,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-80,[4],,4,MAN-80,4,Воздуховывод и дренаж обозначены разными стрелками.,visual_pdf,False
+120,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-85,[7],[29],7;8,MAN-85,7,Страница 7 даёт прямой ответ; 8 подтверждает требования к воде.,original_pdf_text,False
+142,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-75,[11],,11,MAN-75,11,Нельзя обещать автоматическую зарядку на любой док-станции.,original_pdf_text,False
+64,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-14,[16],,16,MAN-14,16,Только на части моделей и только указанные циклы.,original_pdf_text,False
+163,test,needs_review,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-82,,,1;2,MAN-82,,Не переносить свойства другой модели Ballu.,original_pdf_text,False
+74,train,pdf_checked,False,True,https://github.com/rag-year-project/ragproj/pull/10,MAN-42,[8],,8,MAN-42,8,Режим Pulse для куборезки не используется.,original_pdf_text,False

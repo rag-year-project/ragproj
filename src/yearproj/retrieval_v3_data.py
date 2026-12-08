@@ -18,11 +18,12 @@ def read_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in source]
 
 
-def verify_checksums(path: Path) -> None:
+def verify_checksums(path: Path, replacements: dict[str, Path] | None = None) -> None:
     """Подтвердить байтовые контрольные суммы файлов по опубликованному списку."""
     for line in path.read_text(encoding="utf-8").splitlines():
         expected, filename = line.split(maxsplit=1)
-        artifact = path.parent / filename.lstrip("*")
+        filename = filename.lstrip("*")
+        artifact = (replacements or {}).get(filename, path.parent / filename)
         with artifact.open("rb") as source:
             actual = hashlib.file_digest(source, "sha256").hexdigest()
         if actual != expected:
@@ -86,14 +87,18 @@ class Release:
     languages: dict[str, frozenset[str]]
 
 
-def load_release(root: Path) -> Release:
-    """Сверить выпуски с манифестом и проследить ссылки до исходных страниц."""
+def load_release(root: Path, *, expanded_snapshot: Path | None = None) -> Release:
+    """Сверить выпуски; после PR №11 можно указать каталог восстановленного E7."""
     v2, profiles_root, expanded_root = (root / f"v{version}" for version in ("2", "2_2", "2_3"))
-    for snapshot in (v2, profiles_root, expanded_root, profiles_root / "delonghi_pilot"):
+    for snapshot in (v2, profiles_root, profiles_root / "delonghi_pilot"):
         verify_checksums(snapshot / "SHA256SUMS")
+    restored = expanded_snapshot or expanded_root
+    verify_checksums(expanded_root / "SHA256SUMS", {
+        name: restored / name for name in ("corpus_manifest.json", "corpus_pages.jsonl")
+    })
     original, expanded = (
         load_corpus(snapshot / "corpus_manifest.json", snapshot / "corpus_pages.jsonl")
-        for snapshot in (v2, expanded_root)
+        for snapshot in (v2, restored)
     )
     check_expansions(original, expanded, read_jsonl(expanded_root / "page_expansions.jsonl"))
 
