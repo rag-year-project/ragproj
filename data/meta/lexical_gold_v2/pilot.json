@@ -1,5 +1,5 @@
 {
-  "version": "Gold v2 draft",
+  "version": "Gold v2 revised draft",
   "status": "proposed",
   "questions": [
     {
@@ -442,7 +442,7 @@
           "doc_id": "MAN-62",
           "page_num": 7,
           "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p007",
-          "grade": 2,
+          "grade": 1,
           "status": "proposed",
           "provenance": "V3-0082",
           "quote": "Чтобы остановить ополаскивание, нажмите … или дождитесь автоматической остановки.",
@@ -858,5 +858,6 @@
         }
       ]
     }
-  ]
+  ],
+  "minimum_relevance": 2
 }

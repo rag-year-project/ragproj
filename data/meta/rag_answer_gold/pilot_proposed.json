@@ -1,5 +1,5 @@
 {
-  "version": "Gold answers v2 draft",
+  "version": "Gold answers v2 revised draft",
   "answers": [
     {
       "q_id": "1",
@@ -11,7 +11,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не называть это пиролизом.",
       "applicability": "MAN-59 / HBA53 Series",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view",
       "components": [
         {
@@ -48,19 +48,21 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "2",
       "status": "proposed",
       "question": "Добрый день! Где взять инструкцию на русском языке? Можно ли использовать эту духовку пока нет кухни, поставив ее на столешницу?",
       "question_q3": "Где найти инструкцию к духовому шкафу Bosch на русском языке? Можно ли использовать духовку без встраивания, установив её на столешницу?",
-      "answerability": "answerable",
-      "reference_answer": "Исходный PDF содержит руководство на русском. На физической странице 4 сказано, что прибор предназначен исключительно для встраивания. Эксплуатировать его как отдельно стоящий на столешнице инструкция не разрешает.",
+      "answerability": "partial",
+      "reference_answer": "В целевом PDF есть руководство на русском языке. Источник подтверждает наличие инструкции, а отдельная доступная пользователю ссылка на скачивание требует проверки после сверки модели. На физической странице 4 указано, что прибор предназначен исключительно для встраивания. Для этого шкафа установка в качестве отдельно стоящего прибора на столешнице не предусмотрена.",
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
-      "forbidden_inference": "Не выдавать общий QR, магазин или непроверенный URL за прямую ссылку производителя.",
+      "forbidden_inference": "Наличие русскоязычного раздела в проверенном PDF само по себе не подтверждает доступную пользователю ссылку для скачивания или применимость документа к любой модели Bosch.",
       "applicability": "MAN-59 / HBA53 Series",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view",
       "components": [
         {
@@ -85,6 +87,14 @@
           "status": "proposed"
         },
         {
+          "component_id": "verified_download_link",
+          "intent": "Доступная пользователю ссылка на скачивание инструкции для его модели",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        },
+        {
           "component_id": "installation",
           "intent": "Уточнить, что прибор только для встраивания",
           "required": true,
@@ -99,7 +109,9 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "3",
@@ -111,7 +123,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не переносить режимы из другого прибора или выводить наличие СВЧ из значка.",
       "applicability": "MAN-61 / HJG852Y.0",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view",
       "components": [
         {
@@ -133,7 +145,9 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "4",
@@ -145,7 +159,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не выводить точное название AutoPilot из факта наличия автоматических программ.",
       "applicability": "MAN-61 / HJG852Y.0",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view",
       "components": [
         {
@@ -236,7 +250,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "5",
@@ -248,7 +264,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не сыпать кофе в выключенный прибор.",
       "applicability": "MAN-62 / Dinamica Plus ECAM380.85.SB",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view",
       "components": [
         {
@@ -266,7 +282,9 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "6",
@@ -274,11 +292,11 @@
       "question": "Всем привет. Подскажите кофе делает горячий или теплый? А то в других моделях люди пишут что теплый готовит и приходится подогревать, интересно как тут с этим",
       "question_q3": "Кофемашина DeLonghi готовит горячий или тёплый кофе?",
       "answerability": "partial",
-      "reference_answer": "Машина готовит горячий кофе, но результат зависит от настройки и условий. В меню есть низкая, средняя и высокая температура. При холодном кофе руководство предлагает прогреть чашку, выполнить ополаскивание или поднять настройку температуры. Фактическая температура конкретной чашки неизвестна.",
+      "reference_answer": "В проверенной инструкции предусмотрены низкая, средняя и высокая настройки температуры. Если кофе получается холодным, руководство предлагает прогреть чашку, выполнить ополаскивание или повысить настройку температуры. По инструкции нельзя гарантировать, каким будет напиток в конкретной чашке.",
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
-      "forbidden_inference": "Не обещать определённую температуру или устранять условия из инструкции.",
+      "forbidden_inference": "Не гарантировать горячий напиток или конкретную температуру. Настройка и рекомендации в инструкции не являются измерением температуры готового напитка.",
       "applicability": "MAN-62 / Dinamica Plus ECAM380.85.SB",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view",
       "components": [
         {
@@ -335,7 +353,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "7",
@@ -347,7 +367,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не объяснять протечку гарантированно штатной промывкой и не обещать гарантийный ремонт.",
       "applicability": "MAN-62 / Dinamica Plus ECAM380.85.SB",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view",
       "components": [
         {
@@ -394,7 +414,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "8",
@@ -406,7 +428,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не пытаться вынимать узел при включённом приборе.",
       "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
       "components": [
         {
@@ -424,7 +446,9 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "9",
@@ -436,7 +460,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не подтверждать предпродажную промывку или происхождение повреждения упаковки.",
       "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
       "components": [
         {
@@ -485,7 +509,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "10",
@@ -497,7 +523,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не переносить последовательность компонентов с других программ.",
       "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
       "components": [
         {
@@ -515,7 +541,9 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "11",
@@ -527,7 +555,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не считать любую воду неисправностью и не делать удалённый диагноз.",
       "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
       "components": [
         {
@@ -578,7 +606,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "12",
@@ -662,7 +692,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "13",
@@ -674,7 +706,7 @@
       "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
       "forbidden_inference": "Не заменять To Go обычным меню или функцией кофейного графина.",
       "applicability": "MAN-71 / Eletta Explore ECAM450.55.S",
-      "needs_model_clarification": false,
+      "needs_model_clarification": true,
       "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view",
       "components": [
         {
@@ -692,7 +724,9 @@
           ],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
     },
     {
       "q_id": "14",
@@ -734,7 +768,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните модель, тип тест-полоски и сколько красных квадратов появилось через минуту. Из четырёх зелёных квадратов уровень не следует."
     },
     {
       "q_id": "15",
@@ -780,7 +816,9 @@
           "alternatives": [],
           "status": "proposed"
         }
-      ]
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Сверьте полный код модели и суффикс .S или .G по маркировке. Условия очистки .S приводите только для подтверждённой модели .S."
     }
   ]
 }

@@ -6,8 +6,8 @@
   "visual_pages": 22,
   "visual_pdfs": 5,
   "decisions": {
-    "propose_add": 9,
-    "propose_auxiliary": 5,
+    "propose_add": 8,
+    "propose_auxiliary": 6,
     "propose_reject": 9
   },
   "routing": {
