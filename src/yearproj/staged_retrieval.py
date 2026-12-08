@@ -135,6 +135,9 @@ class SearchPlan:
     legacy: bool = False
 
 
+_DEFAULT_SEARCH_PLAN = SearchPlan()
+
+
 @dataclass(frozen=True)
 class ManualResult:
     """Документная оценка и явно отмеченные диагностические признаки."""
@@ -142,6 +145,23 @@ class ManualResult:
     doc_id: str
     score: float
     features: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class DocumentSelection:
+    """Документные ранги и последовательность областей внешнего поиска."""
+
+    manuals: tuple[ManualResult, ...]
+    scope: frozenset[str]
+    shortlist: frozenset[str]
+    primary_scope: frozenset[str]
+    fallback_scopes: tuple[frozenset[str], ...]
+    exact_candidates: tuple[str, ...]
+    related_candidates: tuple[str, ...]
+    model_status: str
+    clarification: str
+    fallback: bool
+    scope_reason: str
 
 
 @dataclass(frozen=True)
@@ -160,6 +180,7 @@ class StagedResult:
     stage1_ns: int
     stage2_ns: int
     expanded_terms: tuple[str, ...]
+    effective_page_scope: frozenset[str] | None = None
 
 
 class _Index:
@@ -400,17 +421,17 @@ class StagedRetriever:
         fused = rrf(rankings)
         return [lookup[key] for key in sorted(fused, key=lambda key: -fused[key])]
 
-    def search(self, query: Query, plan: SearchPlan = SearchPlan(), *, top_k: int = 100,
-               forced_scope: frozenset[str] | None = None) -> StagedResult:
-        """Выполнить два этапа с глобальным IDF и явной диагностикой неопределённости.
+    def rank_documents(self, query: Query, plan: SearchPlan = _DEFAULT_SEARCH_PLAN) -> DocumentSelection:
+        """Подготовить MAN и допустимые области без повторного скоринга страниц."""
+        if plan.depth < 1:
+            raise ValueError("Для документного этапа нужна положительная глубина")
+        selection, _, _ = self._document_stage(query, plan, None)
+        return selection
 
-        forced_scope предназначен только для внешней оценки Oracle.
-        """
-        if type(top_k) is not int or top_k < 1 or plan.depth < 1:
-            raise ValueError("Для этапов нужны положительные глубины")
-        if forced_scope is not None and not forced_scope <= self.document_ids:
-            raise ValueError("Неизвестный документ Oracle")
-        start = perf_counter_ns()
+    def _document_stage(
+        self, query: Query, plan: SearchPlan, forced_scope: frozenset[str] | None,
+    ) -> tuple[DocumentSelection, list[SearchResult], dict[str, float]]:
+        """Разделяемая первая стадия и уже рассчитанная выдача для MaxP."""
         scope, fallback = self._scope(query, plan) if forced_scope is None else (forced_scope, False)
         models, status = self._models(query, scope)
         weights = self._expansion(query, scope) if plan.expand else {}
@@ -435,19 +456,50 @@ class StagedRetriever:
         if (status in {"multiple", "unresolved", "catalogue_or_conflict"} or not manuals
                 or (status != "confirmed" and (margin <= 0.12 or related))):
             clarification = "Какие кнопки или названия программ видны на панели?"
-        midpoint = perf_counter_ns()
         if plan.mode == "hard" and not shortlisted:
             fallback = True
         page_scope = shortlisted if plan.mode == "hard" and shortlisted else scope
+        universe = self.eligible if plan.limit_eligible else self.document_ids
+        fallbacks = []
+        if page_scope != scope:
+            fallbacks.append(scope)
+        if scope != universe and forced_scope is None and plan.mode in {"hard", "soft"}:
+            fallbacks.append(universe)
+        reason = "eligible" if plan.limit_eligible else "global"
+        if forced_scope is not None:
+            reason = "oracle"
+        elif plan.restrict_context and (query.brand or query.category):
+            reason = "metadata_fallback" if scope == universe and fallback else "metadata"
+        if plan.mode == "hard" and status in {"confirmed", "multiple"}:
+            reason += "_model"
+        return (DocumentSelection(manuals, scope, shortlisted, page_scope, tuple(fallbacks),
+                                  models, related, status, clarification, fallback, reason),
+                hits, weights)
+
+    def search(self, query: Query, plan: SearchPlan = _DEFAULT_SEARCH_PLAN, *, top_k: int = 100,
+               forced_scope: frozenset[str] | None = None) -> StagedResult:
+        """Выполнить два этапа с глобальным IDF и явной диагностикой неопределённости.
+
+        forced_scope предназначен только для внешней оценки Oracle.
+        """
+        if type(top_k) is not int or top_k < 1 or plan.depth < 1:
+            raise ValueError("Для этапов нужны положительные глубины")
+        if forced_scope is not None and not forced_scope <= self.document_ids:
+            raise ValueError("Неизвестный документ Oracle")
+        start = perf_counter_ns()
+        selection, hits, weights = self._document_stage(query, plan, forced_scope)
+        midpoint = perf_counter_ns()
+        manuals, scope = selection.manuals, selection.scope
+        shortlisted, fallback = selection.shortlist, selection.fallback
+        page_scope = selection.primary_scope
         if not (page_scope == scope and hits and not (plan.sections or plan.split)):
             hits = self._page_rank(query, page_scope, plan, weights)
-        if not hits and page_scope != scope:
+        for retry_scope in selection.fallback_scopes:
+            if hits:
+                break
             fallback = True
-            hits = self._page_rank(query, scope, plan, weights)
-        universe = self.eligible if plan.limit_eligible else self.document_ids
-        if not hits and scope != universe and forced_scope is None and plan.mode in {"hard", "soft"}:
-            fallback = True
-            hits = self._page_rank(query, universe, plan, weights)
+            page_scope = retry_scope
+            hits = self._page_rank(query, page_scope, plan, weights)
         if plan.mode == "soft" and manuals and hits:
             doc_rank = {hit.doc_id: rank for rank, hit in enumerate(manuals[:plan.depth], 1)}
             ranks = {key: i for i, key in enumerate(((p.doc_id, p.page_num) for p in hits), 1)}
@@ -463,9 +515,10 @@ class StagedRetriever:
             replace(hit, rank=rank, text=self.evidence_text(hit.doc_id, hit.page_num))
             for rank, hit in enumerate(hits[:top_k], 1)
         )
-        return StagedResult(manuals, results, scope, shortlisted, models, related,
-                            status, clarification, fallback, midpoint - start,
-                            perf_counter_ns() - midpoint, tuple(weights))
+        return StagedResult(manuals, results, scope, shortlisted, selection.exact_candidates,
+                            selection.related_candidates, selection.model_status,
+                            selection.clarification, fallback, midpoint - start,
+                            perf_counter_ns() - midpoint, tuple(weights), page_scope)
 
     def evidence_text(self, doc_id: str, page_num: int) -> str:
         """Вернуть исходный текст v2 по физической странице для цитирования."""
