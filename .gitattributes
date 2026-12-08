@@ -4,3 +4,5 @@ data/meta/benchmark_qa.csv text eol=lf
 data/meta/document_review.csv text eol=lf
 src/yearproj/eda.py text eol=lf
 data/jsons/v2/* text eol=lf
+data/jsons/v2_1/* text eol=lf
+data/meta/retrieval_v2_holdout.csv text eol=lf
