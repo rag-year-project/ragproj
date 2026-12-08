@@ -19,6 +19,8 @@ import pandas as pd
 import pymupdf
 from langdetect import DetectorFactory, LangDetectException, detect_langs
 
+from yearproj.document_ids import canonical_doc_id
+
 DetectorFactory.seed = 42
 
 
@@ -155,7 +157,7 @@ def extract_pdf(path: Path, config: Config) -> tuple[list[dict], dict]:
                 kind = "text_without_detected_graphics"
             record = {
                 "page_id": f"{path.stem}_p{page_index + 1:03d}",
-                "doc_id": path.stem,
+                "doc_id": canonical_doc_id(path.stem),
                 "filename": path.name,
                 "page_num": page_index + 1,
                 "char_count": len(text),
@@ -182,7 +184,7 @@ def extract_pdf(path: Path, config: Config) -> tuple[list[dict], dict]:
             records.append(record)
     full_text = "\n".join(text_parts)
     doc_record = {
-        "doc_id": path.stem,
+        "doc_id": canonical_doc_id(path.stem),
         "filename": path.name,
         "size_bytes": path.stat().st_size,
         "file_sha256": sha256_file(path),
@@ -312,10 +314,15 @@ def question_analysis(
         raise ValueError("q_id must be non-empty and unique")
     if questions["question"].str.strip().eq("").any():
         raise ValueError("question must be non-empty")
-    valid_targets = set(zip(pages["doc_id"], pages["page_num"]))
+    valid_targets = set(zip(pages["doc_id"].map(canonical_doc_id), pages["page_num"]))
     for row in questions.to_dict("records"):
         number = float(row["target_page"])
-        if not number.is_integer() or (row["doc_id"], int(number)) not in valid_targets:
+        target = (
+            (canonical_doc_id(row["doc_id"]), int(number))
+            if number.is_integer()
+            else None
+        )
+        if target not in valid_targets:
             raise ValueError(f"Invalid QA target: {row['q_id']}")
         if row["question_type"] not in {
             "text",
@@ -514,19 +521,23 @@ def attach_document_review(summary: dict, documents: pd.DataFrame, root: Path) -
     review = (
         pd.read_csv(path, keep_default_na=False) if path.exists() else pd.DataFrame()
     )
+    filenames = dict(zip(documents.doc_id.map(canonical_doc_id), documents.filename))
     excluded = []
     for row in review.to_dict("records"):
-        filename = row["doc_id"] + ".pdf"
+        doc_id = canonical_doc_id(row["doc_id"])
+        filename = filenames.get(doc_id)
         if summary["file_hashes"].get(filename) != row["file_sha256"]:
-            raise ValueError(f"Review refers to a different PDF version: {filename}")
+            raise ValueError(f"Review refers to a different PDF version: {doc_id}")
         if row["decision"] == "exclude":
-            excluded.append(row["doc_id"])
+            excluded.append(doc_id)
     summary["document_review"] = {
         "review_file_hash": sha256_file(path) if path.exists() else None,
         "review_processing_source_hash": sha256_file(Path(__file__)),
         "excluded_documents": excluded,
         "excluded_pages": int(
-            documents.loc[documents.doc_id.isin(excluded), "page_count"].sum()
+            documents.loc[
+                documents.doc_id.map(canonical_doc_id).isin(excluded), "page_count"
+            ].sum()
         ),
         "notes": review.to_dict("records"),
         "scope": "Raw corpus statistics retain rejected files; remaining files are not all manually verified.",
