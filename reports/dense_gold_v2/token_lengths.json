@@ -1,0 +1,44 @@
+{
+  "corpus_sha256": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+  "pages": 4969,
+  "models": {
+    "intfloat/multilingual-e5-small": {
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "limit": 512,
+      "total_tokens": 2273827,
+      "maximum": 4071,
+      "minimum": 5,
+      "mean": 457.60253572147315,
+      "percentiles": {
+        "25": 236.0,
+        "50": 410.0,
+        "75": 632.0,
+        "90": 866.0,
+        "95": 1024.0,
+        "99": 1342.3199999999997
+      },
+      "above_limit": 1844,
+      "percent_above": 37.11008251157175,
+      "wall_seconds": 5.918522405001568
+    },
+    "BAAI/bge-m3": {
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "limit": 8192,
+      "total_tokens": 2263889,
+      "maximum": 4069,
+      "minimum": 3,
+      "mean": 455.60253572147315,
+      "percentiles": {
+        "25": 234.0,
+        "50": 408.0,
+        "75": 630.0,
+        "90": 864.0,
+        "95": 1022.0,
+        "99": 1340.3199999999997
+      },
+      "above_limit": 0,
+      "percent_above": 0.0,
+      "wall_seconds": 7.973481729000923
+    }
+  }
+}

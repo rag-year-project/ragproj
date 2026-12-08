@@ -1,0 +1,182 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "encoder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "historical_revision": null,
+  "corpus_sha256": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+  "archive_sha256": "a70c30a8bf26912d2b36b5edac14885743ae45f4ab82bf066d94605b459bea73",
+  "sample_n": 24,
+  "strata": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      512
+    ],
+    [
+      512,
+      1024
+    ],
+    [
+      1024,
+      4071
+    ]
+  ],
+  "corpus_pages": 4969,
+  "tokens_over_limit": 1844,
+  "criterion_min_cosine": 0.99,
+  "passes": true,
+  "minimum": 0.9999999538469684,
+  "mean": 0.9999999814664343,
+  "maximum": 1.0,
+  "p05": 0.9999999581764654,
+  "median": 0.999999982673171,
+  "below_0_99": 0,
+  "sample": [
+    {
+      "doc_id": "MAN-83",
+      "page_num": 274,
+      "tokens": 8,
+      "cosine": 0.9999999580307946
+    },
+    {
+      "doc_id": "MAN-67",
+      "page_num": 17,
+      "tokens": 20,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-84",
+      "page_num": 16,
+      "tokens": 48,
+      "cosine": 0.9999999704886002
+    },
+    {
+      "doc_id": "MAN-73",
+      "page_num": 7,
+      "tokens": 76,
+      "cosine": 0.9999999799155735
+    },
+    {
+      "doc_id": "MAN-9",
+      "page_num": 204,
+      "tokens": 101,
+      "cosine": 0.999999960471287
+    },
+    {
+      "doc_id": "MAN-8",
+      "page_num": 80,
+      "tokens": 121,
+      "cosine": 0.9999999957021954
+    },
+    {
+      "doc_id": "MAN-72",
+      "page_num": 46,
+      "tokens": 166,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-74",
+      "page_num": 90,
+      "tokens": 243,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-21",
+      "page_num": 31,
+      "tokens": 299,
+      "cosine": 0.9999999782442167
+    },
+    {
+      "doc_id": "MAN-29",
+      "page_num": 15,
+      "tokens": 354,
+      "cosine": 0.9999999682366734
+    },
+    {
+      "doc_id": "MAN-85",
+      "page_num": 14,
+      "tokens": 414,
+      "cosine": 0.9999999899071119
+    },
+    {
+      "doc_id": "MAN-11",
+      "page_num": 52,
+      "tokens": 480,
+      "cosine": 0.9999999590019333
+    },
+    {
+      "doc_id": "MAN-6",
+      "page_num": 76,
+      "tokens": 534,
+      "cosine": 0.9999999980328818
+    },
+    {
+      "doc_id": "MAN-43",
+      "page_num": 63,
+      "tokens": 585,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-64",
+      "page_num": 87,
+      "tokens": 648,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-61",
+      "page_num": 6,
+      "tokens": 717,
+      "cosine": 0.9999999903666221
+    },
+    {
+      "doc_id": "MAN-45",
+      "page_num": 81,
+      "tokens": 802,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-59",
+      "page_num": 28,
+      "tokens": 926,
+      "cosine": 1.0
+    },
+    {
+      "doc_id": "MAN-23",
+      "page_num": 21,
+      "tokens": 1042,
+      "cosine": 0.999999964178172
+    },
+    {
+      "doc_id": "MAN-71",
+      "page_num": 1,
+      "tokens": 1086,
+      "cosine": 0.9999999854307685
+    },
+    {
+      "doc_id": "MAN-32",
+      "page_num": 41,
+      "tokens": 1156,
+      "cosine": 0.9999999745071559
+    },
+    {
+      "doc_id": "MAN-25",
+      "page_num": 10,
+      "tokens": 1229,
+      "cosine": 0.9999999607430845
+    },
+    {
+      "doc_id": "MAN-24",
+      "page_num": 11,
+      "tokens": 1313,
+      "cosine": 0.9999999538469684
+    },
+    {
+      "doc_id": "MAN-39",
+      "page_num": 6,
+      "tokens": 1477,
+      "cosine": 0.9999999680903849
+    }
+  ]
+}
