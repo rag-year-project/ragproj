@@ -1,0 +1,553 @@
+"""Координация рабочего RAG и детерминированная проверка формы и цитат."""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass
+from functools import lru_cache
+from secrets import token_hex
+from time import perf_counter
+from typing import TYPE_CHECKING, Literal, Protocol
+
+from .context_builder import ContextBuilder, ContextResult, ContextSource
+from .rag_generation import GeneratorError
+from .rag_prompt import REASONS, PromptVersion, messages
+from .rag_retrieval import RetrievalRun, source_matches_model
+from .retrieval_context import model_key
+from .staged_retrieval import Query
+
+if TYPE_CHECKING:
+    from .rag_generation import Generator
+
+Status = Literal["answered", "partial", "needs_clarification", "insufficient_evidence"]
+STATUSES = ("answered", "partial", "needs_clarification", "insufficient_evidence")
+_CLAIM_FIELDS = {"text", "citations"}
+_SOURCE_FIELDS = {"id", "quote"}
+_FIELDS = {"status", "claims", "clarification", "reason"}
+_SOURCE_LABEL = re.compile(
+    r"https?://|www\.|\bMAN-\d+\b|\b(?:page|стр(?:аница|анице)?\.?|p\.)\s*\d+",
+    re.IGNORECASE,
+)
+_NUMBER = re.compile(r"(?<![\w.,])[-+−]?\d+(?:[.,]\d+)?(?!\w|[.,]\d)")
+_UNIT_FORMS = {
+    "temperature_c": r"°\s*[cс]",
+    "temperature_f": r"°\s*[fф]",
+    "seconds": r"сек(?:унд[уыа]?)?|seconds?|sec",
+    "minutes": r"мин(?:ут[уыа]?)?|minutes?|min",
+    "hours": r"час(?:а|ов)?|hours?|hrs?",
+    "ml": r"мл|ml",
+    "litres": r"литр(?:ов|а)?|л|lit(?:re|er)s?",
+    "volts": r"вольт(?:а|ов)?|в|volts?|v",
+    "pressure": r"бар|bar",
+}
+_UNITS = [
+    (name, re.compile(rf"\s*(?:{forms})(?!\w)", re.IGNORECASE))
+    for name, forms in _UNIT_FORMS.items()
+]
+_NULLABLE = {"type": ["string", "null"]}
+
+
+def _object(properties: dict) -> dict:
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+RESPONSE_SCHEMA = _object(
+    {
+        "status": {"type": "string", "enum": list(STATUSES)},
+        "claims": {
+            "type": "array",
+            "maxItems": 6,
+            "items": _object(
+                {
+                    "text": {"type": "string", "minLength": 3, "maxLength": 220},
+                    "citations": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "items": _object(
+                            {
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 4,
+                                    "maxLength": 40,
+                                },
+                                "quote": {
+                                    "type": "string",
+                                    "minLength": 6,
+                                    "maxLength": 160,
+                                },
+                            }
+                        ),
+                    },
+                }
+            ),
+        },
+        "clarification": _NULLABLE,
+        "reason": {"enum": [*REASONS, None]},
+    }
+)
+
+
+class InvalidResponse(ValueError):
+    """Нарушение схемы, чисел или локальной атрибуции."""
+
+
+class PromptBudgetError(ValueError):
+    """Промпт и резерв не помещаются в заданное окно."""
+
+
+class Retriever(Protocol):
+    """Рабочий поиск принимает вопрос, контекст пользователя и глубину выдачи."""
+
+    method: str
+
+    def search(self, query: Query, top_k: int = 10) -> RetrievalRun: ...
+
+
+@dataclass(frozen=True)
+class Citation:
+    """Цитата привязана к исходному фрагменту, а не всему объединённому тексту."""
+
+    id: str
+    quote: str
+    source: ContextSource
+
+
+@dataclass(frozen=True)
+class Claim:
+    text: str
+    citations: tuple[Citation, ...]
+
+
+@dataclass(frozen=True)
+class RAGResponse:
+    status: Status
+    answer: str
+    claims: tuple[Claim, ...]
+    conditional: bool
+    models_in_evidence: tuple[str, ...]
+    clarification: str | None
+    reason: str | None
+    visual_check_required: bool
+
+
+@dataclass(frozen=True)
+class RAGTrace:
+    """Рабочий результат, происхождение контекста и независимые замеры."""
+
+    response: RAGResponse
+    retrieval: RetrievalRun
+    context: ContextResult
+    model_id: str
+    prompt_version: PromptVersion
+    attempts: tuple[str, ...]
+    timings_ms: dict[str, float]
+    prompt_tokens: int | None
+    completion_tokens: int | None
+    budget_unit: Literal["tokens", "utf8_bytes_estimate"]
+    shown_contexts: tuple[str, ...] | None
+
+
+class GenerationRunError(RuntimeError):
+    """Сохранить наблюдения неуспешного запроса для офлайн-анализа."""
+
+    def __init__(
+        self,
+        cause: Exception,
+        retrieval: RetrievalRun,
+        context: ContextResult,
+        attempts: tuple[str, ...],
+        timings_ms: dict[str, float],
+        prompt_tokens: int | None = None,
+        completion_tokens: int | None = None,
+    ) -> None:
+        super().__init__(str(cause))
+        self.cause = cause
+        self.retrieval = retrieval
+        self.context = context
+        self.attempts = attempts
+        self.timings_ms = timings_ms
+        self.prompt_tokens = prompt_tokens
+        self.completion_tokens = completion_tokens
+
+
+def _unique_object(items) -> dict:
+    values = dict(items)
+    if len(values) != len(items):
+        raise InvalidResponse("Повтор ключа JSON")
+    return values
+
+
+def _normalize(value: str) -> str:
+    return " ".join(
+        unicodedata.normalize("NFKC", value).replace("\u00ad", "").split()
+    ).casefold()
+
+
+def _number_values(value: str) -> set[str]:
+    return {_number_key(item) for item in _NUMBER.findall(value)}
+
+
+def _number_key(text: str) -> str:
+    return text.replace(",", ".").replace("−", "-").lstrip("+")
+
+
+def _number_units(value: str) -> set[tuple[str, str]]:
+    return {
+        (_number_key(number[0]), name)
+        for number in _NUMBER.finditer(value)
+        for name, pattern in _UNITS
+        if pattern.match(value, number.end())
+    }
+
+
+def _claim_text(value: object) -> str:
+    if (
+        not isinstance(value, str)
+        or not value.strip()
+        or len(value) > 2000
+        or _SOURCE_LABEL.search(value)
+    ):
+        raise InvalidResponse("Некорректный текст утверждения или неразрешённая ссылка")
+    return value.strip()
+
+
+def _claims(items: list, available: dict[str, ContextSource]) -> tuple[Claim, ...]:
+    claims = []
+    for item in items:
+        if not isinstance(item, dict) or item.keys() != _CLAIM_FIELDS:
+            raise InvalidResponse("Утверждение должно иметь text и citations")
+        text = _claim_text(item["text"])
+        links = item["citations"]
+        if not isinstance(links, list) or not 1 <= len(links) <= 3:
+            raise InvalidResponse("У утверждения должно быть от одной до трёх цитат")
+        citations = []
+        seen = set()
+        for link in links:
+            if (
+                not isinstance(link, dict)
+                or link.keys() != _SOURCE_FIELDS
+                or not isinstance(link["id"], str)
+            ):
+                raise InvalidResponse("Неверная структура цитаты")
+            identifier, quote = link["id"], link["quote"]
+            source = available.get(identifier)
+            if source is None or identifier in seen:
+                raise InvalidResponse("Цитата вне текущего контекста или повтор цитаты")
+            if not isinstance(quote, str) or not 6 <= len(_normalize(quote)) <= 600:
+                raise InvalidResponse("У цитаты должен быть короткий точный текст")
+            if _normalize(quote) not in _normalize(source.source_text):
+                raise InvalidResponse("Цитата выходит за текст указанного источника")
+            citations.append(Citation(identifier, quote, source))
+            seen.add(identifier)
+        cited_text = " ".join(c.quote for c in citations)
+        if not _number_values(text) <= _number_values(cited_text):
+            raise InvalidResponse(
+                "В утверждении есть число, отсутствующее в его цитатах"
+            )
+        if not _number_units(text) <= _number_units(cited_text):
+            raise InvalidResponse(
+                "В утверждении единицы измерения расходятся с его цитатами"
+            )
+        if len({c.source.hit.doc_id for c in citations}) > 1:
+            raise InvalidResponse(
+                "Сформулируйте инструкции из разных руководств отдельными утверждениями"
+            )
+        claims.append(Claim(text, tuple(citations)))
+    return tuple(claims)
+
+
+def _render_answer(response: RAGResponse, query: Query) -> str:
+    russian = bool(re.search(r"[А-Яа-яЁё]", query.text))
+    lines = []
+    if response.conditional:
+        lines.append(
+            "Применимость к вашему устройству требует сверки."
+            if russian
+            else "Applicability to your device needs verification."
+        )
+    for claim in response.claims:
+        labels = "; ".join(
+            dict.fromkeys(
+                f"{c.source.hit.doc_id}, {'стр.' if russian else 'p.'} {c.source.hit.page_num}"
+                for c in claim.citations
+            )
+        )
+        lines.append(f"{claim.text} [{labels}]")
+    if response.clarification:
+        lines.append(response.clarification)
+    elif response.status == "partial":
+        lines.append(
+            "Остальные части вопроса требуют дополнительных доказательств."
+            if russian
+            else "The remaining parts require additional evidence."
+        )
+    if not lines:
+        lines.append(
+            "В доступных доказательствах недостаточно сведений для ответа."
+            if russian
+            else "The available evidence is insufficient to answer."
+        )
+    return "\n".join(lines)
+
+
+def validate_response(raw: str, context: ContextResult) -> RAGResponse:
+    """Проверить форму, числа и физическую атрибуцию. Смысл проверяет эксперт."""
+    if not isinstance(raw, str) or len(raw) > 32_768:
+        raise InvalidResponse("Некорректный размер ответа")
+    try:
+        data = json.loads(raw, object_pairs_hook=_unique_object)
+    except json.JSONDecodeError as exc:
+        raise InvalidResponse("Ожидается один JSON-объект без внешнего текста") from exc
+    if (
+        not isinstance(data, dict)
+        or data.keys() != _FIELDS
+        or data["status"] not in STATUSES
+    ):
+        raise InvalidResponse("Неверная схема ответа")
+    status, items, question, reason = (
+        data[k] for k in ("status", "claims", "clarification", "reason")
+    )
+    if not isinstance(items, list) or len(items) > 6:
+        raise InvalidResponse("claims должен быть списком до шести элементов")
+    if question is not None and (
+        not _claim_text(question).endswith("?")
+        or len(question) > 350
+        or not _number_values(question) <= _number_values(context.question.text)
+    ):
+        raise InvalidResponse(
+            "Уточнение должно быть коротким вопросом без новых технических чисел"
+        )
+    if reason is not None and reason not in REASONS:
+        raise InvalidResponse("Неизвестная причина")
+    if status == "answered" and (
+        not items or question is not None or reason is not None
+    ):
+        raise InvalidResponse("Полный ответ требует утверждений и исключает уточнение")
+    if status == "partial" and (not items or reason is None):
+        raise InvalidResponse("Частичный ответ требует утверждения и причины")
+    if status == "needs_clarification" and (
+        items or question is None or reason is None
+    ):
+        raise InvalidResponse(
+            "Уточнение требует вопроса, причины и пустого списка утверждений"
+        )
+    if status == "insufficient_evidence" and (
+        items or question is not None or reason is None
+    ):
+        raise InvalidResponse(
+            "Недостаточность требует причину и отсутствие утверждений"
+        )
+    claims = _claims(items, context.citations())
+    source_models = tuple(
+        dict.fromkeys(
+            c.source.model
+            for claim in claims
+            for c in claim.citations
+            if c.source.model
+        )
+    )
+    documents = {c.source.hit.doc_id for claim in claims for c in claim.citations}
+    user_model = model_key(context.question.model)
+    if user_model and any(
+        not source_matches_model(context.question.model, c.source.model)
+        for claim in claims
+        for c in claim.citations
+    ):
+        raise InvalidResponse(
+            "Источник не подтверждает явно указанную модель устройства"
+        )
+    if len(documents) > 1 and not user_model:
+        raise InvalidResponse(
+            "Утверждения из разных инструкций требуют подтверждённой общей модели"
+        )
+    conditional = bool(claims) and "needs_model_confirmation" in context.limits
+    result = RAGResponse(
+        status,
+        "",
+        claims,
+        conditional,
+        source_models,
+        question,
+        reason,
+        "visual_check_required" in context.limits,
+    )
+    return RAGResponse(
+        result.status,
+        _render_answer(result, context.question),
+        result.claims,
+        result.conditional,
+        result.models_in_evidence,
+        result.clarification,
+        result.reason,
+        result.visual_check_required,
+    )
+
+
+@dataclass
+class RAGPipeline:
+    """Связать неизменённый retrieval, Context Builder, генератор и валидацию."""
+
+    retriever: Retriever
+    builder: ContextBuilder
+    generator: Generator
+    prompt_version: PromptVersion = "grounded-v1"
+    citation_format: Literal["expanded", "compact"] = "compact"
+    strategy: Literal["C1", "C2", "C3", "C4"] = "C1"
+    context_window: int = 4096
+    max_output_tokens: int = 512
+    top_k: int = 10
+
+    def answer(self, query: Query) -> RAGTrace:
+        started = perf_counter()
+        retrieval = self.retriever.search(query, top_k=self.top_k)
+        ranked_at = perf_counter()
+        clarification = retrieval.clarification
+
+        def prompt(evidence: str, repair: bool = False) -> tuple[str, str]:
+            return messages(
+                query,
+                evidence,
+                self.prompt_version,
+                routing_clarification=clarification,
+                repair=repair,
+            )
+
+        limit = self.context_window - self.max_output_tokens
+        if limit < 1 or self.max_output_tokens < 1:
+            raise PromptBudgetError(
+                "Окно должно включать положительный резерв на генерацию"
+            )
+        base_messages = prompt("")
+        exact = self.generator.count_messages(*base_messages) is not None
+
+        @lru_cache(maxsize=256)
+        def count(evidence: str, repair: bool = False) -> int:
+            system, user = prompt(evidence, repair)
+            if exact:
+                total = self.generator.count_messages(system, user)
+                if total is None:
+                    raise PromptBudgetError("Провайдер перестал считать токены")
+                return total
+            return len(system.encode("utf-8")) + len(user.encode("utf-8")) + 64
+
+        if count("") > limit:
+            raise PromptBudgetError("Промпт и пользовательский вопрос превышают окно")
+        context = self.builder.build(
+            query,
+            retrieval.hits,
+            token_budget=limit,
+            tokenizer=count,
+            method=self.retriever.method,
+            clarification=clarification or None,
+            citation_format=self.citation_format,
+            strategy=self.strategy,
+            reference_scope=token_hex(6),
+        )
+        context_at = perf_counter()
+        generation_ms = validation_ms = 0.0
+        inputs, outputs = [], []
+        attempts = []
+        shown_contexts = None
+
+        def timings() -> dict[str, float]:
+            return {
+                "retrieval": (ranked_at - started) * 1000,
+                "context": (context_at - ranked_at) * 1000,
+                "generation": generation_ms,
+                "validation": validation_ms,
+                "total": (perf_counter() - started) * 1000,
+            }
+
+        if not context.evidence:
+            result = validate_response(
+                json.dumps(
+                    {
+                        "status": "insufficient_evidence",
+                        "claims": [],
+                        "reason": "insufficient_support",
+                        "clarification": None,
+                    }
+                ),
+                context,
+            )
+        else:
+            for repair in (False, True):
+                if count(context.text, repair) > limit:
+                    raise GenerationRunError(
+                        PromptBudgetError("Исправляющий промпт не помещается в окно"),
+                        retrieval,
+                        context,
+                        tuple(attempts),
+                        timings(),
+                        sum(inputs) if inputs and None not in inputs else None,
+                        sum(outputs) if outputs and None not in outputs else None,
+                    )
+                begin = perf_counter()
+                try:
+                    generated = self.generator.generate(
+                        *prompt(context.text, repair),
+                        max_tokens=self.max_output_tokens,
+                    )
+                except (GeneratorError, TimeoutError) as exc:
+                    generation_ms += (perf_counter() - begin) * 1000
+                    if isinstance(exc, GeneratorError) and exc.partial is not None:
+                        attempts.append(exc.partial.text)
+                        inputs.append(exc.partial.input_tokens)
+                        outputs.append(exc.partial.output_tokens)
+                    raise GenerationRunError(
+                        exc,
+                        retrieval,
+                        context,
+                        tuple(attempts),
+                        timings(),
+                        sum(inputs) if inputs and None not in inputs else None,
+                        sum(outputs) if outputs and None not in outputs else None,
+                    ) from exc
+                generation_ms += (perf_counter() - begin) * 1000
+                attempts.append(
+                    generated.raw_text
+                    if generated.raw_text is not None
+                    else generated.text
+                )
+                inputs.append(generated.input_tokens)
+                outputs.append(generated.output_tokens)
+                begin = perf_counter()
+                try:
+                    result = validate_response(generated.text, context)
+                except InvalidResponse as exc:
+                    validation_ms += (perf_counter() - begin) * 1000
+                    if repair:
+                        raise GenerationRunError(
+                            exc,
+                            retrieval,
+                            context,
+                            tuple(attempts),
+                            timings(),
+                            sum(inputs) if inputs and None not in inputs else None,
+                            sum(outputs) if outputs and None not in outputs else None,
+                        ) from exc
+                else:
+                    validation_ms += (perf_counter() - begin) * 1000
+                    shown_contexts = generated.shown_contexts
+                    break
+        return RAGTrace(
+            result,
+            retrieval,
+            context,
+            self.generator.model_id,
+            self.prompt_version,
+            tuple(attempts),
+            timings(),
+            sum(inputs) if inputs and None not in inputs else None,
+            sum(outputs) if outputs and None not in outputs else None,
+            "tokens" if exact else "utf8_bytes_estimate",
+            shown_contexts,
+        )
