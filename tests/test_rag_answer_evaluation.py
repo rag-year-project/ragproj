@@ -91,6 +91,16 @@ class EvaluatorTests(unittest.TestCase):
             },
         )
 
+    def test_visual_reference_does_not_enter_text_context_metrics(self):
+        row = case(
+            visual_required=True,
+            response={"status": "insufficient_evidence", "claims": []},
+        )
+        plan = runner.metric_plan(row)
+        self.assertEqual(plan["context_recall"], "visual_reference_for_text_context")
+        self.assertEqual(plan["context_precision"], "visual_reference_for_text_context")
+        self.assertEqual(plan["faithfulness"], "no_factual_answer")
+
     def test_technical_error_does_not_become_model_refusal(self):
         row = case(response=None, technical_error="generation_failed")
         plan = runner.metric_plan(row)

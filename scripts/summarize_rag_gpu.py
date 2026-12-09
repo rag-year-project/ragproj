@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from evaluate_rag_answers import expert_row, read_jsonl, validate_cases
+from evaluate_rag_answers import case_id, expert_row, read_jsonl, validate_cases
 from summarize_rag_stabilization import run_summary
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,7 +109,10 @@ def main() -> None:
     parser.add_argument("runs", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument(
-        "--judge-configuration", help="Точный config рабочего журнала для входа RAGAS"
+        "--judge-configuration",
+        action="append",
+        default=[],
+        help="Точный config рабочего журнала для RAGAS. Можно повторить.",
     )
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -168,7 +171,11 @@ def main() -> None:
         )
 
     validate_cases(all_rows)
-    judge_rows = [row for row in working if row["config"] == args.judge_configuration]
+    judge_rows = [
+        {**row, "visual_required": bank[row["q_id"]].get("visual_required")}
+        for row in working
+        if row["config"] in args.judge_configuration
+    ]
     observed = {row["q_id"] for row in working}
     by_status = {}
     for row in all_rows:
@@ -177,6 +184,10 @@ def main() -> None:
             (row["response"] or {}).get("status") or "technical_failure",
         )
         by_status.setdefault(key, row)
+    selected = {case_id(row): row for row in by_status.values()}
+    for row in all_rows:
+        if row["prompt"] == "fragments-id-v1" and row["response"]:
+            selected.setdefault(case_id(row), row)
     history = [
         row
         for row in read_jsonl(HISTORY)
@@ -189,10 +200,11 @@ def main() -> None:
     ]
     write_jsonl(
         args.out / "expert_queue.jsonl",
-        [review_candidate(row, bank) for row in by_status.values()] + history,
+        [review_candidate(row, bank) for row in selected.values()] + history,
     )
-    if args.judge_configuration and not judge_rows:
-        raise ValueError(f"Нет рабочего журнала {args.judge_configuration}")
+    missing = set(args.judge_configuration) - {row["config"] for row in judge_rows}
+    if missing:
+        raise ValueError(f"Нет рабочих журналов: {', '.join(sorted(missing))}")
     if judge_rows:
         write_jsonl(args.out / "judge_input.jsonl", judge_rows)
     report = {

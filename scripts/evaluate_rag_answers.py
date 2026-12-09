@@ -145,7 +145,9 @@ def metric_plan(row: Mapping) -> dict[str, dict | str]:
 
     if expected == "partial":
         reference = resolvable_reference
-    if expected not in EXPECTED_ANSWER_STATUSES | {"partial"}:
+    if row.get("visual_required") is True:
+        context_plan = "visual_reference_for_text_context"
+    elif expected not in EXPECTED_ANSWER_STATUSES | {"partial"}:
         context_plan = "non_answerable_reference_scenario"
     elif not isinstance(reference, str) or not reference.strip():
         context_plan = (

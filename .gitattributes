@@ -49,3 +49,6 @@ src/yearproj/staged_retrieval.py text eol=lf
 scripts/run_text_rag.py text eol=lf
 scripts/run_rag_controls.py text eol=lf
 data/meta/lexical_v3/query_scenarios.csv text eol=lf
+
+# Published GPU experiment journals and checksums use canonical line endings.
+reports/rag_gpu_iteration/** text eol=lf

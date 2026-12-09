@@ -1,5 +1,7 @@
 # Qwen3-VL для текстового RAG
 
+Результаты последующего текстового запуска на CUDA приведены в [отчёте GPU-итерации](../reports/rag_gpu_iteration/README.md). Исторические CPU-измерения ниже сохранены.
+
 Основной кандидат для GPU — `Qwen/Qwen3-VL-8B-Instruct-GGUF`, `Q4_K_M`, 5 027 784 800 байт. Ревизия `f982a07559d4a2f6c8744d840bf6fccab30eea96`. Для локальной диагностики выбран Qwen3‑VL‑4B той же квантовки, 2 497 281 664 байта. Контроль для GPU — Qwen2.5‑7B Instruct в двух файлах по 3 993 201 344 и 689 872 288 байт. Кандидаты запускаются последовательно. Точные имена, ревизии и SHA-256 опубликованы [в манифесте](../reports/rag_stabilization/model_pins.json). [Qwen3‑VL‑8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [официальные веса GGUF](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF) · [Qwen2.5‑7B GGUF](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF)
 
 ## Backend и память
