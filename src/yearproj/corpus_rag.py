@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 
 from .corpus_expansion import read_json, read_jsonl, sha
+from .corpus_io import write_jsonl
 from .document_ids import canonical_doc_id
-from .repair_corpus_ocr import write_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/jsons"

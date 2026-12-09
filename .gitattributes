@@ -20,3 +20,10 @@ src/yearproj/technical_lexicon.py text eol=lf
 data/meta/retrieval_v2_holdout.csv text eol=lf
 data/meta/retrieval_pilot/benchmark.csv text eol=lf
 reports/retrieval_followup/metrics.csv text eol=lf
+
+# Gold v2 and its provenance inputs are checked by SHA-256.
+data/meta/lexical_gold_v2/approved_2026-12-08/* text eol=lf
+data/meta/lexical_gold_v2/pilot.json text eol=lf
+data/meta/rag_answer_gold/pilot_proposed.json text eol=lf
+data/meta/lexical_pilot/extended.csv text eol=lf
+reports/lexical_finalization/priority_review.csv text eol=lf
