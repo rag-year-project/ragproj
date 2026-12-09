@@ -12,10 +12,10 @@ from contextlib import ExitStack
 from itertools import batched
 from pathlib import Path
 from statistics import median
-from tempfile import NamedTemporaryFile
 
 import pymupdf
 
+from yearproj.corpus_io import write_jsonl
 from yearproj.preprocess_corpus import ROOT
 
 # PDFs use BEL and backspace for bullets and table-of-contents leaders.
@@ -160,21 +160,6 @@ def recognize_batch(
                 binarize,
             )
     return results
-
-
-def write_jsonl(output: Path, pages: list[dict]) -> None:
-    with NamedTemporaryFile(
-        mode="w", encoding="utf-8", newline="\n", dir=output.parent, delete=False
-    ) as stream:
-        temporary = Path(stream.name)
-        try:
-            for page in pages:
-                stream.write(json.dumps(page, ensure_ascii=False) + "\n")
-            stream.close()
-            temporary.replace(output)
-        finally:
-            stream.close()
-            temporary.unlink(missing_ok=True)
 
 
 def repair(

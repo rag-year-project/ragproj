@@ -1,0 +1,21 @@
+{
+  "query_scenario": "public_question_only",
+  "methods": [
+    "bm25",
+    "tfidf",
+    "e5"
+  ],
+  "questions": 184,
+  "top_k": 10,
+  "initialization_ms": {
+    "bm25": 16891.54902700011,
+    "tfidf": 26440.048448999958,
+    "e5": 21643.108823999908
+  },
+  "bank_sha256": "3c3b9afff4241809248b02c4f5962c399c06a35c0147277ab161146d26ab656a",
+  "chunks_sha256": "deeb1181ad60145ca79f87b4b7e3e312efdf6a066422ce23a497446ee22d095e",
+  "corpus_pages_sha256": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+  "e5_index_sha256": "a70c30a8bf26912d2b36b5edac14885743ae45f4ab82bf066d94605b459bea73",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

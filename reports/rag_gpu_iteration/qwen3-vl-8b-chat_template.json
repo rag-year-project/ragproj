@@ -1,0 +1,7 @@
+{
+  "model": "qwen3-vl-8b",
+  "case": "Gold v2 Q3 #8, empty evidence, citation-v2, initial prompt",
+  "chat_template_sha256": "9d879ef91075acbfb2df7e441fd79d60bacfca989cf6d511d2af45c681e94f10",
+  "full_prompt_tokens": 323,
+  "plain_concatenated_role_text_tokens": 310
+}
