@@ -8,13 +8,21 @@ from pathlib import Path
 from time import perf_counter
 
 from evaluate_checkpoint3 import _gold
+from rag_run_journal import RunJournal, configuration_key
 from regrade_lexical_pilot import _approved_gold
-from run_text_rag import _run, focused_schema
+from run_text_rag import (
+    DECODING,
+    GOLD_QUERIES,
+    PROMPTS,
+    _run,
+    focused_schema,
+    run_configuration,
+)
 
 from yearproj.context_builder import ContextBuilder
 from yearproj.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
 from yearproj.rag_generation import GeneratorError, LlamaCppGenerator
-from yearproj.rag_pipeline import RAGPipeline
+from yearproj.rag_pipeline import RESPONSE_SCHEMA, RAGPipeline
 from yearproj.rag_retrieval import RetrievalRun
 from yearproj.retrieval_contract import RankedHit
 from yearproj.staged_retrieval import Query
@@ -39,80 +47,125 @@ class Oracle:
         return RetrievalRun(self.hits[:top_k], docs, frozenset(docs), "", "")
 
 
+def _oracle(args, questions, ids):
+    data, answers = _approved_gold()
+    gold = {record.q_id: record for record in _gold(data, answers, draft=False)}
+    references = {str(row["q_id"]): row for row in answers["answers"]}
+    schema = focused_schema() if args.prompt == "focused-v1" else RESPONSE_SCHEMA
+    generator = LlamaCppGenerator(
+        args.url,
+        args.model,
+        schema=CHOICE_SCHEMA if args.extractive else schema,
+        decoding=args.decoding,
+        timeout=args.timeout,
+    )
+    args.case_set = "gold"
+    args.citation_format, args.strategy = "compact", "C3"
+    args.label = args.label or (
+        "G7-oracle-extractive" if args.extractive else "G7-oracle-focused"
+    )
+    pipeline = RAGPipeline(
+        Oracle(gold[ids[0]].groups),
+        ContextBuilder.from_export(args.chunks, data=args.data.resolve()),
+        CitedExtractGenerator(generator) if args.extractive else generator,
+        prompt_version=args.prompt,
+        strategy=args.strategy,
+        context_window=args.context_window,
+        max_output_tokens=args.max_output_tokens,
+    )
+    config = run_configuration(
+        args,
+        pipeline,
+        inputs={
+            "chunks": args.chunks,
+            "corpus_pages": args.data / "v2/corpus_pages.jsonl",
+            "corpus_manifest": args.data / "v2/corpus_manifest.json",
+            "questions": GOLD_QUERIES,
+            "control_code": Path(__file__),
+        },
+        oracle_reference_sha256=configuration_key(answers),
+        oracle_pages={
+            key: [[hit.doc_id, hit.page_num] for hit in Oracle(item.groups).hits]
+            for key, item in gold.items()
+        },
+    )
+    with RunJournal(args.output, config, resume=args.resume) as journal:
+        for q_id in ids:
+            if q_id not in journal.rows:
+                pipeline.retriever = Oracle(gold[q_id].groups)
+                row = _run(pipeline, q_id, questions[q_id], references[q_id], args)
+                journal.append({**row, "diagnostic_only": True})
+                print(f"{q_id}: {row['technical_error'] or 'completed'}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("control", choices=("oracle", "no-context"))
-    parser.add_argument("--q-id", required=True)
+    case = parser.add_mutually_exclusive_group(required=True)
+    case.add_argument("--q-id")
+    case.add_argument("--ids", nargs="+")
     parser.add_argument("--chunks", type=Path, required=True)
+    parser.add_argument("--data", type=Path, default=Path("data/jsons"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--url", default="http://127.0.0.1:18082")
     parser.add_argument("--model", default="qwen2.5-1.5b-instruct-q4_k_m")
     parser.add_argument("--extractive", action="store_true")
+    parser.add_argument("--decoding", choices=DECODING)
+    parser.add_argument("--prompt", choices=PROMPTS, default="focused-v1")
+    parser.add_argument("--label")
+    parser.add_argument("--context-window", type=int, default=1440)
+    parser.add_argument("--max-output-tokens", type=int, default=230)
+    parser.add_argument("--timeout", type=float, default=240)
+    parser.add_argument("--runtime-manifest", type=Path)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    with Path("data/meta/lexical_v3/query_scenarios.csv").open(
-        encoding="utf-8-sig"
-    ) as source:
-        item = next(
-            (row for row in csv.DictReader(source) if row["q_id"] == args.q_id), None
-        )
-    if item is None:
-        parser.error("Укажите ID утверждённого случая Gold v2")
-    query = Query(item["q3"], item["brand"], item["category"])
-    if args.control == "oracle":
-        data, answers = _approved_gold()
-        gold = next(g for g in _gold(data, answers, draft=False) if g.q_id == args.q_id)
-        ref = next(row for row in answers["answers"] if str(row["q_id"]) == args.q_id)
-        generator = LlamaCppGenerator(
-            args.url,
-            args.model,
-            schema=CHOICE_SCHEMA if args.extractive else focused_schema(),
-            timeout=240,
-        )
-        args.case_set, args.label, args.prompt = (
-            "gold",
-            "G7-oracle-extractive" if args.extractive else "G7-oracle-focused",
-            "focused-v1",
-        )
-        args.citation_format, args.strategy = "compact", "C3"
-        builder = ContextBuilder.from_export(args.chunks)
-        pipeline = RAGPipeline(
-            Oracle(gold.groups),
-            builder,
-            CitedExtractGenerator(generator) if args.extractive else generator,
-            prompt_version=args.prompt,
-            strategy=args.strategy,
-            context_window=1440,
-            max_output_tokens=230,
-        )
-        row = _run(pipeline, args.q_id, query, ref, args)
-        row["diagnostic_only"] = True
-    else:
-        generator = LlamaCppGenerator(args.url, args.model, timeout=210)
-        begin = perf_counter()
-        row = {
-            "config": "G8-no-context",
-            "q_id": args.q_id,
-            "split": "gold_v2",
-            "question": query.text,
-            "model": args.model,
-            "contexts": [],
-            "response": None,
-            "technical_error": None,
-            "diagnostic_only": True,
+    ids = args.ids or [args.q_id]
+    if len(set(ids)) != len(ids):
+        parser.error("Каждый ID в диагностике должен встречаться один раз")
+    if args.resume and (not args.runtime_manifest or args.control != "oracle"):
+        parser.error("--resume требует Oracle и --runtime-manifest")
+    if args.extractive and args.decoding == "scoped":
+        parser.error("Для извлечения используется отдельная схема выбора фрагментов")
+    with GOLD_QUERIES.open(encoding="utf-8-sig", newline="") as source:
+        questions = {
+            row["q_id"]: Query(row["q3"], row["brand"], row["category"])
+            for row in csv.DictReader(source)
         }
-        try:
-            output = generator.generate(
-                'Answer briefly based on general knowledge. Return JSON {"answer":"text"}.',
-                query.text,
-                max_tokens=100,
-            )
-        except GeneratorError as error:
-            row["technical_error"] = {"type": error.kind, "message": str(error)}
-        else:
-            row["ungrounded_output"] = asdict(output)
-        row["timings_ms"] = {"generation": (perf_counter() - begin) * 1000}
+    if not set(ids).issubset(questions):
+        parser.error("Укажите ID утверждённых случаев Gold v2")
+    if args.control == "oracle":
+        _oracle(args, questions, ids)
+        return
+    if len(ids) != 1:
+        parser.error("Для no-context укажите один --q-id")
+    query = questions[ids[0]]
+    generator = LlamaCppGenerator(args.url, args.model, timeout=210)
+    begin = perf_counter()
+    row = {
+        "config": "G8-no-context",
+        "q_id": ids[0],
+        "split": "gold_v2",
+        "question": query.text,
+        "model": args.model,
+        "contexts": [],
+        "response": None,
+        "technical_error": None,
+        "diagnostic_only": True,
+    }
+    try:
+        output = generator.generate(
+            'Answer briefly based on general knowledge. Return JSON {"answer":"text"}.',
+            query.text,
+            max_tokens=100,
+        )
+    except GeneratorError as error:
+        row["technical_error"] = {"type": error.kind, "message": str(error)}
+    else:
+        row["ungrounded_output"] = asdict(output)
+    row["timings_ms"] = {"generation": (perf_counter() - begin) * 1000}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    with args.output.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from yearproj.rag_generation import Generation, GeneratorError, LlamaCppGenerator
+from yearproj.rag_pipeline import RESPONSE_SCHEMA
 
 
 class LlamaCppGeneratorTest(unittest.TestCase):
@@ -40,7 +41,9 @@ class LlamaCppGeneratorTest(unittest.TestCase):
             request["response_format"], {"type": "json_schema", "schema": self.schema}
         )
         self.assertEqual(request["messages"][1], {"role": "user", "content": "Вопрос"})
-        self.assertEqual(output, Generation('{"status":"ok"}', 31, 6))
+        self.assertEqual(
+            output, Generation('{"status":"ok"}', 31, 6, finish_reason="stop")
+        )
         connection.return_value.close.assert_called_once()
 
     @patch("yearproj.rag_generation.HTTPConnection")
@@ -66,6 +69,8 @@ class LlamaCppGeneratorTest(unittest.TestCase):
         with self.assertRaises(GeneratorError) as raised:
             self.generator.generate("Система", "Вопрос", max_tokens=3)
         self.assertEqual(raised.exception.kind, "truncated")
+        self.assertEqual(raised.exception.partial.finish_reason, "length")
+        self.assertEqual(raised.exception.partial.text, "{")
         connection.return_value.request.side_effect = TimeoutError()
         with self.assertRaises(GeneratorError) as raised:
             self.generator.generate("Система", "Вопрос", max_tokens=64)
@@ -82,3 +87,28 @@ class LlamaCppGeneratorTest(unittest.TestCase):
         for budget in (0, -1, True):
             with self.subTest(budget=budget), self.assertRaises(ValueError):
                 self.generator.generate("Система", "Вопрос", max_tokens=budget)
+
+    @patch("yearproj.rag_generation.HTTPConnection")
+    def test_scoped_schema_uses_only_current_ids_and_free_omits_constraints(
+        self, connection
+    ):
+        self.reply(
+            connection,
+            200,
+            {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]},
+        )
+        scoped = LlamaCppGenerator(schema=RESPONSE_SCHEMA, decoding="scoped")
+        for expected in ("first:E1.1", "second:E1.1"):
+            scoped.generate_scoped(
+                "system", "user", max_tokens=64, citation_ids=(expected,)
+            )
+            request = json.loads(connection.return_value.request.call_args.args[2])
+            claims = request["response_format"]["schema"]["properties"]["claims"]
+            cite = claims["items"]["properties"]["citations"]["items"]["properties"]
+            self.assertEqual(cite["id"], {"type": "string", "enum": [expected]})
+        original = RESPONSE_SCHEMA["properties"]["claims"]["items"]["properties"]
+        self.assertNotIn("enum", original["citations"]["items"]["properties"]["id"])
+
+        LlamaCppGenerator(decoding="free").generate("system", "user", max_tokens=64)
+        request = json.loads(connection.return_value.request.call_args.args[2])
+        self.assertNotIn("response_format", request)

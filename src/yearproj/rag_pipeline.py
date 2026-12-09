@@ -12,7 +12,7 @@ from time import perf_counter
 from typing import TYPE_CHECKING, Literal, Protocol
 
 from .context_builder import ContextBuilder, ContextResult, ContextSource
-from .rag_generation import GeneratorError
+from .rag_generation import GeneratorError, ScopedGenerator
 from .rag_prompt import REASONS, PromptVersion, messages
 from .rag_retrieval import RetrievalRun, source_matches_model
 from .retrieval_context import model_key
@@ -153,6 +153,8 @@ class RAGTrace:
     completion_tokens: int | None
     budget_unit: Literal["tokens", "utf8_bytes_estimate"]
     shown_contexts: tuple[str, ...] | None
+    finish_reasons: tuple[str | None, ...] = ()
+    validation_errors: tuple[str | None, ...] = ()
 
 
 class GenerationRunError(RuntimeError):
@@ -167,6 +169,9 @@ class GenerationRunError(RuntimeError):
         timings_ms: dict[str, float],
         prompt_tokens: int | None = None,
         completion_tokens: int | None = None,
+        *,
+        finish_reasons: tuple[str | None, ...] = (),
+        validation_errors: tuple[str | None, ...] = (),
     ) -> None:
         super().__init__(str(cause))
         self.cause = cause
@@ -176,6 +181,8 @@ class GenerationRunError(RuntimeError):
         self.timings_ms = timings_ms
         self.prompt_tokens = prompt_tokens
         self.completion_tokens = completion_tokens
+        self.finish_reasons = finish_reasons
+        self.validation_errors = validation_errors
 
 
 def _unique_object(items) -> dict:
@@ -455,6 +462,8 @@ class RAGPipeline:
         generation_ms = validation_ms = 0.0
         inputs, outputs = [], []
         attempts = []
+        finish_reasons = []
+        validation_errors = []
         shown_contexts = None
 
         def timings() -> dict[str, float]:
@@ -479,6 +488,7 @@ class RAGPipeline:
                 context,
             )
         else:
+            citation_ids = tuple(context.citations())
             for repair in (False, True):
                 if count(context.text, repair) > limit:
                     raise GenerationRunError(
@@ -489,19 +499,36 @@ class RAGPipeline:
                         timings(),
                         sum(inputs) if inputs and None not in inputs else None,
                         sum(outputs) if outputs and None not in outputs else None,
+                        finish_reasons=tuple(finish_reasons),
+                        validation_errors=tuple(validation_errors),
                     )
                 begin = perf_counter()
                 try:
-                    generated = self.generator.generate(
-                        *prompt(context.text, repair),
-                        max_tokens=self.max_output_tokens,
-                    )
+                    prepared = prompt(context.text, repair)
+                    if isinstance(self.generator, ScopedGenerator):
+                        generated = self.generator.generate_scoped(
+                            *prepared,
+                            max_tokens=self.max_output_tokens,
+                            citation_ids=citation_ids,
+                        )
+                    else:
+                        generated = self.generator.generate(
+                            *prepared,
+                            max_tokens=self.max_output_tokens,
+                        )
                 except (GeneratorError, TimeoutError) as exc:
                     generation_ms += (perf_counter() - begin) * 1000
-                    if isinstance(exc, GeneratorError) and exc.partial is not None:
-                        attempts.append(exc.partial.text)
-                        inputs.append(exc.partial.input_tokens)
-                        outputs.append(exc.partial.output_tokens)
+                    partial = exc.partial if isinstance(exc, GeneratorError) else None
+                    finish_reasons.append(partial.finish_reason if partial else None)
+                    validation_errors.append(None)
+                    if partial is not None:
+                        attempts.append(
+                            partial.raw_text
+                            if partial.raw_text is not None
+                            else partial.text
+                        )
+                        inputs.append(partial.input_tokens)
+                        outputs.append(partial.output_tokens)
                     raise GenerationRunError(
                         exc,
                         retrieval,
@@ -510,8 +537,11 @@ class RAGPipeline:
                         timings(),
                         sum(inputs) if inputs and None not in inputs else None,
                         sum(outputs) if outputs and None not in outputs else None,
+                        finish_reasons=tuple(finish_reasons),
+                        validation_errors=tuple(validation_errors),
                     ) from exc
                 generation_ms += (perf_counter() - begin) * 1000
+                finish_reasons.append(generated.finish_reason)
                 attempts.append(
                     generated.raw_text
                     if generated.raw_text is not None
@@ -524,6 +554,7 @@ class RAGPipeline:
                     result = validate_response(generated.text, context)
                 except InvalidResponse as exc:
                     validation_ms += (perf_counter() - begin) * 1000
+                    validation_errors.append(str(exc))
                     if repair:
                         raise GenerationRunError(
                             exc,
@@ -533,9 +564,12 @@ class RAGPipeline:
                             timings(),
                             sum(inputs) if inputs and None not in inputs else None,
                             sum(outputs) if outputs and None not in outputs else None,
+                            finish_reasons=tuple(finish_reasons),
+                            validation_errors=tuple(validation_errors),
                         ) from exc
                 else:
                     validation_ms += (perf_counter() - begin) * 1000
+                    validation_errors.append(None)
                     shown_contexts = generated.shown_contexts
                     break
         return RAGTrace(
@@ -550,4 +584,6 @@ class RAGPipeline:
             sum(outputs) if outputs and None not in outputs else None,
             "tokens" if exact else "utf8_bytes_estimate",
             shown_contexts,
+            tuple(finish_reasons),
+            tuple(validation_errors),
         )

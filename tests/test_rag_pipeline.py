@@ -185,6 +185,24 @@ class TextRagTest(unittest.TestCase):
         self.assertEqual(generator.calls, 2)
         self.assertEqual((trace.prompt_tokens, trace.completion_tokens), (200, 40))
         self.assertEqual(trace.budget_unit, "tokens")
+        self.assertEqual(trace.validation_errors[1], None)
+        self.assertTrue(trace.validation_errors[0])
+
+    def test_scoped_generation_still_rejects_wrong_quotation(self):
+        class ScopedStub(StubGenerator):
+            def generate_scoped(self, system, user, *, max_tokens, citation_ids):
+                self.calls += 1
+                self.ids = citation_ids
+                return Generation(
+                    payload(citation_ids[0], quote="Фрагмент отсутствует")
+                )
+
+        generator = ScopedStub()
+        with self.assertRaises(GenerationRunError) as ctx:
+            RAGPipeline(StubRetriever(), self.builder, generator).answer(self.query)
+        self.assertEqual(generator.calls, 2)
+        self.assertEqual(len(generator.ids), 1)
+        self.assertTrue(all(ctx.exception.validation_errors))
 
     def test_generator_error_keeps_distinct_technical_failure(self):
         generator = StubGenerator((GeneratorError("connection"),))

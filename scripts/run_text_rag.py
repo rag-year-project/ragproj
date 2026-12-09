@@ -8,6 +8,7 @@ from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 
+from rag_run_journal import RunJournal, file_sha256, runtime_identity
 from regrade_lexical_pilot import _approved_gold
 
 from yearproj.context_builder import ContextBuilder
@@ -22,6 +23,11 @@ from yearproj.rag_pipeline import (
 from yearproj.rag_retrieval import RetrievalBackend, RetrievalRun
 from yearproj.retrieval_contract import RankedHit
 from yearproj.staged_retrieval import Query
+
+OPEN_BANK = Path("data/meta/benchmark_pilot_v1/development_validation.jsonl")
+GOLD_QUERIES = Path("data/meta/lexical_v3/query_scenarios.csv")
+PROMPTS = ("grounded-v1", "structured-v1", "focused-v1", "citation-v2")
+DECODING = ("free", "json", "static", "scoped")
 
 
 class RecordedRetrieval:
@@ -56,15 +62,12 @@ def _cases(args):
     elif args.case_set == "gold":
         _, approved = _approved_gold()
         refs = {str(row["q_id"]): row for row in approved["answers"]}
-        path = Path("data/meta/lexical_v3/query_scenarios.csv")
-        with path.open(encoding="utf-8-sig", newline="") as stream:
+        with GOLD_QUERIES.open(encoding="utf-8-sig", newline="") as stream:
             for row in csv.DictReader(stream):
                 key = row["q_id"]
                 yield key, Query(row["q3"], row["brand"], row["category"]), refs[key]
     else:
-        with Path("data/meta/benchmark_pilot_v1/development_validation.jsonl").open(
-            encoding="utf-8"
-        ) as stream:
+        with OPEN_BANK.open(encoding="utf-8") as stream:
             for line in stream:
                 row = json.loads(line)
                 if args.split is None or row["split"] == args.split:
@@ -84,6 +87,7 @@ def _run(pipeline, qid, query, reference, args):
         "config": args.label,
         "retriever": pipeline.retriever.method,
         "model": pipeline.generator.model_id,
+        "decoding": getattr(args, "decoding", None) or "static",
         "prompt": args.prompt,
         "format": args.citation_format,
         "strategy": args.strategy,
@@ -99,13 +103,17 @@ def _run(pipeline, qid, query, reference, args):
         "response": None,
         "technical_error": None,
     }
+    context = None
     try:
         trace = pipeline.answer(query)
     except GenerationRunError as exc:
+        context = exc.context
         row.update(
             contexts=[item.source_text for item in exc.context.evidence],
             context_limits=exc.context.limits,
-            rejections=exc.attempts,
+            attempts=exc.attempts,
+            finish_reasons=exc.finish_reasons,
+            validation_errors=exc.validation_errors,
             timings_ms=exc.timings_ms,
             prompt_tokens=exc.prompt_tokens,
             completion_tokens=exc.completion_tokens,
@@ -122,6 +130,7 @@ def _run(pipeline, qid, query, reference, args):
             "message": str(exc),
         }
     else:
+        context = trace.context
         row.update(
             contexts=trace.shown_contexts
             if trace.shown_contexts is not None
@@ -131,10 +140,20 @@ def _run(pipeline, qid, query, reference, args):
             hits=[asdict(hit) for hit in trace.retrieval.hits],
             effective_scope=sorted(trace.retrieval.effective_scope),
             attempts=trace.attempts,
+            finish_reasons=trace.finish_reasons,
+            validation_errors=trace.validation_errors,
             timings_ms=trace.timings_ms,
             prompt_tokens=trace.prompt_tokens,
             completion_tokens=trace.completion_tokens,
             budget_unit=trace.budget_unit,
+        )
+    if context is not None:
+        row["context_pages"] = list(
+            dict.fromkeys(
+                (source.hit.doc_id, source.hit.page_num)
+                for evidence in context.evidence
+                for source in evidence.sources
+            )
         )
     # Офлайн-эталон присоединяется после ответа и не входит в Query или промпт.
     if reference:
@@ -147,6 +166,42 @@ def _run(pipeline, qid, query, reference, args):
         )
         row["modality"] = reference.get("modality")
     return row
+
+
+def run_configuration(args, pipeline, *, inputs: dict, **control) -> dict:
+    """Идентифицировать входные данные, код и параметры эксперимента."""
+    source = Path(__file__).resolve().parent.parent / "src/yearproj"
+    modules = (
+        "context_builder",
+        "rag_extract",
+        "rag_generation",
+        "rag_pipeline",
+        "rag_prompt",
+        "rag_retrieval",
+        "retrieval_contract",
+        "staged_retrieval",
+    )
+    return {
+        "label": args.label,
+        "inputs": {name: file_sha256(path) for name, path in inputs.items()},
+        "code": {
+            **{name: file_sha256(source / f"{name}.py") for name in modules},
+            "entrypoint": file_sha256(Path(__file__)),
+        },
+        "runtime": runtime_identity(args.runtime_manifest, resume=args.resume),
+        "model": pipeline.generator.model_id,
+        "decoding": args.decoding or "static",
+        "extractive": args.extractive,
+        "sampling": {"seed": 42, "temperature": 0.0, "timeout": args.timeout},
+        "retriever": pipeline.retriever.method,
+        "strategy": pipeline.strategy,
+        "format": pipeline.citation_format,
+        "prompt": pipeline.prompt_version,
+        "context_window": pipeline.context_window,
+        "max_output_tokens": pipeline.max_output_tokens,
+        "top_k": pipeline.top_k,
+        **control,
+    }
 
 
 def focused_schema() -> dict:
@@ -179,13 +234,16 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:18081")
     parser.add_argument("--generator-model", default="qwen2.5-0.5b-instruct-q4_k_m")
     parser.add_argument("--extractive", action="store_true")
+    parser.add_argument("--decoding", choices=DECODING)
+    parser.add_argument("--runtime-manifest", type=Path)
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--context-window", type=int, default=4096)
     parser.add_argument("--max-output-tokens", type=int, default=512)
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument(
         "--prompt",
-        choices=("grounded-v1", "structured-v1", "focused-v1"),
+        choices=PROMPTS,
         default="grounded-v1",
     )
     parser.add_argument(
@@ -198,6 +256,14 @@ def main():
         parser.error("--rankings используется только с открытым банком")
     if args.case_set and not args.output:
         parser.error("Для оценочного режима требуется --output")
+    if args.resume and (
+        args.output is None or args.case_set is None or args.runtime_manifest is None
+    ):
+        parser.error("--resume требует --case-set, --output и --runtime-manifest")
+    if args.extractive and args.decoding == "scoped":
+        parser.error(
+            "Схема выбора извлечённых фрагментов используется с --decoding static"
+        )
     if args.rankings:
         backend = RecordedRetrieval(args.retriever, args.rankings)
     else:
@@ -214,6 +280,7 @@ def main():
         base_url=args.url,
         model_id=args.generator_model,
         schema=CHOICE_SCHEMA if args.extractive else schema,
+        decoding=args.decoding,
         timeout=args.timeout,
     )
     pipeline = RAGPipeline(
@@ -235,12 +302,28 @@ def main():
     if not cases or args.ids and {case[0] for case in cases} != set(args.ids):
         parser.error("Один или несколько ID отсутствуют во входной выборке")
     if args.output:
-        args.output.parent.mkdir(exist_ok=True, parents=True)
-        with args.output.open("w", encoding="utf-8") as stream:
+        inputs = {
+            "chunks": args.chunks,
+            "corpus_pages": args.data / "v2/corpus_pages.jsonl",
+            "corpus_manifest": args.data / "v2/corpus_manifest.json",
+        }
+        if args.case_set:
+            inputs["questions"] = OPEN_BANK if args.case_set == "open" else GOLD_QUERIES
+        if args.rankings is not None:
+            inputs["rankings"] = args.rankings
+        elif args.resume:
+            parser.error(
+                "Для воспроизводимого возобновления рабочего запуска нужны --rankings"
+            )
+        config = run_configuration(args, pipeline, inputs=inputs, split=args.split)
+        with RunJournal(args.output, config, resume=args.resume) as journal:
             for q_id, query, ref in cases:
-                row = _run(pipeline, q_id, query, ref, args)
-                stream.write(json.dumps(row, ensure_ascii=False) + "\n")
-                stream.flush()
+                if q_id not in journal.rows:
+                    journal.append(_run(pipeline, q_id, query, ref, args))
+                    print(
+                        f"{q_id}: {journal.rows[q_id]['technical_error'] or 'completed'}",
+                        flush=True,
+                    )
     else:
         q_id, query, ref = cases[0]
         row = _run(pipeline, q_id, query, ref, args)
