@@ -94,6 +94,7 @@ bash scripts/run_rag_judge_gpu.sh .tmp/judging "$SERVER" RUN.jsonl
 Сначала остановите генератор. При ограниченной VRAM уменьшите число GPU-слоёв судьи переменной `RAG_JUDGE_GPU_LAYERS`. Runner сохраняет логи endpoints, идентичность runtime, измерения калибровки и применимые результаты. При непрохождении калибровки остаётся отчёт с причинами. Человеческую калибровку выполняйте по отобранным выходам из [очереди GPU-итерации](../reports/rag_gpu_iteration/expert_queue.jsonl). Её оценки заполняются по протоколу ниже.
 
 - [Mistral NeMo Instruct, закреплённый GGUF](https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/tree/a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908)
+- [Gemma 3 12B Instruct, закреплённый GGUF](https://huggingface.co/bartowski/google_gemma-3-12b-it-GGUF/tree/648e3a36a77c8a9f12d86e741f9dcb9089c769c4)
 - [BGE-M3, закреплённый GGUF](https://huggingface.co/ggml-org/bge-m3-Q8_0-GGUF/tree/9eba04c5d75ba5a1595e45de734d36bef4e5cb98)
 
 ## Ревью человека
