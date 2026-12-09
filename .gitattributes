@@ -27,3 +27,25 @@ data/meta/lexical_gold_v2/pilot.json text eol=lf
 data/meta/rag_answer_gold/pilot_proposed.json text eol=lf
 data/meta/lexical_pilot/extended.csv text eol=lf
 reports/lexical_finalization/priority_review.csv text eol=lf
+
+# These inputs are validated by the RAG GPU runner and artifact checksums.
+data/meta/benchmark_pilot_v1/development_validation.jsonl text eol=lf
+reports/rag_stabilization/*.json text eol=lf
+reports/rag_stabilization/*.jsonl text eol=lf
+reports/rag_stabilization/*.md text eol=lf
+reports/rag_stabilization/SHA256SUMS text eol=lf
+scripts/*rag*gpu*.sh text eol=lf
+scripts/run_qwen_gpu.sh text eol=lf
+
+# These files are hashed into resumable RAG experiments.
+src/yearproj/context_builder.py text eol=lf
+src/yearproj/rag_extract.py text eol=lf
+src/yearproj/rag_generation.py text eol=lf
+src/yearproj/rag_pipeline.py text eol=lf
+src/yearproj/rag_prompt.py text eol=lf
+src/yearproj/rag_retrieval.py text eol=lf
+src/yearproj/retrieval_contract.py text eol=lf
+src/yearproj/staged_retrieval.py text eol=lf
+scripts/run_text_rag.py text eol=lf
+scripts/run_rag_controls.py text eol=lf
+data/meta/lexical_v3/query_scenarios.csv text eol=lf

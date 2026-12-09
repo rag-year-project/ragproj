@@ -81,6 +81,21 @@ PYTHONPATH=src "$judge_python" scripts/evaluate_rag_answers.py RUN.jsonl "${judg
 - [Context Precision](https://github.com/vibrantlabsai/ragas/blob/v0.4.4/docs/concepts/metrics/available_metrics/context_precision.md)
 - [Answer Relevancy](https://github.com/vibrantlabsai/ragas/blob/v0.4.4/docs/concepts/metrics/available_metrics/answer_relevance.md)
 
+## Воспроизводимый запуск на GPU
+
+`scripts/run_rag_judge_gpu.sh` поднимает независимого Mistral NeMo Instruct 2407 Q4_K_M и BGE-M3 Q8_0. NeMo размещает слои на GPU, BGE-M3 работает на CPU в отдельном процессе. SHA-256 GGUF и ревизии закреплены в runner. Закреплённые версии Python-пакетов перечислены в `scripts/rag_judge_requirements.txt`. Файл `requirements.lock` с хешами создаётся при первом запуске и затем используется повторно. Храните его с каталогом измерений. Фаза оценки использует ровно ту же пару endpoints, которая прошла семь синтетических сценариев в текущей сессии.
+
+```sh
+SERVER=$(bash scripts/bootstrap_rag_gpu.sh .tmp/rag-judge-backend)
+bash scripts/run_rag_judge_gpu.sh .tmp/judging "$SERVER"
+bash scripts/run_rag_judge_gpu.sh .tmp/judging "$SERVER" RUN.jsonl
+```
+
+Сначала остановите генератор. При ограниченной VRAM уменьшите число GPU-слоёв судьи переменной `RAG_JUDGE_GPU_LAYERS`. Runner сохраняет логи endpoints, идентичность runtime, измерения калибровки и применимые результаты. При непрохождении калибровки остаётся отчёт с причинами. Человеческую калибровку выполняйте по отобранным выходам из [очереди GPU-итерации](../reports/rag_gpu_iteration/expert_queue.jsonl). Её оценки заполняются по протоколу ниже.
+
+- [Mistral NeMo Instruct, закреплённый GGUF](https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/tree/a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908)
+- [BGE-M3, закреплённый GGUF](https://huggingface.co/ggml-org/bge-m3-Q8_0-GGUF/tree/9eba04c5d75ba5a1595e45de734d36bef4e5cb98)
+
 ## Ревью человека
 
 Заполните значения `0`, `1`, `2` или `null` для проверенных утверждений, компонентов и ожидаемого действия по [протоколу проекта](rag_evaluation_protocol.md). Указывайте оценку каждой восстановленной цитаты в порядке ответа. Для утверждения заполните `review_status: approved`, `reviewer` и `reviewed_at`. Структура очереди позволяет получить оценки через существующие `AnswerReview`, `ClaimReview` и `score_answer` командой выше с `--human-reviews REVIEWED.jsonl`. Агрегация в отчёте сохраняет знаменатель каждого критерия по split и configuration. Автоматическое утверждение отсутствует.

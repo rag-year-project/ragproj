@@ -5,15 +5,22 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from copy import deepcopy
 from dataclasses import dataclass
 from functools import lru_cache
+from hashlib import sha256
 from secrets import token_hex
 from time import perf_counter
 from typing import TYPE_CHECKING, Literal, Protocol
 
-from .context_builder import ContextBuilder, ContextResult, ContextSource
+from .context_builder import (
+    ContextBuilder,
+    ContextResult,
+    ContextSource,
+    EvidenceFragment,
+)
 from .rag_generation import GeneratorError, ScopedGenerator
-from .rag_prompt import REASONS, PromptVersion, messages
+from .rag_prompt import FRAGMENT_PROMPTS, REASONS, PromptVersion, messages
 from .rag_retrieval import RetrievalRun, source_matches_model
 from .retrieval_context import model_key
 from .staged_retrieval import Query
@@ -95,6 +102,19 @@ RESPONSE_SCHEMA = _object(
 )
 
 
+def fragment_schema(*, id_only: bool) -> dict:
+    schema = deepcopy(RESPONSE_SCHEMA)
+    claims = schema["properties"]["claims"]["items"]["properties"]
+    fields = claims["citations"]["items"]["properties"]
+    fields["id"]["minLength"] = 2
+    if id_only:
+        del fields["quote"]
+    else:
+        fields["quote"]["minLength"] = 1
+    claims["citations"]["items"] = _object(fields)
+    return schema
+
+
 class InvalidResponse(ValueError):
     """Нарушение схемы, чисел или локальной атрибуции."""
 
@@ -118,6 +138,12 @@ class Citation:
     id: str
     quote: str
     source: ContextSource
+
+
+@dataclass(frozen=True)
+class FragmentCitation(Citation):
+    source_span: tuple[int, int]
+    page_span: tuple[int, int] | None
 
 
 @dataclass(frozen=True)
@@ -226,8 +252,15 @@ def _claim_text(value: object) -> str:
     return value.strip()
 
 
-def _claims(items: list, available: dict[str, ContextSource]) -> tuple[Claim, ...]:
+def _claims(
+    items: list,
+    available: dict[str, ContextSource],
+    *,
+    fragments: dict[str, EvidenceFragment] | None = None,
+    id_only: bool = False,
+) -> tuple[Claim, ...]:
     claims = []
+    link_fields = {"id"} if id_only else _SOURCE_FIELDS
     for item in items:
         if not isinstance(item, dict) or item.keys() != _CLAIM_FIELDS:
             raise InvalidResponse("Утверждение должно иметь text и citations")
@@ -240,19 +273,42 @@ def _claims(items: list, available: dict[str, ContextSource]) -> tuple[Claim, ..
         for link in links:
             if (
                 not isinstance(link, dict)
-                or link.keys() != _SOURCE_FIELDS
+                or link.keys() != link_fields
                 or not isinstance(link["id"], str)
             ):
                 raise InvalidResponse("Неверная структура цитаты")
-            identifier, quote = link["id"], link["quote"]
-            source = available.get(identifier)
-            if source is None or identifier in seen:
+            identifier = link["id"]
+            if identifier in seen:
                 raise InvalidResponse("Цитата вне текущего контекста или повтор цитаты")
-            if not isinstance(quote, str) or not 6 <= len(_normalize(quote)) <= 600:
-                raise InvalidResponse("У цитаты должен быть короткий точный текст")
-            if _normalize(quote) not in _normalize(source.source_text):
-                raise InvalidResponse("Цитата выходит за текст указанного источника")
-            citations.append(Citation(identifier, quote, source))
+            if fragments is not None:
+                fragment = fragments.get(identifier)
+                if fragment is None:
+                    raise InvalidResponse("Фрагмент вне текущего контекста")
+                if not id_only and link["quote"] != fragment.text:
+                    raise InvalidResponse(
+                        "Цитата должна дословно совпадать с фрагментом"
+                    )
+                citations.append(
+                    FragmentCitation(
+                        identifier,
+                        fragment.text,
+                        fragment.source,
+                        (fragment.start, fragment.end),
+                        fragment.page_span,
+                    )
+                )
+            else:
+                source = available.get(identifier)
+                if source is None:
+                    raise InvalidResponse("Цитата вне текущего контекста")
+                quote = link["quote"]
+                if not isinstance(quote, str) or not 6 <= len(_normalize(quote)) <= 600:
+                    raise InvalidResponse("У цитаты должен быть короткий точный текст")
+                if _normalize(quote) not in _normalize(source.source_text):
+                    raise InvalidResponse(
+                        "Цитата выходит за текст указанного источника"
+                    )
+                citations.append(Citation(identifier, quote, source))
             seen.add(identifier)
         cited_text = " ".join(c.quote for c in citations)
         if not _number_values(text) <= _number_values(cited_text):
@@ -305,7 +361,9 @@ def _render_answer(response: RAGResponse, query: Query) -> str:
     return "\n".join(lines)
 
 
-def validate_response(raw: str, context: ContextResult) -> RAGResponse:
+def validate_response(
+    raw: str, context: ContextResult, *, prompt_version: PromptVersion = "grounded-v1"
+) -> RAGResponse:
     """Проверить форму, числа и физическую атрибуцию. Смысл проверяет эксперт."""
     if not isinstance(raw, str) or len(raw) > 32_768:
         raise InvalidResponse("Некорректный размер ответа")
@@ -352,7 +410,14 @@ def validate_response(raw: str, context: ContextResult) -> RAGResponse:
         raise InvalidResponse(
             "Недостаточность требует причину и отсутствие утверждений"
         )
-    claims = _claims(items, context.citations())
+    claims = _claims(
+        items,
+        context.citations(),
+        fragments=context.fragment_citations()
+        if prompt_version in FRAGMENT_PROMPTS
+        else None,
+        id_only=prompt_version == "fragments-id-v1",
+    )
     source_models = tuple(
         dict.fromkeys(
             c.source.model
@@ -411,6 +476,15 @@ class RAGPipeline:
     context_window: int = 4096
     max_output_tokens: int = 512
     top_k: int = 10
+    repair_enabled: bool = True
+
+    @property
+    def evidence_format(self) -> Literal["expanded", "compact", "fragments"]:
+        return (
+            "fragments"
+            if self.prompt_version in FRAGMENT_PROMPTS
+            else self.citation_format
+        )
 
     def answer(self, query: Query) -> RAGTrace:
         started = perf_counter()
@@ -418,11 +492,16 @@ class RAGPipeline:
         ranked_at = perf_counter()
         clarification = retrieval.clarification
 
-        def prompt(evidence: str, repair: bool = False) -> tuple[str, str]:
+        def prompt(
+            evidence: str,
+            repair: bool = False,
+            *,
+            version: PromptVersion = self.prompt_version,
+        ) -> tuple[str, str]:
             return messages(
                 query,
                 evidence,
-                self.prompt_version,
+                version,
                 routing_clarification=clarification,
                 repair=repair,
             )
@@ -436,8 +515,13 @@ class RAGPipeline:
         exact = self.generator.count_messages(*base_messages) is not None
 
         @lru_cache(maxsize=256)
-        def count(evidence: str, repair: bool = False) -> int:
-            system, user = prompt(evidence, repair)
+        def count(
+            evidence: str,
+            repair: bool = False,
+            *,
+            version: PromptVersion = self.prompt_version,
+        ) -> int:
+            system, user = prompt(evidence, repair, version=version)
             if exact:
                 total = self.generator.count_messages(system, user)
                 if total is None:
@@ -445,18 +529,36 @@ class RAGPipeline:
                 return total
             return len(system.encode("utf-8")) + len(user.encode("utf-8")) + 64
 
-        if count("") > limit:
+        def budget_count(evidence: str) -> int:
+            if self.evidence_format == "fragments":
+                # Both prompts receive the same excerpts and fit the longer template.
+                return max(
+                    count(evidence, repair, version=version)
+                    for version in FRAGMENT_PROMPTS
+                    for repair in repair_attempts
+                )
+            return count(evidence)
+
+        repair_attempts = (False, True) if self.repair_enabled else (False,)
+        if budget_count("") > limit:
             raise PromptBudgetError("Промпт и пользовательский вопрос превышают окно")
+        # Fix the fragment ID prefix for matched copy/ID comparisons. Changing
+        # the prefix changes BPE token costs and can change the selected evidence.
+        scope = (
+            sha256(repr((query, retrieval.hits)).encode("utf-8")).hexdigest()[:6]
+            if self.evidence_format == "fragments"
+            else token_hex(6)
+        )
         context = self.builder.build(
             query,
             retrieval.hits,
             token_budget=limit,
-            tokenizer=count,
+            tokenizer=budget_count,
             method=self.retriever.method,
             clarification=clarification or None,
-            citation_format=self.citation_format,
+            citation_format=self.evidence_format,
             strategy=self.strategy,
-            reference_scope=token_hex(6),
+            reference_scope=scope,
         )
         context_at = perf_counter()
         generation_ms = validation_ms = 0.0
@@ -488,8 +590,12 @@ class RAGPipeline:
                 context,
             )
         else:
-            citation_ids = tuple(context.citations())
-            for repair in (False, True):
+            citation_ids = tuple(
+                context.fragment_citations()
+                if self.evidence_format == "fragments"
+                else context.citations()
+            )
+            for repair in repair_attempts:
                 if count(context.text, repair) > limit:
                     raise GenerationRunError(
                         PromptBudgetError("Исправляющий промпт не помещается в окно"),
@@ -551,11 +657,13 @@ class RAGPipeline:
                 outputs.append(generated.output_tokens)
                 begin = perf_counter()
                 try:
-                    result = validate_response(generated.text, context)
+                    result = validate_response(
+                        generated.text, context, prompt_version=self.prompt_version
+                    )
                 except InvalidResponse as exc:
                     validation_ms += (perf_counter() - begin) * 1000
                     validation_errors.append(str(exc))
-                    if repair:
+                    if repair == repair_attempts[-1]:
                         raise GenerationRunError(
                             exc,
                             retrieval,

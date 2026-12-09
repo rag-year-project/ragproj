@@ -14,12 +14,14 @@ from hashlib import file_digest
 from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
+from typing import get_args
 
 from evaluate_checkpoint3 import _gold, _predictions
 from regrade_lexical_pilot import ROOT, _approved_gold
 
 from yearproj.context_builder import ContextBuilder, ContextResult, render_context
 from yearproj.evaluation_pipeline import GoldQuestion, RankedRun, score
+from yearproj.rag_prompt import PromptVersion
 from yearproj.rag_retrieval import RetrievalBackend
 from yearproj.retrieval_contract import RankedHit, unique_pages
 from yearproj.staged_retrieval import Query
@@ -232,19 +234,27 @@ def _anchors(bank: dict) -> set[tuple[tuple[str, int], str]]:
     }
 
 
-def _anchor_coverage(context: ContextResult, bank: dict, retrieved: set) -> tuple:
-    anchors = _anchors(bank)
-    if not anchors:
-        return None, None, 0, 0
+def _selected_anchors(context: ContextResult, anchors: set) -> set:
     collapsed = defaultdict(list)
-    for item in context.evidence:
-        for source in item.sources:
-            collapsed[source.hit.key].append(_anchor_norm(source.source_text))
-    matched = {
+    if context.citation_format == "fragments":
+        for fragment in context.fragment_citations().values():
+            collapsed[fragment.source.hit.key].append(_anchor_norm(fragment.text))
+    else:
+        for item in context.evidence:
+            for source in item.sources:
+                collapsed[source.hit.key].append(_anchor_norm(source.source_text))
+    return {
         (page, anchor)
         for page, anchor in anchors
         if any(anchor in fragment for fragment in collapsed[page])
     }
+
+
+def _anchor_coverage(context: ContextResult, bank: dict, retrieved: set) -> tuple:
+    anchors = _anchors(bank)
+    if not anchors:
+        return None, None, 0, 0
+    matched = _selected_anchors(context, anchors)
     reachable = sum(page in retrieved for page, _ in anchors)
     return (
         len(matched) / len(anchors),
@@ -254,6 +264,16 @@ def _anchor_coverage(context: ContextResult, bank: dict, retrieved: set) -> tupl
         len(anchors),
         len(matched),
     )
+
+
+def _complete_anchor_groups(context: ContextResult, bank: dict) -> tuple[int, int]:
+    groups = [
+        _anchors({"evidence_sets": [group]})
+        for group in bank.get("evidence_sets", ())
+        if group and all(_anchor_norm(source.get("anchor") or "") for source in group)
+    ]
+    matched = _selected_anchors(context, set().union(*groups))
+    return len(groups), sum(group <= matched for group in groups)
 
 
 def _aggregate(rows: Sequence[dict]) -> list[dict]:
@@ -471,7 +491,7 @@ def tokenizer_study(args) -> None:
     """Проверить оба формата при одинаковом токен-бюджете полного входа Qwen."""
     from yearproj.rag_generation import LlamaCppGenerator
     from yearproj.rag_pipeline import RESPONSE_SCHEMA
-    from yearproj.rag_prompt import messages
+    from yearproj.rag_prompt import FRAGMENT_PROMPTS, messages
 
     model = LlamaCppGenerator(args.url, args.model_id, schema=RESPONSE_SCHEMA)
     builder = ContextBuilder.from_export(args.chunks, data=args.corpus_root)
@@ -491,20 +511,31 @@ def tokenizer_study(args) -> None:
     max_prompt = args.context_window - args.reserved_output
     if max_prompt <= 0 or args.reserved_output <= 0:
         raise ValueError("Окно должно включать положительный резерв ответа")
+    fragment_study = args.prompt in FRAGMENT_PROMPTS
+    if fragment_study != (args.formats == ["fragments"]):
+        raise ValueError("Для fragment-промптов нужен только формат fragments")
     results = []
     for dataset, row in sources:
         qid = row["id"]
         query = Query(**row["query"])
         hits = tuple(RankedHit(**hit) for hit in row["hits"])
-        scope = "study" + qid.replace("-", "").lower()
+        scope = "a18fa9" if fragment_study else "a18fa9da2d46"
 
         @lru_cache(maxsize=256)
-        def count(context: str, query=query, clarification=row["clarification"]) -> int:
+        def count(
+            context: str,
+            prompt: str = args.prompt,
+            *,
+            repair: bool = False,
+            query=query,
+            clarification=row["clarification"],
+        ) -> int:
             result = model.count_messages(
                 *messages(
                     query,
                     context,
-                    args.prompt,
+                    prompt,
+                    repair=repair,
                     routing_clarification=clarification,
                 )
             )
@@ -512,20 +543,27 @@ def tokenizer_study(args) -> None:
                 raise RuntimeError("Локальный токенизатор не вернул точный счётчик")
             return result
 
-        prompt_floor = count("")
+        def budget_count(context: str) -> int:
+            if not fragment_study:
+                return count(context)
+            return max(
+                count(context, prompt, repair=repair)
+                for prompt in FRAGMENT_PROMPTS
+                for repair in (False, True)
+            )
+
+        prompt_floor = budget_count("")
         if prompt_floor > max_prompt:
             raise ValueError("Системная обёртка не помещается в окно")
         for fmt, strategy in (
-            (fmt, strategy)
-            for strategy in args.strategies
-            for fmt in ("expanded", "compact")
+            (fmt, strategy) for strategy in args.strategies for fmt in args.formats
         ):
             started = perf_counter()
             outcome = builder.build(
                 query,
                 hits,
                 token_budget=max_prompt,
-                tokenizer=count,
+                tokenizer=budget_count,
                 method="bm25",
                 clarification=row["clarification"] or None,
                 citation_format=fmt,
@@ -547,6 +585,10 @@ def tokenizer_study(args) -> None:
             anchor, reachable_anchor, expected_anchors, selected_anchors = (
                 _anchor_coverage(outcome, bank.get(qid, {}), set(unique_pages(hits)))
             )
+            group_total, group_selected = _complete_anchor_groups(
+                outcome, bank.get(qid, {})
+            )
+            ranked_pages = set(unique_pages(hits))
             results.append(
                 {
                     "dataset": dataset,
@@ -557,12 +599,19 @@ def tokenizer_study(args) -> None:
                     "strategy": strategy,
                     "method": "bm25",
                     "prompt_tokens": count(outcome.text),
+                    "budgeted_prompt_tokens": budget_count(outcome.text),
                     "system_question_tokens": prompt_floor,
                     "expanded_same_evidence_tokens": count(expanded),
                     "compact_same_evidence_tokens": count(compact),
                     "expanded_same_evidence_bytes": len(expanded.encode("utf-8")),
                     "compact_same_evidence_bytes": len(compact.encode("utf-8")),
                     "pages": unique_pages(context_hits),
+                    "ranked_pages": len(ranked_pages),
+                    "retained_ranked_pages": len(
+                        ranked_pages & set(unique_pages(context_hits))
+                    ),
+                    "fully_anchored_groups": group_total,
+                    "retained_fully_anchored_groups": group_selected,
                     "anchor_availability": anchor,
                     "anchor_retention_from_ranked_pages": reachable_anchor,
                     "expected_anchors": expected_anchors,
@@ -585,6 +634,8 @@ def tokenizer_study(args) -> None:
             "reserved_output_tokens": args.reserved_output,
             "max_prompt_tokens": max_prompt,
             "prompt": args.prompt,
+            "rankings_sha256": _sha256(args.rankings),
+            "chunks_sha256": _sha256(args.chunks),
             "case_selector": (
                 "all Gold v2 BM25 Q3; first public BM25 ID per split and modality; "
                 "add first public BM25 ID with a text anchor per split and modality when available"
@@ -629,8 +680,14 @@ def main() -> None:
         "--strategies", nargs="+", choices=("C1", "C3"), default=("C1",)
     )
     tokens.add_argument(
+        "--formats",
+        nargs="+",
+        choices=("expanded", "compact", "fragments"),
+        default=["expanded", "compact"],
+    )
+    tokens.add_argument(
         "--prompt",
-        choices=("grounded-v1", "structured-v1", "focused-v1", "citation-v2"),
+        choices=get_args(PromptVersion),
         default="grounded-v1",
     )
     args = parser.parse_args()

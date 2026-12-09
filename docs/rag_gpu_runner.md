@@ -1,37 +1,60 @@
 # Воспроизведение экспериментов Qwen на GPU
 
-Запускайте в Linux с NVIDIA GPU в корне этого checkout. Для Colab укажите сохраняемый рабочий каталог, доступный только владельцу эксперимента. Скрипт использует локальный HTTP. При перезапуске окружения восстановите checkout той же ревизии и каталог результатов. Библиотеки проекта устанавливаются через `uv sync --locked --extra eda --extra dense`.
+Откройте [блокнот Colab](https://colab.research.google.com/github/rag-year-project/ragproj/blob/baseline/rag-mvp/notebooks/rag_gpu_colab.ipynb) в интерфейсе Colab и выберите среду выполнения с NVIDIA GPU. Блокнот фиксирует полный SHA checkout, восстанавливает открытый корпус, экспорт чанков и сохранённые ранги, ставит зависимости из `uv.lock` и передаёт фазы существующему runner. Для возобновления укажите прежние имя эксперимента на личном Drive, ревизию, модель и параметры. Весовые файлы кешируются на диске вычислительной среды. В архив входят результаты, служебные манифесты и отчёт о прогрессе. Если Drive не подключён, скачайте архив перед завершением сессии.
 
-Соберите `llama-server` с CUDA из закреплённого коммита или возьмите бинарник CUDA 12.8 той же ревизии. При использовании архива проверьте его SHA-256 из [манифеста](../reports/rag_stabilization/model_pins.json). Для сборки потребуются установленный toolkit CUDA, CMake и компилятор.
+В отдельном Linux/WSL checkout выполните команды ниже. Установите `uv` в окружение проекта. Backend состоит из архива llama.cpp и отдельного CUDA runtime. Bootstrap проверяет SHA-256 обоих архивов и ревизию исполняемого файла. Нужен драйвер NVIDIA, совместимый с CUDA 12.8. Если `ldd` сообщает об отсутствующей `libgomp.so.1`, используйте системную библиотеку OpenMP для вашего дистрибутива. В Debian/Ubuntu можно распаковать пакет `libgomp1` в локальный каталог через `apt-get download libgomp1` и `dpkg-deb -x`, затем добавить каталог с библиотекой в `LD_LIBRARY_PATH`.
 
 ```sh
-git clone --branch b13098 --depth 1 https://github.com/ggml-org/llama.cpp.git /tmp/rag-llama
-test "$(git -C /tmp/rag-llama rev-parse HEAD)" = 7b9a6d7ec0d29416186e768d3e8c3800f7f06821
-cmake -S /tmp/rag-llama -B /tmp/rag-llama/build -DGGML_CUDA=ON
-cmake --build /tmp/rag-llama/build --config Release -j 2 --target llama-server
-SERVER=/tmp/rag-llama/build/bin/llama-server
+uv sync --locked --extra eda --extra dense
 WORK="$PWD/.tmp/rag-gpu"
 CHUNKS="$WORK/chunks-pr11.jsonl"
 mkdir -p "$WORK"
+SERVER=$(bash scripts/bootstrap_rag_gpu.sh "$WORK/backend")
 uv run --locked --extra eda --extra dense python -m yearproj.corpus_rag --output "$CHUNKS"
-bash scripts/run_qwen_gpu.sh qwen3-vl-8b verify "$WORK" "$CHUNKS" "$SERVER"
-bash scripts/run_qwen_gpu.sh qwen3-vl-8b oracle "$WORK" "$CHUNKS" "$SERVER"
-bash scripts/run_qwen_gpu.sh qwen3-vl-8b tokens "$WORK" "$CHUNKS" "$SERVER"
+
+MODEL=qwen3-vl-8b
+rag() { bash scripts/run_qwen_gpu.sh "$MODEL" "$1" "$WORK" "$CHUNKS" "$SERVER"; }
+rag verify
+rag tokens
+rag oracle
+rag working
 ```
 
-Фаза verify проверяет корпус, экспорт, открытый банк и архив выдач. Runner загружает веса одной модели, возобновляет скачивание, проверяет SHA-256 каждого файла, запускает сервер с одним слотом, запрашивает активный шаблон и проверяет CUDA offload. Настройки backend, шаблон, GGUF, токены, причины завершения и ответы сохраняются рядом с запуском.
+При наличии заранее собранного CUDA backend можно передать путь к `llama-server` напрямую. Runner сверяет b13098 / `7b9a6d7ec`, вычисляет SHA-256 бинарника, проверяет шаблон диалога и наличие GPU-слоёв в логе. Сервер слушает loopback на одном слоте, с нативным chat template, в текстовом режиме. Модели закреплены в [манифесте](../reports/rag_stabilization/model_pins.json). Одна команда загружает веса ровно одной модели. При прерывании скачивания сохранённый файл `.part` используется для продолжения, и итоговые веса проверяются по SHA-256.
 
-Порог диагностики — на малом фиксированном наборе все предусмотренные ответы и обоснованные уточнения должны пройти структурную проверку, все прошедшие цитаты должны точно восстанавливаться, а проверка фактов и применимости должна исключить систематическую ошибку. При дальнейшем расширении диагностического среза минимальный ориентир для структуры — 90% всех запущенных вопросов с включёнными техсбоями. Структурная проверка и содержательное ревью фиксируются отдельно. Для Oracle №14 корректное уточнение или обоснованный отказ учитывает визуальную зависимость. Oracle получает страницы доказательств. Строка эталонного ответа используется только при оценке завершённого вывода.
+## Параметры
 
-После положительной проверки Oracle сохраните квитанцию в рабочем каталоге, затем аналогично для парных рабочих конфигураций. Одно и то же изменение входных файлов или параметров требует нового журнала.
+| Переменная | По умолчанию | Значения |
+| --- | --- | --- |
+| `RAG_CONTEXT_WINDOW` | `3072` | `3072`, `4096`, `8192` |
+| `RAG_MAX_OUTPUT_TOKENS` | `384` | `384`, `768` |
+| `RAG_STRATEGY` | `C3` | `C1`, `C3` |
+| `RAG_PROMPT` | `citation-v2` | `grounded-v1`, `structured-v1`, `focused-v1`, `citation-v2`, `conditional-v3`, `concise-v1`, `fragments-copy-v1`, `fragments-id-v1` |
+| `RAG_DECODING` | `scoped` | `free`, `json`, `static`, `scoped` |
+| `RAG_REPAIR` | `yes` | `yes`, `no` |
+| `RAG_CITATION_FORMAT` | `compact` | `compact`, `expanded`. Для `fragments-*-v1` профиль использует `fragments` |
+| `RAG_GPU_LAYERS` | `99` | Целое число от 1 до 99 |
+| `RAG_LLAMA_PORT` | `18090` | Свободный порт loopback |
+| `RAG_RUN_TAG` | `default` | Идентификатор повтора, 1–40 букв латиницы, цифр, `_` или `-`, первый символ буквенно-цифровой |
+| `RAG_WEIGHTS_DIR` | `$WORK/weights` | Локальный кеш весов |
+| `RAG_PYTHON` | `.venv/bin/python` | Python окружения проекта |
+
+Результаты сохраняются в `$WORK/$MODEL/<окно>-<выход>-<стратегия>-<промпт>-<декодирование>-<цитаты>-<repair>-gpu<слои>/<тег>`. Параметры и идентификаторы runtime включены в ключ возобновления. В фазе `tokens` стратегии C1 и C3 измеряются парно. Для профилей с фрагментами явно укажите тот же профиль при замере токенов.
+
+## Допуск полного прогона
+
+Содержательные критерии заданы в [протоколе](../reports/rag_stabilization/gpu_diagnostic_protocol.json). Проверьте отвечаемость, факты, полноту, применимость и цитаты на каждом выходе выбранной конфигурации. Учитывайте технические сбои и состояние доказательств. В Oracle №14 допустимы запрашиваемое уточнение и обоснованный отказ. Для вопросов Oracle с достаточными доказательствами отказ означает провал. Фазы `oracle` и `working` можно диагностировать независимо. Допуск `full` требует оба содержательных ревью только для выбранной конфигурации.
+
+Подготовьте пустые формы и сохраните их рядом с соответствующими журналами. Команды для конфигурации по умолчанию печатают формы в терминал. Сохраните вывод первой команды как `oracle-review.json`, второй как `working-review.json`.
 
 ```sh
-(cd "$WORK/qwen3-vl-8b" && sha256sum oracle.jsonl > oracle-approved.sha256)
-bash scripts/run_qwen_gpu.sh qwen3-vl-8b working "$WORK" "$CHUNKS" "$SERVER"
-(cd "$WORK/qwen3-vl-8b" && sha256sum working-C3.jsonl working-C1.jsonl > working-approved.sha256)
-bash scripts/run_qwen_gpu.sh qwen3-vl-8b full "$WORK" "$CHUNKS" "$SERVER"
+RUN="$WORK/$MODEL/3072-384-C3-citation-v2-scoped-compact-yes-gpu99/default"
+PROTOCOL=reports/rag_stabilization/gpu_diagnostic_protocol.json
+.venv/bin/python scripts/verify_rag_gpu_review.py oracle "$RUN" "$PROTOCOL" --template
+.venv/bin/python scripts/verify_rag_gpu_review.py working "$RUN" "$PROTOCOL" --template
 ```
 
-При прерывании повторите ту же команду. Запись синхронизируется после каждого вопроса. Совпавшие законченные записи, включая технические ошибки, переиспользуются. Для повторной оценки технических ошибок используйте новый журнал. SHA-256 журнала удостоверяет версию проверенного файла. Содержательное решение о прохождении порога принимает рецензент по самим записям. Выбор `qwen2.5-7b` включает тот же набор и параметры после фиксации эксперимента с 8B.
+Впишите имя в `reviewer`, укажите фактологические основания в `notes` и заполните `approved` по каждому вопросу после просмотра ответа и источников. Runner проверяет хеш просмотренного префикса, состав и параметры запуска. Только после ручного подтверждения выполните `rag full`. Скрипт допишет оставшиеся случаи в `working.jsonl`. После прерывания повторите ту же команду с теми же входами. Для повторной генерации после технических ошибок создайте новый тег. При смене модели или режима требуется своё ревью.
 
-CUDA здесь не запускалась. Проверены shell-синтаксис и контрольные суммы экспериментальных входов. [Документация CUDA llama.cpp](https://github.com/ggml-org/llama.cpp/blob/b13098/docs/build.md#cuda)
+- [CUDA-релиз llama.cpp b13098](https://github.com/ggml-org/llama.cpp/releases/tag/b13098)
+- [Файловый ввод-вывод в Colab](https://colab.research.google.com/notebooks/io.ipynb)

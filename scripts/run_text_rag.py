@@ -19,7 +19,9 @@ from yearproj.rag_pipeline import (
     GenerationRunError,
     PromptBudgetError,
     RAGPipeline,
+    fragment_schema,
 )
+from yearproj.rag_prompt import FRAGMENT_PROMPTS, PromptVersion
 from yearproj.rag_retrieval import RetrievalBackend, RetrievalRun
 from yearproj.retrieval_contract import RankedHit
 from yearproj.staged_retrieval import Query
@@ -32,6 +34,8 @@ PROMPTS = (
     "focused-v1",
     "citation-v2",
     "conditional-v3",
+    "concise-v1",
+    *FRAGMENT_PROMPTS,
 )
 DECODING = ("free", "json", "static", "scoped")
 
@@ -95,7 +99,8 @@ def _run(pipeline, qid, query, reference, args):
         "model": pipeline.generator.model_id,
         "decoding": getattr(args, "decoding", None) or "static",
         "prompt": args.prompt,
-        "format": args.citation_format,
+        "format": pipeline.evidence_format,
+        "repair_enabled": pipeline.repair_enabled,
         "strategy": args.strategy,
         "context_window": pipeline.context_window,
         "max_output_tokens": pipeline.max_output_tokens,
@@ -161,6 +166,20 @@ def _run(pipeline, qid, query, reference, args):
                 for source in evidence.sources
             )
         )
+        if pipeline.evidence_format == "fragments":
+            catalog = context.fragment_citations()
+            row["contexts"] = [fragment.text for fragment in catalog.values()]
+            row["evidence_fragments"] = [
+                {
+                    "id": identifier,
+                    **fragment.source.citation(),
+                    "text": fragment.text,
+                    "source_span": [fragment.start, fragment.end],
+                    "page_span": fragment.page_span,
+                    "pdf_sha256": fragment.source.pdf_sha256,
+                }
+                for identifier, fragment in catalog.items()
+            ]
     # Офлайн-эталон присоединяется после ответа и не входит в Query или промпт.
     if reference:
         row["reference_answer"] = reference["reference_answer"]
@@ -201,8 +220,9 @@ def run_configuration(args, pipeline, *, inputs: dict, **control) -> dict:
         "sampling": {"seed": 42, "temperature": 0.0, "timeout": args.timeout},
         "retriever": pipeline.retriever.method,
         "strategy": pipeline.strategy,
-        "format": pipeline.citation_format,
+        "format": pipeline.evidence_format,
         "prompt": pipeline.prompt_version,
+        "repair_enabled": pipeline.repair_enabled,
         "context_window": pipeline.context_window,
         "max_output_tokens": pipeline.max_output_tokens,
         "top_k": pipeline.top_k,
@@ -219,6 +239,12 @@ def focused_schema() -> dict:
     links["maxItems"] = 1
     links["items"]["properties"]["quote"]["maxLength"] = 90
     return schema
+
+
+def response_schema(prompt: PromptVersion) -> dict:
+    if prompt in FRAGMENT_PROMPTS:
+        return fragment_schema(id_only=prompt == "fragments-id-v1")
+    return focused_schema() if prompt == "focused-v1" else RESPONSE_SCHEMA
 
 
 def main():
@@ -243,6 +269,7 @@ def main():
     parser.add_argument("--decoding", choices=DECODING)
     parser.add_argument("--runtime-manifest", type=Path)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--no-repair", action="store_true")
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--context-window", type=int, default=4096)
     parser.add_argument("--max-output-tokens", type=int, default=512)
@@ -270,6 +297,8 @@ def main():
         parser.error(
             "Схема выбора извлечённых фрагментов используется с --decoding static"
         )
+    if args.extractive and args.prompt in FRAGMENT_PROMPTS:
+        parser.error("--extractive несовместим с fragments-copy-v1 и fragments-id-v1")
     if args.rankings:
         backend = RecordedRetrieval(args.retriever, args.rankings)
     else:
@@ -281,11 +310,10 @@ def main():
             e5_index=args.e5_index,
             e5_model_dir=args.e5_model_dir,
         )
-    schema = focused_schema() if args.prompt == "focused-v1" else RESPONSE_SCHEMA
     generator = LlamaCppGenerator(
         base_url=args.url,
         model_id=args.generator_model,
-        schema=CHOICE_SCHEMA if args.extractive else schema,
+        schema=CHOICE_SCHEMA if args.extractive else response_schema(args.prompt),
         decoding=args.decoding,
         timeout=args.timeout,
     )
@@ -299,6 +327,7 @@ def main():
         context_window=args.context_window,
         max_output_tokens=args.max_output_tokens,
         top_k=args.top_k,
+        repair_enabled=not args.no_repair,
     )
     cases = [
         (q_id, q, ref)

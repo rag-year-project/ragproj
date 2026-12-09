@@ -15,14 +15,15 @@ from run_text_rag import (
     GOLD_QUERIES,
     PROMPTS,
     _run,
-    focused_schema,
+    response_schema,
     run_configuration,
 )
 
 from yearproj.context_builder import ContextBuilder
 from yearproj.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
 from yearproj.rag_generation import GeneratorError, LlamaCppGenerator
-from yearproj.rag_pipeline import RESPONSE_SCHEMA, RAGPipeline
+from yearproj.rag_pipeline import RAGPipeline
+from yearproj.rag_prompt import FRAGMENT_PROMPTS
 from yearproj.rag_retrieval import RetrievalRun
 from yearproj.retrieval_contract import RankedHit
 from yearproj.staged_retrieval import Query
@@ -51,16 +52,14 @@ def _oracle(args, questions, ids):
     data, answers = _approved_gold()
     gold = {record.q_id: record for record in _gold(data, answers, draft=False)}
     references = {str(row["q_id"]): row for row in answers["answers"]}
-    schema = focused_schema() if args.prompt == "focused-v1" else RESPONSE_SCHEMA
     generator = LlamaCppGenerator(
         args.url,
         args.model,
-        schema=CHOICE_SCHEMA if args.extractive else schema,
+        schema=CHOICE_SCHEMA if args.extractive else response_schema(args.prompt),
         decoding=args.decoding,
         timeout=args.timeout,
     )
     args.case_set = "gold"
-    args.citation_format, args.strategy = "compact", "C3"
     args.label = args.label or (
         "G7-oracle-extractive" if args.extractive else "G7-oracle-focused"
     )
@@ -69,9 +68,11 @@ def _oracle(args, questions, ids):
         ContextBuilder.from_export(args.chunks, data=args.data.resolve()),
         CitedExtractGenerator(generator) if args.extractive else generator,
         prompt_version=args.prompt,
+        citation_format=args.citation_format,
         strategy=args.strategy,
         context_window=args.context_window,
         max_output_tokens=args.max_output_tokens,
+        repair_enabled=not args.no_repair,
     )
     config = run_configuration(
         args,
@@ -83,6 +84,7 @@ def _oracle(args, questions, ids):
             "questions": GOLD_QUERIES,
             "control_code": Path(__file__),
         },
+        case_ids=sorted(ids),
         oracle_reference_sha256=configuration_key(answers),
         oracle_pages={
             key: [[hit.doc_id, hit.page_num] for hit in Oracle(item.groups).hits]
@@ -112,12 +114,17 @@ def main():
     parser.add_argument("--extractive", action="store_true")
     parser.add_argument("--decoding", choices=DECODING)
     parser.add_argument("--prompt", choices=PROMPTS, default="focused-v1")
+    parser.add_argument("--strategy", choices=("C1", "C2", "C3", "C4"), default="C3")
+    parser.add_argument(
+        "--citation-format", choices=("expanded", "compact"), default="compact"
+    )
     parser.add_argument("--label")
     parser.add_argument("--context-window", type=int, default=1440)
     parser.add_argument("--max-output-tokens", type=int, default=230)
     parser.add_argument("--timeout", type=float, default=240)
     parser.add_argument("--runtime-manifest", type=Path)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--no-repair", action="store_true")
     args = parser.parse_args()
     ids = args.ids or [args.q_id]
     if len(set(ids)) != len(ids):
@@ -126,6 +133,8 @@ def main():
         parser.error("--resume требует Oracle и --runtime-manifest")
     if args.extractive and args.decoding == "scoped":
         parser.error("Для извлечения используется отдельная схема выбора фрагментов")
+    if args.extractive and args.prompt in FRAGMENT_PROMPTS:
+        parser.error("--extractive несовместим с fragments-copy-v1 и fragments-id-v1")
     with GOLD_QUERIES.open(encoding="utf-8-sig", newline="") as source:
         questions = {
             row["q_id"]: Query(row["q3"], row["brand"], row["category"])

@@ -18,7 +18,7 @@ from .retrieval_metrics import PageKey
 from .retrieval_v3_data import read_jsonl
 from .staged_retrieval import Query, content_query
 
-CitationFormat = Literal["expanded", "compact"]
+CitationFormat = Literal["expanded", "compact", "fragments"]
 ContextStrategy = Literal["C1", "C2", "C3", "C4"]
 
 _VISUAL_REQUEST = re.compile(
@@ -95,6 +95,23 @@ class ContextEvidence:
 
 
 @dataclass(frozen=True)
+class EvidenceFragment:
+    source: ContextSource
+    start: int
+    end: int
+
+    @property
+    def text(self) -> str:
+        return self.source.source_text[self.start : self.end]
+
+    @property
+    def page_span(self) -> tuple[int, int] | None:
+        """Half-open offsets in the canonical page text, absent for table transcriptions."""
+        origin = self.source.hit.start
+        return None if origin is None else (origin + self.start, origin + self.end)
+
+
+@dataclass(frozen=True)
 class ContextResult:
     question: Query
     evidence: tuple[ContextEvidence, ...]
@@ -105,6 +122,7 @@ class ContextResult:
     limits: tuple[str, ...]
     clarification: str | None
     reference_scope: str = ""
+    citation_format: CitationFormat = "expanded"
 
     def citations(self) -> dict[str, ContextSource]:
         """Resolve the final context's IDs to their own attributable source excerpts."""
@@ -113,6 +131,12 @@ class ContextResult:
             for block, item in enumerate(self.evidence, 1)
             for n, source in enumerate(item.sources, 1)
         }
+
+    def fragment_citations(self) -> dict[str, EvidenceFragment]:
+        """Resolve only fragments from the final, token-budgeted evidence."""
+        if self.citation_format != "fragments":
+            return {}
+        return _fragments(self.evidence, self.reference_scope)
 
 
 def _source(record: dict, hit: RankedHit, rank: int) -> ContextSource:
@@ -198,6 +222,47 @@ def _citation_id(scope: str, block: int, source: int) -> str:
     return f"{scope}:{label}" if scope else label
 
 
+_FRAGMENT_BREAK = re.compile(r"(?<=[.!?;])\s+|\n\s*\n")
+_MAX_FRAGMENT_LENGTH = 160
+
+
+def _fragment_spans(text: str) -> Iterable[tuple[int, int]]:
+    """Split at preferred punctuation or whitespace while retaining original slices."""
+    cursor = 0
+    while cursor < len(text):
+        stop = min(cursor + _MAX_FRAGMENT_LENGTH, len(text))
+        if stop < len(text) and not text[stop].isspace():
+            window = text[cursor:stop]
+            preferred = [
+                match.start()
+                for match in _FRAGMENT_BREAK.finditer(window)
+                if match.start() >= _MAX_FRAGMENT_LENGTH // 2
+            ]
+            spaces = [match.start() for match in re.finditer(r"\s", window)]
+            stop = cursor + (preferred or spaces or [_MAX_FRAGMENT_LENGTH])[-1]
+            if stop == cursor:
+                stop = cursor + _MAX_FRAGMENT_LENGTH
+        start = cursor + len(text[cursor:stop]) - len(text[cursor:stop].lstrip())
+        end = cursor + len(text[cursor:stop].rstrip())
+        if end > start:
+            yield start, end
+        cursor = stop
+
+
+def _fragments(
+    evidence: Sequence[ContextEvidence], scope: str
+) -> dict[str, EvidenceFragment]:
+    result = {}
+    for item in evidence:
+        for source in item.sources:
+            for start, end in _fragment_spans(source.source_text):
+                label = f"F{len(result) + 1}"
+                result[f"{scope}:{label}" if scope else label] = EvidenceFragment(
+                    source, start, end
+                )
+    return result
+
+
 def render_context(
     evidence: Sequence[ContextEvidence],
     *,
@@ -205,6 +270,23 @@ def render_context(
     reference_scope: str = "",
 ) -> str:
     """Serialize evidence with per-source attribution when references are presented."""
+    if citation_format == "fragments":
+        rows = defaultdict(list)
+        for identifier, fragment in _fragments(evidence, reference_scope).items():
+            rows[fragment.source].append([identifier, fragment.text])
+        return "\n".join(
+            json.dumps(
+                {
+                    "model": source.model,
+                    "applicability": source.applicability,
+                    "source_id": source.hit.doc_id,
+                    "fragments": fragments,
+                },
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+            for source, fragments in rows.items()
+        )
     if citation_format == "expanded" and not reference_scope:
         return _render(evidence)
 
@@ -370,7 +452,7 @@ class ContextBuilder:
         """Count the exact rendered evidence with encode or a token-count callable."""
         if type(token_budget) is not int or token_budget < 0:
             raise ValueError("token_budget must be a nonnegative integer")
-        if citation_format not in ("expanded", "compact"):
+        if citation_format not in ("expanded", "compact", "fragments"):
             raise ValueError("Unknown citation format")
         if strategy not in ("C1", "C2", "C3", "C4"):
             raise ValueError("Unknown context strategy")
@@ -479,4 +561,5 @@ class ContextBuilder:
             tuple(limits),
             clarification,
             reference_scope,
+            citation_format,
         )

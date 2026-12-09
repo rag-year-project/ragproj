@@ -6,13 +6,38 @@ if [[ $# != 5 ]]; then
     echo "usage: bash scripts/run_qwen_gpu.sh MODEL PHASE WORK_DIR CHUNKS LLAMA_SERVER" >&2
     echo "MODEL: qwen3-vl-8b | qwen3-vl-4b | qwen2.5-7b" >&2
     echo "PHASE: verify | oracle | working | full | tokens" >&2
+    echo "RAG_CONTEXT_WINDOW, RAG_MAX_OUTPUT_TOKENS, RAG_STRATEGY, RAG_PROMPT," >&2
+    echo "RAG_DECODING, RAG_REPAIR, RAG_CITATION_FORMAT, RAG_GPU_LAYERS, RAG_RUN_TAG" >&2
     exit 2
 fi
 
 variant=$1 phase=$2 experiment_dir=$3 chunks=$4 llama_server=$5
 case "$phase" in verify|oracle|working|full|tokens) ;; *) exit 2 ;; esac
 [[ "$variant" =~ ^(qwen3-vl-(8|4)b|qwen2\.5-7b)$ ]] || exit 2
-mkdir -p "$experiment_dir"
+context=${RAG_CONTEXT_WINDOW:-3072}
+output=${RAG_MAX_OUTPUT_TOKENS:-384}
+strategy=${RAG_STRATEGY:-C3}
+prompt=${RAG_PROMPT:-citation-v2}
+decoding=${RAG_DECODING:-scoped}
+repair=${RAG_REPAIR:-yes}
+citation_format=${RAG_CITATION_FORMAT:-compact}
+gpu_layers=${RAG_GPU_LAYERS:-99}
+port=${RAG_LLAMA_PORT:-18090}
+tag=${RAG_RUN_TAG:-default}
+if [[ ! "$context" =~ ^(3072|4096|8192)$ || ! "$output" =~ ^(384|768)$
+      || ! "$strategy" =~ ^(C1|C3)$
+      || ! "$prompt" =~ ^(grounded-v1|structured-v1|focused-v1|citation-v2|conditional-v3|concise-v1|fragments-(copy|id)-v1)$
+      || ! "$decoding" =~ ^(free|json|static|scoped)$ || ! "$repair" =~ ^(yes|no)$
+      || ! "$citation_format" =~ ^(compact|expanded)$
+      || ! "$gpu_layers" =~ ^([1-9]|[1-9][0-9])$
+      || ! "$port" =~ ^[1-9][0-9]{0,4}$ || "$port" -gt 65535
+      || ! "$tag" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$ ]]; then
+    echo "Недопустимая конфигурация RAG. См. docs/rag_gpu_runner.md." >&2
+    exit 2
+fi
+weights_dir=${RAG_WEIGHTS_DIR:-"$experiment_dir/weights"}
+mkdir -p "$experiment_dir" "$weights_dir"
+weights_dir=$(realpath "$weights_dir")
 experiment_dir=$(realpath "$experiment_dir")
 chunks=$(realpath "$chunks")
 llama_server=$(realpath "$llama_server")
@@ -31,15 +56,27 @@ if [[ "$phase" == verify ]]; then
     exit 0
 fi
 
-version=$("$llama_server" --version 2>&1)
+export LD_LIBRARY_PATH="$(dirname "$llama_server")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+version=$("$llama_server" --version 2>&1) || { echo "$version" >&2; exit 2; }
 if [[ "$version" != *13098* || "$version" != *7b9a6d7ec* ]]; then
     echo "Требуется llama.cpp b13098 / 7b9a6d7ec" >&2
     exit 2
 fi
-run_dir="$experiment_dir/$variant"
-mkdir -p "$run_dir/weights"
+config="$context-$output-$strategy-$prompt-$decoding-$citation_format-$repair-gpu$gpu_layers"
+run_dir="$experiment_dir/$variant/$config/$tag"
+runtime_format=$citation_format
+if [[ "$prompt" == fragments-*-v1 ]]; then
+    runtime_format=fragments
+fi
+weights_dir="$weights_dir/$variant"
+mkdir -p "$run_dir" "$weights_dir"
+# Кроме журнала, блокируем служебные файлы всей конфигурации.
+exec 9>"$run_dir/.runner.lock"
+flock -n 9 || { echo "Конфигурация уже запущена: $run_dir" >&2; exit 2; }
 nvidia-smi --query-gpu=name,memory.total,memory.free,driver_version --format=csv,noheader \
     | tee "$run_dir/gpu-at-launch.csv"
+exec 8>"$weights_dir/.download.lock"
+flock 8
 meta=$("$python" - "$variant" "$pins" <<'PY'
 import json
 import sys
@@ -56,7 +93,7 @@ readarray -t entries <<< "$meta"
 first_file=
 for entry in "${entries[@]:1}"; do
     read -r name sha256 <<< "$entry"
-    gguf="$run_dir/weights/$name"
+    gguf="$weights_dir/$name"
     first_file=${first_file:-$gguf}
     if [[ ! -f "$gguf" ]]; then
         curl --fail --show-error --location --retry 2 -C - \
@@ -66,8 +103,9 @@ for entry in "${entries[@]:1}"; do
     fi
     printf '%s  %s\n' "$sha256" "$gguf" | sha256sum -c
 done
+flock -u 8
+exec 8>&-
 
-port=${RAG_LLAMA_PORT:-18090}
 url="http://127.0.0.1:$port"
 if curl --silent --fail --max-time 1 "$url/health" >/dev/null; then
     echo "Порт занят. Задайте свободный RAG_LLAMA_PORT." >&2
@@ -75,7 +113,7 @@ if curl --silent --fail --max-time 1 "$url/health" >/dev/null; then
 fi
 server_log=$(mktemp "$run_dir/llama-server.XXXXXX.log")
 "$llama_server" -m "$first_file" --no-mmproj --jinja --alias "$variant" \
-    --host 127.0.0.1 --port "$port" --ctx-size 4096 --parallel 1 --n-gpu-layers 99 \
+    --host 127.0.0.1 --port "$port" --ctx-size "$context" --parallel 1 --n-gpu-layers "$gpu_layers" --verbosity 4 \
     >"$server_log" 2>&1 &
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
@@ -91,13 +129,14 @@ if ! grep -Eq 'offloaded [1-9][0-9]*/[1-9][0-9]* layers to GPU' "$server_log"; t
     echo "CUDA offload не подтверждён журналом $server_log" >&2
     exit 2
 fi
-"$python" - "$variant" "$pins" "$run_dir" "$llama_server" <<'PY'
+"$python" - "$variant" "$pins" "$run_dir" "$llama_server" \
+    "$context" "$output" "$strategy" "$prompt" "$decoding" "$runtime_format" "$repair" "$gpu_layers" <<'PY'
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-variant, pins, directory, server = sys.argv[1:]
+variant, pins, directory, server, window, output, strategy, prompt, decoding, fmt, repair, gpu = sys.argv[1:]
 data = json.loads(Path(pins).read_text())
 where = Path(directory)
 template = json.loads((where / "props.json").read_text()).get("chat_template")
@@ -106,6 +145,7 @@ if not isinstance(template, str) or not template:
 spec = data["models"][variant]
 with Path(server).open("rb") as stream:
     binary = hashlib.file_digest(stream, "sha256").hexdigest()
+protocol = Path("reports/rag_stabilization/gpu_diagnostic_protocol.json")
 manifest = {
     **spec,
     "backend_revision": data["backend"]["revision"],
@@ -113,70 +153,79 @@ manifest = {
     "chat_template": hashlib.sha256(template.encode()).hexdigest(),
     "quantization": "Q4_K_M",
     "device": "CUDA",
-    "server_context": 4096,
-    "gpu_layers_requested": 99,
+    "server_context": int(window),
+    "context_window": int(window),
+    "max_output_tokens": int(output),
+    "strategy": strategy,
+    "prompt": prompt,
+    "decoding": decoding,
+    "citation_format": fmt,
+    "repair": repair == "yes",
+    "gpu_layers_requested": int(gpu),
     "parallel_slots": 1,
+    "diagnostic_protocol_sha256": hashlib.sha256(protocol.read_bytes()).hexdigest(),
     "multimodal_projector": False,
 }
 (where / "runtime.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 PY
 
-common=(--chunks "$chunks" --url "$url" --context-window 3072 --max-output-tokens 384
-        --prompt citation-v2 --decoding scoped --resume --runtime-manifest "$run_dir/runtime.json"
-        --timeout 120)
-oracle_ids=(5 6 8 14)
-working_ids=(PB-L001 PB-L003 PB-L004 PB-L048)
+protocol=reports/rag_stabilization/gpu_diagnostic_protocol.json
+common=(--chunks "$chunks" --url "$url" --context-window "$context" --max-output-tokens "$output"
+        --prompt "$prompt" --decoding "$decoding" --resume --runtime-manifest "$run_dir/runtime.json"
+        --timeout 120 --strategy "$strategy" --citation-format "$citation_format")
+if [[ "$repair" == no ]]; then
+    common+=(--no-repair)
+fi
+working=(--case-set open --rankings "$rankings" --retriever bm25 --generator-model "$variant")
 
-verify_gate() {
-    local gate=$1 log=$2
-    shift 2
-    "$python" - "$run_dir/$gate" "$run_dir/$log" "$@" <<'PY'
-import hashlib
+read_ids() {
+    "$python" - "$protocol" "$1" <<'PY'
 import json
 import sys
 from pathlib import Path
 
-gate, log = map(Path, sys.argv[1:3])
-ids = set(sys.argv[3:])
-with log.open("rb") as stream:
-    prefix = [stream.readline() for _ in ids]
-expected = hashlib.sha256(b"".join(prefix)).hexdigest()
-entries = dict(line.split(maxsplit=1)[::-1] for line in gate.read_text().splitlines())
-if entries.get(log.name) != expected:
-    raise SystemExit(f"Не подтверждён SHA-256 журнала {log.name}")
-rows = [json.loads(line) for line in prefix]
-if ({row["q_id"] for row in rows} != ids
-        or any(row["response"] is None or row["technical_error"] for row in rows)):
-    raise SystemExit(f"Не пройден структурный порог для {log.name}")
+path, phase = sys.argv[1:]
+items = json.loads(Path(path).read_text(encoding="utf-8"))[phase]
+ids = [str(item["id"]) for item in items]
+if not ids or len(set(ids)) != len(ids):
+    raise SystemExit(f"Неправильный диагностический набор {phase}")
+print("\n".join(ids))
 PY
 }
+
+verify_gate() {
+    local phase=$1
+    "$python" scripts/verify_rag_gpu_review.py "$phase" "$run_dir" "$protocol"
+}
+
 case "$phase" in
     oracle)
+        ids=$(read_ids oracle)
+        readarray -t oracle_ids <<< "$ids"
         "$python" scripts/run_rag_controls.py oracle "${common[@]}" --ids "${oracle_ids[@]}" \
-            --model "$variant" --label "$variant-oracle-scoped" --output "$run_dir/oracle.jsonl"
+            --model "$variant" --label "$variant-$config-$tag-oracle" --output "$run_dir/oracle.jsonl"
         ;;
-    working|full)
-        # Проверка Oracle требует отдельного содержательного просмотра записанных ответов.
-        verify_gate oracle-approved.sha256 oracle.jsonl "${oracle_ids[@]}"
-        working=(--case-set open --rankings "$rankings" --retriever bm25
-                 --generator-model "$variant" --citation-format compact)
-        if [[ "$phase" == full ]]; then
-            for strategy in C3 C1; do
-                verify_gate working-approved.sha256 "working-$strategy.jsonl" "${working_ids[@]}"
-            done
-            "$python" scripts/run_text_rag.py "${common[@]}" "${working[@]}" \
-                --strategy C3 --label "$variant-bm25-C3-open" --output "$run_dir/working-C3.jsonl"
-        else
-            for strategy in C3 C1; do
-                "$python" scripts/run_text_rag.py "${common[@]}" "${working[@]}" \
-                    --ids "${working_ids[@]}" --strategy "$strategy" \
-                    --label "$variant-bm25-$strategy-open" --output "$run_dir/working-$strategy.jsonl"
-            done
-        fi
+    working)
+        # Диагностика retrieval полезна даже при провале Oracle. Полный прогон требует оба ревью.
+        ids=$(read_ids working)
+        readarray -t working_ids <<< "$ids"
+        "$python" scripts/run_text_rag.py "${common[@]}" "${working[@]}" \
+            --ids "${working_ids[@]}" --label "$variant-$config-$tag-bm25-open" \
+            --output "$run_dir/working.jsonl"
+        ;;
+    full)
+        verify_gate oracle
+        verify_gate working
+        "$python" scripts/run_text_rag.py "${common[@]}" "${working[@]}" \
+            --label "$variant-$config-$tag-bm25-open" --output "$run_dir/working.jsonl"
         ;;
     tokens)
+        formats=(expanded compact)
+        if [[ "$prompt" == fragments-*-v1 ]]; then
+            formats=(fragments)
+        fi
         "$python" scripts/study_rag_context.py --chunks "$chunks" --output "$run_dir/tokens" \
             tokenizer --rankings "$rankings" --url "$url" --model-id "$variant" \
-            --context-window 3072 --reserved-output 384 --prompt citation-v2 --strategies C1 C3
+            --context-window "$context" --reserved-output "$output" --prompt "$prompt" --strategies C1 C3 --formats "${formats[@]}"
         ;;
 esac
