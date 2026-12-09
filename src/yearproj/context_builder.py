@@ -7,7 +7,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from math import log
 from pathlib import Path
-from typing import Protocol
+from typing import Literal, Protocol
 
 from .corpus_loader import Page
 from .corpus_rag import DATA, load_corpus
@@ -17,6 +17,9 @@ from .retrieval_contract import EvidenceSource, RankedHit, evidence_records
 from .retrieval_metrics import PageKey
 from .retrieval_v3_data import read_jsonl
 from .staged_retrieval import Query, content_query
+
+CitationFormat = Literal["expanded", "compact"]
+ContextStrategy = Literal["C1", "C2", "C3", "C4"]
 
 _VISUAL_REQUEST = re.compile(
     r"\b(?:рисунк\w*|рисунок|изображени\w*|пиктограмм\w*|символ\w*|"
@@ -60,6 +63,13 @@ class ContextSource:
     method: str
     table_num: int | None
     table_row: int | None
+    source_text: str
+    context_start: int = 0
+
+    @property
+    def context_span(self) -> tuple[int, int]:
+        """Half-open character range within the displayed evidence block."""
+        return self.context_start, self.context_start + len(self.source_text)
 
     def citation(self) -> dict:
         return {
@@ -94,6 +104,15 @@ class ContextResult:
     token_count_is_estimate: bool
     limits: tuple[str, ...]
     clarification: str | None
+    reference_scope: str = ""
+
+    def citations(self) -> dict[str, ContextSource]:
+        """Resolve the final context's IDs to their own attributable source excerpts."""
+        return {
+            _citation_id(self.reference_scope, block, n): source
+            for block, item in enumerate(self.evidence, 1)
+            for n, source in enumerate(item.sources, 1)
+        }
 
 
 def _source(record: dict, hit: RankedHit, rank: int) -> ContextSource:
@@ -113,6 +132,7 @@ def _source(record: dict, hit: RankedHit, rank: int) -> ContextSource:
         method=record["method"],
         table_num=record["table_num"],
         table_row=record["table_row"],
+        source_text=record["source_text"],
     )
 
 
@@ -130,16 +150,20 @@ def _deduplicate(items: Sequence[ContextEvidence]) -> tuple[ContextEvidence, ...
     for fragments in pages.values():
         fragments.sort(key=lambda item: item.sources[0].hit.start)
         merged = fragments[0]
+        start = merged.sources[0].hit.start
         end = merged.sources[0].hit.end
         for item in fragments[1:]:
             hit = item.sources[0].hit
             if hit.start > end:
                 ordered.append(merged)
-                merged, end = item, hit.end
+                merged, start, end = item, hit.start, hit.end
                 continue
             merged = ContextEvidence(
                 merged.source_text + item.source_text[end - hit.start :],
-                (*merged.sources, *item.sources),
+                (
+                    *merged.sources,
+                    replace(item.sources[0], context_start=hit.start - start),
+                ),
             )
             end = max(end, hit.end)
         ordered.append(merged)
@@ -166,6 +190,101 @@ def _render(evidence: Sequence[ContextEvidence]) -> str:
             separators=(",", ":"),
         )
         for item in evidence
+    )
+
+
+def _citation_id(scope: str, block: int, source: int) -> str:
+    label = f"E{block}.{source}"
+    return f"{scope}:{label}" if scope else label
+
+
+def render_context(
+    evidence: Sequence[ContextEvidence],
+    *,
+    citation_format: CitationFormat = "expanded",
+    reference_scope: str = "",
+) -> str:
+    """Serialize evidence with per-source attribution when references are presented."""
+    if citation_format == "expanded" and not reference_scope:
+        return _render(evidence)
+
+    lines = []
+    for block, item in enumerate(evidence, 1):
+        sources = []
+        spans = {}
+        for n, source in enumerate(item.sources, 1):
+            label = _citation_id(reference_scope, block, n)
+            span = source.context_span
+            if span != (0, len(item.source_text)):
+                spans[label] = span
+            if citation_format == "compact":
+                sources.append(
+                    [
+                        label,
+                        source.hit.doc_id,
+                        source.hit.page_num,
+                        source.model,
+                        source.applicability,
+                        source.hit.kind,
+                    ]
+                )
+            else:
+                sources.append(
+                    {
+                        "citation_id": label,
+                        **source.citation(),
+                    }
+                )
+        row = {"source_text": item.source_text, "sources": sources}
+        if spans:
+            row["source_spans"] = spans
+        lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+    return "\n".join(lines)
+
+
+def _strategy_order(
+    order: list[int],
+    candidates: Sequence[tuple[int, RankedHit]],
+    strategy: ContextStrategy,
+) -> list[int]:
+    """Reorder the scored candidates using the selected context selection policy."""
+    if strategy == "C1":
+        return order
+    if strategy == "C2":
+        return sorted(order, key=lambda i: candidates[i][0])
+
+    pages = defaultdict(list)
+    for index in order:
+        pages[candidates[index][1].key].append(index)
+    if strategy == "C3":
+        return [
+            group[round_index]
+            for round_index in range(max(map(len, pages.values()), default=0))
+            for group in pages.values()
+            if round_index < len(group)
+        ]
+
+    neighbors = {}
+    for group in pages.values():
+        anchor = candidates[group[0]][1]
+        if anchor.start is None:
+            continue
+        chunks = sorted(
+            (i for i in group if candidates[i][1].start is not None),
+            key=lambda i: candidates[i][1].start,
+        )
+        before = [i for i in chunks if candidates[i][1].start < anchor.start]
+        after = [i for i in chunks if candidates[i][1].start > anchor.start]
+        surrounding = []
+        if before and candidates[before[-1]][1].end >= anchor.start:
+            surrounding.append(before[-1])
+        if after and candidates[after[0]][1].start <= anchor.end:
+            surrounding.append(after[0])
+        neighbors[group[0]] = surrounding
+    return list(
+        dict.fromkeys(
+            i for anchor in order for i in (anchor, *neighbors.get(anchor, ()))
+        )
     )
 
 
@@ -244,10 +363,21 @@ class ContextBuilder:
         tokenizer: Tokenizer | Callable[[str], int] | None = None,
         method: str = "unspecified",
         clarification: str | None = None,
+        citation_format: CitationFormat = "expanded",
+        strategy: ContextStrategy = "C1",
+        reference_scope: str = "",
     ) -> ContextResult:
         """Count the exact rendered evidence with encode or a token-count callable."""
         if type(token_budget) is not int or token_budget < 0:
             raise ValueError("token_budget must be a nonnegative integer")
+        if citation_format not in ("expanded", "compact"):
+            raise ValueError("Unknown citation format")
+        if strategy not in ("C1", "C2", "C3", "C4"):
+            raise ValueError("Unknown context strategy")
+        if not isinstance(reference_scope, str) or (
+            reference_scope and not re.fullmatch(r"[A-Za-z0-9_-]+", reference_scope)
+        ):
+            raise ValueError("reference_scope must be an alphanumeric identifier")
         if isinstance(question, str):
             question = Query(question)
 
@@ -301,12 +431,16 @@ class ContextBuilder:
         text = ""
         used = 0
         skipped = False
-        for index in order:
+        for index in _strategy_order(order, candidates, strategy):
             rank, hit = candidates[index]
             record = records[index]
             item = ContextEvidence(record["source_text"], (_source(record, hit, rank),))
             trial_evidence = _deduplicate([*selected, item])
-            trial_text = _render(trial_evidence)
+            trial_text = render_context(
+                trial_evidence,
+                citation_format=citation_format,
+                reference_scope=reference_scope,
+            )
             cost = count(trial_text)
             if type(cost) is not int or cost < 0:
                 raise ValueError(
@@ -344,4 +478,5 @@ class ContextBuilder:
             tokenizer is None,
             tuple(limits),
             clarification,
+            reference_scope,
         )
