@@ -306,6 +306,7 @@ async def judge_rows(
 def expert_row(row: Mapping) -> dict:
     """Provide original public data and an empty record for a human reviewer."""
     response, claims, answer = response_parts(row)
+    query = row.get("query") or {}
 
     def observed_links(claim: dict) -> Any:
         return (
@@ -317,6 +318,9 @@ def expert_row(row: Mapping) -> dict:
     return {
         **judgement_key(row),
         "question": row["question"],
+        "question_device": {
+            key: query.get(key) for key in ("brand", "category", "model")
+        },
         "reference_answer": row.get("reference_answer"),
         "expected_outcome": row.get("expected_outcome"),
         "answer": answer or None,
@@ -339,6 +343,7 @@ def expert_row(row: Mapping) -> dict:
                 for claim in claims
             ],
             "component_ratings": None,
+            "applicability": None,
             "clarification_quality": None,
             "abstention_quality": None,
         },

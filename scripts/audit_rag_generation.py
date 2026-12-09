@@ -100,6 +100,7 @@ def audit_queue(rows: list[dict], pdfs: Path | None) -> list[dict]:
         results.append(
             {
                 **row,
+                "review": {**row["review"], "applicability": None},
                 "source_checks": links,
                 "proposal": {
                     "provenance": "maintainer_diagnostic_unapproved",
