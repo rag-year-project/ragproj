@@ -460,6 +460,7 @@ def settings() -> argparse.Namespace:
     parser.add_argument("--embedding-url")
     parser.add_argument("--embedding-model")
     parser.add_argument("--embedding-revision")
+    parser.add_argument("--calibration", type=Path)
     parser.add_argument("--timeout", type=float, default=90)
     parser.add_argument("--judge-max-tokens", type=int, default=1024)
     parser.add_argument("--strictness", type=int, default=3)
@@ -470,6 +471,10 @@ def settings() -> argparse.Namespace:
     args = parser.parse_args()
     if bool(args.judge_url) != bool(args.judge_model):
         parser.error("--judge-url and --judge-model must be specified together")
+    if args.judge_url and not args.calibration:
+        parser.error(
+            "Benchmark judging requires --calibration from calibrate_rag_judge.py"
+        )
     if (
         bool(args.embedding_url) != bool(args.embedding_model)
         or args.embedding_url
@@ -493,9 +498,34 @@ def settings() -> argparse.Namespace:
     return args
 
 
+def verify_calibration(args: argparse.Namespace, rows: list[dict]) -> None:
+    """Связать оценку с прошедшей калибровкой именно этой конфигурации."""
+    calibration = json.loads(args.calibration.read_text(encoding="utf-8"))
+    fields = (
+        "judge_model",
+        "judge_revision",
+        "embedding_model",
+        "embedding_revision",
+        "strictness",
+        "judge_max_tokens",
+        "timeout",
+    )
+    if (
+        calibration.get("passed") is not True
+        or calibration.get("dataset") != "synthetic_judge_calibration"
+        or calibration.get("ragas_version") != RAGAS_VERSION
+        or any(calibration.get(field) != getattr(args, field) for field in fields)
+    ):
+        raise ValueError("Судья и параметры должны совпадать с пройденной калибровкой")
+    if any(row.get("model") == args.judge_model for row in rows):
+        raise ValueError("Судья должен отличаться от генератора оцениваемых ответов")
+
+
 async def run(args: argparse.Namespace) -> int:
     rows = read_jsonl(args.input)
     validate_cases(rows)
+    if args.judge_url:
+        verify_calibration(args, rows)
     if args.expert_queue:
         args.expert_queue.parent.mkdir(parents=True, exist_ok=True)
         with args.expert_queue.open("w", encoding="utf-8") as file:

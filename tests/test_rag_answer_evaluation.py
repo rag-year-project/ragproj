@@ -2,10 +2,18 @@
 
 import asyncio
 import importlib.util
+import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+
+from yearproj.answer_evaluation import (
+    AnswerReview,
+    ClaimReview,
+    grounded_answer_success,
+)
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/evaluate_rag_answers.py"
 SPEC = importlib.util.spec_from_file_location("pilot_rag_answer_judging", SCRIPT)
@@ -146,4 +154,66 @@ class EvaluatorTests(unittest.TestCase):
             runner.loopback_url("http://local-only@127.0.0.1:8080/v1")
         self.assertEqual(
             runner.loopback_url("http://127.0.0.1:8080/v1"), "http://127.0.0.1:8080/v1/"
+        )
+
+    def test_judge_must_match_successful_calibration_and_be_independent(self):
+        identity = {
+            "judge_model": "model-judge",
+            "judge_revision": "rev-judge",
+            "embedding_model": "model-embedding",
+            "embedding_revision": "rev-emb",
+            "strictness": 3,
+            "timeout": 90,
+            "judge_max_tokens": 1024,
+        }
+        proof = {
+            **identity,
+            "dataset": "synthetic_judge_calibration",
+            "ragas_version": runner.RAGAS_VERSION,
+            "passed": True,
+        }
+        with TemporaryDirectory() as temp:
+            target = Path(temp) / "calibration.json"
+            target.write_text(json.dumps(proof))
+            args = SimpleNamespace(**identity, calibration=target)
+            runner.verify_calibration(args, [case(model="generator")])
+            with self.assertRaisesRegex(ValueError, "отличаться"):
+                runner.verify_calibration(args, [case(model="model-judge")])
+            args.strictness = 4
+            with self.assertRaisesRegex(ValueError, "калибровкой"):
+                runner.verify_calibration(args, [case(model="generator")])
+
+    def test_strict_gasr_keeps_unreviewed_and_technical_failures_distinct(self):
+        options = {"expected_status": "answered", "observed_status": "answered"}
+        approved = ClaimReview(2, 2, True, (2,))
+        self.assertEqual(
+            grounded_answer_success(
+                AnswerReview((approved,), (2, 2)), applicability=2, **options
+            ),
+            1,
+        )
+        self.assertEqual(
+            grounded_answer_success(
+                AnswerReview((approved,), (2, 1)), applicability=2, **options
+            ),
+            0,
+        )
+        self.assertIsNone(
+            grounded_answer_success(
+                AnswerReview((approved,), (2, None)), applicability=2, **options
+            )
+        )
+        self.assertEqual(
+            grounded_answer_success(
+                None, expected_status=None, observed_status=None, technical_failure=True
+            ),
+            0,
+        )
+        self.assertEqual(
+            grounded_answer_success(
+                AnswerReview((), clarification_quality=2),
+                expected_status="needs_clarification",
+                observed_status="needs_clarification",
+            ),
+            1,
         )
