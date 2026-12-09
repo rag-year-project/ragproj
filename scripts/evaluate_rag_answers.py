@@ -517,8 +517,18 @@ def verify_calibration(args: argparse.Namespace, rows: list[dict]) -> None:
         or any(calibration.get(field) != getattr(args, field) for field in fields)
     ):
         raise ValueError("Судья и параметры должны совпадать с пройденной калибровкой")
-    if any(row.get("model") == args.judge_model for row in rows):
-        raise ValueError("Судья должен отличаться от генератора оцениваемых ответов")
+    for row in rows:
+        runtime = (row.get("run_configuration") or {}).get("runtime") or {}
+        generator_pins = {
+            runtime.get("model_revision"),
+            *runtime.get("weights", {}).values(),
+        }
+        if row.get(
+            "model"
+        ) == args.judge_model or args.judge_revision in generator_pins - {None}:
+            raise ValueError(
+                "Судья должен отличаться от генератора оцениваемых ответов"
+            )
 
 
 async def run(args: argparse.Namespace) -> int:
