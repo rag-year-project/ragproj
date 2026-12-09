@@ -478,12 +478,16 @@ def tokenizer_study(args) -> None:
     gold, gold_runs = _gold_inputs()
     bank = {row["id"]: row for row in _jsonl(args.bank)}
     open_runs = [row for row in _jsonl(args.rankings) if row["method"] == "bm25"]
-    # До выбора конфигураций: первая по ID строка каждого доступного среза.
-    selected = {}
+    # Отбор по метаданным банка, без доступа к результатам сравнения C1/C3.
+    selected, with_anchor = {}, {}
     for row in sorted(open_runs, key=lambda record: record["id"]):
-        selected.setdefault((row["split"], row["modality"]), row)
+        key = row["split"], row["modality"]
+        selected.setdefault(key, row)
+        if _anchors(bank[row["id"]]):
+            with_anchor.setdefault(key, row)
     sources = [("gold_v2", row) for row in gold_runs if row["method"] == "bm25"]
-    sources.extend(("public_development_validation", row) for row in selected.values())
+    cases = {row["id"]: row for row in (*selected.values(), *with_anchor.values())}
+    sources.extend(("public_development_validation", row) for row in cases.values())
     max_prompt = args.context_window - args.reserved_output
     if max_prompt <= 0 or args.reserved_output <= 0:
         raise ValueError("Окно должно включать положительный резерв ответа")
@@ -500,7 +504,7 @@ def tokenizer_study(args) -> None:
                 *messages(
                     query,
                     context,
-                    "grounded-v1",
+                    args.prompt,
                     routing_clarification=clarification,
                 )
             )
@@ -511,7 +515,11 @@ def tokenizer_study(args) -> None:
         prompt_floor = count("")
         if prompt_floor > max_prompt:
             raise ValueError("Системная обёртка не помещается в окно")
-        for fmt in ("expanded", "compact"):
+        for fmt, strategy in (
+            (fmt, strategy)
+            for strategy in args.strategies
+            for fmt in ("expanded", "compact")
+        ):
             started = perf_counter()
             outcome = builder.build(
                 query,
@@ -521,7 +529,7 @@ def tokenizer_study(args) -> None:
                 method="bm25",
                 clarification=row["clarification"] or None,
                 citation_format=fmt,
-                strategy="C1",
+                strategy=strategy,
                 reference_scope=scope,
             )
             context_ms = (perf_counter() - started) * 1000
@@ -536,8 +544,8 @@ def tokenizer_study(args) -> None:
             if dataset == "gold_v2":
                 reference = gold[qid]
                 page_score = score(RankedRun(qid, tuple(context_hits)), reference)
-            anchor, _, _, _ = _anchor_coverage(
-                outcome, bank.get(qid, {}), set(unique_pages(hits))
+            anchor, reachable_anchor, expected_anchors, selected_anchors = (
+                _anchor_coverage(outcome, bank.get(qid, {}), set(unique_pages(hits)))
             )
             results.append(
                 {
@@ -546,6 +554,7 @@ def tokenizer_study(args) -> None:
                     "id": qid,
                     "modality": row["modality"],
                     "format": fmt,
+                    "strategy": strategy,
                     "method": "bm25",
                     "prompt_tokens": count(outcome.text),
                     "system_question_tokens": prompt_floor,
@@ -555,6 +564,9 @@ def tokenizer_study(args) -> None:
                     "compact_same_evidence_bytes": len(compact.encode("utf-8")),
                     "pages": unique_pages(context_hits),
                     "anchor_availability": anchor,
+                    "anchor_retention_from_ranked_pages": reachable_anchor,
+                    "expected_anchors": expected_anchors,
+                    "selected_anchors": selected_anchors,
                     "confirmed_recall_10": page_score["page_recall_10"]
                     if page_score
                     else None,
@@ -572,8 +584,11 @@ def tokenizer_study(args) -> None:
             "context_window": args.context_window,
             "reserved_output_tokens": args.reserved_output,
             "max_prompt_tokens": max_prompt,
-            "prompt": "grounded-v1",
-            "case_selector": "all Gold v2 BM25 Q3; first public BM25 ID per split and modality",
+            "prompt": args.prompt,
+            "case_selector": (
+                "all Gold v2 BM25 Q3; first public BM25 ID per split and modality; "
+                "add first public BM25 ID with a text anchor per split and modality when available"
+            ),
             "count_method": "llama.cpp /v1/chat/completions/input_tokens (chat template and tokenizer)",
             "results": results,
         },
@@ -610,6 +625,14 @@ def main() -> None:
     tokens.add_argument("--model-id", default="qwen2.5-0.5b-instruct-q4_k_m")
     tokens.add_argument("--context-window", type=int, default=3072)
     tokens.add_argument("--reserved-output", type=int, default=512)
+    tokens.add_argument(
+        "--strategies", nargs="+", choices=("C1", "C3"), default=("C1",)
+    )
+    tokens.add_argument(
+        "--prompt",
+        choices=("grounded-v1", "structured-v1", "focused-v1", "citation-v2"),
+        default="grounded-v1",
+    )
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     {"rank": rank, "measure": measure, "tokenizer": tokenizer_study}[args.command](args)
