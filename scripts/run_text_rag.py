@@ -26,7 +26,13 @@ from yearproj.staged_retrieval import Query
 
 OPEN_BANK = Path("data/meta/benchmark_pilot_v1/development_validation.jsonl")
 GOLD_QUERIES = Path("data/meta/lexical_v3/query_scenarios.csv")
-PROMPTS = ("grounded-v1", "structured-v1", "focused-v1", "citation-v2")
+PROMPTS = (
+    "grounded-v1",
+    "structured-v1",
+    "focused-v1",
+    "citation-v2",
+    "conditional-v3",
+)
 DECODING = ("free", "json", "static", "scoped")
 
 
