@@ -6,14 +6,28 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
+from collections.abc import Callable, Collection, Mapping
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "data/meta/benchmark_pilot_v1"
 CORPUS = ROOT / "data/jsons/v2"
+LEGACY = ROOT / "data/meta/retrieval_pilot/benchmark.csv"
 MODALITIES = {"Text", "Table", "Image", "Mixed", "unknown", "not_applicable"}
 OUTCOMES = {"answerable", "partial", "clarify", "insufficient_evidence"}
+MODEL_CONTEXTS = {"known", "unknown", "ambiguous", "unannotated"}
+COMPLEXITIES = {"simple", "compound", "unannotated"}
+REVIEW_STATUSES = {"pending", "approved", "rejected"}
+OPEN_SPLITS = {"development", "validation"}
+EVIDENCE_OUTCOMES = {
+    "historical_relevance": {"answerable", "partial"},
+    "draft_sufficient_sets": {"answerable", "partial"},
+    "sufficient_sets": {"answerable", "partial"},
+    "support_only": {"partial", "clarify", "insufficient_evidence"},
+    "not_applicable": {"clarify", "insufficient_evidence"},
+}
 
 
 def jsonl(path):
@@ -31,6 +45,92 @@ def sha256(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
+def nonempty_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def listed(value: object, choices: Collection[str]) -> bool:
+    return isinstance(value, str) and value in choices
+
+
+def validate_row_shape(rows: list) -> None:
+    """Reject malformed base fields before joins and counters use the records."""
+    errors = []
+    for number, row in enumerate(rows, 1):
+        if not isinstance(row, Mapping):
+            errors.append(f"row {number}: expected a question object")
+            continue
+        row_id = row.get("id", f"row {number}")
+        for field in ("id", "question", "split", "source", "reference_answer", "outcome", "modality"):
+            if not nonempty_text(row.get(field)):
+                errors.append(f"{row_id}: missing or invalid {field}")
+        for field in ("coverage_doc_id", "legacy_id"):
+            if field not in row or row[field] is not None and not nonempty_text(row[field]):
+                errors.append(f"{row_id}: missing or invalid {field}")
+        if not isinstance(row.get("human_review"), Mapping):
+            errors.append(f"{row_id}: human_review must be an object")
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
+def check_evidence(
+    row: Mapping[str, Any],
+    pages: Mapping[tuple[str, int], str],
+    eligible: set[str],
+    require: Callable[[bool, str], None],
+) -> set[tuple[str, int]]:
+    """Check a list of alternative sets of distinct canonical physical pages."""
+    row_id = row["id"]
+    evidence = row.get("evidence_sets")
+    status = row.get("evidence_status")
+    if not isinstance(evidence, list):
+        require(False, f"{row_id}: evidence_sets must be a list")
+        return set()
+    if listed(status, EVIDENCE_OUTCOMES):
+        require(listed(row["outcome"], EVIDENCE_OUTCOMES[status]),
+                f"{row_id}: evidence_status and outcome disagree")
+        require(bool(evidence) == (status != "not_applicable"),
+                f"{row_id}: evidence_status and number of sets disagree")
+    else:
+        require(False, f"{row_id}: invalid evidence_status")
+    result = set()
+    for group in evidence:
+        if not isinstance(group, list) or not group:
+            require(False, f"{row_id}: evidence set must be a nonempty list")
+            continue
+        seen = set()
+        for item in group:
+            if not isinstance(item, Mapping):
+                require(False, f"{row_id}: evidence item must be an object")
+                continue
+            doc, number = item.get("doc_id"), item.get("page_num")
+            if not isinstance(doc, str) or type(number) is not int or number < 1:
+                require(False, f"{row_id}: invalid physical page")
+                continue
+            key = doc, number
+            require(key not in seen, f"{row_id}: duplicate physical page inside evidence set")
+            seen.add(key)
+            require(
+                doc in eligible and key in pages and pages[key] == item.get("page_id"),
+                f"{row_id}: invalid physical page",
+            )
+            require(nonempty_text(item.get("locator")), f"{row_id}: missing locator")
+            anchor = item.get("anchor")
+            require(anchor is None or nonempty_text(anchor), f"{row_id}: invalid anchor")
+            bbox = item.get("bbox")
+            if bbox is not None:
+                require(
+                    isinstance(bbox, list)
+                    and len(bbox) == 4
+                    and all(type(coord) in {int, float} for coord in bbox)
+                    and 0 <= bbox[0] < bbox[2] <= 1
+                    and 0 <= bbox[1] < bbox[3] <= 1,
+                    f"{row_id}: normalized bbox",
+                )
+        result.update(seen)
+    return result
+
+
 def validate(bank, sealed=None, *, release=False, pdf_root=None):
     manifest = json.loads((CORPUS / "corpus_manifest.json").read_text(encoding="utf-8"))
     profiles = jsonl(ROOT / "data/jsons/v2_2/manual_profiles.jsonl")
@@ -42,6 +142,7 @@ def validate(bank, sealed=None, *, release=False, pdf_root=None):
     summary = json.loads((bank / "summary.json").read_text(encoding="utf-8"))
     public = jsonl(bank / "development_validation.jsonl")
     test = jsonl(sealed) if sealed else []
+    validate_row_shape(public + test)
     with (bank / "coverage.csv").open(newline="", encoding="utf-8-sig") as file:
         queue = list(csv.DictReader(file))
     with (bank / "legacy_review.csv").open(newline="", encoding="utf-8-sig") as file:
@@ -64,6 +165,12 @@ def validate(bank, sealed=None, *, release=False, pdf_root=None):
     require(
         summary["corpus_pages_sha256"] == sha256(CORPUS / "corpus_pages.jsonl"),
         "corpus SHA-256",
+    )
+    require(summary.get("legacy_sha256") == sha256(LEGACY), "legacy SHA-256")
+    require(
+        len({row["legacy_id"] for row in public if row["legacy_id"] is not None})
+        == sum(row["legacy_id"] is not None for row in public),
+        "reused legacy ID",
     )
     if sealed:
         require(len(test) == summary["sealed_draft_size"], "sealed draft size")
@@ -105,6 +212,8 @@ def validate(bank, sealed=None, *, release=False, pdf_root=None):
     combined_counts = public_counts.copy()
     ids = set()
     questions = set()
+    manuals_by_split = defaultdict(set)
+    pages_by_split = defaultdict(set)
     for row in public + test:
         row_id = row["id"]
         question = question_key(row["question"])
@@ -116,41 +225,45 @@ def validate(bank, sealed=None, *, release=False, pdf_root=None):
         )
         ids.add(row_id)
         questions.add(question)
-        require(row["modality"] in MODALITIES, f"{row_id}: modality")
-        require(row["outcome"] in OUTCOMES, f"{row_id}: outcome")
+        require(listed(row.get("modality"), MODALITIES), f"{row_id}: modality")
+        require(listed(row.get("outcome"), OUTCOMES), f"{row_id}: outcome")
+        require(listed(row.get("model_context"), MODEL_CONTEXTS), f"{row_id}: model_context")
+        require(listed(row.get("complexity"), COMPLEXITIES), f"{row_id}: complexity")
         require(
-            row["modality"] != "not_applicable"
-            or row["outcome"] == "insufficient_evidence"
-            and not row["evidence_sets"],
+            "visual_required" in row
+            and (row["visual_required"] is None or type(row["visual_required"]) is bool),
+            f"{row_id}: visual_required must be a boolean or null",
+        )
+        require(
+            row.get("modality") != "not_applicable"
+            or row.get("evidence_status") == "not_applicable"
+            and not row.get("evidence_sets"),
             f"{row_id}: modality and outcome disagree",
         )
-        require(bool(row["reference_answer"].strip()), f"{row_id}: missing answer")
         require(
-            row["human_review"]["status"] in {"pending", "approved", "rejected"},
+            listed(row["human_review"].get("status"), REVIEW_STATUSES),
             f"{row_id}: review status",
         )
         if release:
             review = row["human_review"]
             require(
-                review["status"] == "approved"
-                and review.get("reviewer")
-                and review.get("date"),
+                review.get("status") == "approved"
+                and nonempty_text(review.get("reviewer"))
+                and nonempty_text(review.get("date")),
                 f"{row_id}: human approval required",
             )
-            require(row["modality"] != "unknown", f"{row_id}: resolve modality")
+            require(row.get("modality") != "unknown", f"{row_id}: resolve modality")
             require(
-                row["model_context"] != "unannotated"
-                and row["complexity"] != "unannotated",
+                row.get("model_context") != "unannotated"
+                and row.get("complexity") != "unannotated",
                 f"{row_id}: resolve model context and complexity",
             )
             require(
-                row["evidence_status"]
-                in {"sufficient_sets", "support_only", "not_applicable"},
+                listed(row.get("evidence_status"), {"sufficient_sets", "support_only", "not_applicable"}),
                 f"{row_id}: resolve tentative evidence",
             )
             require(
-                row["visual_required"] in {True, False}
-                or row["modality"] == "not_applicable",
+                type(row.get("visual_required")) is bool or row.get("modality") == "not_applicable",
                 f"{row_id}: resolve visual requirement",
             )
         if in_test:
@@ -164,37 +277,23 @@ def validate(bank, sealed=None, *, release=False, pdf_root=None):
                 combined_counts[row["coverage_doc_id"]] += 1
         if row["coverage_doc_id"]:
             require(row["coverage_doc_id"] in eligible, f"{row_id}: coverage document")
-        evidence = row["evidence_sets"]
-        require(
-            evidence or row["outcome"] == "insufficient_evidence",
-            f"{row_id}: missing evidence",
-        )
-        if row["outcome"] == "insufficient_evidence":
-            require(bool(row.get("scope_note")), f"{row_id}: missing source scope")
-        for group in evidence:
-            require(bool(group), f"{row_id}: empty evidence set")
-            for item in group:
-                key = item["doc_id"], item["page_num"]
-                require(
-                    key[0] in eligible
-                    and pages.get(key) == item["page_id"]
-                    and key in pages,
-                    f"{row_id}: invalid physical page",
-                )
-                require(bool(item["locator"].strip()), f"{row_id}: missing locator")
-                bbox = item.get("bbox")
-                if bbox is not None:
-                    require(
-                        len(bbox) == 4
-                        and 0 <= bbox[0] < bbox[2] <= 1
-                        and 0 <= bbox[1] < bbox[3] <= 1,
-                        f"{row_id}: normalized bbox",
-                    )
+            manuals_by_split[row["split"]].add(row["coverage_doc_id"])
+        if row.get("outcome") == "insufficient_evidence":
+            require(nonempty_text(row.get("scope_note")), f"{row_id}: missing source scope")
+        pages_by_split[row["split"]].update(check_evidence(row, pages, eligible, require))
 
     require(
-        all(row["split"] in {"development", "validation"} for row in public)
+        all(row["split"] in OPEN_SPLITS for row in public)
         and all(row["split"] == "independent_test" for row in test),
         "unexpected split placement",
+    )
+    require(
+        not (manuals_by_split["development"] & manuals_by_split["validation"]),
+        "coverage MAN overlap between development and validation",
+    )
+    require(
+        not (pages_by_split["development"] & pages_by_split["validation"]),
+        "physical page overlap between development and validation",
     )
     for plan in queue:
         doc_id = plan["doc_id"]
