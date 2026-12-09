@@ -1,0 +1,70 @@
+{
+  "llama_cpp_tag": "b13098",
+  "llama_cpp_commit": "7b9a6d7ec",
+  "runtime_archive_sha256": "6e9891c4d3af850a1f879aae301e2cc0c45f30d5da2efae9551788cfe2e627e8",
+  "cpu_threads": 2,
+  "context_window": 8192,
+  "parallel": 1,
+  "seed": 42,
+  "temperature": 0,
+  "max_output_tokens": 64,
+  "scope": "adaptor synthetic extraction smoke, not retrieval benchmark",
+  "results": [
+    {
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "model_source": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "language": "ru",
+      "prompt_tokens": 68,
+      "completion_tokens": 21,
+      "generation_seconds": 1.4853,
+      "response": {
+        "value": 4,
+        "unit": "sec"
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "model_source": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "language": "en",
+      "prompt_tokens": 55,
+      "completion_tokens": 21,
+      "generation_seconds": 0.9186,
+      "response": {
+        "value": 4,
+        "unit": "seconds"
+      }
+    },
+    {
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "model_source": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "language": "ru",
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "generation_seconds": 3.5637,
+      "response": {
+        "value": 4,
+        "unit": "секунды"
+      }
+    },
+    {
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "model_source": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "language": "en",
+      "prompt_tokens": 55,
+      "completion_tokens": 21,
+      "generation_seconds": 2.3291,
+      "response": {
+        "value": 4,
+        "unit": "seconds"
+      }
+    }
+  ]
+}
