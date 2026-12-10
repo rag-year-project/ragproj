@@ -3,11 +3,12 @@
 import json
 import re
 import unittest
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from types import SimpleNamespace
 
 from yearproj.context_builder import ContextBuilder
 from yearproj.corpus_loader import Page
+from yearproj.rag_extract import CitedExtractGenerator
 from yearproj.rag_generation import Generation, GeneratorError
 from yearproj.rag_pipeline import (
     GenerationRunError,
@@ -410,3 +411,96 @@ class TextRagTest(unittest.TestCase):
         pipeline.context_window = 513
         with self.assertRaises(PromptBudgetError):
             pipeline.answer(self.query)
+
+
+class RecoveryTest(unittest.TestCase):
+    SOURCE = "При необходимости можно заранее отключить функцию автоподогрева."
+    QUERY = Query(
+        "Как заранее отключить автоматический подогрев у A100?",
+        model="A100",
+    )
+
+    class Classifier:
+        model_id = "controlled"
+
+        def __init__(self, answer):
+            self.answer = answer
+            self.calls = 0
+
+        def count_messages(self, system, user):
+            return len(user.split())
+
+        def generate(self, system, user, *, max_tokens):
+            self.calls += 1
+            answer = self.answer(user) if callable(self.answer) else self.answer
+            return Generation(answer, 110, 15, finish_reason="stop")
+
+    def pipeline(self, primary, fallback=None, *, model_status="confirmed", extra=""):
+        retriever = StubRetriever()
+        search = retriever.search
+        retriever.search = lambda query, top_k: replace(
+            search(query, top_k), model_status=model_status
+        )
+        return RAGPipeline(
+            retriever,
+            fake_context(self.SOURCE + extra),
+            primary,
+            repair_enabled=False,
+            allow_recovery=True,
+            extractive_fallback=CitedExtractGenerator(fallback) if fallback else None,
+        )
+
+    def invalid(self, user):
+        current = re.search(r"[a-z0-9]{12}:E1\.1", user)[0]
+        data = json.loads(payload(current, text=self.SOURCE, quote=self.SOURCE))
+        data["clarification"] = "Некорректное пояснение."
+        data["claims"].append(
+            {
+                "text": self.SOURCE,
+                "citations": [{"id": "fake:E1.9", "quote": self.SOURCE}],
+            }
+        )
+        return json.dumps(data)
+
+    def test_salvages_safe_claim_and_rejects_fabricated_source(self):
+        trace = self.pipeline(self.Classifier(self.invalid)).answer(self.QUERY)
+        self.assertEqual(trace.answer_mode, "partial_recovery")
+        self.assertEqual(trace.response.status, "partial")
+        (claim,) = trace.response.claims
+        self.assertEqual(claim.text, self.SOURCE)
+        self.assertEqual(claim.citations[0].source.hit.key, ("MAN-1", 1))
+        self.assertTrue(any("2" in message for message in trace.recovery.rejections))
+
+    def test_does_not_recover_for_unconfirmed_model_or_omitted_warning(self):
+        for options in (
+            {"model_status": "unspecified"},
+            {"extra": " Внимание! Нельзя заранее отключать автоподогрев без проверки."},
+        ):
+            with self.subTest(options=options), self.assertRaises(GenerationRunError):
+                self.pipeline(self.Classifier(self.invalid), **options).answer(
+                    self.QUERY
+                )
+
+    def test_bounded_extract_on_technical_failure_and_keeps_provenance(self):
+        selector = self.Classifier('{"pick":1}')
+        trace = self.pipeline(self.Classifier("invalid JSON"), selector).answer(
+            self.QUERY
+        )
+        self.assertEqual(selector.calls, 1)
+        self.assertEqual(trace.answer_mode, "extractive")
+        self.assertEqual(
+            trace.response.claims[0].citations[0].source.hit.key, ("MAN-1", 1)
+        )
+        self.assertEqual(trace.attempts[-1], '{"pick":1}')
+
+    def test_failed_extract_leaves_refusal_and_records_actual_attempt(self):
+        refusal = (
+            '{"status":"insufficient_evidence","claims":[],'
+            '"reason":"insufficient_support","clarification":null}'
+        )
+        selector = self.Classifier('{"pick":0}')
+        trace = self.pipeline(self.Classifier(refusal), selector).answer(self.QUERY)
+        self.assertEqual(selector.calls, 1)
+        self.assertEqual(trace.response.status, "insufficient_evidence")
+        self.assertEqual(trace.attempts, (refusal, '{"pick":0}'))
+        self.assertTrue(trace.recovery.fallback_attempted)
