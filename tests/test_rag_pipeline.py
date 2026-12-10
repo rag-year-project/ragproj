@@ -3,11 +3,12 @@
 import json
 import re
 import unittest
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from types import SimpleNamespace
 
 from yearproj.context_builder import ContextBuilder
 from yearproj.corpus_loader import Page
+from yearproj.rag_extract import CitedExtractGenerator
 from yearproj.rag_generation import Generation, GeneratorError
 from yearproj.rag_pipeline import (
     GenerationRunError,
@@ -152,6 +153,12 @@ class TextRagTest(unittest.TestCase):
         with self.assertRaises(InvalidResponse):
             validate_response(json.dumps(raw), self.context)
 
+    def test_fact_cannot_be_a_copy_of_the_question(self):
+        with self.assertRaisesRegex(InvalidResponse, "повторяет вопрос"):
+            validate_response(
+                payload(text=self.query.text.upper().rstrip("?")), self.context
+            )
+
     def test_declared_model_must_match_cited_source(self):
         context = self.builder.build(
             Query("Как включить функцию?", model="B200"),
@@ -290,6 +297,88 @@ class TextRagTest(unittest.TestCase):
             self.assertEqual(fragment.text, text[start:end])
             self.assertLessEqual(len(fragment.text), 160)
 
+    def test_minimal_fragment_ids_resolve_exact_quote_and_still_validate_numbers(self):
+        context = self.builder.build(
+            self.query,
+            StubRetriever().hits,
+            citation_format="fragments",
+            reference_scope="scope",
+        )
+        response = {
+            "status": "answered",
+            "claims": [
+                {"text": "Удерживайте клавишу 4 секунды.", "citations": ["scope:F1"]}
+            ],
+            "reason": None,
+        }
+        accepted = validate_response(
+            json.dumps(response), context, prompt_version="fragments-minimal-v2"
+        )
+        (citation,) = accepted.claims[0].citations
+        self.assertEqual((citation.quote, citation.page_span), (TEXT, (0, len(TEXT))))
+        self.assertEqual(citation.source.hit.key, ("MAN-1", 1))
+        for text, ids in (
+            ("Удерживайте клавишу 5 секунд.", ["scope:F1"]),
+            ("Удерживайте клавишу 4 минуты.", ["scope:F1"]),
+            ("Удерживайте клавишу 4 секунды.", ["previous:F1"]),
+            ("Удерживайте клавишу 4 секунды.", [{"id": "scope:F1", "quote": TEXT}]),
+        ):
+            response["claims"] = [{"text": text, "citations": ids}]
+            with self.subTest(text=text, ids=ids), self.assertRaises(InvalidResponse):
+                validate_response(
+                    json.dumps(response), context, prompt_version="fragments-minimal-v2"
+                )
+
+    def test_minimal_clarification_does_not_rewrite_status_or_accept_generated_question(
+        self,
+    ):
+        reason = {
+            "status": "needs_clarification",
+            "claims": [],
+            "reason": "model_unknown",
+        }
+        result = validate_response(
+            json.dumps(reason), self.context, prompt_version="fragments-minimal-v2"
+        )
+        self.assertEqual(result.status, "needs_clarification")
+        self.assertEqual(
+            result.clarification, "Какой точный номер модели указан на устройстве?"
+        )
+        for proposed in (
+            {**reason, "reason": "outside_corpus"},
+            {**reason, "clarification": "Измените настройки?"},
+            {**reason, "claims": [{"text": "Отключите устройство.", "citations": []}]},
+            {**reason, "status": "answered"},
+        ):
+            with self.subTest(proposed=proposed), self.assertRaises(InvalidResponse):
+                validate_response(
+                    json.dumps(proposed),
+                    self.context,
+                    prompt_version="fragments-minimal-v2",
+                )
+
+    def test_reserves_bounded_repair_tokens_before_evidence_selection(self):
+        class TightBudgetGenerator(StubGenerator):
+            def count_messages(self, system, user):
+                body = 20 if "source_text" in user else 5
+                return body + (7 if "previous output failed" in system else 0)
+
+        generator = TightBudgetGenerator(("valid",))
+        pipeline = RAGPipeline(
+            StubRetriever(),
+            self.builder,
+            generator,
+            context_window=122,
+            max_output_tokens=100,
+        )
+        constrained = pipeline.answer(self.query)
+        self.assertEqual(constrained.response.status, "insufficient_evidence")
+        self.assertIn("token_budget_exhausted", constrained.context.limits)
+        self.assertEqual(generator.calls, 0)
+        pipeline.repair_enabled = False
+        self.assertEqual(pipeline.answer(self.query).response.status, "answered")
+        self.assertEqual(generator.calls, 1)
+
     def test_scoped_generation_still_rejects_wrong_quotation(self):
         class ScopedStub(StubGenerator):
             def generate_scoped(self, system, user, *, max_tokens, citation_ids):
@@ -322,3 +411,96 @@ class TextRagTest(unittest.TestCase):
         pipeline.context_window = 513
         with self.assertRaises(PromptBudgetError):
             pipeline.answer(self.query)
+
+
+class RecoveryTest(unittest.TestCase):
+    SOURCE = "При необходимости можно заранее отключить функцию автоподогрева."
+    QUERY = Query(
+        "Как заранее отключить автоматический подогрев у A100?",
+        model="A100",
+    )
+
+    class Classifier:
+        model_id = "controlled"
+
+        def __init__(self, answer):
+            self.answer = answer
+            self.calls = 0
+
+        def count_messages(self, system, user):
+            return len(user.split())
+
+        def generate(self, system, user, *, max_tokens):
+            self.calls += 1
+            answer = self.answer(user) if callable(self.answer) else self.answer
+            return Generation(answer, 110, 15, finish_reason="stop")
+
+    def pipeline(self, primary, fallback=None, *, model_status="confirmed", extra=""):
+        retriever = StubRetriever()
+        search = retriever.search
+        retriever.search = lambda query, top_k: replace(
+            search(query, top_k), model_status=model_status
+        )
+        return RAGPipeline(
+            retriever,
+            fake_context(self.SOURCE + extra),
+            primary,
+            repair_enabled=False,
+            allow_recovery=True,
+            extractive_fallback=CitedExtractGenerator(fallback) if fallback else None,
+        )
+
+    def invalid(self, user):
+        current = re.search(r"[a-z0-9]{12}:E1\.1", user)[0]
+        data = json.loads(payload(current, text=self.SOURCE, quote=self.SOURCE))
+        data["clarification"] = "Некорректное пояснение."
+        data["claims"].append(
+            {
+                "text": self.SOURCE,
+                "citations": [{"id": "fake:E1.9", "quote": self.SOURCE}],
+            }
+        )
+        return json.dumps(data)
+
+    def test_salvages_safe_claim_and_rejects_fabricated_source(self):
+        trace = self.pipeline(self.Classifier(self.invalid)).answer(self.QUERY)
+        self.assertEqual(trace.answer_mode, "partial_recovery")
+        self.assertEqual(trace.response.status, "partial")
+        (claim,) = trace.response.claims
+        self.assertEqual(claim.text, self.SOURCE)
+        self.assertEqual(claim.citations[0].source.hit.key, ("MAN-1", 1))
+        self.assertTrue(any("2" in message for message in trace.recovery.rejections))
+
+    def test_does_not_recover_for_unconfirmed_model_or_omitted_warning(self):
+        for options in (
+            {"model_status": "unspecified"},
+            {"extra": " Внимание! Нельзя заранее отключать автоподогрев без проверки."},
+        ):
+            with self.subTest(options=options), self.assertRaises(GenerationRunError):
+                self.pipeline(self.Classifier(self.invalid), **options).answer(
+                    self.QUERY
+                )
+
+    def test_bounded_extract_on_technical_failure_and_keeps_provenance(self):
+        selector = self.Classifier('{"pick":1}')
+        trace = self.pipeline(self.Classifier("invalid JSON"), selector).answer(
+            self.QUERY
+        )
+        self.assertEqual(selector.calls, 1)
+        self.assertEqual(trace.answer_mode, "extractive")
+        self.assertEqual(
+            trace.response.claims[0].citations[0].source.hit.key, ("MAN-1", 1)
+        )
+        self.assertEqual(trace.attempts[-1], '{"pick":1}')
+
+    def test_failed_extract_leaves_refusal_and_records_actual_attempt(self):
+        refusal = (
+            '{"status":"insufficient_evidence","claims":[],'
+            '"reason":"insufficient_support","clarification":null}'
+        )
+        selector = self.Classifier('{"pick":0}')
+        trace = self.pipeline(self.Classifier(refusal), selector).answer(self.QUERY)
+        self.assertEqual(selector.calls, 1)
+        self.assertEqual(trace.response.status, "insufficient_evidence")
+        self.assertEqual(trace.attempts, (refusal, '{"pick":0}'))
+        self.assertTrue(trace.recovery.fallback_attempted)

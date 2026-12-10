@@ -63,9 +63,32 @@ def _oracle(args, questions, ids):
     args.label = args.label or (
         "G7-oracle-extractive" if args.extractive else "G7-oracle-focused"
     )
+    builder = ContextBuilder.from_export(args.chunks, data=args.data.resolve())
+    inputs = {
+        "chunks": args.chunks,
+        "corpus_pages": args.data / "v2/corpus_pages.jsonl",
+        "corpus_manifest": args.data / "v2/corpus_manifest.json",
+        "questions": GOLD_QUERIES,
+        "control_code": Path(__file__),
+    }
+    if args.control == "evidence-oracle":
+        from yearproj import evidence_oracle
+
+        cases = evidence_oracle.load_evidence_oracles(
+            args.evidence_catalog, builder, pdf_root=args.pdf_root
+        )
+        missing = set(ids) - cases.keys()
+        if missing:
+            raise ValueError(
+                f"Evidence Oracle: нет проверенного контекста для {sorted(missing)}"
+            )
+        inputs["evidence_catalog"] = args.evidence_catalog
+        inputs["evidence_oracle_code"] = Path(evidence_oracle.__file__)
+    else:
+        cases = {key: Oracle(gold[key].groups) for key in ids}
     pipeline = RAGPipeline(
-        Oracle(gold[ids[0]].groups),
-        ContextBuilder.from_export(args.chunks, data=args.data.resolve()),
+        cases[ids[0]],
+        getattr(cases[ids[0]], "builder", builder),
         CitedExtractGenerator(generator) if args.extractive else generator,
         prompt_version=args.prompt,
         citation_format=args.citation_format,
@@ -77,37 +100,45 @@ def _oracle(args, questions, ids):
     config = run_configuration(
         args,
         pipeline,
-        inputs={
-            "chunks": args.chunks,
-            "corpus_pages": args.data / "v2/corpus_pages.jsonl",
-            "corpus_manifest": args.data / "v2/corpus_manifest.json",
-            "questions": GOLD_QUERIES,
-            "control_code": Path(__file__),
-        },
+        inputs=inputs,
+        oracle_mode=args.control,
         case_ids=sorted(ids),
         oracle_reference_sha256=configuration_key(answers),
         oracle_pages={
-            key: [[hit.doc_id, hit.page_num] for hit in Oracle(item.groups).hits]
-            for key, item in gold.items()
+            key: [[hit.doc_id, hit.page_num] for hit in item.hits]
+            for key, item in cases.items()
+            if key in ids
         },
     )
     with RunJournal(args.output, config, resume=args.resume) as journal:
         for q_id in ids:
             if q_id not in journal.rows:
-                pipeline.retriever = Oracle(gold[q_id].groups)
+                case = cases[q_id]
+                pipeline.retriever = case
+                pipeline.builder = getattr(case, "builder", builder)
                 row = _run(pipeline, q_id, questions[q_id], references[q_id], args)
-                journal.append({**row, "diagnostic_only": True})
+                journal.append(
+                    {
+                        **row,
+                        "diagnostic_only": True,
+                        "oracle_mode": args.control,
+                        "oracle_limitations": getattr(case, "limitations", ()),
+                        "oracle_textual_scope": getattr(case, "textual_scope", None),
+                    }
+                )
                 print(f"{q_id}: {row['technical_error'] or 'completed'}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("control", choices=("oracle", "no-context"))
+    parser.add_argument("control", choices=("oracle", "evidence-oracle", "no-context"))
     case = parser.add_mutually_exclusive_group(required=True)
     case.add_argument("--q-id")
     case.add_argument("--ids", nargs="+")
     parser.add_argument("--chunks", type=Path, required=True)
     parser.add_argument("--data", type=Path, default=Path("data/jsons"))
+    parser.add_argument("--evidence-catalog", type=Path)
+    parser.add_argument("--pdf-root", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--url", default="http://127.0.0.1:18082")
     parser.add_argument("--model", default="qwen2.5-1.5b-instruct-q4_k_m")
@@ -129,9 +160,15 @@ def main():
     ids = args.ids or [args.q_id]
     if len(set(ids)) != len(ids):
         parser.error("Каждый ID в диагностике должен встречаться один раз")
-    if args.resume and (not args.runtime_manifest or args.control != "oracle"):
+    if args.resume and (not args.runtime_manifest or args.control == "no-context"):
         parser.error("--resume требует Oracle и --runtime-manifest")
-    if args.extractive and args.decoding == "scoped":
+    if args.control == "evidence-oracle" and not args.evidence_catalog:
+        parser.error("Evidence Oracle требует --evidence-catalog")
+    if args.control != "evidence-oracle" and (args.evidence_catalog or args.pdf_root):
+        parser.error(
+            "--evidence-catalog и --pdf-root используются только с Evidence Oracle"
+        )
+    if args.extractive and args.decoding in {"scoped", "tagged"}:
         parser.error("Для извлечения используется отдельная схема выбора фрагментов")
     if args.extractive and args.prompt in FRAGMENT_PROMPTS:
         parser.error("--extractive несовместим с fragments-copy-v1 и fragments-id-v1")
@@ -142,7 +179,7 @@ def main():
         }
     if not set(ids).issubset(questions):
         parser.error("Укажите ID утверждённых случаев Gold v2")
-    if args.control == "oracle":
+    if args.control != "no-context":
         _oracle(args, questions, ids)
         return
     if len(ids) != 1:

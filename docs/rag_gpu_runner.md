@@ -27,12 +27,12 @@ rag working
 | Переменная | По умолчанию | Значения |
 | --- | --- | --- |
 | `RAG_CONTEXT_WINDOW` | `3072` | `3072`, `4096`, `8192` |
-| `RAG_MAX_OUTPUT_TOKENS` | `384` | `384`, `768` |
+| `RAG_MAX_OUTPUT_TOKENS` | `384` | `384`, `768`, `1024`, `1536` |
 | `RAG_STRATEGY` | `C3` | `C1`, `C3` |
-| `RAG_PROMPT` | `citation-v2` | `grounded-v1`, `structured-v1`, `focused-v1`, `citation-v2`, `conditional-v3`, `concise-v1`, `fragments-copy-v1`, `fragments-id-v1` |
-| `RAG_DECODING` | `scoped` | `free`, `json`, `static`, `scoped` |
+| `RAG_PROMPT` | `citation-v2` | `grounded-v1`, `structured-v1`, `focused-v1`, `citation-v2`, `conditional-v3`, `concise-v1`, `fragments-copy-v1`, `fragments-id-v1`, `fragments-minimal-v2` |
+| `RAG_DECODING` | `scoped` | `free`, `json`, `static`, `scoped`, `tagged` |
 | `RAG_REPAIR` | `yes` | `yes`, `no` |
-| `RAG_CITATION_FORMAT` | `compact` | `compact`, `expanded`. Для `fragments-*-v1` профиль использует `fragments` |
+| `RAG_CITATION_FORMAT` | `compact` | `compact`, `expanded`. Для `fragments-*` профиль использует `fragments` |
 | `RAG_GPU_LAYERS` | `99` | Целое число от 1 до 99 |
 | `RAG_LLAMA_PORT` | `18090` | Свободный порт loopback |
 | `RAG_RUN_TAG` | `default` | Идентификатор повтора, 1–40 букв латиницы, цифр, `_` или `-`, первый символ буквенно-цифровой |
@@ -40,6 +40,32 @@ rag working
 | `RAG_PYTHON` | `.venv/bin/python` | Python окружения проекта |
 
 Результаты сохраняются в `$WORK/$MODEL/<окно>-<выход>-<стратегия>-<промпт>-<декодирование>-<цитаты>-<repair>-gpu<слои>/<тег>`. Параметры и идентификаторы runtime включены в ключ возобновления. В фазе `tokens` стратегии C1 и C3 измеряются парно. Для профилей с фрагментами явно укажите тот же профиль при замере токенов.
+
+## Сравнение контрактов и двух Oracle
+
+Работайте из checkout с новой версией runner. Если изменений ещё нет на GitHub, используйте этот worktree на машине с GPU. Для Colab после согласованной публикации укажите в `REVISION` полный SHA версии с Evidence Oracle. Папка каждого эксперимента сохраняет конфигурацию, контексты, сырые попытки, причины остановки, счётчики токенов и итоговый ответ.
+
+```bash
+export RAG_CONTEXT_WINDOW=8192 RAG_MAX_OUTPUT_TOKENS=768 RAG_STRATEGY=C3
+export RAG_RUN_TAG=finalization RAG_REPAIR=yes
+export RAG_PROMPT=fragments-id-v1
+RAG_DECODING=scoped rag evidence-oracle
+RAG_DECODING=tagged rag evidence-oracle
+RAG_PROMPT=fragments-minimal-v2 RAG_DECODING=tagged rag evidence-oracle
+
+# Укажите контракт, прошедший проверку доказательности.
+export RAG_PROMPT=fragments-id-v1 RAG_DECODING=tagged
+rag tokens
+rag oracle
+rag working
+```
+
+- `evidence-oracle` сохраняет `evidence-oracle.jsonl` с точными интервалами и границами применимости. Для повторной проверки байтов PDF задайте `RAG_EVIDENCE_PDF_ROOT`. Каталог уже проверен по оригиналам и манифесту.
+- `tokens` сохраняет `tokens/token_budget_study.json` с полным входным бюджетом. Резерв 1024 или 1536 меняет доступный вход при окне 8192. Сравнивайте наборы доказательств и исходный контроль 768.
+- `oracle` сохраняет `oracle.jsonl` после отбора фрагментов из утверждённых страниц. `working` сохраняет диагностический префикс Development в `working.jsonl` на прежних рангах BM25.
+- После прохождения содержательного ревью можно повторить выбранный контракт на Qwen2.5‑7B с тем же лимитом и фрагментами. Оценка Gemma 3 12B выполняется отдельной командой после остановки генератора.
+
+Повтор той же команды пропускает завершённые записи. При несовместимом runtime скрипт сохраняет старый манифест и требует новый тег. Для первого запуска этой версии используйте новый рабочий каталог или тег, поскольку код и ключ возобновления изменились. Фаза `full` проверяет существующее ручное ревью Page Oracle и рабочего префикса.
 
 ## Допуск полного прогона
 

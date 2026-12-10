@@ -17,13 +17,28 @@ from time import perf_counter_ns
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
-from yearproj.answer_evaluation import AnswerReview, ClaimReview, score_answer
+from yearproj.answer_evaluation import (
+    AnswerReview,
+    ClaimReview,
+    grounded_answer_success,
+    score_answer,
+)
 
 RAGAS_VERSION = "0.4.4"
 METRICS = ("faithfulness", "context_recall", "context_precision", "answer_relevancy")
 PUBLIC_SPLITS = {"gold_v2", "development", "validation"}
 FACTUAL_STATUSES = {"answered", "partial"}
 EXPECTED_ANSWER_STATUSES = {"answered", "answerable"}
+EXPECTED_BEHAVIOR = {
+    "answerable": "answered",
+    "answered": "answered",
+    "partly_answerable": "partial",
+    "partial": "partial",
+    "clarify": "needs_clarification",
+    "needs_clarification": "needs_clarification",
+    "insufficient_evidence": "insufficient_evidence",
+}
+CONTEXT_METRICS = {"context_recall", "context_precision"}
 
 
 class Scorer(Protocol):
@@ -258,9 +273,12 @@ async def judge_rows(
     metrics: set[str],
     timeout: float,
     setup_error: str | None = None,
+    *,
+    reuse_context_scores: bool = False,
 ) -> list[dict]:
     """Score eligible cases and preserve all denominators and runtime failures."""
     results = []
+    context_scores: dict[tuple[str, str], float] = {}
     for row in rows:
         response, _, _ = response_parts(row)
         plan = metric_plan(row)
@@ -269,6 +287,7 @@ async def judge_rows(
             reason = None
             value = None
             elapsed = None
+            cache_hit = False
             if isinstance(supplied, str):
                 reason = supplied
             elif metric not in metrics:
@@ -282,18 +301,31 @@ async def judge_rows(
                     else "judge_not_configured"
                 )
             else:
-                start = perf_counter_ns()
-                try:
-                    async with asyncio.timeout(timeout):
-                        result = await scorers[metric].ascore(**supplied)
-                    if result.value is not None and isfinite(float(result.value)):
-                        value = float(result.value)
-                    else:
-                        reason = "judge_returned_no_finite_value"
-                except Exception as exc:  # noqa: BLE001 - the boundary is one external metric call
-                    reason = f"judge_error:{type(exc).__name__}"
-                elapsed = (perf_counter_ns() - start) / 1_000_000
+                key = None
+                if reuse_context_scores and metric in CONTEXT_METRICS:
+                    data = json.dumps(
+                        supplied, ensure_ascii=False, sort_keys=True
+                    ).encode()
+                    key = metric, hashlib.sha256(data).hexdigest()
+                if key in context_scores:
+                    value, cache_hit = context_scores[key], True
+                else:
+                    start = perf_counter_ns()
+                    try:
+                        async with asyncio.timeout(timeout):
+                            result = await scorers[metric].ascore(**supplied)
+                        if result.value is not None and isfinite(float(result.value)):
+                            value = float(result.value)
+                            if key is not None:
+                                context_scores[key] = value
+                        else:
+                            reason = "judge_returned_no_finite_value"
+                    except Exception as exc:  # noqa: BLE001 - one external metric call
+                        reason = f"judge_error:{type(exc).__name__}"
+                    elapsed = (perf_counter_ns() - start) / 1_000_000
             measured[metric] = {"value": value, "reason": reason, "elapsed_ms": elapsed}
+            if cache_hit:
+                measured[metric]["cache_hit"] = True
         results.append(
             {
                 **judgement_key(row),
@@ -399,8 +431,20 @@ def human_scores(rows: list[dict], reviews: list[dict]) -> list[dict]:
             clarification_quality=values.get("clarification_quality"),
             abstention_quality=values.get("abstention_quality"),
         )
+        original = references[case]
         results.append(
-            {**judgement_key(review), "metrics": score_answer(answer_review)}
+            {
+                **judgement_key(review),
+                "metrics": score_answer(answer_review),
+                "proposed_gasr": grounded_answer_success(
+                    answer_review,
+                    expected_status=EXPECTED_BEHAVIOR.get(
+                        original.get("expected_outcome")
+                    ),
+                    observed_status=response_parts(original)[0].get("status"),
+                    applicability=values.get("applicability"),
+                ),
+            }
         )
     return results
 
@@ -420,6 +464,34 @@ def human_summaries(scores: list[dict]) -> list[dict]:
             {"configuration": configuration, "split": split, "metrics": measures}
         )
     return summaries
+
+
+def end_to_end_rows(rows: list[dict], reviews: list[dict]) -> list[dict]:
+    """Use the complete attempted cohort; unknown reviews remain unknown, failures stay zero."""
+    reviewed = {case_id(row): row["proposed_gasr"] for row in reviews}
+    output = []
+    for row in rows:
+        response = response_parts(row)[0]
+        technical = bool(row.get("technical_error") or response.get("technical_error"))
+        verdict = (
+            grounded_answer_success(
+                None, expected_status=None, observed_status=None, technical_failure=True
+            )
+            if technical
+            else reviewed.get(case_id(row))
+        )
+        output.append(
+            {
+                **judgement_key(row),
+                "value": verdict,
+                "reason": "technical_failure"
+                if technical
+                else "expert_review_required"
+                if verdict is None
+                else None,
+            }
+        )
+    return output
 
 
 def summaries(results: list[dict]) -> list[dict]:
@@ -468,6 +540,11 @@ def settings() -> argparse.Namespace:
     parser.add_argument("--embedding-model")
     parser.add_argument("--embedding-revision")
     parser.add_argument("--calibration", type=Path)
+    parser.add_argument(
+        "--reuse-context-scores",
+        action="store_true",
+        help="Share successful scores for byte-identical ordered judge inputs in this run",
+    )
     parser.add_argument("--timeout", type=float, default=90)
     parser.add_argument("--judge-max-tokens", type=int, default=1024)
     parser.add_argument("--strictness", type=int, default=3)
@@ -558,7 +635,12 @@ async def run(args: argparse.Namespace) -> int:
             except Exception as exc:  # noqa: BLE001 - preserve available offline outputs
                 setup_error = f"judge_setup_error:{type(exc).__name__}"
         measured = await judge_rows(
-            rows[: args.limit], scorers, set(args.metrics), args.timeout, setup_error
+            rows[: args.limit],
+            scorers,
+            set(args.metrics),
+            args.timeout,
+            setup_error,
+            reuse_context_scores=args.reuse_context_scores,
         )
 
     human = (
@@ -582,6 +664,7 @@ async def run(args: argparse.Namespace) -> int:
             "metrics_requested": args.metrics,
             "metric_timeout_seconds": args.timeout,
             "setup_error": setup_error,
+            "reuse_context_scores": args.reuse_context_scores,
             "computed_values": sum(
                 metric["value"] is not None
                 for row in measured
@@ -592,6 +675,7 @@ async def run(args: argparse.Namespace) -> int:
         "questions": measured,
         "human_reviews_scored": human,
         "human_review_summary": human_summaries(human),
+        "proposed_end_to_end": end_to_end_rows(rows, human),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

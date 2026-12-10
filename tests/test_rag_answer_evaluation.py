@@ -227,3 +227,44 @@ class EvaluatorTests(unittest.TestCase):
             ),
             1,
         )
+
+
+class FinalizationEvaluationTests(unittest.TestCase):
+    def test_identical_context_metrics_reuse_only_same_ordered_inputs(self):
+        class CountingScorer:
+            calls = 0
+
+            async def ascore(self, **kwargs):
+                self.calls += 1
+                return SimpleNamespace(value=1.0)
+
+        scorer = CountingScorer()
+        rows = [
+            case(q_id="1", contexts=["A", "B"]),
+            case(q_id="2", contexts=["A", "B"]),
+            case(q_id="3", contexts=["B", "A"]),
+        ]
+        output = asyncio.run(
+            runner.judge_rows(
+                rows,
+                {"context_recall": scorer},
+                {"context_recall"},
+                1,
+                reuse_context_scores=True,
+            )
+        )
+        self.assertEqual(scorer.calls, 2)
+        self.assertTrue(output[1]["metrics"]["context_recall"]["cache_hit"])
+        self.assertNotIn("cache_hit", output[2]["metrics"]["context_recall"])
+
+    def test_end_to_end_keeps_failures_and_pending_decisions(self):
+        rows = [
+            case(q_id="first", technical_error={"type": "truncated"}, response=None),
+            case(q_id="second"),
+        ]
+        results = runner.end_to_end_rows(rows, [])
+        self.assertEqual([row["value"] for row in results], [0, None])
+        self.assertEqual(
+            [row["reason"] for row in results],
+            ["technical_failure", "expert_review_required"],
+        )

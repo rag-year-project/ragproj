@@ -5,14 +5,14 @@ set -euo pipefail
 if [[ $# != 5 ]]; then
     echo "usage: bash scripts/run_qwen_gpu.sh MODEL PHASE WORK_DIR CHUNKS LLAMA_SERVER" >&2
     echo "MODEL: qwen3-vl-8b | qwen3-vl-4b | qwen2.5-7b" >&2
-    echo "PHASE: verify | oracle | working | full | tokens" >&2
+    echo "PHASE: verify | evidence-oracle | oracle | working | full | tokens" >&2
     echo "RAG_CONTEXT_WINDOW, RAG_MAX_OUTPUT_TOKENS, RAG_STRATEGY, RAG_PROMPT," >&2
     echo "RAG_DECODING, RAG_REPAIR, RAG_CITATION_FORMAT, RAG_GPU_LAYERS, RAG_RUN_TAG" >&2
     exit 2
 fi
 
 variant=$1 phase=$2 experiment_dir=$3 chunks=$4 llama_server=$5
-case "$phase" in verify|oracle|working|full|tokens) ;; *) exit 2 ;; esac
+case "$phase" in verify|evidence-oracle|oracle|working|full|tokens) ;; *) exit 2 ;; esac
 [[ "$variant" =~ ^(qwen3-vl-(8|4)b|qwen2\.5-7b)$ ]] || exit 2
 context=${RAG_CONTEXT_WINDOW:-3072}
 output=${RAG_MAX_OUTPUT_TOKENS:-384}
@@ -24,10 +24,10 @@ citation_format=${RAG_CITATION_FORMAT:-compact}
 gpu_layers=${RAG_GPU_LAYERS:-99}
 port=${RAG_LLAMA_PORT:-18090}
 tag=${RAG_RUN_TAG:-default}
-if [[ ! "$context" =~ ^(3072|4096|8192)$ || ! "$output" =~ ^(384|768)$
+if [[ ! "$context" =~ ^(3072|4096|8192)$ || ! "$output" =~ ^(384|768|1024|1536)$
       || ! "$strategy" =~ ^(C1|C3)$
-      || ! "$prompt" =~ ^(grounded-v1|structured-v1|focused-v1|citation-v2|conditional-v3|concise-v1|fragments-(copy|id)-v1)$
-      || ! "$decoding" =~ ^(free|json|static|scoped)$ || ! "$repair" =~ ^(yes|no)$
+      || ! "$prompt" =~ ^(grounded-v1|structured-v1|focused-v1|citation-v2|conditional-v3|concise-v1|fragments-(copy|id)-v1|fragments-minimal-v2)$
+      || ! "$decoding" =~ ^(free|json|static|scoped|tagged)$ || ! "$repair" =~ ^(yes|no)$
       || ! "$citation_format" =~ ^(compact|expanded)$
       || ! "$gpu_layers" =~ ^([1-9]|[1-9][0-9])$
       || ! "$port" =~ ^[1-9][0-9]{0,4}$ || "$port" -gt 65535
@@ -65,7 +65,7 @@ fi
 config="$context-$output-$strategy-$prompt-$decoding-$citation_format-$repair-gpu$gpu_layers"
 run_dir="$experiment_dir/$variant/$config/$tag"
 runtime_format=$citation_format
-if [[ "$prompt" == fragments-*-v1 ]]; then
+if [[ "$prompt" == fragments-* ]]; then
     runtime_format=fragments
 fi
 weights_dir="$weights_dir/$variant"
@@ -73,8 +73,12 @@ mkdir -p "$run_dir" "$weights_dir"
 # Кроме журнала, блокируем служебные файлы всей конфигурации.
 exec 9>"$run_dir/.runner.lock"
 flock -n 9 || { echo "Конфигурация уже запущена: $run_dir" >&2; exit 2; }
+gpu_log="$run_dir/gpu-at-launch.csv"
+if [[ -e "$gpu_log" ]]; then
+    gpu_log=$(mktemp "$run_dir/gpu-resume.XXXXXX.csv")
+fi
 nvidia-smi --query-gpu=name,memory.total,memory.free,driver_version --format=csv,noheader \
-    | tee "$run_dir/gpu-at-launch.csv"
+    | tee "$gpu_log"
 exec 8>"$weights_dir/.download.lock"
 flock 8
 meta=$("$python" - "$variant" "$pins" <<'PY'
@@ -112,11 +116,12 @@ if curl --silent --fail --max-time 1 "$url/health" >/dev/null; then
     exit 2
 fi
 server_log=$(mktemp "$run_dir/llama-server.XXXXXX.log")
+props=$(mktemp "$run_dir/props.XXXXXX.tmp")
 "$llama_server" -m "$first_file" --no-mmproj --jinja --alias "$variant" \
     --host 127.0.0.1 --port "$port" --ctx-size "$context" --parallel 1 --n-gpu-layers "$gpu_layers" --verbosity 4 \
     >"$server_log" 2>&1 &
 server_pid=$!
-trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; rm -f "$props"' EXIT
 for ((attempt=0; attempt<120; attempt++)); do
     if curl --silent --fail "$url/health" >/dev/null; then
         break
@@ -124,22 +129,22 @@ for ((attempt=0; attempt<120; attempt++)); do
     kill -0 "$server_pid" || { tail -25 "$server_log" >&2; exit 2; }
     sleep 1
 done
-curl --silent --show-error --fail "$url/props" -o "$run_dir/props.json"
+curl --silent --show-error --fail "$url/props" -o "$props"
 if ! grep -Eq 'offloaded [1-9][0-9]*/[1-9][0-9]* layers to GPU' "$server_log"; then
     echo "CUDA offload не подтверждён журналом $server_log" >&2
     exit 2
 fi
-"$python" - "$variant" "$pins" "$run_dir" "$llama_server" \
+"$python" - "$variant" "$pins" "$run_dir" "$llama_server" "$props" \
     "$context" "$output" "$strategy" "$prompt" "$decoding" "$runtime_format" "$repair" "$gpu_layers" <<'PY'
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-variant, pins, directory, server, window, output, strategy, prompt, decoding, fmt, repair, gpu = sys.argv[1:]
+variant, pins, directory, server, props, window, output, strategy, prompt, decoding, fmt, repair, gpu = sys.argv[1:]
 data = json.loads(Path(pins).read_text())
 where = Path(directory)
-template = json.loads((where / "props.json").read_text()).get("chat_template")
+template = json.loads(Path(props).read_text()).get("chat_template")
 if not isinstance(template, str) or not template:
     raise SystemExit("llama.cpp /props не вернул активный шаблон диалога")
 spec = data["models"][variant]
@@ -166,8 +171,17 @@ manifest = {
     "diagnostic_protocol_sha256": hashlib.sha256(protocol.read_bytes()).hexdigest(),
     "multimodal_projector": False,
 }
-(where / "runtime.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+target = where / "runtime.json"
+if target.exists():
+    if json.loads(target.read_text(encoding="utf-8")) != manifest:
+        raise SystemExit("Параметры сохранённого runtime изменились. Используйте новый RAG_RUN_TAG.")
+else:
+    with target.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(manifest, indent=2) + "\n")
 PY
+if [[ ! -e "$run_dir/props.json" ]]; then
+    mv -- "$props" "$run_dir/props.json"
+fi
 
 protocol=reports/rag_stabilization/gpu_diagnostic_protocol.json
 common=(--chunks "$chunks" --url "$url" --context-window "$context" --max-output-tokens "$output"
@@ -199,6 +213,18 @@ verify_gate() {
 }
 
 case "$phase" in
+    evidence-oracle)
+        ids=$(read_ids oracle)
+        readarray -t oracle_ids <<< "$ids"
+        catalog=${RAG_EVIDENCE_CATALOG:-reports/rag_generation_finalization/evidence_oracle.json}
+        evidence=(--evidence-catalog "$catalog")
+        if [[ -n "${RAG_EVIDENCE_PDF_ROOT:-}" ]]; then
+            evidence+=(--pdf-root "$RAG_EVIDENCE_PDF_ROOT")
+        fi
+        "$python" scripts/run_rag_controls.py evidence-oracle "${common[@]}" "${evidence[@]}" \
+            --ids "${oracle_ids[@]}" --model "$variant" --label "$variant-$config-$tag-evidence-oracle" \
+            --output "$run_dir/evidence-oracle.jsonl"
+        ;;
     oracle)
         ids=$(read_ids oracle)
         readarray -t oracle_ids <<< "$ids"
@@ -221,7 +247,7 @@ case "$phase" in
         ;;
     tokens)
         formats=(expanded compact)
-        if [[ "$prompt" == fragments-*-v1 ]]; then
+        if [[ "$prompt" == fragments-* ]]; then
             formats=(fragments)
         fi
         "$python" scripts/study_rag_context.py --chunks "$chunks" --output "$run_dir/tokens" \

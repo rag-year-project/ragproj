@@ -6,7 +6,7 @@ import json
 import re
 import unicodedata
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from hashlib import sha256
 from secrets import token_hex
@@ -18,9 +18,12 @@ from .context_builder import (
     ContextResult,
     ContextSource,
     EvidenceFragment,
+    render_context,
 )
+from .rag_extract import CitedExtractGenerator
 from .rag_generation import GeneratorError, ScopedGenerator
 from .rag_prompt import FRAGMENT_PROMPTS, REASONS, PromptVersion, messages
+from .rag_recovery import rejection_reason
 from .rag_retrieval import RetrievalRun, source_matches_model
 from .retrieval_context import model_key
 from .staged_retrieval import Query
@@ -33,6 +36,25 @@ STATUSES = ("answered", "partial", "needs_clarification", "insufficient_evidence
 _CLAIM_FIELDS = {"text", "citations"}
 _SOURCE_FIELDS = {"id", "quote"}
 _FIELDS = {"status", "claims", "clarification", "reason"}
+_MINIMAL_FIELDS = _FIELDS - {"clarification"}
+_CLARIFICATION_QUESTIONS = {
+    "model_unknown": (
+        "Какой точный номер модели указан на устройстве?",
+        "What exact model number is shown on the device?",
+    ),
+    "insufficient_support": (
+        "Можете уточнить условия, к которым относится вопрос?",
+        "Can you clarify the conditions your question refers to?",
+    ),
+    "conflicting_sources": (
+        "Можете уточнить модель и версию устройства?",
+        "Can you confirm the model and version of the device?",
+    ),
+    "visual_required": (
+        "Можете показать нужный фрагмент или описать видимые обозначения?",
+        "Can you show the relevant detail or describe the visible markings?",
+    ),
+}
 _SOURCE_LABEL = re.compile(
     r"https?://|www\.|\bMAN-\d+\b|\b(?:page|стр(?:аница|анице)?\.?|p\.)\s*\d+",
     re.IGNORECASE,
@@ -102,9 +124,21 @@ RESPONSE_SCHEMA = _object(
 )
 
 
-def fragment_schema(*, id_only: bool) -> dict:
+def fragment_schema(*, id_only: bool, minimal: bool = False) -> dict:
+    """Сохранить прежнюю форму или оставить модели только факты, ссылки и причину."""
+    if minimal and not id_only:
+        raise ValueError("Минимальная схема требует цитат по идентификатору")
     schema = deepcopy(RESPONSE_SCHEMA)
-    claims = schema["properties"]["claims"]["items"]["properties"]
+    properties = schema["properties"]
+    claims = properties["claims"]["items"]["properties"]
+    if minimal:
+        del properties["clarification"]
+        claims["citations"]["items"] = {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+        }
+        return _object(properties)
     fields = claims["citations"]["items"]["properties"]
     fields["id"]["minLength"] = 2
     if id_only:
@@ -165,6 +199,15 @@ class RAGResponse:
 
 
 @dataclass(frozen=True)
+class RecoveryReport:
+    """Результат независимой проверки исходных выдержек."""
+
+    retained_claims: int
+    rejections: tuple[str, ...]
+    fallback_attempted: bool
+
+
+@dataclass(frozen=True)
 class RAGTrace:
     """Рабочий результат, происхождение контекста и независимые замеры."""
 
@@ -181,6 +224,8 @@ class RAGTrace:
     shown_contexts: tuple[str, ...] | None
     finish_reasons: tuple[str | None, ...] = ()
     validation_errors: tuple[str | None, ...] = ()
+    answer_mode: Literal["generative", "partial_recovery", "extractive"] = "generative"
+    recovery: RecoveryReport | None = None
 
 
 class GenerationRunError(RuntimeError):
@@ -198,6 +243,7 @@ class GenerationRunError(RuntimeError):
         *,
         finish_reasons: tuple[str | None, ...] = (),
         validation_errors: tuple[str | None, ...] = (),
+        budget_unit: Literal["tokens", "utf8_bytes_estimate"] = "utf8_bytes_estimate",
     ) -> None:
         super().__init__(str(cause))
         self.cause = cause
@@ -209,6 +255,8 @@ class GenerationRunError(RuntimeError):
         self.completion_tokens = completion_tokens
         self.finish_reasons = finish_reasons
         self.validation_errors = validation_errors
+        self.budget_unit = budget_unit
+        self.recovery: RecoveryReport | None = None
 
 
 def _unique_object(items) -> dict:
@@ -258,6 +306,7 @@ def _claims(
     *,
     fragments: dict[str, EvidenceFragment] | None = None,
     id_only: bool = False,
+    direct_ids: bool = False,
 ) -> tuple[Claim, ...]:
     claims = []
     link_fields = {"id"} if id_only else _SOURCE_FIELDS
@@ -271,13 +320,16 @@ def _claims(
         citations = []
         seen = set()
         for link in links:
-            if (
+            if direct_ids and isinstance(link, str):
+                identifier = link
+            elif direct_ids or (
                 not isinstance(link, dict)
                 or link.keys() != link_fields
                 or not isinstance(link["id"], str)
             ):
                 raise InvalidResponse("Неверная структура цитаты")
-            identifier = link["id"]
+            else:
+                identifier = link["id"]
             if identifier in seen:
                 raise InvalidResponse("Цитата вне текущего контекста или повтор цитаты")
             if fragments is not None:
@@ -371,17 +423,24 @@ def validate_response(
         data = json.loads(raw, object_pairs_hook=_unique_object)
     except json.JSONDecodeError as exc:
         raise InvalidResponse("Ожидается один JSON-объект без внешнего текста") from exc
+    minimal = prompt_version == "fragments-minimal-v2"
     if (
         not isinstance(data, dict)
-        or data.keys() != _FIELDS
+        or data.keys() != (_MINIMAL_FIELDS if minimal else _FIELDS)
         or data["status"] not in STATUSES
     ):
         raise InvalidResponse("Неверная схема ответа")
-    status, items, question, reason = (
-        data[k] for k in ("status", "claims", "clarification", "reason")
-    )
+    status, items, reason = (data[k] for k in ("status", "claims", "reason"))
+    question = data.get("clarification")
     if not isinstance(items, list) or len(items) > 6:
         raise InvalidResponse("claims должен быть списком до шести элементов")
+    if reason is not None and reason not in REASONS:
+        raise InvalidResponse("Неизвестная причина")
+    if minimal and status == "needs_clarification":
+        if reason not in _CLARIFICATION_QUESTIONS:
+            raise InvalidResponse("Причина не задаёт уточняющий вопрос")
+        russian = bool(re.search(r"[А-Яа-яЁё]", context.question.text))
+        question = _CLARIFICATION_QUESTIONS[reason][0 if russian else 1]
     if question is not None and (
         not _claim_text(question).endswith("?")
         or len(question) > 350
@@ -390,8 +449,6 @@ def validate_response(
         raise InvalidResponse(
             "Уточнение должно быть коротким вопросом без новых технических чисел"
         )
-    if reason is not None and reason not in REASONS:
-        raise InvalidResponse("Неизвестная причина")
     if status == "answered" and (
         not items or question is not None or reason is not None
     ):
@@ -416,8 +473,12 @@ def validate_response(
         fragments=context.fragment_citations()
         if prompt_version in FRAGMENT_PROMPTS
         else None,
-        id_only=prompt_version == "fragments-id-v1",
+        id_only=prompt_version in {"fragments-id-v1", "fragments-minimal-v2"},
+        direct_ids=minimal,
     )
+    question_text = _normalize(context.question.text).rstrip("?.! ")
+    if any(_normalize(claim.text).rstrip("?.! ") == question_text for claim in claims):
+        raise InvalidResponse("Утверждение повторяет вопрос и не содержит ответа")
     source_models = tuple(
         dict.fromkeys(
             c.source.model
@@ -463,6 +524,17 @@ def validate_response(
     )
 
 
+def _refusal(context: ContextResult) -> RAGResponse:
+    return validate_response(
+        '{"status":"insufficient_evidence","claims":[],"reason":"insufficient_support","clarification":null}',
+        context,
+    )
+
+
+def _sum_known(first: int | None, second: int | None) -> int | None:
+    return first + second if first is not None and second is not None else None
+
+
 @dataclass
 class RAGPipeline:
     """Связать неизменённый retrieval, Context Builder, генератор и валидацию."""
@@ -477,6 +549,8 @@ class RAGPipeline:
     max_output_tokens: int = 512
     top_k: int = 10
     repair_enabled: bool = True
+    allow_recovery: bool = False
+    extractive_fallback: CitedExtractGenerator | None = None
 
     @property
     def evidence_format(self) -> Literal["expanded", "compact", "fragments"]:
@@ -486,7 +560,254 @@ class RAGPipeline:
             else self.citation_format
         )
 
+    def _check_recovered(
+        self, claim: Claim, context: ContextResult, model_status: str
+    ) -> str | None:
+        if len(claim.citations) != 1:
+            return "для дословного восстановления нужен один проверяемый источник"
+        citation = claim.citations[0]
+        return rejection_reason(
+            context.question,
+            model_status=model_status,
+            claim_text=claim.text,
+            quote=citation.quote,
+            source=citation.source,
+            page_text=self.builder.source.evidence_text(*citation.source.hit.key),
+        )
+
+    def _recover_claims(
+        self, error: GenerationRunError, rejections: list[str]
+    ) -> RAGResponse | None:
+        """Восстановить только независимо проверенные предложения из одного ответа."""
+        for raw in error.attempts:
+            try:
+                payload = json.loads(raw, object_pairs_hook=_unique_object)
+            except (InvalidResponse, json.JSONDecodeError):
+                continue
+            if (
+                not isinstance(payload, dict)
+                or payload.get("status") not in ("answered", "partial")
+                or payload.get("reason") in ("conflicting_sources", "outside_corpus")
+                or not isinstance(payload.get("claims"), list)
+                or not 1 <= len(payload["claims"]) <= 6
+            ):
+                continue
+            candidate = {
+                "status": "partial",
+                "claims": [],
+                "reason": "insufficient_support",
+            }
+            if self.prompt_version != "fragments-minimal-v2":
+                candidate["clarification"] = None
+            for index, item in enumerate(payload["claims"], 1):
+                try:
+                    checked = validate_response(
+                        json.dumps({**candidate, "claims": [item]}),
+                        error.context,
+                        prompt_version=self.prompt_version,
+                    )
+                    reason = self._check_recovered(
+                        checked.claims[0], error.context, error.retrieval.model_status
+                    )
+                except InvalidResponse as exc:
+                    reason = str(exc)
+                if reason is None:
+                    candidate["claims"].append(item)
+                else:
+                    rejections.append(f"Утверждение {index} · {reason}")
+            if candidate["claims"]:
+                try:
+                    return validate_response(
+                        json.dumps(candidate),
+                        error.context,
+                        prompt_version=self.prompt_version,
+                    )
+                except InvalidResponse as exc:
+                    rejections.append(str(exc))
+        return None
+
+    def _extraction(
+        self, prior: RAGTrace | GenerationRunError, rejections: list[str]
+    ) -> RAGTrace | None:
+        """Один ограниченный выбор выдержки из уже отобранных источников."""
+        backend = self.extractive_fallback
+        context = prior.context
+        if (
+            backend is None
+            or prior.retrieval.model_status != "confirmed"
+            or "visual_check_required" in context.limits
+        ):
+            return None
+        start = perf_counter()
+        rendered = render_context(
+            context.evidence,
+            citation_format="compact",
+            reference_scope=context.reference_scope,
+        )
+        system, user = messages(context.question, rendered, "grounded-v1")
+        max_tokens = min(self.max_output_tokens, 32)
+        result = generated = None
+        validation_ms = 0.0
+        try:
+            cost = backend.count_messages(system, user)
+            if cost is None or cost + max_tokens > self.context_window:
+                rejections.append("не подтверждён входной бюджет дословного извлечения")
+                return None
+            generated = backend.generate(system, user, max_tokens=max_tokens)
+        except (GeneratorError, TimeoutError) as exc:
+            reason = f"Дословное извлечение · {exc}"
+            generated = exc.partial if isinstance(exc, GeneratorError) else None
+        else:
+            validation_started = perf_counter()
+            try:
+                result = validate_response(generated.text, context)
+                reason = (
+                    self._check_recovered(
+                        result.claims[0], context, prior.retrieval.model_status
+                    )
+                    if len(result.claims) == 1 and result.status == "partial"
+                    else "дословное извлечение не выбрало одну подтверждаемую выдержку"
+                )
+            except InvalidResponse as exc:
+                reason = str(exc)
+            validation_ms = (perf_counter() - validation_started) * 1000
+
+        elapsed = (perf_counter() - start) * 1000
+        timings = dict(prior.timings_ms)
+        timings["generation"] += elapsed - validation_ms
+        timings["validation"] += validation_ms
+        timings["total"] += elapsed
+        attempts = prior.attempts
+        finish_reasons = prior.finish_reasons
+        validation_errors = (*prior.validation_errors, reason)
+        prompt_tokens, completion_tokens = prior.prompt_tokens, prior.completion_tokens
+        if generated is not None:
+            attempts += (generated.raw_text or generated.text,)
+            finish_reasons += (generated.finish_reason,)
+            prompt_tokens = _sum_known(prompt_tokens, generated.input_tokens)
+            completion_tokens = _sum_known(completion_tokens, generated.output_tokens)
+        if reason is not None:
+            rejections.append(reason)
+            report = RecoveryReport(0, tuple(rejections), fallback_attempted=True)
+            if isinstance(prior, GenerationRunError):
+                prior.attempts = attempts
+                prior.finish_reasons = finish_reasons
+                prior.validation_errors = validation_errors
+                prior.timings_ms = timings
+                prior.prompt_tokens = prompt_tokens
+                prior.completion_tokens = completion_tokens
+                prior.recovery = report
+                return None
+            return replace(
+                prior,
+                attempts=attempts,
+                finish_reasons=finish_reasons,
+                validation_errors=validation_errors,
+                timings_ms=timings,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                recovery=report,
+            )
+
+        assert result is not None and generated is not None
+        return RAGTrace(
+            result,
+            prior.retrieval,
+            context,
+            backend.model_id,
+            self.prompt_version,
+            attempts,
+            timings,
+            prompt_tokens,
+            completion_tokens,
+            "tokens",
+            generated.shown_contexts,
+            finish_reasons,
+            validation_errors,
+            answer_mode="extractive",
+            recovery=RecoveryReport(1, tuple(rejections), fallback_attempted=True),
+        )
+
     def answer(self, query: Query) -> RAGTrace:
+        try:
+            trace = self._answer(query)
+        except GenerationRunError as error:
+            if not self.allow_recovery:
+                raise
+            rejections = [str(error.cause)]
+            started = perf_counter()
+            recovered = self._recover_claims(error, rejections)
+            if recovered is not None:
+                timings = dict(error.timings_ms)
+                elapsed = (perf_counter() - started) * 1000
+                timings["validation"] += elapsed
+                timings["total"] += elapsed
+                return RAGTrace(
+                    recovered,
+                    error.retrieval,
+                    error.context,
+                    self.generator.model_id,
+                    self.prompt_version,
+                    error.attempts,
+                    timings,
+                    error.prompt_tokens,
+                    error.completion_tokens,
+                    error.budget_unit,
+                    None,
+                    error.finish_reasons,
+                    error.validation_errors,
+                    answer_mode="partial_recovery",
+                    recovery=RecoveryReport(
+                        len(recovered.claims), tuple(rejections), False
+                    ),
+                )
+            fallback = self._extraction(error, rejections)
+            if fallback is not None:
+                return fallback
+            if error.recovery is None:
+                error.recovery = RecoveryReport(
+                    0, tuple(rejections), fallback_attempted=False
+                )
+            raise
+        if not self.allow_recovery:
+            return trace
+        if isinstance(self.generator, CitedExtractGenerator):
+            rejections = tuple(
+                reason
+                for claim in trace.response.claims
+                if (
+                    reason := self._check_recovered(
+                        claim, trace.context, trace.retrieval.model_status
+                    )
+                )
+                is not None
+            )
+            result = _refusal(trace.context) if rejections else trace.response
+            return replace(
+                trace,
+                response=result,
+                answer_mode="extractive",
+                recovery=RecoveryReport(len(result.claims), rejections, False),
+            )
+        if (
+            trace.response.status == "insufficient_evidence"
+            and trace.response.reason == "insufficient_support"
+            and trace.context.evidence
+        ):
+            rejections = []
+            fallback = self._extraction(trace, rejections)
+            if fallback is not None:
+                return fallback
+            if rejections:
+                return replace(
+                    trace,
+                    recovery=RecoveryReport(
+                        0, tuple(rejections), fallback_attempted=False
+                    ),
+                )
+        return trace
+
+    def _answer(self, query: Query) -> RAGTrace:
         started = perf_counter()
         retrieval = self.retriever.search(query, top_k=self.top_k)
         ranked_at = perf_counter()
@@ -530,22 +851,34 @@ class RAGPipeline:
             return len(system.encode("utf-8")) + len(user.encode("utf-8")) + 64
 
         def budget_count(evidence: str) -> int:
-            if self.evidence_format == "fragments":
-                # Both prompts receive the same excerpts and fit the longer template.
-                return max(
-                    count(evidence, repair, version=version)
-                    for version in FRAGMENT_PROMPTS
-                    for repair in repair_attempts
-                )
-            return count(evidence)
+            # Match excerpts across fragment variants and reserve the repair template.
+            versions = (
+                FRAGMENT_PROMPTS
+                if self.evidence_format == "fragments"
+                else (self.prompt_version,)
+            )
+            return max(
+                count(evidence, repair, version=version)
+                for version in versions
+                for repair in repair_attempts
+            )
 
         repair_attempts = (False, True) if self.repair_enabled else (False,)
         if budget_count("") > limit:
             raise PromptBudgetError("Промпт и пользовательский вопрос превышают окно")
-        # Fix the fragment ID prefix for matched copy/ID comparisons. Changing
-        # the prefix changes BPE token costs and can change the selected evidence.
+        # Keep IDs stable across response schemas for the same evidence-selection
+        # configuration. Page Oracle and the working pipeline have distinct scopes.
+        scope_inputs = (
+            query,
+            retrieval.hits,
+            self.retriever.method,
+            self.strategy,
+            self.context_window,
+            self.max_output_tokens,
+            self.repair_enabled,
+        )
         scope = (
-            sha256(repr((query, retrieval.hits)).encode("utf-8")).hexdigest()[:6]
+            sha256(repr(scope_inputs).encode("utf-8")).hexdigest()[:8]
             if self.evidence_format == "fragments"
             else token_hex(6)
         )
@@ -578,17 +911,7 @@ class RAGPipeline:
             }
 
         if not context.evidence:
-            result = validate_response(
-                json.dumps(
-                    {
-                        "status": "insufficient_evidence",
-                        "claims": [],
-                        "reason": "insufficient_support",
-                        "clarification": None,
-                    }
-                ),
-                context,
-            )
+            result = _refusal(context)
         else:
             citation_ids = tuple(
                 context.fragment_citations()
@@ -607,6 +930,7 @@ class RAGPipeline:
                         sum(outputs) if outputs and None not in outputs else None,
                         finish_reasons=tuple(finish_reasons),
                         validation_errors=tuple(validation_errors),
+                        budget_unit="tokens" if exact else "utf8_bytes_estimate",
                     )
                 begin = perf_counter()
                 try:
@@ -645,6 +969,7 @@ class RAGPipeline:
                         sum(outputs) if outputs and None not in outputs else None,
                         finish_reasons=tuple(finish_reasons),
                         validation_errors=tuple(validation_errors),
+                        budget_unit="tokens" if exact else "utf8_bytes_estimate",
                     ) from exc
                 generation_ms += (perf_counter() - begin) * 1000
                 finish_reasons.append(generated.finish_reason)
@@ -674,6 +999,7 @@ class RAGPipeline:
                             sum(outputs) if outputs and None not in outputs else None,
                             finish_reasons=tuple(finish_reasons),
                             validation_errors=tuple(validation_errors),
+                            budget_unit="tokens" if exact else "utf8_bytes_estimate",
                         ) from exc
                 else:
                     validation_ms += (perf_counter() - begin) * 1000
