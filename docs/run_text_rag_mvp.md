@@ -19,6 +19,8 @@ uv run --locked --extra eda --extra dense python -m yearproj.corpus_release_audi
 
 В первом терминале запустите уже установленный backend. Подставьте путь к имеющимся весам в `GGUF`. Если бинарник находится вне `PATH`, вызовите его по полному пути.
 
+Для CPU-сборки llama.cpp в Ubuntu/WSL нужна библиотека OpenMP из пакета `libgomp1`.
+
 ```bash
 llama-server -m "$GGUF" --alias qwen2.5-0.5b-instruct-q4_k_m \
   --host 127.0.0.1 --port 18081 --ctx-size 8192 --threads 2 --parallel 1 \
