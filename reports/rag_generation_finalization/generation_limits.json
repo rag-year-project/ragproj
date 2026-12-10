@@ -1,0 +1,30 @@
+[
+  {
+    "model": "qwen2.5-7b",
+    "context_window": 8192,
+    "output_limit": 768,
+    "count": 1,
+    "finish_reason": "length"
+  },
+  {
+    "model": "qwen3-vl-8b",
+    "context_window": 4096,
+    "output_limit": 768,
+    "count": 1,
+    "finish_reason": "length"
+  },
+  {
+    "model": "qwen3-vl-8b",
+    "context_window": 8192,
+    "output_limit": 384,
+    "count": 4,
+    "finish_reason": "length"
+  },
+  {
+    "model": "qwen3-vl-8b",
+    "context_window": 8192,
+    "output_limit": 768,
+    "count": 6,
+    "finish_reason": "length"
+  }
+]

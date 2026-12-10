@@ -1,0 +1,1284 @@
+[
+  {
+    "doc_id": "MAN-1",
+    "brand": "Baxi",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "800 Combi 2",
+    "verified_aliases": [],
+    "brand_key": "baxi",
+    "model_keys": [
+      "800combi2"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 80
+  },
+  {
+    "doc_id": "MAN-2",
+    "brand": "Baxi",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Combi 80e & 105e",
+    "verified_aliases": [],
+    "brand_key": "baxi",
+    "model_keys": [
+      "combi80e105e"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 44
+  },
+  {
+    "doc_id": "MAN-3",
+    "brand": "Baxi",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Solo 3 PFL",
+    "verified_aliases": [],
+    "brand_key": "baxi",
+    "model_keys": [
+      "solo3pfl"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 48
+  },
+  {
+    "doc_id": "MAN-4",
+    "brand": "Baxi",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Boston 2 RS",
+    "verified_aliases": [],
+    "brand_key": "baxi",
+    "model_keys": [
+      "boston2rs"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 14
+  },
+  {
+    "doc_id": "MAN-5",
+    "brand": "Baxi",
+    "device_class": "Климатическая техника",
+    "category": "Плата / Контроллер котла",
+    "model": "AVS 75 Interface Module",
+    "verified_aliases": [],
+    "brand_key": "baxi",
+    "model_keys": [
+      "avs75interfacemodule"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 10
+  },
+  {
+    "doc_id": "MAN-6",
+    "brand": "Vaillant",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "ecoTEC plus VUW",
+    "verified_aliases": [],
+    "brand_key": "vaillant",
+    "model_keys": [
+      "ecotecplusvuw"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 88
+  },
+  {
+    "doc_id": "MAN-7",
+    "brand": "Vaillant",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел (Схемы узлов)",
+    "model": "ecoTEC exclusive 832/838",
+    "verified_aliases": [],
+    "brand_key": "vaillant",
+    "model_keys": [
+      "ecotecexclusive832838"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 20
+  },
+  {
+    "doc_id": "MAN-8",
+    "brand": "Viessmann",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Vitodens 111-W",
+    "verified_aliases": [],
+    "brand_key": "viessmann",
+    "model_keys": [
+      "vitodens111w"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 80
+  },
+  {
+    "doc_id": "MAN-9",
+    "brand": "Viessmann",
+    "device_class": "Климатическая техника",
+    "category": "Тепловой насос / Климат-система",
+    "model": "Vitocal 150-A / 151-A",
+    "verified_aliases": [],
+    "brand_key": "viessmann",
+    "model_keys": [
+      "vitocal150a151a"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 244
+  },
+  {
+    "doc_id": "MAN-10",
+    "brand": "Worcester Bosch",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Greenstar 12Ri - 24Ri",
+    "verified_aliases": [],
+    "brand_key": "worcesterbosch",
+    "model_keys": [
+      "greenstar12ri24ri"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 56
+  },
+  {
+    "doc_id": "MAN-11",
+    "brand": "Ideal",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Independent + Combi C24-C35",
+    "verified_aliases": [],
+    "brand_key": "ideal",
+    "model_keys": [
+      "independentcombic24c35"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 72
+  },
+  {
+    "doc_id": "MAN-12",
+    "brand": "Remeha",
+    "device_class": "Климатическая техника",
+    "category": "Газовый котел / Водонагреватель",
+    "model": "Avanta Plus Combi",
+    "verified_aliases": [],
+    "brand_key": "remeha",
+    "model_keys": [
+      "avantapluscombi"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 72
+  },
+  {
+    "doc_id": "MAN-13",
+    "brand": "Bosch",
+    "device_class": "Крупная бытовая техника",
+    "category": "Посудомоечная машина",
+    "model": "Dishwasher SHSM63 / SHS863",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "dishwashershsm63shs863"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 52
+  },
+  {
+    "doc_id": "MAN-14",
+    "brand": "Bosch",
+    "device_class": "Крупная бытовая техника",
+    "category": "Посудомоечная машина",
+    "model": "Dishwasher Classic Platform",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "dishwasherclassicplatform"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 21
+  },
+  {
+    "doc_id": "MAN-15",
+    "brand": "Bosch",
+    "device_class": "Крупная бытовая техника",
+    "category": "Варочная панель",
+    "model": "PIE...B...",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "pieb"
+    ],
+    "source_status": "source_category_conflict",
+    "usable_as_filter": true,
+    "physical_page_count": 24
+  },
+  {
+    "doc_id": "MAN-16",
+    "brand": "Samsung",
+    "device_class": "Крупная бытовая техника",
+    "category": "Холодильник",
+    "model": "RS2544 / RS267 Side-by-Side",
+    "verified_aliases": [],
+    "brand_key": "samsung",
+    "model_keys": [
+      "rs2544rs267sidebyside"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 80
+  },
+  {
+    "doc_id": "MAN-17",
+    "brand": "Samsung",
+    "device_class": "Крупная бытовая техника",
+    "category": "Холодильник",
+    "model": "RF28 Sparkling Water French Door",
+    "verified_aliases": [],
+    "brand_key": "samsung",
+    "model_keys": [
+      "rf28sparklingwaterfrenchdoor"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 127
+  },
+  {
+    "doc_id": "MAN-18",
+    "brand": "Bosch",
+    "device_class": "Крупная бытовая техника",
+    "category": "Холодильник",
+    "model": "Built-in Refrigerator B36",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "builtinrefrigeratorb36"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 52
+  },
+  {
+    "doc_id": "MAN-19",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Magnifica S (ECAM 22.110)",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "magnificasecam22110"
+    ],
+    "source_status": "exclude_review",
+    "usable_as_filter": false,
+    "physical_page_count": 2
+  },
+  {
+    "doc_id": "MAN-20",
+    "brand": "Prusa Research",
+    "device_class": "Вне рамок (3D-принтеры)",
+    "category": "3D-принтер",
+    "model": "Original Prusa i3 MK3S+",
+    "verified_aliases": [],
+    "brand_key": "prusaresearch",
+    "model_keys": [
+      "originalprusai3mk3s"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 82
+  },
+  {
+    "doc_id": "MAN-21",
+    "brand": "Prusa Research",
+    "device_class": "Вне рамок (3D-принтеры)",
+    "category": "3D-принтер",
+    "model": "Original Prusa MINI+",
+    "verified_aliases": [],
+    "brand_key": "prusaresearch",
+    "model_keys": [
+      "originalprusamini"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 55
+  },
+  {
+    "doc_id": "MAN-22",
+    "brand": "REDMOND",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мультиварка",
+    "model": "RMC-M25_RMC-M252_RMC-M253",
+    "verified_aliases": [],
+    "brand_key": "redmond",
+    "model_keys": [
+      "rmcm25rmcm252rmcm253"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-23",
+    "brand": "REDMOND",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мультиварка",
+    "model": "RMC-M90",
+    "verified_aliases": [],
+    "brand_key": "redmond",
+    "model_keys": [
+      "rmcm90"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-24",
+    "brand": "REDMOND",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мультиварка-скороварка",
+    "model": "RMC-PM380",
+    "verified_aliases": [],
+    "brand_key": "redmond",
+    "model_keys": [
+      "rmcpm380"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-25",
+    "brand": "REDMOND",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мультиварка",
+    "model": "SkyCooker_RMC-M42S",
+    "verified_aliases": [],
+    "brand_key": "redmond",
+    "model_keys": [
+      "skycookerrmcm42s"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 36
+  },
+  {
+    "doc_id": "MAN-26",
+    "brand": "REDMOND",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мультиварка",
+    "model": "RMC-M4525",
+    "verified_aliases": [],
+    "brand_key": "redmond",
+    "model_keys": [
+      "rmcm4525"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 44
+  },
+  {
+    "doc_id": "MAN-27",
+    "brand": "Tefal",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Утюг / Парогенератор",
+    "model": "FV23XX_FV25XX",
+    "verified_aliases": [],
+    "brand_key": "tefal",
+    "model_keys": [
+      "fv23xxfv25xx"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 55
+  },
+  {
+    "doc_id": "MAN-28",
+    "brand": "Electrolux",
+    "device_class": "Крупная бытовая техника",
+    "category": "Стиральная машина",
+    "model": "EW6S4R26W",
+    "verified_aliases": [],
+    "brand_key": "electrolux",
+    "model_keys": [
+      "ew6s4r26w"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 44
+  },
+  {
+    "doc_id": "MAN-29",
+    "brand": "Electrolux",
+    "device_class": "Крупная бытовая техника",
+    "category": "Стиральная машина",
+    "model": "EW9F1R61B",
+    "verified_aliases": [],
+    "brand_key": "electrolux",
+    "model_keys": [
+      "ew9f1r61b"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 60
+  },
+  {
+    "doc_id": "MAN-30",
+    "brand": "Electrolux",
+    "device_class": "Крупная бытовая техника",
+    "category": "Варочная панель / Плита",
+    "model": "CIV634",
+    "verified_aliases": [],
+    "brand_key": "electrolux",
+    "model_keys": [
+      "civ634"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 144
+  },
+  {
+    "doc_id": "MAN-31",
+    "brand": "Electrolux",
+    "device_class": "Крупная бытовая техника",
+    "category": "Варочная панель / Плита",
+    "model": "EIS62443",
+    "verified_aliases": [],
+    "brand_key": "electrolux",
+    "model_keys": [
+      "eis62443"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 52
+  },
+  {
+    "doc_id": "MAN-32",
+    "brand": "Moulinex",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мясорубка",
+    "model": "HV10",
+    "verified_aliases": [],
+    "brand_key": "moulinex",
+    "model_keys": [
+      "hv10"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 56
+  },
+  {
+    "doc_id": "MAN-33",
+    "brand": "Gorenje",
+    "device_class": "Крупная бытовая техника",
+    "category": "Варочная панель / Плита",
+    "model": "GW6D42CLI",
+    "verified_aliases": [],
+    "brand_key": "gorenje",
+    "model_keys": [
+      "gw6d42cli"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-34",
+    "brand": "Gorenje",
+    "device_class": "Крупная бытовая техника",
+    "category": "Стиральная машина",
+    "model": "WNHEI74SAS-PL",
+    "verified_aliases": [],
+    "brand_key": "gorenje",
+    "model_keys": [
+      "wnhei74saspl"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 25
+  },
+  {
+    "doc_id": "MAN-35",
+    "brand": "Gorenje",
+    "device_class": "Крупная бытовая техника",
+    "category": "Варочная панель / Плита",
+    "model": "ITG623USC",
+    "verified_aliases": [],
+    "brand_key": "gorenje",
+    "model_keys": [
+      "itg623usc"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 15
+  },
+  {
+    "doc_id": "MAN-36",
+    "brand": "Moulinex",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Мясорубка",
+    "model": "HV3_ME306832",
+    "verified_aliases": [],
+    "brand_key": "moulinex",
+    "model_keys": [
+      "hv3me306832"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 30
+  },
+  {
+    "doc_id": "MAN-37",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Микроволновая печь",
+    "model": "NN-SN67KS / NN-SN66KB / NN-SN65KW / NN-SN65KB",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "nnsn67ksnnsn66kbnnsn65kwnnsn65kb"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-38",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Микроволновая печь",
+    "model": "NN-SN651B/W / NN-SN661S / NN-SN671S",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "nnsn651bwnnsn661snnsn671s"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 30
+  },
+  {
+    "doc_id": "MAN-39",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Комбинированная СВЧ-печь",
+    "model": "NN-CD87KS",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "nncd87ks"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 56
+  },
+  {
+    "doc_id": "MAN-40",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Микроволновая печь",
+    "model": "NN-SN77HS / NN-SN97HS",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "nnsn77hsnnsn97hs"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 23
+  },
+  {
+    "doc_id": "MAN-41",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Микроволновая печь",
+    "model": "BFL524MB0B / BFL524MS0B / BFL523MS0B / BFL523MW0B / BFL523MB0B",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "bfl524mb0bbfl524ms0bbfl523ms0bbfl523mw0bbfl523mb0b"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 24
+  },
+  {
+    "doc_id": "MAN-42",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кухонный комбайн",
+    "model": "MCM6…AU",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "mcm6au"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 24
+  },
+  {
+    "doc_id": "MAN-43",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кухонная машина",
+    "model": "MUM5…UC",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "mum5uc"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 68
+  },
+  {
+    "doc_id": "MAN-44",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Погружной блендер",
+    "model": "MSM6B… / MSMP…",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "msm6bmsmp"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 20
+  },
+  {
+    "doc_id": "MAN-45",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Погружной блендер",
+    "model": "ErgoMaster Serie 6 MSM6M…",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "ergomasterserie6msm6m"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 96
+  },
+  {
+    "doc_id": "MAN-46",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Погружной блендер",
+    "model": "MSM64120GB",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "msm64120gb"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 27
+  },
+  {
+    "doc_id": "MAN-47",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Паровой утюг",
+    "model": "TDS12… SensorSteam",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "tds12sensorsteam"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 13
+  },
+  {
+    "doc_id": "MAN-48",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Паровой утюг",
+    "model": "TDA23…GB",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "tda23gb"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 2
+  },
+  {
+    "doc_id": "MAN-49",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Паровой утюг",
+    "model": "NI-S630",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "nis630"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 36
+  },
+  {
+    "doc_id": "MAN-50",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Паровой утюг",
+    "model": "NI-WT980",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "niwt980"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 60
+  },
+  {
+    "doc_id": "MAN-51",
+    "brand": "Instant Pot",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Аэрогриль",
+    "model": "Vortex Mini / Mini Plus 4 QT",
+    "verified_aliases": [],
+    "brand_key": "instantpot",
+    "model_keys": [
+      "vortexminiminiplus4qt"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-52",
+    "brand": "Instant Pot",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Аэрогриль",
+    "model": "Vortex ClearCook & OdorErase 5.3 QT",
+    "verified_aliases": [],
+    "brand_key": "instantpot",
+    "model_keys": [
+      "vortexclearcookodorerase53qt"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-53",
+    "brand": "Instant Pot",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Аэрогриль",
+    "model": "Vortex Chef Series ClearCook",
+    "verified_aliases": [],
+    "brand_key": "instantpot",
+    "model_keys": [
+      "vortexchefseriesclearcook"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-54",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Хлебопечка",
+    "model": "SD-RD250",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "sdrd250"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 56
+  },
+  {
+    "doc_id": "MAN-55",
+    "brand": "Panasonic",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Рисоварка",
+    "model": "SR-DL105 / SR-DL185",
+    "verified_aliases": [],
+    "brand_key": "panasonic",
+    "model_keys": [
+      "srdl105srdl185"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 56
+  },
+  {
+    "doc_id": "MAN-56",
+    "brand": "Bosch",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Тостер",
+    "model": "DesignLine TAT3P42…",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "designlinetat3p42"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 16
+  },
+  {
+    "doc_id": "MAN-57",
+    "brand": "Bosch",
+    "device_class": "Крупная техника",
+    "category": "Подогревательный ящик",
+    "model": "BIC510N / BID510N Series",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "bic510nbid510nseries"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 24
+  },
+  {
+    "doc_id": "MAN-58",
+    "brand": "Bosch",
+    "device_class": "Крупная техника",
+    "category": "Подогревательный ящик",
+    "model": "BIC7101 / BID7101 Series",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "bic7101bid7101series"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 24
+  },
+  {
+    "doc_id": "MAN-59",
+    "brand": "Bosch",
+    "device_class": "Крупная техника",
+    "category": "Встраиваемый духовой шкаф",
+    "model": "HBA53 Series",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "hba53series"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 40
+  },
+  {
+    "doc_id": "MAN-60",
+    "brand": "Bosch",
+    "device_class": "Крупная техника",
+    "category": "Встраиваемый духовой шкаф",
+    "model": "HBF512B.1T",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "hbf512b1t"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 24
+  },
+  {
+    "doc_id": "MAN-61",
+    "brand": "Bosch",
+    "device_class": "Крупная техника",
+    "category": "Встраиваемый духовой шкаф",
+    "model": "HJG852Y.0",
+    "verified_aliases": [],
+    "brand_key": "bosch",
+    "model_keys": [
+      "hjg852y0"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 36
+  },
+  {
+    "doc_id": "MAN-62",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Dinamica Plus ECAM380.85.SB",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "dinamicaplusecam38085sb"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 132
+  },
+  {
+    "doc_id": "MAN-63",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Magnifica EVO ECAM310.60.GB",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "magnificaevoecam31060gb"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 57
+  },
+  {
+    "doc_id": "MAN-64",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Eletta Explore ECAM470.85.MB",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "elettaexploreecam47085mb"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 105
+  },
+  {
+    "doc_id": "MAN-65",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "PrimaDonna Class ECAM630.75.TSM",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "primadonnaclassecam63075tsm"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 105
+  },
+  {
+    "doc_id": "MAN-66",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "PrimaDonna Elite ECAM650.85.MS",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "primadonnaeliteecam65085ms"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 33
+  },
+  {
+    "doc_id": "MAN-67",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Eletta EVOLV EXAM420.55.BXL",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "elettaevolvexam42055bxl"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 30
+  },
+  {
+    "doc_id": "MAN-68",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Eletta EVOLV EXAM420.55.GR",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "elettaevolvexam42055gr"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 62
+  },
+  {
+    "doc_id": "MAN-69",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Eletta Explore ECAM450.55.G EX:4",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "elettaexploreecam45055gex4"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 152
+  },
+  {
+    "doc_id": "MAN-70",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Magnifica Start ECAM220.60.B",
+    "verified_aliases": [
+      "22X.8Y",
+      "ECAM22X.6Y",
+      "Magnifica Start"
+    ],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "22x8y",
+      "ecam22x6y",
+      "magnificastart",
+      "magnificastartecam22060b"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 27
+  },
+  {
+    "doc_id": "MAN-71",
+    "brand": "De'Longhi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Кофемашина",
+    "model": "Eletta Explore ECAM450.55.S",
+    "verified_aliases": [],
+    "brand_key": "delonghi",
+    "model_keys": [
+      "elettaexploreecam45055s"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-72",
+    "brand": "Dreame",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Робот-пылесос",
+    "model": "L40 Ultra (CE)",
+    "verified_aliases": [],
+    "brand_key": "dreame",
+    "model_keys": [
+      "l40ultrace"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 243
+  },
+  {
+    "doc_id": "MAN-73",
+    "brand": "Roborock",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Робот-пылесос",
+    "model": "S6 MaxV",
+    "verified_aliases": [],
+    "brand_key": "roborock",
+    "model_keys": [
+      "s6maxv"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 38
+  },
+  {
+    "doc_id": "MAN-74",
+    "brand": "Xiaomi",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Робот-пылесос",
+    "model": "Robot Vacuum S10+",
+    "verified_aliases": [],
+    "brand_key": "xiaomi",
+    "model_keys": [
+      "robotvacuums10"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 237
+  },
+  {
+    "doc_id": "MAN-75",
+    "brand": "Roborock",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Вертикальный пылесос",
+    "model": "H6 (версия с ковровой щёткой)",
+    "verified_aliases": [],
+    "brand_key": "roborock",
+    "model_keys": [
+      "h6версиясковровойщёткой"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 56
+  },
+  {
+    "doc_id": "MAN-76",
+    "brand": "Polaris",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Вертикальный пылесос",
+    "model": "PVCSDC 8001",
+    "verified_aliases": [],
+    "brand_key": "polaris",
+    "model_keys": [
+      "pvcsdc8001"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 42
+  },
+  {
+    "doc_id": "MAN-77",
+    "brand": "Dreame",
+    "device_class": "Мелкая бытовая техника",
+    "category": "Вертикальный пылесос",
+    "model": "R20",
+    "verified_aliases": [],
+    "brand_key": "dreame",
+    "model_keys": [
+      "r20"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 161
+  },
+  {
+    "doc_id": "MAN-78",
+    "brand": "Haier",
+    "device_class": "Климатическая техника",
+    "category": "Кондиционер (сплит-система)",
+    "model": "Coral On-Off HSU-09HPL303/R3",
+    "verified_aliases": [],
+    "brand_key": "haier",
+    "model_keys": [
+      "coralonoffhsu09hpl303r3"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 92
+  },
+  {
+    "doc_id": "MAN-79",
+    "brand": "Ballu",
+    "device_class": "Климатическая техника",
+    "category": "Кондиционер (сплит-система)",
+    "model": "Odyssey Pro DC BSOI-10HN8/ERP",
+    "verified_aliases": [],
+    "brand_key": "ballu",
+    "model_keys": [
+      "odysseyprodcbsoi10hn8erp"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 28
+  },
+  {
+    "doc_id": "MAN-80",
+    "brand": "Ballu",
+    "device_class": "Климатическая техника",
+    "category": "Кондиционер (мобильный)",
+    "model": "Aura BPAC-09 CP/N1_24Y",
+    "verified_aliases": [],
+    "brand_key": "ballu",
+    "model_keys": [
+      "aurabpac09cpn124y"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 20
+  },
+  {
+    "doc_id": "MAN-81",
+    "brand": "Ballu",
+    "device_class": "Климатическая техника",
+    "category": "Обогреватель (инфракрасный)",
+    "model": "BIH-L-2.0",
+    "verified_aliases": [],
+    "brand_key": "ballu",
+    "model_keys": [
+      "bihl20"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 2
+  },
+  {
+    "doc_id": "MAN-82",
+    "brand": "Ballu",
+    "device_class": "Климатическая техника",
+    "category": "Обогреватель (конвектор)",
+    "model": "Evolution Digital Inverter BEC/EVI4-1500",
+    "verified_aliases": [],
+    "brand_key": "ballu",
+    "model_keys": [
+      "evolutiondigitalinverterbecevi41500"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 2
+  },
+  {
+    "doc_id": "MAN-83",
+    "brand": "Boneco",
+    "device_class": "Климатическая техника",
+    "category": "Увлажнитель (ультразвуковой)",
+    "model": "U350",
+    "verified_aliases": [],
+    "brand_key": "boneco",
+    "model_keys": [
+      "u350"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 456
+  },
+  {
+    "doc_id": "MAN-84",
+    "brand": "Ballu",
+    "device_class": "Климатическая техника",
+    "category": "Увлажнитель (ультразвуковой)",
+    "model": "UHB-1500",
+    "verified_aliases": [],
+    "brand_key": "ballu",
+    "model_keys": [
+      "uhb1500"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 16
+  },
+  {
+    "doc_id": "MAN-85",
+    "brand": "Polaris",
+    "device_class": "Климатическая техника",
+    "category": "Увлажнитель (ультразвуковой)",
+    "model": "PUH 6060 Wi-Fi IQ Home",
+    "verified_aliases": [],
+    "brand_key": "polaris",
+    "model_keys": [
+      "puh6060wifiiqhome"
+    ],
+    "source_status": "manifest_not_independently_verified",
+    "usable_as_filter": true,
+    "physical_page_count": 35
+  }
+]

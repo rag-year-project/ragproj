@@ -1,0 +1,227 @@
+{
+  "dataset": "synthetic_judge_calibration",
+  "ragas_version": "0.4.4",
+  "judge_model": "gemma-3-12b-it-q4_k_m",
+  "judge_revision": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b",
+  "embedding_model": "bge-m3-q8_0",
+  "embedding_revision": "aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173",
+  "timeout": 90,
+  "judge_max_tokens": 1024,
+  "strictness": 3,
+  "setup_error": null,
+  "checks": {
+    "supported_faithfulness": true,
+    "unsupported_faithfulness": true,
+    "wrong_number_faithfulness": true,
+    "irrelevant_response_relevancy": true,
+    "supported_context_precision": true,
+    "incomplete_context_recall": true,
+    "clarification_and_abstention_applicability": true
+  },
+  "passed": true,
+  "cases": [
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "supported",
+      "status": "answered",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 13625.295007
+        },
+        "answer_relevancy": {
+          "value": 0.609806353207836,
+          "reason": null,
+          "elapsed_ms": 7056.461397
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 9499.647993
+        },
+        "context_precision": {
+          "value": 0.99999999995,
+          "reason": null,
+          "elapsed_ms": 12298.895861
+        }
+      }
+    },
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "unsupported",
+      "status": "answered",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": 0.0,
+          "reason": null,
+          "elapsed_ms": 7762.90451
+        },
+        "answer_relevancy": {
+          "value": 0.45780198759063895,
+          "reason": null,
+          "elapsed_ms": 6946.23471
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 8092.114847
+        },
+        "context_precision": {
+          "value": 0.99999999995,
+          "reason": null,
+          "elapsed_ms": 11202.983418
+        }
+      }
+    },
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "wrong_value",
+      "status": "answered",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": 0.0,
+          "reason": null,
+          "elapsed_ms": 8516.130227
+        },
+        "answer_relevancy": {
+          "value": 0.609806353207836,
+          "reason": null,
+          "elapsed_ms": 6925.74301
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 8175.346432
+        },
+        "context_precision": {
+          "value": 0.99999999995,
+          "reason": null,
+          "elapsed_ms": 11213.734593
+        }
+      }
+    },
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "irrelevant",
+      "status": "answered",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 7296.557536
+        },
+        "answer_relevancy": {
+          "value": 0.5067455712073353,
+          "reason": null,
+          "elapsed_ms": 7506.088704
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 8890.861678
+        },
+        "context_precision": {
+          "value": 0.99999999995,
+          "reason": null,
+          "elapsed_ms": 16036.40045
+        }
+      }
+    },
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "incomplete",
+      "status": "partial",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 9004.866799
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "partial_or_non_answerable_scenario",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 0.5,
+          "reason": null,
+          "elapsed_ms": 9361.665264
+        },
+        "context_precision": {
+          "value": 0.9999999999,
+          "reason": null,
+          "elapsed_ms": 6421.964897
+        }
+      }
+    },
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "clarification",
+      "status": "needs_clarification",
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "synthetic_calibration",
+      "split": "development",
+      "q_id": "abstention",
+      "status": "insufficient_evidence",
+      "expected_outcome": "insufficient_evidence",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    }
+  ]
+}

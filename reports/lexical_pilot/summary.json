@@ -1,0 +1,181 @@
+{
+  "data": {
+    "corpus_revision": "dfbb7cbde06b3d43cf35233b0660d0ce8f858c7f",
+    "code_revision": "8828a9335b459976b0bc105b70f3d920fb895dd5",
+    "hashes": {
+      "manifest": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+      "pages": "4b8a81a6bad0a93d8df4f19a2f798bca24b35739f57f8f670183f8bd2c9812d1",
+      "benchmark": "f5c6162f787cd9ab21fa3fc491b55853098bf2bc389001fa03049ed5e289720b",
+      "primary": "71b8d144aa8afa0c24c0e8fab5321ec582cc1fd1d9bad05f861019cde8bb8e0c"
+    },
+    "versions": {
+      "python": "3.12.14",
+      "rank-bm25": "0.2.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0"
+    },
+    "documents": 85,
+    "pages": 5022,
+    "top_k": 10,
+    "primary_q_ids": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "13",
+      "15"
+    ]
+  },
+  "parameters": {
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25
+    },
+    "tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 1,
+      "smooth_idf": true,
+      "sublinear_tf": false,
+      "norm": "l2"
+    }
+  },
+  "indexed_pages": {
+    "bm25": 4971,
+    "tfidf": 4971
+  },
+  "summaries": {
+    "primary": {
+      "bm25": {
+        "evaluated_questions": 10,
+        "unjudged_questions": 0,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.1,
+        "mrr_at_10": 0.011111111111111112,
+        "no_hit_at_10": 9,
+        "any_hit_at_10": 1,
+        "all_gold_at_10": 1
+      },
+      "tfidf": {
+        "evaluated_questions": 10,
+        "unjudged_questions": 0,
+        "recall_at_1": 0.1,
+        "recall_at_5": 0.1,
+        "recall_at_10": 0.1,
+        "mrr_at_10": 0.1,
+        "no_hit_at_10": 9,
+        "any_hit_at_10": 1,
+        "all_gold_at_10": 1
+      }
+    },
+    "extended": {
+      "bm25": {
+        "evaluated_questions": 14,
+        "unjudged_questions": 1,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.03571428571428571,
+        "recall_at_10": 0.10714285714285714,
+        "mrr_at_10": 0.031746031746031744,
+        "no_hit_at_10": 12,
+        "any_hit_at_10": 2,
+        "all_gold_at_10": 1
+      },
+      "tfidf": {
+        "evaluated_questions": 14,
+        "unjudged_questions": 1,
+        "recall_at_1": 0.07142857142857142,
+        "recall_at_5": 0.10714285714285714,
+        "recall_at_10": 0.10714285714285714,
+        "mrr_at_10": 0.08928571428571429,
+        "no_hit_at_10": 12,
+        "any_hit_at_10": 2,
+        "all_gold_at_10": 1
+      }
+    }
+  },
+  "performance": {
+    "bm25": {
+      "build": {
+        "values_ms": [
+          634.435456,
+          701.975311,
+          687.146335
+        ],
+        "min_ms": 634.435456,
+        "median_ms": 687.146335,
+        "max_ms": 701.975311
+      },
+      "primary_query_medians": {
+        "values_ms": [
+          24.042587,
+          18.5434995,
+          22.1938885
+        ],
+        "min_ms": 18.5434995,
+        "median_ms": 22.1938885,
+        "max_ms": 24.042587
+      },
+      "extended_query_medians": {
+        "values_ms": [
+          26.729576,
+          30.274417,
+          26.736471
+        ],
+        "min_ms": 26.729576,
+        "median_ms": 26.736471,
+        "max_ms": 30.274417
+      }
+    },
+    "tfidf": {
+      "build": {
+        "values_ms": [
+          962.786446,
+          1194.466726,
+          1129.592872
+        ],
+        "min_ms": 962.786446,
+        "median_ms": 1129.592872,
+        "max_ms": 1194.466726
+      },
+      "primary_query_medians": {
+        "values_ms": [
+          7.439011,
+          7.6728465,
+          8.831006
+        ],
+        "min_ms": 7.439011,
+        "median_ms": 7.6728465,
+        "max_ms": 8.831006
+      },
+      "extended_query_medians": {
+        "values_ms": [
+          7.536621,
+          7.43291,
+          8.368152
+        ],
+        "min_ms": 7.43291,
+        "median_ms": 7.536621,
+        "max_ms": 8.368152
+      }
+    }
+  },
+  "categories": {
+    "both": 2,
+    "bm25_only": 0,
+    "tfidf_only": 0,
+    "neither": 12
+  },
+  "checks": {
+    "exact_ranking_and_metrics_repeated": true,
+    "primary_matches_separate_run": true
+  }
+}

@@ -1,0 +1,8405 @@
+{
+  "model": "qwen3-vl-8b",
+  "context_window": 8192,
+  "reserved_output_tokens": 768,
+  "max_prompt_tokens": 7424,
+  "prompt": "citation-v2",
+  "rankings_sha256": "1af86cf9f1303e0c87aa0c296de0464e1c49dd77ce7fa75c9d1de20a9ce3e103",
+  "chunks_sha256": "deeb1181ad60145ca79f87b4b7e3e312efdf6a066422ce23a497446ee22d095e",
+  "case_selector": "all Gold v2 BM25 Q3; first public BM25 ID per split and modality; add first public BM25 ID with a text anchor per split and modality when available",
+  "count_method": "llama.cpp /v1/chat/completions/input_tokens (chat template and tokenizer)",
+  "results": [
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7213,
+      "budgeted_prompt_tokens": 7213,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 7213,
+      "compact_same_evidence_tokens": 5625,
+      "expanded_same_evidence_bytes": 27238,
+      "compact_same_evidence_bytes": 23627,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 414.99890199997935
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7329,
+      "budgeted_prompt_tokens": 7329,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 9711,
+      "compact_same_evidence_tokens": 7329,
+      "expanded_same_evidence_bytes": 36262,
+      "compact_same_evidence_bytes": 30930,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 393.54876899994906
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7407,
+      "budgeted_prompt_tokens": 7407,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 7407,
+      "compact_same_evidence_tokens": 5619,
+      "expanded_same_evidence_bytes": 28129,
+      "compact_same_evidence_bytes": 24121,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          16
+        ],
+        [
+          "MAN-59",
+          31
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 342.2618380000131
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7376,
+      "budgeted_prompt_tokens": 7376,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 9637,
+      "compact_same_evidence_tokens": 7376,
+      "expanded_same_evidence_bytes": 36936,
+      "compact_same_evidence_bytes": 31899,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          16
+        ],
+        [
+          "MAN-59",
+          31
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 380.35783999998785
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7195,
+      "budgeted_prompt_tokens": 7195,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 7195,
+      "compact_same_evidence_tokens": 5406,
+      "expanded_same_evidence_bytes": 26211,
+      "compact_same_evidence_bytes": 22205,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-61",
+          23
+        ],
+        [
+          "MAN-59",
+          3
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": true,
+      "context_ms": 351.0896259999754
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7366,
+      "budgeted_prompt_tokens": 7366,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 9906,
+      "compact_same_evidence_tokens": 7366,
+      "expanded_same_evidence_bytes": 36363,
+      "compact_same_evidence_bytes": 30684,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-61",
+          23
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-61",
+          30
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": true,
+      "context_ms": 356.5843499999346
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7233,
+      "budgeted_prompt_tokens": 7233,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 7233,
+      "compact_same_evidence_tokens": 5378,
+      "expanded_same_evidence_bytes": 26908,
+      "compact_same_evidence_bytes": 22824,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-61",
+          23
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-61",
+          30
+        ],
+        [
+          "MAN-59",
+          23
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": true,
+      "context_ms": 352.4700129999019
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7226,
+      "budgeted_prompt_tokens": 7226,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 9794,
+      "compact_same_evidence_tokens": 7226,
+      "expanded_same_evidence_bytes": 36404,
+      "compact_same_evidence_bytes": 30689,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-61",
+          23
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-61",
+          30
+        ],
+        [
+          "MAN-59",
+          23
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": true,
+      "context_ms": 389.8714419999578
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7281,
+      "budgeted_prompt_tokens": 7281,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 7281,
+      "compact_same_evidence_tokens": 5200,
+      "expanded_same_evidence_bytes": 26850,
+      "compact_same_evidence_bytes": 22349,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 338.13272399993366
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7329,
+      "budgeted_prompt_tokens": 7329,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 10268,
+      "compact_same_evidence_tokens": 7329,
+      "expanded_same_evidence_bytes": 38344,
+      "compact_same_evidence_bytes": 32050,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          16
+        ],
+        [
+          "MAN-59",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 349.49334599991744
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7411,
+      "budgeted_prompt_tokens": 7411,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 7411,
+      "compact_same_evidence_tokens": 5480,
+      "expanded_same_evidence_bytes": 28579,
+      "compact_same_evidence_bytes": 24409,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          16
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-59",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 325.21998099991833
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7369,
+      "budgeted_prompt_tokens": 7369,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 10257,
+      "compact_same_evidence_tokens": 7369,
+      "expanded_same_evidence_bytes": 38896,
+      "compact_same_evidence_bytes": 32656,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          16
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-59",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 349.01648200002455
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7186,
+      "budgeted_prompt_tokens": 7186,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 7186,
+      "compact_same_evidence_tokens": 5427,
+      "expanded_same_evidence_bytes": 27155,
+      "compact_same_evidence_bytes": 23183,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          3
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          21
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.375,
+      "confirmed_cer_10": false,
+      "context_ms": 397.1287780000239
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7373,
+      "budgeted_prompt_tokens": 7373,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 9739,
+      "compact_same_evidence_tokens": 7373,
+      "expanded_same_evidence_bytes": 37172,
+      "compact_same_evidence_bytes": 31852,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          3
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          21
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 458.2279160000553
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7283,
+      "budgeted_prompt_tokens": 7283,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 7283,
+      "compact_same_evidence_tokens": 5656,
+      "expanded_same_evidence_bytes": 27933,
+      "compact_same_evidence_bytes": 24274,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          3
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          21
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 419.0679750000754
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7311,
+      "budgeted_prompt_tokens": 7311,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 9553,
+      "compact_same_evidence_tokens": 7311,
+      "expanded_same_evidence_bytes": 36490,
+      "compact_same_evidence_bytes": 31477,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          3
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          21
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 422.5299409999934
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7353,
+      "budgeted_prompt_tokens": 7353,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 7353,
+      "compact_same_evidence_tokens": 5719,
+      "expanded_same_evidence_bytes": 27145,
+      "compact_same_evidence_bytes": 23384,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-65",
+          47
+        ],
+        [
+          "MAN-65",
+          46
+        ],
+        [
+          "MAN-64",
+          28
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 217.15972100003
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7406,
+      "budgeted_prompt_tokens": 7406,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 9649,
+      "compact_same_evidence_tokens": 7406,
+      "expanded_same_evidence_bytes": 35680,
+      "compact_same_evidence_bytes": 30537,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-65",
+          47
+        ],
+        [
+          "MAN-65",
+          46
+        ],
+        [
+          "MAN-64",
+          28
+        ],
+        [
+          "MAN-65",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 202.6522930000283
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7320,
+      "budgeted_prompt_tokens": 7320,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 7320,
+      "compact_same_evidence_tokens": 5698,
+      "expanded_same_evidence_bytes": 26892,
+      "compact_same_evidence_bytes": 23145,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-65",
+          47
+        ],
+        [
+          "MAN-65",
+          46
+        ],
+        [
+          "MAN-64",
+          28
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-62",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 205.13581800003067
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7310,
+      "budgeted_prompt_tokens": 7310,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 9546,
+      "compact_same_evidence_tokens": 7310,
+      "expanded_same_evidence_bytes": 34951,
+      "compact_same_evidence_bytes": 29818,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-65",
+          47
+        ],
+        [
+          "MAN-65",
+          46
+        ],
+        [
+          "MAN-64",
+          28
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-62",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 205.7342889999063
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7171,
+      "budgeted_prompt_tokens": 7171,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 7171,
+      "compact_same_evidence_tokens": 5558,
+      "expanded_same_evidence_bytes": 23776,
+      "compact_same_evidence_bytes": 20035,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-64",
+          93
+        ],
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-64",
+          25
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-63",
+          50
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 128.0906760000562
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 6694,
+      "budgeted_prompt_tokens": 6694,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 9063,
+      "compact_same_evidence_tokens": 6694,
+      "expanded_same_evidence_bytes": 29138,
+      "compact_same_evidence_bytes": 23680,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-64",
+          93
+        ],
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-64",
+          25
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-63",
+          50
+        ],
+        [
+          "MAN-64",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 116.32763199997953
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7329,
+      "budgeted_prompt_tokens": 7329,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 7329,
+      "compact_same_evidence_tokens": 5725,
+      "expanded_same_evidence_bytes": 24365,
+      "compact_same_evidence_bytes": 20632,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-64",
+          93
+        ],
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-64",
+          25
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-63",
+          50
+        ],
+        [
+          "MAN-64",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 120.91676900001858
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 6694,
+      "budgeted_prompt_tokens": 6694,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 9063,
+      "compact_same_evidence_tokens": 6694,
+      "expanded_same_evidence_bytes": 29138,
+      "compact_same_evidence_bytes": 23680,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-64",
+          93
+        ],
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-64",
+          25
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-63",
+          50
+        ],
+        [
+          "MAN-64",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 83.28060699989237
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7346,
+      "budgeted_prompt_tokens": 7346,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 7346,
+      "compact_same_evidence_tokens": 5856,
+      "expanded_same_evidence_bytes": 25519,
+      "compact_same_evidence_bytes": 22107,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-62",
+          15
+        ],
+        [
+          "MAN-68",
+          46
+        ],
+        [
+          "MAN-71",
+          20
+        ],
+        [
+          "MAN-71",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.3333333333333333,
+      "confirmed_cer_10": false,
+      "context_ms": 367.3410370000738
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7403,
+      "budgeted_prompt_tokens": 7403,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 9649,
+      "compact_same_evidence_tokens": 7403,
+      "expanded_same_evidence_bytes": 33226,
+      "compact_same_evidence_bytes": 28103,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-62",
+          15
+        ],
+        [
+          "MAN-68",
+          46
+        ],
+        [
+          "MAN-71",
+          20
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-62",
+          5
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.6666666666666666,
+      "confirmed_cer_10": true,
+      "context_ms": 367.26570500002254
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7337,
+      "budgeted_prompt_tokens": 7337,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 7337,
+      "compact_same_evidence_tokens": 5841,
+      "expanded_same_evidence_bytes": 26220,
+      "compact_same_evidence_bytes": 22792,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-62",
+          15
+        ],
+        [
+          "MAN-68",
+          46
+        ],
+        [
+          "MAN-71",
+          20
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-62",
+          5
+        ],
+        [
+          "MAN-69",
+          31
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.6666666666666666,
+      "confirmed_cer_10": true,
+      "context_ms": 364.0562299999601
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7379,
+      "budgeted_prompt_tokens": 7379,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 9322,
+      "compact_same_evidence_tokens": 7379,
+      "expanded_same_evidence_bytes": 33433,
+      "compact_same_evidence_bytes": 28978,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-62",
+          15
+        ],
+        [
+          "MAN-68",
+          46
+        ],
+        [
+          "MAN-71",
+          20
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-62",
+          5
+        ],
+        [
+          "MAN-69",
+          31
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.6666666666666666,
+      "confirmed_cer_10": true,
+      "context_ms": 391.10277100007806
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7219,
+      "budgeted_prompt_tokens": 7219,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 7219,
+      "compact_same_evidence_tokens": 5600,
+      "expanded_same_evidence_bytes": 23398,
+      "compact_same_evidence_bytes": 19647,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-70",
+          20
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.3333333333333333,
+      "confirmed_cer_10": true,
+      "context_ms": 144.357269000011
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7418,
+      "budgeted_prompt_tokens": 7418,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 9791,
+      "compact_same_evidence_tokens": 7418,
+      "expanded_same_evidence_bytes": 32027,
+      "compact_same_evidence_bytes": 26559,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-70",
+          20
+        ],
+        [
+          "MAN-65",
+          78
+        ],
+        [
+          "MAN-70",
+          23
+        ],
+        [
+          "MAN-65",
+          80
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.6666666666666666,
+      "confirmed_cer_10": true,
+      "context_ms": 145.65211000001455
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7285,
+      "budgeted_prompt_tokens": 7285,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 7285,
+      "compact_same_evidence_tokens": 5676,
+      "expanded_same_evidence_bytes": 24358,
+      "compact_same_evidence_bytes": 20615,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-70",
+          20
+        ],
+        [
+          "MAN-65",
+          78
+        ],
+        [
+          "MAN-70",
+          23
+        ],
+        [
+          "MAN-65",
+          80
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.6666666666666666,
+      "confirmed_cer_10": true,
+      "context_ms": 159.13400299996283
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7418,
+      "budgeted_prompt_tokens": 7418,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 9791,
+      "compact_same_evidence_tokens": 7418,
+      "expanded_same_evidence_bytes": 32027,
+      "compact_same_evidence_bytes": 26559,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-70",
+          20
+        ],
+        [
+          "MAN-65",
+          78
+        ],
+        [
+          "MAN-70",
+          23
+        ],
+        [
+          "MAN-65",
+          80
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.6666666666666666,
+      "confirmed_cer_10": true,
+      "context_ms": 128.80141799996636
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7341,
+      "budgeted_prompt_tokens": 7341,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 7341,
+      "compact_same_evidence_tokens": 5715,
+      "expanded_same_evidence_bytes": 25800,
+      "compact_same_evidence_bytes": 22051,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-66",
+          30
+        ],
+        [
+          "MAN-66",
+          5
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 358.29434999993737
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7294,
+      "budgeted_prompt_tokens": 7294,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 9526,
+      "compact_same_evidence_tokens": 7294,
+      "expanded_same_evidence_bytes": 33504,
+      "compact_same_evidence_bytes": 28377,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-66",
+          30
+        ],
+        [
+          "MAN-66",
+          5
+        ],
+        [
+          "MAN-71",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 347.4467689999301
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7383,
+      "budgeted_prompt_tokens": 7383,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 7383,
+      "compact_same_evidence_tokens": 5762,
+      "expanded_same_evidence_bytes": 25609,
+      "compact_same_evidence_bytes": 21860,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-66",
+          30
+        ],
+        [
+          "MAN-66",
+          5
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-66",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 327.5804950000065
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7421,
+      "budgeted_prompt_tokens": 7421,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 9494,
+      "compact_same_evidence_tokens": 7421,
+      "expanded_same_evidence_bytes": 33419,
+      "compact_same_evidence_bytes": 28643,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-66",
+          30
+        ],
+        [
+          "MAN-66",
+          5
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-66",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 285.0731300000007
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7344,
+      "budgeted_prompt_tokens": 7344,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 7344,
+      "compact_same_evidence_tokens": 5715,
+      "expanded_same_evidence_bytes": 26383,
+      "compact_same_evidence_bytes": 22624,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          15
+        ],
+        [
+          "MAN-65",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 277.01655600003505
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7357,
+      "budgeted_prompt_tokens": 7357,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 9749,
+      "compact_same_evidence_tokens": 7357,
+      "expanded_same_evidence_bytes": 34566,
+      "compact_same_evidence_bytes": 29078,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          15
+        ],
+        [
+          "MAN-65",
+          90
+        ],
+        [
+          "MAN-65",
+          27
+        ],
+        [
+          "MAN-66",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 261.26391399998283
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7351,
+      "budgeted_prompt_tokens": 7351,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 7351,
+      "compact_same_evidence_tokens": 5582,
+      "expanded_same_evidence_bytes": 26501,
+      "compact_same_evidence_bytes": 22397,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          15
+        ],
+        [
+          "MAN-65",
+          90
+        ],
+        [
+          "MAN-65",
+          27
+        ],
+        [
+          "MAN-68",
+          21
+        ],
+        [
+          "MAN-66",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 276.2187900000299
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7390,
+      "budgeted_prompt_tokens": 7390,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 9610,
+      "compact_same_evidence_tokens": 7390,
+      "expanded_same_evidence_bytes": 34558,
+      "compact_same_evidence_bytes": 29427,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          15
+        ],
+        [
+          "MAN-65",
+          90
+        ],
+        [
+          "MAN-65",
+          27
+        ],
+        [
+          "MAN-68",
+          21
+        ],
+        [
+          "MAN-66",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 288.9241499999571
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7317,
+      "budgeted_prompt_tokens": 7317,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 7317,
+      "compact_same_evidence_tokens": 5814,
+      "expanded_same_evidence_bytes": 25357,
+      "compact_same_evidence_bytes": 21923,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-69",
+          13
+        ],
+        [
+          "MAN-69",
+          29
+        ],
+        [
+          "MAN-65",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 374.3309239999917
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7365,
+      "budgeted_prompt_tokens": 7365,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 9776,
+      "compact_same_evidence_tokens": 7365,
+      "expanded_same_evidence_bytes": 33554,
+      "compact_same_evidence_bytes": 28042,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-69",
+          13
+        ],
+        [
+          "MAN-69",
+          29
+        ],
+        [
+          "MAN-65",
+          27
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 386.743862000003
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7410,
+      "budgeted_prompt_tokens": 7410,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 7410,
+      "compact_same_evidence_tokens": 5755,
+      "expanded_same_evidence_bytes": 25801,
+      "compact_same_evidence_bytes": 22014,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-69",
+          13
+        ],
+        [
+          "MAN-69",
+          29
+        ],
+        [
+          "MAN-65",
+          27
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-71",
+          9
+        ],
+        [
+          "MAN-71",
+          15
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 363.7601740000491
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7357,
+      "budgeted_prompt_tokens": 7357,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 9464,
+      "compact_same_evidence_tokens": 7357,
+      "expanded_same_evidence_bytes": 33167,
+      "compact_same_evidence_bytes": 28357,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-69",
+          13
+        ],
+        [
+          "MAN-69",
+          29
+        ],
+        [
+          "MAN-65",
+          27
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-71",
+          9
+        ],
+        [
+          "MAN-71",
+          15
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 385.0488220000443
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7344,
+      "budgeted_prompt_tokens": 7344,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 7344,
+      "compact_same_evidence_tokens": 5713,
+      "expanded_same_evidence_bytes": 25095,
+      "compact_same_evidence_bytes": 21316,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ],
+        [
+          "MAN-64",
+          45
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-65",
+          37
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 289.8938250000356
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7401,
+      "budgeted_prompt_tokens": 7401,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 9627,
+      "compact_same_evidence_tokens": 7401,
+      "expanded_same_evidence_bytes": 33646,
+      "compact_same_evidence_bytes": 28491,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ],
+        [
+          "MAN-64",
+          45
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-65",
+          37
+        ],
+        [
+          "MAN-65",
+          41
+        ],
+        [
+          "MAN-65",
+          60
+        ],
+        [
+          "MAN-66",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 304.8835660000577
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7180,
+      "budgeted_prompt_tokens": 7180,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 7180,
+      "compact_same_evidence_tokens": 5710,
+      "expanded_same_evidence_bytes": 25916,
+      "compact_same_evidence_bytes": 22496,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ],
+        [
+          "MAN-64",
+          45
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-65",
+          37
+        ],
+        [
+          "MAN-65",
+          41
+        ],
+        [
+          "MAN-65",
+          60
+        ],
+        [
+          "MAN-66",
+          32
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 312.5631280000789
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7343,
+      "budgeted_prompt_tokens": 7343,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 9574,
+      "compact_same_evidence_tokens": 7343,
+      "expanded_same_evidence_bytes": 33562,
+      "compact_same_evidence_bytes": 28413,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ],
+        [
+          "MAN-64",
+          45
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-65",
+          37
+        ],
+        [
+          "MAN-65",
+          41
+        ],
+        [
+          "MAN-65",
+          60
+        ],
+        [
+          "MAN-66",
+          32
+        ],
+        [
+          "MAN-70",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 306.8096399999831
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7389,
+      "budgeted_prompt_tokens": 7389,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 7389,
+      "compact_same_evidence_tokens": 5743,
+      "expanded_same_evidence_bytes": 24110,
+      "compact_same_evidence_bytes": 20331,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ],
+        [
+          "MAN-66",
+          11
+        ],
+        [
+          "MAN-62",
+          9
+        ],
+        [
+          "MAN-65",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 274.1758160000245
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7374,
+      "budgeted_prompt_tokens": 7374,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 9466,
+      "compact_same_evidence_tokens": 7374,
+      "expanded_same_evidence_bytes": 31479,
+      "compact_same_evidence_bytes": 26671,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ],
+        [
+          "MAN-66",
+          11
+        ],
+        [
+          "MAN-62",
+          9
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-65",
+          40
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 280.1814499999864
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7368,
+      "budgeted_prompt_tokens": 7368,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 7368,
+      "compact_same_evidence_tokens": 5875,
+      "expanded_same_evidence_bytes": 25629,
+      "compact_same_evidence_bytes": 22197,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ],
+        [
+          "MAN-66",
+          11
+        ],
+        [
+          "MAN-62",
+          9
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-65",
+          40
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-70",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 292.8934640000307
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7371,
+      "budgeted_prompt_tokens": 7371,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 9462,
+      "compact_same_evidence_tokens": 7371,
+      "expanded_same_evidence_bytes": 32721,
+      "compact_same_evidence_bytes": 27915,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ],
+        [
+          "MAN-66",
+          11
+        ],
+        [
+          "MAN-62",
+          9
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-65",
+          40
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-70",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 305.7857710000462
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7198,
+      "budgeted_prompt_tokens": 7198,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 7198,
+      "compact_same_evidence_tokens": 5544,
+      "expanded_same_evidence_bytes": 24604,
+      "compact_same_evidence_bytes": 20835,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-65",
+          13
+        ],
+        [
+          "MAN-63",
+          12
+        ],
+        [
+          "MAN-64",
+          72
+        ],
+        [
+          "MAN-65",
+          64
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 254.26506100006918
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7352,
+      "budgeted_prompt_tokens": 7352,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 9772,
+      "compact_same_evidence_tokens": 7352,
+      "expanded_same_evidence_bytes": 33415,
+      "compact_same_evidence_bytes": 27901,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-65",
+          13
+        ],
+        [
+          "MAN-63",
+          12
+        ],
+        [
+          "MAN-64",
+          72
+        ],
+        [
+          "MAN-65",
+          64
+        ],
+        [
+          "MAN-69",
+          25
+        ],
+        [
+          "MAN-65",
+          12
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 231.8009880000318
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7351,
+      "budgeted_prompt_tokens": 7351,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 7351,
+      "compact_same_evidence_tokens": 5710,
+      "expanded_same_evidence_bytes": 26140,
+      "compact_same_evidence_bytes": 22371,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-65",
+          13
+        ],
+        [
+          "MAN-63",
+          12
+        ],
+        [
+          "MAN-64",
+          72
+        ],
+        [
+          "MAN-65",
+          64
+        ],
+        [
+          "MAN-69",
+          25
+        ],
+        [
+          "MAN-62",
+          5
+        ],
+        [
+          "MAN-65",
+          12
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 252.44998799996665
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7314,
+      "budgeted_prompt_tokens": 7314,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 9565,
+      "compact_same_evidence_tokens": 7314,
+      "expanded_same_evidence_bytes": 33340,
+      "compact_same_evidence_bytes": 28197,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-65",
+          13
+        ],
+        [
+          "MAN-63",
+          12
+        ],
+        [
+          "MAN-64",
+          72
+        ],
+        [
+          "MAN-65",
+          64
+        ],
+        [
+          "MAN-69",
+          25
+        ],
+        [
+          "MAN-62",
+          5
+        ],
+        [
+          "MAN-65",
+          12
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 254.99786499995025
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7245,
+      "budgeted_prompt_tokens": 7245,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 7245,
+      "compact_same_evidence_tokens": 5598,
+      "expanded_same_evidence_bytes": 25812,
+      "compact_same_evidence_bytes": 22029,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ],
+        [
+          "MAN-62",
+          16
+        ],
+        [
+          "MAN-69",
+          21
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-68",
+          35
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 270.34304100004647
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7343,
+      "budgeted_prompt_tokens": 7343,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 9747,
+      "compact_same_evidence_tokens": 7343,
+      "expanded_same_evidence_bytes": 34540,
+      "compact_same_evidence_bytes": 29020,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ],
+        [
+          "MAN-62",
+          16
+        ],
+        [
+          "MAN-69",
+          21
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-69",
+          30
+        ],
+        [
+          "MAN-68",
+          35
+        ],
+        [
+          "MAN-65",
+          70
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 298.14303499995276
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7408,
+      "budgeted_prompt_tokens": 7408,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 7408,
+      "compact_same_evidence_tokens": 5770,
+      "expanded_same_evidence_bytes": 26728,
+      "compact_same_evidence_bytes": 22949,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ],
+        [
+          "MAN-62",
+          16
+        ],
+        [
+          "MAN-69",
+          21
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-69",
+          30
+        ],
+        [
+          "MAN-68",
+          35
+        ],
+        [
+          "MAN-65",
+          70
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 278.26009600005364
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7297,
+      "budgeted_prompt_tokens": 7297,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 9389,
+      "compact_same_evidence_tokens": 7297,
+      "expanded_same_evidence_bytes": 33464,
+      "compact_same_evidence_bytes": 28648,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ],
+        [
+          "MAN-62",
+          16
+        ],
+        [
+          "MAN-69",
+          21
+        ],
+        [
+          "MAN-71",
+          16
+        ],
+        [
+          "MAN-69",
+          30
+        ],
+        [
+          "MAN-68",
+          35
+        ],
+        [
+          "MAN-65",
+          70
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 325.0248939999665
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7376,
+      "budgeted_prompt_tokens": 7376,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 7376,
+      "compact_same_evidence_tokens": 5619,
+      "expanded_same_evidence_bytes": 26763,
+      "compact_same_evidence_bytes": 22791,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-83",
+          396
+        ],
+        [
+          "MAN-45",
+          85
+        ],
+        [
+          "MAN-61",
+          17
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 295.5113870000332
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7321,
+      "budgeted_prompt_tokens": 7321,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 9558,
+      "compact_same_evidence_tokens": 7321,
+      "expanded_same_evidence_bytes": 35657,
+      "compact_same_evidence_bytes": 30636,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-83",
+          396
+        ],
+        [
+          "MAN-45",
+          85
+        ],
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          19
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 305.37820000006377
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7387,
+      "budgeted_prompt_tokens": 7387,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 7387,
+      "compact_same_evidence_tokens": 5765,
+      "expanded_same_evidence_bytes": 27571,
+      "compact_same_evidence_bytes": 23904,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-83",
+          396
+        ],
+        [
+          "MAN-45",
+          85
+        ],
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          19
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 280.4393940000409
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7243,
+      "budgeted_prompt_tokens": 7243,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 9606,
+      "compact_same_evidence_tokens": 7243,
+      "expanded_same_evidence_bytes": 34578,
+      "compact_same_evidence_bytes": 29244,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-83",
+          396
+        ],
+        [
+          "MAN-45",
+          85
+        ],
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-61",
+          19
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 257.35009999993963
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7214,
+      "budgeted_prompt_tokens": 7214,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 7214,
+      "compact_same_evidence_tokens": 5442,
+      "expanded_same_evidence_bytes": 25605,
+      "compact_same_evidence_bytes": 21573,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-65",
+          93
+        ],
+        [
+          "MAN-64",
+          65
+        ],
+        [
+          "MAN-64",
+          55
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 232.23895099999936
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7271,
+      "budgeted_prompt_tokens": 7271,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 9775,
+      "compact_same_evidence_tokens": 7271,
+      "expanded_same_evidence_bytes": 34474,
+      "compact_same_evidence_bytes": 28781,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-65",
+          93
+        ],
+        [
+          "MAN-64",
+          65
+        ],
+        [
+          "MAN-64",
+          55
+        ],
+        [
+          "MAN-65",
+          52
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 233.0151429999887
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7356,
+      "budgeted_prompt_tokens": 7356,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 7356,
+      "compact_same_evidence_tokens": 5769,
+      "expanded_same_evidence_bytes": 26861,
+      "compact_same_evidence_bytes": 23206,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-65",
+          93
+        ],
+        [
+          "MAN-64",
+          65
+        ],
+        [
+          "MAN-64",
+          55
+        ],
+        [
+          "MAN-65",
+          52
+        ],
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-64",
+          69
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 219.33088999992378
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7325,
+      "budgeted_prompt_tokens": 7325,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 9667,
+      "compact_same_evidence_tokens": 7325,
+      "expanded_same_evidence_bytes": 34487,
+      "compact_same_evidence_bytes": 29129,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-65",
+          93
+        ],
+        [
+          "MAN-64",
+          65
+        ],
+        [
+          "MAN-64",
+          55
+        ],
+        [
+          "MAN-65",
+          52
+        ],
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-64",
+          69
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 239.78792899993095
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7394,
+      "budgeted_prompt_tokens": 7394,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7394,
+      "compact_same_evidence_tokens": 5645,
+      "expanded_same_evidence_bytes": 26420,
+      "compact_same_evidence_bytes": 22633,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-75",
+          40
+        ],
+        [
+          "MAN-22",
+          11
+        ],
+        [
+          "MAN-24",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 584.2796339999268
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7341,
+      "budgeted_prompt_tokens": 7341,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9806,
+      "compact_same_evidence_tokens": 7341,
+      "expanded_same_evidence_bytes": 36281,
+      "compact_same_evidence_bytes": 30887,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-75",
+          40
+        ],
+        [
+          "MAN-22",
+          11
+        ],
+        [
+          "MAN-24",
+          8
+        ],
+        [
+          "MAN-24",
+          3
+        ],
+        [
+          "MAN-61",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 572.365848000004
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7336,
+      "budgeted_prompt_tokens": 7336,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7336,
+      "compact_same_evidence_tokens": 5539,
+      "expanded_same_evidence_bytes": 28789,
+      "compact_same_evidence_bytes": 24795,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-75",
+          40
+        ],
+        [
+          "MAN-22",
+          11
+        ],
+        [
+          "MAN-24",
+          8
+        ],
+        [
+          "MAN-24",
+          3
+        ],
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-22",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 537.5955120000526
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7359,
+      "budgeted_prompt_tokens": 7359,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9640,
+      "compact_same_evidence_tokens": 7359,
+      "expanded_same_evidence_bytes": 36489,
+      "compact_same_evidence_bytes": 31448,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-75",
+          40
+        ],
+        [
+          "MAN-22",
+          11
+        ],
+        [
+          "MAN-24",
+          8
+        ],
+        [
+          "MAN-24",
+          3
+        ],
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-22",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 570.3661250000778
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7179,
+      "budgeted_prompt_tokens": 7179,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 7179,
+      "compact_same_evidence_tokens": 5816,
+      "expanded_same_evidence_bytes": 20394,
+      "compact_same_evidence_bytes": 17204,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-78",
+          45
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 176.75447700003133
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7328,
+      "budgeted_prompt_tokens": 7328,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 8974,
+      "compact_same_evidence_tokens": 7328,
+      "expanded_same_evidence_bytes": 24704,
+      "compact_same_evidence_bytes": 20870,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-78",
+          45
+        ],
+        [
+          "MAN-78",
+          31
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 178.98025500005588
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7269,
+      "budgeted_prompt_tokens": 7269,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 7269,
+      "compact_same_evidence_tokens": 5935,
+      "expanded_same_evidence_bytes": 22071,
+      "compact_same_evidence_bytes": 18917,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-78",
+          45
+        ],
+        [
+          "MAN-78",
+          31
+        ],
+        [
+          "MAN-29",
+          49
+        ],
+        [
+          "MAN-73",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 185.72205899999972
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7305,
+      "budgeted_prompt_tokens": 7305,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 9043,
+      "compact_same_evidence_tokens": 7305,
+      "expanded_same_evidence_bytes": 29322,
+      "compact_same_evidence_bytes": 25217,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-78",
+          45
+        ],
+        [
+          "MAN-78",
+          31
+        ],
+        [
+          "MAN-29",
+          49
+        ],
+        [
+          "MAN-73",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 185.82462799997757
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7354,
+      "budgeted_prompt_tokens": 7354,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7354,
+      "compact_same_evidence_tokens": 5583,
+      "expanded_same_evidence_bytes": 25894,
+      "compact_same_evidence_bytes": 21838,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-64",
+          103
+        ],
+        [
+          "MAN-65",
+          77
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 194.28459000005205
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7378,
+      "budgeted_prompt_tokens": 7378,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9757,
+      "compact_same_evidence_tokens": 7378,
+      "expanded_same_evidence_bytes": 34978,
+      "compact_same_evidence_bytes": 29574,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-64",
+          103
+        ],
+        [
+          "MAN-65",
+          77
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-61",
+          24
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 196.50670000009995
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7385,
+      "budgeted_prompt_tokens": 7385,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7385,
+      "compact_same_evidence_tokens": 5660,
+      "expanded_same_evidence_bytes": 26409,
+      "compact_same_evidence_bytes": 22401,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-64",
+          103
+        ],
+        [
+          "MAN-65",
+          77
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-61",
+          24
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 158.85222800000065
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7331,
+      "budgeted_prompt_tokens": 7331,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9824,
+      "compact_same_evidence_tokens": 7331,
+      "expanded_same_evidence_bytes": 35167,
+      "compact_same_evidence_bytes": 29460,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-64",
+          103
+        ],
+        [
+          "MAN-65",
+          77
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-61",
+          24
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 149.88132700000278
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7332,
+      "budgeted_prompt_tokens": 7332,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 7332,
+      "compact_same_evidence_tokens": 5710,
+      "expanded_same_evidence_bytes": 24667,
+      "compact_same_evidence_bytes": 20906,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-68",
+          19
+        ],
+        [
+          "MAN-63",
+          17
+        ],
+        [
+          "MAN-68",
+          20
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 203.42678999998043
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7401,
+      "budgeted_prompt_tokens": 7401,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 9756,
+      "compact_same_evidence_tokens": 7401,
+      "expanded_same_evidence_bytes": 33123,
+      "compact_same_evidence_bytes": 27659,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-68",
+          19
+        ],
+        [
+          "MAN-63",
+          17
+        ],
+        [
+          "MAN-68",
+          20
+        ],
+        [
+          "MAN-63",
+          45
+        ],
+        [
+          "MAN-64",
+          4
+        ],
+        [
+          "MAN-68",
+          17
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 208.26366500000404
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7383,
+      "budgeted_prompt_tokens": 7383,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 7383,
+      "compact_same_evidence_tokens": 5624,
+      "expanded_same_evidence_bytes": 25413,
+      "compact_same_evidence_bytes": 21323,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-68",
+          19
+        ],
+        [
+          "MAN-63",
+          17
+        ],
+        [
+          "MAN-68",
+          20
+        ],
+        [
+          "MAN-63",
+          45
+        ],
+        [
+          "MAN-64",
+          4
+        ],
+        [
+          "MAN-68",
+          17
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 208.2490829999415
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7393,
+      "budgeted_prompt_tokens": 7393,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 9752,
+      "compact_same_evidence_tokens": 7393,
+      "expanded_same_evidence_bytes": 33287,
+      "compact_same_evidence_bytes": 27827,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-68",
+          19
+        ],
+        [
+          "MAN-63",
+          17
+        ],
+        [
+          "MAN-68",
+          20
+        ],
+        [
+          "MAN-63",
+          45
+        ],
+        [
+          "MAN-64",
+          4
+        ],
+        [
+          "MAN-68",
+          17
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 190.1390809999839
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7173,
+      "budgeted_prompt_tokens": 7173,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 7173,
+      "compact_same_evidence_tokens": 5699,
+      "expanded_same_evidence_bytes": 24258,
+      "compact_same_evidence_bytes": 20761,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-54",
+          35
+        ],
+        [
+          "MAN-61",
+          10
+        ],
+        [
+          "MAN-54",
+          9
+        ],
+        [
+          "MAN-73",
+          22
+        ],
+        [
+          "MAN-54",
+          19
+        ],
+        [
+          "MAN-78",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 271.10210399996504
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7385,
+      "budgeted_prompt_tokens": 7385,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 9708,
+      "compact_same_evidence_tokens": 7385,
+      "expanded_same_evidence_bytes": 31398,
+      "compact_same_evidence_bytes": 25947,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-54",
+          35
+        ],
+        [
+          "MAN-61",
+          10
+        ],
+        [
+          "MAN-54",
+          9
+        ],
+        [
+          "MAN-73",
+          22
+        ],
+        [
+          "MAN-54",
+          19
+        ],
+        [
+          "MAN-78",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 274.1165769999725
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7360,
+      "budgeted_prompt_tokens": 7360,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 7360,
+      "compact_same_evidence_tokens": 5778,
+      "expanded_same_evidence_bytes": 23834,
+      "compact_same_evidence_bytes": 20056,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-54",
+          35
+        ],
+        [
+          "MAN-61",
+          10
+        ],
+        [
+          "MAN-54",
+          9
+        ],
+        [
+          "MAN-73",
+          22
+        ],
+        [
+          "MAN-54",
+          19
+        ],
+        [
+          "MAN-78",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 235.6312029999117
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7421,
+      "budgeted_prompt_tokens": 7421,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 9725,
+      "compact_same_evidence_tokens": 7421,
+      "expanded_same_evidence_bytes": 31483,
+      "compact_same_evidence_bytes": 26058,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-54",
+          35
+        ],
+        [
+          "MAN-61",
+          10
+        ],
+        [
+          "MAN-54",
+          9
+        ],
+        [
+          "MAN-73",
+          22
+        ],
+        [
+          "MAN-54",
+          19
+        ],
+        [
+          "MAN-78",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 240.2993539999443
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7232,
+      "budgeted_prompt_tokens": 7232,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7232,
+      "compact_same_evidence_tokens": 5683,
+      "expanded_same_evidence_bytes": 23742,
+      "compact_same_evidence_bytes": 20157,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ],
+        [
+          "MAN-78",
+          22
+        ],
+        [
+          "MAN-78",
+          10
+        ],
+        [
+          "MAN-78",
+          18
+        ],
+        [
+          "MAN-75",
+          47
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 241.2565250000398
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7353,
+      "budgeted_prompt_tokens": 7353,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9420,
+      "compact_same_evidence_tokens": 7353,
+      "expanded_same_evidence_bytes": 31488,
+      "compact_same_evidence_bytes": 26677,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ],
+        [
+          "MAN-78",
+          22
+        ],
+        [
+          "MAN-78",
+          10
+        ],
+        [
+          "MAN-78",
+          18
+        ],
+        [
+          "MAN-75",
+          47
+        ],
+        [
+          "MAN-75",
+          48
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 228.3720950000543
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7338,
+      "budgeted_prompt_tokens": 7338,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7338,
+      "compact_same_evidence_tokens": 5840,
+      "expanded_same_evidence_bytes": 24910,
+      "compact_same_evidence_bytes": 21399,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ],
+        [
+          "MAN-78",
+          22
+        ],
+        [
+          "MAN-78",
+          10
+        ],
+        [
+          "MAN-78",
+          18
+        ],
+        [
+          "MAN-75",
+          47
+        ],
+        [
+          "MAN-75",
+          48
+        ],
+        [
+          "MAN-78",
+          12
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 246.1489930000198
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7308,
+      "budgeted_prompt_tokens": 7308,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9371,
+      "compact_same_evidence_tokens": 7308,
+      "expanded_same_evidence_bytes": 31569,
+      "compact_same_evidence_bytes": 26772,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ],
+        [
+          "MAN-78",
+          22
+        ],
+        [
+          "MAN-78",
+          10
+        ],
+        [
+          "MAN-78",
+          18
+        ],
+        [
+          "MAN-75",
+          47
+        ],
+        [
+          "MAN-75",
+          48
+        ],
+        [
+          "MAN-78",
+          12
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 223.73072599998522
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7354,
+      "budgeted_prompt_tokens": 7354,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 7354,
+      "compact_same_evidence_tokens": 5635,
+      "expanded_same_evidence_bytes": 24626,
+      "compact_same_evidence_bytes": 20589,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ],
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-30",
+          129
+        ],
+        [
+          "MAN-31",
+          43
+        ],
+        [
+          "MAN-28",
+          2
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 188.16499299998668
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7202,
+      "budgeted_prompt_tokens": 7202,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 9584,
+      "compact_same_evidence_tokens": 7202,
+      "expanded_same_evidence_bytes": 32528,
+      "compact_same_evidence_bytes": 26944,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ],
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-30",
+          129
+        ],
+        [
+          "MAN-31",
+          43
+        ],
+        [
+          "MAN-28",
+          2
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 204.7986339999852
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7294,
+      "budgeted_prompt_tokens": 7294,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 7294,
+      "compact_same_evidence_tokens": 5587,
+      "expanded_same_evidence_bytes": 24591,
+      "compact_same_evidence_bytes": 20570,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ],
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-30",
+          129
+        ],
+        [
+          "MAN-31",
+          43
+        ],
+        [
+          "MAN-28",
+          2
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 151.1006629999656
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7355,
+      "budgeted_prompt_tokens": 7355,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 9597,
+      "compact_same_evidence_tokens": 7355,
+      "expanded_same_evidence_bytes": 32515,
+      "compact_same_evidence_bytes": 27248,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ],
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-30",
+          129
+        ],
+        [
+          "MAN-31",
+          43
+        ],
+        [
+          "MAN-28",
+          2
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 140.18994999992174
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7122,
+      "budgeted_prompt_tokens": 7122,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 7122,
+      "compact_same_evidence_tokens": 5475,
+      "expanded_same_evidence_bytes": 24340,
+      "compact_same_evidence_bytes": 20520,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ],
+        [
+          "MAN-77",
+          75
+        ],
+        [
+          "MAN-74",
+          69
+        ],
+        [
+          "MAN-76",
+          4
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 244.23190499999237
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7422,
+      "budgeted_prompt_tokens": 7422,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 9706,
+      "compact_same_evidence_tokens": 7422,
+      "expanded_same_evidence_bytes": 33452,
+      "compact_same_evidence_bytes": 28119,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ],
+        [
+          "MAN-77",
+          75
+        ],
+        [
+          "MAN-74",
+          69
+        ],
+        [
+          "MAN-76",
+          4
+        ],
+        [
+          "MAN-77",
+          79
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 220.2391839999791
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7121,
+      "budgeted_prompt_tokens": 7121,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 7121,
+      "compact_same_evidence_tokens": 5644,
+      "expanded_same_evidence_bytes": 25708,
+      "compact_same_evidence_bytes": 22211,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ],
+        [
+          "MAN-77",
+          75
+        ],
+        [
+          "MAN-74",
+          69
+        ],
+        [
+          "MAN-76",
+          4
+        ],
+        [
+          "MAN-77",
+          79
+        ],
+        [
+          "MAN-74",
+          71
+        ],
+        [
+          "MAN-74",
+          70
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 251.3523879999866
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7387,
+      "budgeted_prompt_tokens": 7387,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 9558,
+      "compact_same_evidence_tokens": 7387,
+      "expanded_same_evidence_bytes": 33906,
+      "compact_same_evidence_bytes": 28798,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ],
+        [
+          "MAN-77",
+          75
+        ],
+        [
+          "MAN-74",
+          69
+        ],
+        [
+          "MAN-76",
+          4
+        ],
+        [
+          "MAN-77",
+          79
+        ],
+        [
+          "MAN-74",
+          71
+        ],
+        [
+          "MAN-74",
+          70
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 219.95754199997464
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7327,
+      "budgeted_prompt_tokens": 7327,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 7327,
+      "compact_same_evidence_tokens": 5783,
+      "expanded_same_evidence_bytes": 24581,
+      "compact_same_evidence_bytes": 21086,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-78",
+          11
+        ],
+        [
+          "MAN-78",
+          36
+        ],
+        [
+          "MAN-78",
+          44
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 321.313669999995
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7366,
+      "budgeted_prompt_tokens": 7366,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 9475,
+      "compact_same_evidence_tokens": 7366,
+      "expanded_same_evidence_bytes": 32603,
+      "compact_same_evidence_bytes": 27830,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-78",
+          11
+        ],
+        [
+          "MAN-78",
+          36
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-79",
+          5
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-79",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 319.60685299998204
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7417,
+      "budgeted_prompt_tokens": 7417,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 7417,
+      "compact_same_evidence_tokens": 6019,
+      "expanded_same_evidence_bytes": 26083,
+      "compact_same_evidence_bytes": 22905,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-78",
+          11
+        ],
+        [
+          "MAN-78",
+          36
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-79",
+          5
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-79",
+          14
+        ],
+        [
+          "MAN-79",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 300.4376050000701
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7364,
+      "budgeted_prompt_tokens": 7364,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 9466,
+      "compact_same_evidence_tokens": 7364,
+      "expanded_same_evidence_bytes": 32986,
+      "compact_same_evidence_bytes": 28229,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-78",
+          11
+        ],
+        [
+          "MAN-78",
+          36
+        ],
+        [
+          "MAN-78",
+          44
+        ],
+        [
+          "MAN-79",
+          5
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-79",
+          14
+        ],
+        [
+          "MAN-79",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 325.3032239999811
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7317,
+      "budgeted_prompt_tokens": 7317,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 7317,
+      "compact_same_evidence_tokens": 5638,
+      "expanded_same_evidence_bytes": 29139,
+      "compact_same_evidence_bytes": 25365,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ],
+        [
+          "MAN-79",
+          16
+        ],
+        [
+          "MAN-84",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 842.2537520000333
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7310,
+      "budgeted_prompt_tokens": 7310,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 9430,
+      "compact_same_evidence_tokens": 7310,
+      "expanded_same_evidence_bytes": 38175,
+      "compact_same_evidence_bytes": 33434,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ],
+        [
+          "MAN-79",
+          16
+        ],
+        [
+          "MAN-84",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 919.5446339999762
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7379,
+      "budgeted_prompt_tokens": 7379,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 7379,
+      "compact_same_evidence_tokens": 5717,
+      "expanded_same_evidence_bytes": 29925,
+      "compact_same_evidence_bytes": 26167,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ],
+        [
+          "MAN-79",
+          16
+        ],
+        [
+          "MAN-84",
+          11
+        ],
+        [
+          "MAN-84",
+          13
+        ],
+        [
+          "MAN-80",
+          14
+        ],
+        [
+          "MAN-79",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 877.8514229999246
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7371,
+      "budgeted_prompt_tokens": 7371,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 9587,
+      "compact_same_evidence_tokens": 7371,
+      "expanded_same_evidence_bytes": 38213,
+      "compact_same_evidence_bytes": 33207,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ],
+        [
+          "MAN-79",
+          16
+        ],
+        [
+          "MAN-84",
+          11
+        ],
+        [
+          "MAN-84",
+          13
+        ],
+        [
+          "MAN-80",
+          14
+        ],
+        [
+          "MAN-79",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 917.6328390000208
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7414,
+      "budgeted_prompt_tokens": 7414,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 7414,
+      "compact_same_evidence_tokens": 5523,
+      "expanded_same_evidence_bytes": 24337,
+      "compact_same_evidence_bytes": 19868,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ],
+        [
+          "MAN-65",
+          32
+        ],
+        [
+          "MAN-18",
+          27
+        ],
+        [
+          "MAN-14",
+          12
+        ],
+        [
+          "MAN-14",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 278.64639100005206
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7353,
+      "budgeted_prompt_tokens": 7353,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 10048,
+      "compact_same_evidence_tokens": 7353,
+      "expanded_same_evidence_bytes": 32851,
+      "compact_same_evidence_bytes": 26334,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ],
+        [
+          "MAN-65",
+          32
+        ],
+        [
+          "MAN-18",
+          27
+        ],
+        [
+          "MAN-14",
+          12
+        ],
+        [
+          "MAN-14",
+          13
+        ],
+        [
+          "MAN-14",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 242.24271399998543
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7233,
+      "budgeted_prompt_tokens": 7233,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 7233,
+      "compact_same_evidence_tokens": 5481,
+      "expanded_same_evidence_bytes": 24494,
+      "compact_same_evidence_bytes": 20370,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ],
+        [
+          "MAN-65",
+          32
+        ],
+        [
+          "MAN-18",
+          27
+        ],
+        [
+          "MAN-14",
+          12
+        ],
+        [
+          "MAN-14",
+          13
+        ],
+        [
+          "MAN-14",
+          11
+        ],
+        [
+          "MAN-65",
+          46
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 271.4942659999906
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7404,
+      "budgeted_prompt_tokens": 7404,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 10004,
+      "compact_same_evidence_tokens": 7404,
+      "expanded_same_evidence_bytes": 33007,
+      "compact_same_evidence_bytes": 26835,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ],
+        [
+          "MAN-65",
+          32
+        ],
+        [
+          "MAN-18",
+          27
+        ],
+        [
+          "MAN-14",
+          12
+        ],
+        [
+          "MAN-14",
+          13
+        ],
+        [
+          "MAN-14",
+          11
+        ],
+        [
+          "MAN-65",
+          46
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 232.76032900002974
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7140,
+      "budgeted_prompt_tokens": 7140,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7140,
+      "compact_same_evidence_tokens": 5687,
+      "expanded_same_evidence_bytes": 23668,
+      "compact_same_evidence_bytes": 20195,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ],
+        [
+          "MAN-30",
+          89
+        ],
+        [
+          "MAN-5",
+          4
+        ],
+        [
+          "MAN-5",
+          7
+        ],
+        [
+          "MAN-30",
+          97
+        ],
+        [
+          "MAN-30",
+          130
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 159.68325099993308
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7327,
+      "budgeted_prompt_tokens": 7327,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9347,
+      "compact_same_evidence_tokens": 7327,
+      "expanded_same_evidence_bytes": 31480,
+      "compact_same_evidence_bytes": 26691,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ],
+        [
+          "MAN-30",
+          89
+        ],
+        [
+          "MAN-5",
+          4
+        ],
+        [
+          "MAN-5",
+          7
+        ],
+        [
+          "MAN-30",
+          97
+        ],
+        [
+          "MAN-30",
+          130
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 129.12142099992252
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7308,
+      "budgeted_prompt_tokens": 7308,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 7308,
+      "compact_same_evidence_tokens": 5862,
+      "expanded_same_evidence_bytes": 24993,
+      "compact_same_evidence_bytes": 21526,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ],
+        [
+          "MAN-30",
+          89
+        ],
+        [
+          "MAN-5",
+          4
+        ],
+        [
+          "MAN-5",
+          7
+        ],
+        [
+          "MAN-30",
+          97
+        ],
+        [
+          "MAN-30",
+          130
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 167.75544200004333
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7312,
+      "budgeted_prompt_tokens": 7312,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 9171,
+      "compact_same_evidence_tokens": 7312,
+      "expanded_same_evidence_bytes": 31036,
+      "compact_same_evidence_bytes": 26606,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ],
+        [
+          "MAN-30",
+          89
+        ],
+        [
+          "MAN-5",
+          4
+        ],
+        [
+          "MAN-5",
+          7
+        ],
+        [
+          "MAN-30",
+          97
+        ],
+        [
+          "MAN-30",
+          130
+        ],
+        [
+          "MAN-30",
+          90
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 139.2034819999708
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7219,
+      "budgeted_prompt_tokens": 7219,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 7219,
+      "compact_same_evidence_tokens": 5694,
+      "expanded_same_evidence_bytes": 25852,
+      "compact_same_evidence_bytes": 22241,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ],
+        [
+          "MAN-66",
+          32
+        ],
+        [
+          "MAN-5",
+          9
+        ],
+        [
+          "MAN-66",
+          5
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 386.27643999996053
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7373,
+      "budgeted_prompt_tokens": 7373,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 9484,
+      "compact_same_evidence_tokens": 7373,
+      "expanded_same_evidence_bytes": 34075,
+      "compact_same_evidence_bytes": 29112,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ],
+        [
+          "MAN-66",
+          32
+        ],
+        [
+          "MAN-5",
+          9
+        ],
+        [
+          "MAN-66",
+          5
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-66",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 387.24464500000977
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7243,
+      "budgeted_prompt_tokens": 7243,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 7243,
+      "compact_same_evidence_tokens": 5711,
+      "expanded_same_evidence_bytes": 26139,
+      "compact_same_evidence_bytes": 22540,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ],
+        [
+          "MAN-66",
+          32
+        ],
+        [
+          "MAN-5",
+          9
+        ],
+        [
+          "MAN-66",
+          5
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-66",
+          13
+        ],
+        [
+          "MAN-79",
+          9
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 370.6500480000159
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7406,
+      "budgeted_prompt_tokens": 7406,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 9492,
+      "compact_same_evidence_tokens": 7406,
+      "expanded_same_evidence_bytes": 34113,
+      "compact_same_evidence_bytes": 29216,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ],
+        [
+          "MAN-66",
+          32
+        ],
+        [
+          "MAN-5",
+          9
+        ],
+        [
+          "MAN-66",
+          5
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-66",
+          13
+        ],
+        [
+          "MAN-79",
+          9
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 403.9930540000114
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7228,
+      "budgeted_prompt_tokens": 7228,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 7228,
+      "compact_same_evidence_tokens": 5552,
+      "expanded_same_evidence_bytes": 25858,
+      "compact_same_evidence_bytes": 22101,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-62",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 332.48745799994595
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7345,
+      "budgeted_prompt_tokens": 7345,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 9687,
+      "compact_same_evidence_tokens": 7345,
+      "expanded_same_evidence_bytes": 35000,
+      "compact_same_evidence_bytes": 29823,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-62",
+          18
+        ],
+        [
+          "MAN-59",
+          36
+        ],
+        [
+          "MAN-59",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 314.7241600000825
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7320,
+      "budgeted_prompt_tokens": 7320,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 7320,
+      "compact_same_evidence_tokens": 5620,
+      "expanded_same_evidence_bytes": 26617,
+      "compact_same_evidence_bytes": 22828,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-62",
+          18
+        ],
+        [
+          "MAN-59",
+          36
+        ],
+        [
+          "MAN-59",
+          27
+        ],
+        [
+          "MAN-64",
+          86
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 301.0097549999955
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7355,
+      "budgeted_prompt_tokens": 7355,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 9690,
+      "compact_same_evidence_tokens": 7355,
+      "expanded_same_evidence_bytes": 35551,
+      "compact_same_evidence_bytes": 30378,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-59",
+          31
+        ],
+        [
+          "MAN-62",
+          18
+        ],
+        [
+          "MAN-59",
+          36
+        ],
+        [
+          "MAN-59",
+          27
+        ],
+        [
+          "MAN-64",
+          86
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 293.0468080000992
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7416,
+      "budgeted_prompt_tokens": 7416,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 7416,
+      "compact_same_evidence_tokens": 5814,
+      "expanded_same_evidence_bytes": 25005,
+      "compact_same_evidence_bytes": 21254,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          29
+        ],
+        [
+          "MAN-68",
+          28
+        ],
+        [
+          "MAN-64",
+          22
+        ],
+        [
+          "MAN-64",
+          47
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 176.12347299996145
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 7269,
+      "budgeted_prompt_tokens": 7269,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 9615,
+      "compact_same_evidence_tokens": 7269,
+      "expanded_same_evidence_bytes": 31918,
+      "compact_same_evidence_bytes": 26448,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          29
+        ],
+        [
+          "MAN-68",
+          28
+        ],
+        [
+          "MAN-64",
+          22
+        ],
+        [
+          "MAN-64",
+          47
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 9,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 151.6185720000749
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7362,
+      "budgeted_prompt_tokens": 7362,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 7362,
+      "compact_same_evidence_tokens": 5763,
+      "expanded_same_evidence_bytes": 25303,
+      "compact_same_evidence_bytes": 21560,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          29
+        ],
+        [
+          "MAN-68",
+          28
+        ],
+        [
+          "MAN-64",
+          22
+        ],
+        [
+          "MAN-64",
+          47
+        ],
+        [
+          "MAN-64",
+          44
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 172.00862499998948
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 7369,
+      "budgeted_prompt_tokens": 7369,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 9560,
+      "compact_same_evidence_tokens": 7369,
+      "expanded_same_evidence_bytes": 32652,
+      "compact_same_evidence_bytes": 27533,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          29
+        ],
+        [
+          "MAN-68",
+          28
+        ],
+        [
+          "MAN-64",
+          22
+        ],
+        [
+          "MAN-64",
+          47
+        ],
+        [
+          "MAN-64",
+          44
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 10,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 140.22357099997862
+    }
+  ]
+}

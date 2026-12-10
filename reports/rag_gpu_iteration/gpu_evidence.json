@@ -1,0 +1,138 @@
+[
+  {
+    "run_directory": "qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.Z8q2vC.log",
+    "offloaded": 29,
+    "layers": 29,
+    "cuda_memory_breakdown_sample": "0.00.586.258 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (4763 =  4168 +     448 +     147) +       -3524 |",
+    "log_sha256": "3435065c6cc787cfb5e0fc0b5604b17a101d3a166ba63ec95c3f52a3772834ce"
+  },
+  {
+    "run_directory": "qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.Zh5zUO.log",
+    "offloaded": 29,
+    "layers": 29,
+    "cuda_memory_breakdown_sample": "0.00.519.727 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (4763 =  4168 +     448 +     147) +       -3524 |",
+    "log_sha256": "da0956e52bec8e0e716246fe11deec5c4a2df83cc9008a2ab1c3dae748986ec2"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/3072-384-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.sCOcwR.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.514.664 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5058 =  4455 +     432 +     171) +       -3819 |",
+    "log_sha256": "f368a4e44279df9644cb93594f8ec12dc7fcbc68cb74ab0beded8e52896ac6e1"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/4096-384-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.YTENIt.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.01.272.685 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5203 =  4455 +     576 +     172) +       -3964 |",
+    "log_sha256": "6956e1aa5b9d98b4cd17e21652f88aa6b94ad06a41bbdb83122de8891d3f7269"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/4096-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.uhcMUu.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.948.702 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5203 =  4455 +     576 +     172) +       -3964 |",
+    "log_sha256": "9eb52f19f354a93a7ca6063b939e6fb448fe9a2c7b115d03eba923d60efef0a0"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/4096-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.Z3nmjq.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.497.200 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5203 =  4455 +     576 +     172) +       -3964 |",
+    "log_sha256": "80d2b21372c0a5a3e560f8cb7e1fc8807e436c0833c12a1a974c1c8734d5caee"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-384-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.dkYAAG.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.937.594 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "bbe92c55e3d2a1e0910c480f5a35ec07008351b5329524e36aece673655543c8"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C1-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.h2sEBk.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.01.647.028 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "f51cfd7fa7634a30dc203e7c9bdc56719f1451764e445718899917a734d3d902"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-citation-v2-free-compact-no-gpu99/default",
+    "log_id": "llama-server.hcNI4q.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.567.877 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "3e680206b7ea9f06e7458e79295529b1c12423ab4e38d0da9304738e21b14d1e"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-no-gpu99/default",
+    "log_id": "llama-server.NMRqwZ.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.570.217 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "0f12764549b674093d3ad04f3f1973d87ff3a4b8c6b4b4bc96ea429f6b83d559"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.7nvZeL.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.01.054.221 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "428e32dffda14656132ca0bb78dfbe8c55bdfd247bb284e6378fac5dffe9cea2"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.Pg1whm.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.726.806 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "c4e90b6cf9b03a51d67c3fed7a3f4123ba95401e4165eafbadb495d3d40b4825"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.PNxUp6.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.01.169.956 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "bb8f7b7624a79e5178a2846038834bb5026ffe12420f7d94dd97e1391f4f2775"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.QyItPR.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.721.582 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "a67f3b6192e5035f31d0967dbb624c581745fd277eb1f283ea4cd99c182d0d4b"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-concise-v1-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.ZQ6QHb.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.970.556 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "6cdfcb5846d11077bb88d5fea6ce46656c8d2dd90aa9f02495e2966828d17134"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-fragments-copy-v1-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.A0eemN.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.01.100.979 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "8c7a31e42ff8ec60d2f9056241aff9fdde09628ebbb576f835f6def98a78f87a"
+  },
+  {
+    "run_directory": "qwen3-vl-8b/8192-768-C3-fragments-id-v1-scoped-compact-yes-gpu99/default",
+    "log_id": "llama-server.xDt9EX.log",
+    "offloaded": 37,
+    "layers": 37,
+    "cuda_memory_breakdown_sample": "0.00.570.918 I common_memory_breakdown_print: |   - CUDA0 (RTX 4080 Laptop GPU) | 12281 = 11043 + (5783 =  4455 +    1152 +     176) +       -4544 |",
+    "log_sha256": "685bc5f8995d2ed03d10e4b45d61cbc0e52f684be045f6d67477cd3761c825f4"
+  }
+]

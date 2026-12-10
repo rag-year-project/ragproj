@@ -1,0 +1,19 @@
+{
+  "model": "qwen3-vl-4b-instruct-q4_k_m",
+  "device": "CPU, two vCPUs of cgroup quota",
+  "with_shared_cpu_contention": true,
+  "vram": null,
+  "context_prefill_t_per_s": {
+    "n": 12,
+    "min": 19.28,
+    "p50": 36.68,
+    "max": 44.35
+  },
+  "decode_t_per_s": {
+    "n": 12,
+    "min": 4.14,
+    "p50": 5.074999999999999,
+    "max": 6.6
+  },
+  "provider_completed_attempts_only": true
+}

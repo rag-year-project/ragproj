@@ -1,0 +1,54 @@
+# Keep fingerprinted EDA metadata reproducible on Windows and Unix.
+data/meta/drive_corpus.json text eol=lf
+data/meta/benchmark_qa.csv text eol=lf
+data/meta/document_review.csv text eol=lf
+src/yearproj/eda.py text eol=lf
+data/jsons/v2/* text eol=lf
+data/jsons/v2_1/* text eol=lf
+data/jsons/v2_2/* text eol=lf
+data/jsons/v2_2/delonghi_pilot/* text eol=lf
+data/jsons/v2_3/* text eol=lf
+reports/retrieval_expansion/* text eol=lf
+# Quoted multiline evidence in the review CSV preserves the source whitespace.
+reports/retrieval_expansion/lexicon_review.csv whitespace=-blank-at-eol
+notebooks/corpus_expansion.ipynb text eol=lf
+src/yearproj/corpus_expansion*.py text eol=lf
+src/yearproj/device_differentiation.py text eol=lf
+src/yearproj/section_mapping.py text eol=lf
+src/yearproj/semantic_expansion.py text eol=lf
+src/yearproj/technical_lexicon.py text eol=lf
+data/meta/retrieval_v2_holdout.csv text eol=lf
+data/meta/retrieval_pilot/benchmark.csv text eol=lf
+reports/retrieval_followup/metrics.csv text eol=lf
+
+# Gold v2 and its provenance inputs are checked by SHA-256.
+data/meta/lexical_gold_v2/approved_2026-12-08/* text eol=lf
+data/meta/lexical_gold_v2/pilot.json text eol=lf
+data/meta/rag_answer_gold/pilot_proposed.json text eol=lf
+data/meta/lexical_pilot/extended.csv text eol=lf
+reports/lexical_finalization/priority_review.csv text eol=lf
+
+# These inputs are validated by the RAG GPU runner and artifact checksums.
+data/meta/benchmark_pilot_v1/development_validation.jsonl text eol=lf
+reports/rag_stabilization/*.json text eol=lf
+reports/rag_stabilization/*.jsonl text eol=lf
+reports/rag_stabilization/*.md text eol=lf
+reports/rag_stabilization/SHA256SUMS text eol=lf
+scripts/*rag*gpu*.sh text eol=lf
+scripts/run_qwen_gpu.sh text eol=lf
+
+# These files are hashed into resumable RAG experiments.
+src/yearproj/context_builder.py text eol=lf
+src/yearproj/rag_extract.py text eol=lf
+src/yearproj/rag_generation.py text eol=lf
+src/yearproj/rag_pipeline.py text eol=lf
+src/yearproj/rag_prompt.py text eol=lf
+src/yearproj/rag_retrieval.py text eol=lf
+src/yearproj/retrieval_contract.py text eol=lf
+src/yearproj/staged_retrieval.py text eol=lf
+scripts/run_text_rag.py text eol=lf
+scripts/run_rag_controls.py text eol=lf
+data/meta/lexical_v3/query_scenarios.csv text eol=lf
+
+# Published GPU experiment journals and checksums use canonical line endings.
+reports/rag_gpu_iteration/** text eol=lf
