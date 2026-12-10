@@ -152,6 +152,12 @@ class TextRagTest(unittest.TestCase):
         with self.assertRaises(InvalidResponse):
             validate_response(json.dumps(raw), self.context)
 
+    def test_fact_cannot_be_a_copy_of_the_question(self):
+        with self.assertRaisesRegex(InvalidResponse, "повторяет вопрос"):
+            validate_response(
+                payload(text=self.query.text.upper().rstrip("?")), self.context
+            )
+
     def test_declared_model_must_match_cited_source(self):
         context = self.builder.build(
             Query("Как включить функцию?", model="B200"),
@@ -289,6 +295,88 @@ class TextRagTest(unittest.TestCase):
             self.assertGreaterEqual(start, len(prefix))
             self.assertEqual(fragment.text, text[start:end])
             self.assertLessEqual(len(fragment.text), 160)
+
+    def test_minimal_fragment_ids_resolve_exact_quote_and_still_validate_numbers(self):
+        context = self.builder.build(
+            self.query,
+            StubRetriever().hits,
+            citation_format="fragments",
+            reference_scope="scope",
+        )
+        response = {
+            "status": "answered",
+            "claims": [
+                {"text": "Удерживайте клавишу 4 секунды.", "citations": ["scope:F1"]}
+            ],
+            "reason": None,
+        }
+        accepted = validate_response(
+            json.dumps(response), context, prompt_version="fragments-minimal-v2"
+        )
+        (citation,) = accepted.claims[0].citations
+        self.assertEqual((citation.quote, citation.page_span), (TEXT, (0, len(TEXT))))
+        self.assertEqual(citation.source.hit.key, ("MAN-1", 1))
+        for text, ids in (
+            ("Удерживайте клавишу 5 секунд.", ["scope:F1"]),
+            ("Удерживайте клавишу 4 минуты.", ["scope:F1"]),
+            ("Удерживайте клавишу 4 секунды.", ["previous:F1"]),
+            ("Удерживайте клавишу 4 секунды.", [{"id": "scope:F1", "quote": TEXT}]),
+        ):
+            response["claims"] = [{"text": text, "citations": ids}]
+            with self.subTest(text=text, ids=ids), self.assertRaises(InvalidResponse):
+                validate_response(
+                    json.dumps(response), context, prompt_version="fragments-minimal-v2"
+                )
+
+    def test_minimal_clarification_does_not_rewrite_status_or_accept_generated_question(
+        self,
+    ):
+        reason = {
+            "status": "needs_clarification",
+            "claims": [],
+            "reason": "model_unknown",
+        }
+        result = validate_response(
+            json.dumps(reason), self.context, prompt_version="fragments-minimal-v2"
+        )
+        self.assertEqual(result.status, "needs_clarification")
+        self.assertEqual(
+            result.clarification, "Какой точный номер модели указан на устройстве?"
+        )
+        for proposed in (
+            {**reason, "reason": "outside_corpus"},
+            {**reason, "clarification": "Измените настройки?"},
+            {**reason, "claims": [{"text": "Отключите устройство.", "citations": []}]},
+            {**reason, "status": "answered"},
+        ):
+            with self.subTest(proposed=proposed), self.assertRaises(InvalidResponse):
+                validate_response(
+                    json.dumps(proposed),
+                    self.context,
+                    prompt_version="fragments-minimal-v2",
+                )
+
+    def test_reserves_bounded_repair_tokens_before_evidence_selection(self):
+        class TightBudgetGenerator(StubGenerator):
+            def count_messages(self, system, user):
+                body = 20 if "source_text" in user else 5
+                return body + (7 if "previous output failed" in system else 0)
+
+        generator = TightBudgetGenerator(("valid",))
+        pipeline = RAGPipeline(
+            StubRetriever(),
+            self.builder,
+            generator,
+            context_window=122,
+            max_output_tokens=100,
+        )
+        constrained = pipeline.answer(self.query)
+        self.assertEqual(constrained.response.status, "insufficient_evidence")
+        self.assertIn("token_budget_exhausted", constrained.context.limits)
+        self.assertEqual(generator.calls, 0)
+        pipeline.repair_enabled = False
+        self.assertEqual(pipeline.answer(self.query).response.status, "answered")
+        self.assertEqual(generator.calls, 1)
 
     def test_scoped_generation_still_rejects_wrong_quotation(self):
         class ScopedStub(StubGenerator):

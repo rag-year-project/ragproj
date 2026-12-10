@@ -11,7 +11,7 @@ from math import isfinite
 from typing import Literal, Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
-DecodingMode = Literal["free", "json", "static", "scoped"]
+DecodingMode = Literal["free", "json", "static", "scoped", "tagged"]
 _MAX_REPLY_BYTES = 2 * 1024**2
 
 
@@ -114,9 +114,9 @@ class LlamaCppGenerator:
             if decoding is not None
             else ("static" if schema is not None else "json")
         )
-        if self.decoding not in {"free", "json", "static", "scoped"}:
+        if self.decoding not in {"free", "json", "static", "scoped", "tagged"}:
             raise ValueError("Неизвестный режим декодирования")
-        if self.decoding in {"static", "scoped"} and schema is None:
+        if self.decoding in {"static", "scoped", "tagged"} and schema is None:
             raise ValueError("Для ограниченного декодирования нужна JSON Schema")
         self._schema = deepcopy(dict(schema)) if schema is not None else None
 
@@ -130,7 +130,7 @@ class LlamaCppGenerator:
         }
         if self.decoding == "json":
             payload["response_format"] = {"type": "json_object"}
-        elif self.decoding in {"static", "scoped"}:
+        elif self.decoding in {"static", "scoped", "tagged"}:
             payload["response_format"] = {"type": "json_schema", "schema": self._schema}
         return payload
 
@@ -150,11 +150,13 @@ class LlamaCppGenerator:
         try:
             properties = schema["properties"]
             claims = properties["claims"]
-            references = claims["items"]["properties"]["citations"]["items"][
-                "properties"
-            ]
+            citations = claims["items"]["properties"]["citations"]
             if citation_ids:
-                references["id"] = {"type": "string", "enum": list(citation_ids)}
+                identifier = {"type": "string", "enum": list(citation_ids)}
+                if citations["items"].get("type") == "string":
+                    citations["items"] = identifier
+                else:
+                    citations["items"]["properties"]["id"] = identifier
             else:
                 claims["maxItems"] = 0
                 status = properties["status"]
@@ -165,7 +167,7 @@ class LlamaCppGenerator:
                 ]
         except (KeyError, TypeError) as exc:
             raise ValueError("Схема не содержит структуру утверждений RAG") from exc
-        return schema
+        return _tagged_schema(schema) if self.decoding == "tagged" else schema
 
     def _post(self, endpoint: str, payload: dict) -> tuple[int, dict | None]:
         connection = HTTPConnection(self._host, self._port, timeout=self._timeout)
@@ -226,9 +228,9 @@ class LlamaCppGenerator:
 
     def generate(self, system: str, user: str, *, max_tokens: int) -> Generation:
         """Запросить вывод в настроенном режиме и сохранить счётчики провайдера."""
-        if self.decoding == "scoped":
+        if self.decoding in {"scoped", "tagged"}:
             raise ValueError(
-                "Для режима scoped передайте идентификаторы текущих источников"
+                "Для ограниченного контекста передайте идентификаторы текущих источников"
             )
         return self._generate(self._payload(system, user), max_tokens=max_tokens)
 
@@ -242,7 +244,7 @@ class LlamaCppGenerator:
     ) -> Generation:
         """В режиме scoped добавить к схеме enum из текущего контекста."""
         payload = self._payload(system, user)
-        if self.decoding == "scoped":
+        if self.decoding in {"scoped", "tagged"}:
             payload["response_format"]["schema"] = self._scoped_schema(citation_ids)
         return self._generate(payload, max_tokens=max_tokens)
 
@@ -295,3 +297,37 @@ class LlamaCppGenerator:
                 "Модель не завершила ответ", kind="invalid_response", partial=partial
             )
         return partial
+
+
+def _tagged_schema(scoped: dict) -> dict:
+    """Развернуть условные поля в совместимые с llama.cpp альтернативы oneOf."""
+    original = scoped["properties"]
+    disclosure = {"type": "string", "pattern": r"^[^?\r\n]{3,159}\?$"}
+    options = []
+    for status in original["status"]["enum"]:
+        branch = deepcopy(scoped)
+        props = branch["properties"]
+        props["status"] = {"const": status}
+        has_claims = status in {"answered", "partial"}
+        if has_claims:
+            props["claims"]["minItems"] = 1
+        else:
+            props["claims"]["maxItems"] = 0
+        if status == "answered":
+            props["reason"] = {"type": "null"}
+        else:
+            allowed = [
+                reason for reason in original["reason"]["enum"] if reason is not None
+            ]
+            if "clarification" not in props and status == "needs_clarification":
+                allowed = [reason for reason in allowed if reason != "outside_corpus"]
+            props["reason"] = {"type": "string", "enum": allowed}
+        if "clarification" in props:
+            if status == "needs_clarification":
+                props["clarification"] = disclosure
+            elif status == "partial":
+                props["clarification"] = {"anyOf": [{"type": "null"}, disclosure]}
+            else:
+                props["clarification"] = {"type": "null"}
+        options.append(branch)
+    return {"oneOf": options}

@@ -33,6 +33,10 @@ class Tokenizer(Protocol):
     def encode(self, text: str, /) -> Sequence[int]: ...
 
 
+class EvidenceBudgetError(ValueError):
+    """The budget cannot hold the complete, fixed diagnostic evidence."""
+
+
 @dataclass(frozen=True)
 class _CorpusSource:
     source: Mapping[PageKey, Page]
@@ -370,6 +374,36 @@ def _strategy_order(
     )
 
 
+def _rank_context(
+    question: Query,
+    records: Sequence[dict],
+    candidates: Sequence[tuple[int, RankedHit]],
+) -> list[int]:
+    query_terms = set(
+        tokenize(content_query(question.text, question.brand, question.category))
+    )
+    # Ignore short function words while retaining numbers and technical codes.
+    query_terms = {word for word in query_terms if len(word) >= 3 or word.isnumeric()}
+    matches = [
+        query_terms.intersection(tokenize(record["source_text"])) for record in records
+    ]
+    weights = {
+        word: log((len(records) + 1) / (sum(word in terms for terms in matches) + 1))
+        + 1
+        for word in query_terms
+    }
+    relevance = [sum(weights[word] for word in sorted(terms)) for terms in matches]
+    # Use the incoming rank rather than numerical scores from incompatible retrievers.
+    return sorted(
+        range(len(records)),
+        key=lambda i: (
+            -(relevance[i] / (1 + log(candidates[i][0]))),
+            candidates[i][0],
+            i,
+        ),
+    )
+
+
 class ContextBuilder:
     """Select evidence from corpus_rag exports on retrieved physical pages."""
 
@@ -380,10 +414,12 @@ class ContextBuilder:
         chunks: Iterable[dict],
         *,
         corpus_revision: str,
+        require_all: bool = False,
     ):
         self.source = source
         self.manifest = manifest
         self.corpus_revision = corpus_revision
+        self._require_all = require_all
         self.chunks = {}
         self.by_page: dict[PageKey, list[RankedHit]] = defaultdict(list)
         for row in chunks:
@@ -471,6 +507,8 @@ class ContextBuilder:
             return tokenizer(text)
 
         candidates = self._candidates(hits) if question.text.strip() else []
+        if self._require_all and len(candidates) != len(self.chunks):
+            raise ValueError("Incomplete fixed diagnostic evidence")
         records = evidence_records(
             self.source,
             [hit for _, hit in candidates],
@@ -479,60 +517,47 @@ class ContextBuilder:
             corpus_revision=self.corpus_revision,
             chunks=self.chunks,
         )
-        query_terms = set(
-            tokenize(content_query(question.text, question.brand, question.category))
-        )
-        # Ignore short function words while retaining numbers and technical codes.
-        query_terms = {
-            word for word in query_terms if len(word) >= 3 or word.isnumeric()
-        }
-        matches = [
-            query_terms.intersection(tokenize(record["source_text"]))
-            for record in records
-        ]
-        frequencies = {
-            word: sum(word in terms for terms in matches) for word in query_terms
-        }
-        weights = {
-            word: log((len(records) + 1) / (frequency + 1)) + 1
-            for word, frequency in frequencies.items()
-        }
-        relevance = [sum(weights[word] for word in sorted(terms)) for terms in matches]
-        # Use the incoming rank rather than numerical scores from incompatible retrievers.
-        order = sorted(
-            range(len(records)),
-            key=lambda i: (
-                -(relevance[i] / (1 + log(candidates[i][0]))),
-                candidates[i][0],
-                i,
-            ),
-        )
 
-        selected = []
-        evidence = ()
-        text = ""
-        used = 0
-        skipped = False
-        for index in _strategy_order(order, candidates, strategy):
+        def item(index: int) -> ContextEvidence:
             rank, hit = candidates[index]
             record = records[index]
-            item = ContextEvidence(record["source_text"], (_source(record, hit, rank),))
-            trial_evidence = _deduplicate([*selected, item])
-            trial_text = render_context(
-                trial_evidence,
+            return ContextEvidence(record["source_text"], (_source(record, hit, rank),))
+
+        def render(
+            items: Sequence[ContextEvidence],
+        ) -> tuple[tuple[ContextEvidence, ...], str, int]:
+            evidence = _deduplicate(items)
+            text = render_context(
+                evidence,
                 citation_format=citation_format,
                 reference_scope=reference_scope,
             )
-            cost = count(trial_text)
+            cost = count(text)
             if type(cost) is not int or cost < 0:
                 raise ValueError(
                     "Tokenizer must return a nonnegative integer token count"
                 )
-            if cost > token_budget:
-                skipped = True
-                continue
-            selected.append(item)
-            evidence, text, used = trial_evidence, trial_text, cost
+            return evidence, text, cost
+
+        skipped = False
+        if self._require_all:
+            evidence, text, used = render([item(i) for i in range(len(records))])
+            if used > token_budget:
+                raise EvidenceBudgetError(
+                    f"Fixed diagnostic evidence needs {used} tokens, budget {token_budget}"
+                )
+        else:
+            order = _rank_context(question, records, candidates)
+            selected = []
+            evidence, text, used = (), "", 0
+            for index in _strategy_order(order, candidates, strategy):
+                candidate = item(index)
+                trial = render([*selected, candidate])
+                if trial[2] > token_budget:
+                    skipped = True
+                    continue
+                selected.append(candidate)
+                evidence, text, used = trial
 
         limits = []
         if not evidence:

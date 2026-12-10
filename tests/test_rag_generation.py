@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from yearproj.rag_generation import Generation, GeneratorError, LlamaCppGenerator
-from yearproj.rag_pipeline import RESPONSE_SCHEMA
+from yearproj.rag_pipeline import RESPONSE_SCHEMA, fragment_schema
 
 
 class LlamaCppGeneratorTest(unittest.TestCase):
@@ -112,3 +112,71 @@ class LlamaCppGeneratorTest(unittest.TestCase):
         LlamaCppGenerator(decoding="free").generate("system", "user", max_tokens=64)
         request = json.loads(connection.return_value.request.call_args.args[2])
         self.assertNotIn("response_format", request)
+
+    @patch("yearproj.rag_generation.HTTPConnection")
+    def test_tagged_schema_constrains_status_and_current_fragment_ids(self, connection):
+        self.reply(
+            connection,
+            200,
+            {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]},
+        )
+        original = fragment_schema(id_only=True)
+        backend = LlamaCppGenerator(schema=original, decoding="tagged")
+        for identifiers in (("first:F1", "first:F2"), ("second:F1",), ()):
+            with self.subTest(identifiers=identifiers):
+                backend.generate_scoped(
+                    "s", "u", max_tokens=64, citation_ids=identifiers
+                )
+                request = json.loads(connection.return_value.request.call_args.args[2])
+                branches = {
+                    p["status"]["const"]: p
+                    for branch in request["response_format"]["schema"]["oneOf"]
+                    for p in (branch["properties"],)
+                }
+                self.assertEqual(
+                    branches["needs_clarification"]["claims"]["maxItems"], 0
+                )
+                self.assertIn(
+                    "pattern", branches["needs_clarification"]["clarification"]
+                )
+                self.assertEqual(
+                    branches["insufficient_evidence"]["clarification"], {"type": "null"}
+                )
+                if identifiers:
+                    answered = branches["answered"]
+                    self.assertEqual(answered["claims"]["minItems"], 1)
+                    self.assertEqual(answered["clarification"], {"type": "null"})
+                    self.assertEqual(answered["reason"], {"type": "null"})
+                    cite = answered["claims"]["items"]["properties"]["citations"][
+                        "items"
+                    ]
+                    self.assertEqual(
+                        cite["properties"]["id"]["enum"], list(identifiers)
+                    )
+                    self.assertNotIn(None, branches["partial"]["reason"]["enum"])
+                else:
+                    self.assertNotIn("answered", branches)
+                    self.assertNotIn("partial", branches)
+        self.assertNotIn("oneOf", original)
+
+    @patch("yearproj.rag_generation.HTTPConnection")
+    def test_minimal_tagged_ids_are_strings_and_clarification_reason_is_actionable(
+        self, connection
+    ):
+        self.reply(
+            connection,
+            200,
+            {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]},
+        )
+        schema = fragment_schema(id_only=True, minimal=True)
+        backend = LlamaCppGenerator(schema=schema, decoding="tagged")
+        backend.generate_scoped("s", "u", max_tokens=64, citation_ids=("scope:F1",))
+        request = json.loads(connection.return_value.request.call_args.args[2])
+        for variant in request["response_format"]["schema"]["oneOf"]:
+            props = variant["properties"]
+            self.assertNotIn("clarification", props)
+            if props["status"]["const"] == "needs_clarification":
+                self.assertNotIn("outside_corpus", props["reason"]["enum"])
+            elif props["status"]["const"] == "answered":
+                ids = props["claims"]["items"]["properties"]["citations"]["items"]
+                self.assertEqual(ids, {"type": "string", "enum": ["scope:F1"]})

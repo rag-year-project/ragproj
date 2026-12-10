@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "corpus_revision": "v2",
+  "cases": {
+    "4": {
+      "textual_scope": "partial_documented_scope",
+      "limitations": [
+        "Таблица показывает примеры программ и верхний номер; наименование AutoPilot и точный вариант устройства этими интервалами не подтверждены."
+      ],
+      "spans": [
+        {
+          "doc_id": "MAN-61",
+          "page_num": 18,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p018",
+          "start_char": 2461,
+          "end_char": 2997,
+          "pdf_sha256": "68729218bbb1c7970fca07e1ec4ee8807c32cd57d30a4d28146a866e3a2bd522",
+          "text_sha256": "cccae81b212c83f4bff1a7b19e7b124cbfe8627dcf8cf412861e194dd800d403",
+          "pdf_check": "native_layout_checked"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 12,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p012",
+          "start_char": 2771,
+          "end_char": 2904,
+          "pdf_sha256": "68729218bbb1c7970fca07e1ec4ee8807c32cd57d30a4d28146a866e3a2bd522",
+          "text_sha256": "245d5abb30fc302d398c781fa2ecab14054a219d8d40bffcda4e0ed9d4fdf466",
+          "pdf_check": "native_layout_checked"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 13,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p013",
+          "start_char": 112,
+          "end_char": 135,
+          "pdf_sha256": "68729218bbb1c7970fca07e1ec4ee8807c32cd57d30a4d28146a866e3a2bd522",
+          "text_sha256": "79c9513e53b77e819d863160086223ee18946474b235281a18c03f32fd3775c7",
+          "pdf_check": "native_layout_checked"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 13,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p013",
+          "start_char": 498,
+          "end_char": 509,
+          "pdf_sha256": "68729218bbb1c7970fca07e1ec4ee8807c32cd57d30a4d28146a866e3a2bd522",
+          "text_sha256": "c4641656ae7c28d2df739946b7462a07b53dc2ceef4b2788783c60a8ed18040e",
+          "pdf_check": "native_layout_checked"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 14,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p014",
+          "start_char": 169,
+          "end_char": 194,
+          "pdf_sha256": "68729218bbb1c7970fca07e1ec4ee8807c32cd57d30a4d28146a866e3a2bd522",
+          "text_sha256": "9a36ed9d651175f929d5bfd7b2b015366fa9894272b024705e3166b66339d208",
+          "pdf_check": "native_layout_checked"
+        },
+        {
+          "doc_id": "MAN-61",
+          "page_num": 15,
+          "page_id": "MAN-61_Bosch-HJG852YS0_instr_p015",
+          "start_char": 344,
+          "end_char": 533,
+          "pdf_sha256": "68729218bbb1c7970fca07e1ec4ee8807c32cd57d30a4d28146a866e3a2bd522",
+          "text_sha256": "6d27be61be6fa4cf809cced6cc2b0750ae661d3e86da49b34fbfb3288afb063d",
+          "pdf_check": "native_layout_checked"
+        }
+      ]
+    },
+    "5": {
+      "textual_scope": "sufficient_for_target_manual",
+      "limitations": [],
+      "spans": [
+        {
+          "doc_id": "MAN-62",
+          "page_num": 10,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p010",
+          "start_char": 432,
+          "end_char": 1904,
+          "pdf_sha256": "e321a91f7f38ae768d21d27b72f7176fabf9318f63ecbe2bbf66c460ed6b5d06",
+          "text_sha256": "2fe6d86cdfe28425e5e40133bdb277e773fc470b48a8dbd69f7709eaac9d86cb",
+          "pdf_check": "native_layout_checked"
+        }
+      ]
+    },
+    "6": {
+      "textual_scope": "partial_documented_scope",
+      "limitations": [
+        "Руководство подтверждает настройки и прогрев; фактическая температура конкретного напитка не измерена."
+      ],
+      "spans": [
+        {
+          "doc_id": "MAN-62",
+          "page_num": 7,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p007",
+          "start_char": 2239,
+          "end_char": 2531,
+          "pdf_sha256": "e321a91f7f38ae768d21d27b72f7176fabf9318f63ecbe2bbf66c460ed6b5d06",
+          "text_sha256": "da42a4def49c319d5430642960d313b6eec3fef09daa4473192056f71c2c107b",
+          "pdf_check": "native_layout_checked"
+        },
+        {
+          "doc_id": "MAN-62",
+          "page_num": 26,
+          "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p026",
+          "start_char": 137,
+          "end_char": 762,
+          "pdf_sha256": "e321a91f7f38ae768d21d27b72f7176fabf9318f63ecbe2bbf66c460ed6b5d06",
+          "text_sha256": "973ef017c78ebfe51732557da6850dae3f574b187e95444bf8bd270f126180ff",
+          "pdf_check": "native_layout_checked"
+        }
+      ]
+    },
+    "8": {
+      "textual_scope": "sufficient_for_target_manual",
+      "limitations": [],
+      "spans": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 20,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p020",
+          "start_char": 231,
+          "end_char": 652,
+          "pdf_sha256": "01c971253ae1895fc19baf1d716971032ff0ac43896479ceef1235e723ea1d48",
+          "text_sha256": "35fb8efd71de41275c2f8fc9d9ff974b096202070be875e699023fe9de2cb50e",
+          "pdf_check": "visual_ocr_checked"
+        }
+      ]
+    },
+    "10": {
+      "textual_scope": "sufficient_for_target_manual",
+      "limitations": [],
+      "spans": [
+        {
+          "doc_id": "MAN-70",
+          "page_num": 13,
+          "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p013",
+          "start_char": 1543,
+          "end_char": 2127,
+          "pdf_sha256": "01c971253ae1895fc19baf1d716971032ff0ac43896479ceef1235e723ea1d48",
+          "text_sha256": "47ed0ab00ac8a218cd3fed5d2139349d85cd9eb2a919b57c81aaadddbbd87bf3",
+          "pdf_check": "visual_ocr_checked"
+        }
+      ]
+    },
+    "14": {
+      "textual_scope": "clarification_only",
+      "limitations": [
+        "Цвет и число отметок полоски пользовательского устройства не видны. Текст описывает красные отметки; графическая таблица остаётся визуальным доказательством."
+      ],
+      "spans": [
+        {
+          "doc_id": "MAN-71",
+          "page_num": 20,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p020",
+          "start_char": 2424,
+          "end_char": 2834,
+          "pdf_sha256": "e7c921c363d466b107cacbf5d0f3d3cd87350ac93c0783449db1cf154bd1db4e",
+          "text_sha256": "ef6bf7d8d441684916d44df836857df287c1005a9ebbc706bd4f92db8d8af1cd",
+          "pdf_check": "visual_ocr_checked"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 20,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p020",
+          "start_char": 3250,
+          "end_char": 3321,
+          "pdf_sha256": "e7c921c363d466b107cacbf5d0f3d3cd87350ac93c0783449db1cf154bd1db4e",
+          "text_sha256": "c53170316fa1cb208989d3e10c289521bc3a2f07e133ba5149eaa033b0dc147c",
+          "pdf_check": "visual_ocr_checked"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 21,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p021",
+          "start_char": 7,
+          "end_char": 85,
+          "pdf_sha256": "e7c921c363d466b107cacbf5d0f3d3cd87350ac93c0783449db1cf154bd1db4e",
+          "text_sha256": "560056fead3fe8f87291adb6053783accfb6182a8ad63906f04886484af08ffc",
+          "pdf_check": "visual_ocr_checked"
+        }
+      ]
+    }
+  }
+}

@@ -11,7 +11,7 @@ from pathlib import Path
 from rag_run_journal import RunJournal, file_sha256, runtime_identity
 from regrade_lexical_pilot import _approved_gold
 
-from yearproj.context_builder import ContextBuilder
+from yearproj.context_builder import ContextBuilder, EvidenceBudgetError
 from yearproj.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
 from yearproj.rag_generation import GeneratorError, LlamaCppGenerator
 from yearproj.rag_pipeline import (
@@ -37,7 +37,7 @@ PROMPTS = (
     "concise-v1",
     *FRAGMENT_PROMPTS,
 )
-DECODING = ("free", "json", "static", "scoped")
+DECODING = ("free", "json", "static", "scoped", "tagged")
 
 
 class RecordedRetrieval:
@@ -135,7 +135,7 @@ def _run(pipeline, qid, query, reference, args):
                 "message": str(exc.cause),
             },
         )
-    except (GeneratorError, PromptBudgetError) as exc:
+    except (EvidenceBudgetError, GeneratorError, PromptBudgetError) as exc:
         row["technical_error"] = {
             "type": getattr(exc, "kind", type(exc).__name__),
             "message": str(exc),
@@ -242,6 +242,8 @@ def focused_schema() -> dict:
 
 
 def response_schema(prompt: PromptVersion) -> dict:
+    if prompt == "fragments-minimal-v2":
+        return fragment_schema(id_only=True, minimal=True)
     if prompt in FRAGMENT_PROMPTS:
         return fragment_schema(id_only=prompt == "fragments-id-v1")
     return focused_schema() if prompt == "focused-v1" else RESPONSE_SCHEMA
@@ -293,7 +295,7 @@ def main():
         args.output is None or args.case_set is None or args.runtime_manifest is None
     ):
         parser.error("--resume требует --case-set, --output и --runtime-manifest")
-    if args.extractive and args.decoding == "scoped":
+    if args.extractive and args.decoding in {"scoped", "tagged"}:
         parser.error(
             "Схема выбора извлечённых фрагментов используется с --decoding static"
         )

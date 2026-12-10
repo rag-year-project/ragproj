@@ -33,6 +33,25 @@ STATUSES = ("answered", "partial", "needs_clarification", "insufficient_evidence
 _CLAIM_FIELDS = {"text", "citations"}
 _SOURCE_FIELDS = {"id", "quote"}
 _FIELDS = {"status", "claims", "clarification", "reason"}
+_MINIMAL_FIELDS = _FIELDS - {"clarification"}
+_CLARIFICATION_QUESTIONS = {
+    "model_unknown": (
+        "Какой точный номер модели указан на устройстве?",
+        "What exact model number is shown on the device?",
+    ),
+    "insufficient_support": (
+        "Можете уточнить условия, к которым относится вопрос?",
+        "Can you clarify the conditions your question refers to?",
+    ),
+    "conflicting_sources": (
+        "Можете уточнить модель и версию устройства?",
+        "Can you confirm the model and version of the device?",
+    ),
+    "visual_required": (
+        "Можете показать нужный фрагмент или описать видимые обозначения?",
+        "Can you show the relevant detail or describe the visible markings?",
+    ),
+}
 _SOURCE_LABEL = re.compile(
     r"https?://|www\.|\bMAN-\d+\b|\b(?:page|стр(?:аница|анице)?\.?|p\.)\s*\d+",
     re.IGNORECASE,
@@ -102,9 +121,21 @@ RESPONSE_SCHEMA = _object(
 )
 
 
-def fragment_schema(*, id_only: bool) -> dict:
+def fragment_schema(*, id_only: bool, minimal: bool = False) -> dict:
+    """Сохранить прежнюю форму или оставить модели только факты, ссылки и причину."""
+    if minimal and not id_only:
+        raise ValueError("Минимальная схема требует цитат по идентификатору")
     schema = deepcopy(RESPONSE_SCHEMA)
-    claims = schema["properties"]["claims"]["items"]["properties"]
+    properties = schema["properties"]
+    claims = properties["claims"]["items"]["properties"]
+    if minimal:
+        del properties["clarification"]
+        claims["citations"]["items"] = {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40,
+        }
+        return _object(properties)
     fields = claims["citations"]["items"]["properties"]
     fields["id"]["minLength"] = 2
     if id_only:
@@ -258,6 +289,7 @@ def _claims(
     *,
     fragments: dict[str, EvidenceFragment] | None = None,
     id_only: bool = False,
+    direct_ids: bool = False,
 ) -> tuple[Claim, ...]:
     claims = []
     link_fields = {"id"} if id_only else _SOURCE_FIELDS
@@ -271,13 +303,16 @@ def _claims(
         citations = []
         seen = set()
         for link in links:
-            if (
+            if direct_ids and isinstance(link, str):
+                identifier = link
+            elif direct_ids or (
                 not isinstance(link, dict)
                 or link.keys() != link_fields
                 or not isinstance(link["id"], str)
             ):
                 raise InvalidResponse("Неверная структура цитаты")
-            identifier = link["id"]
+            else:
+                identifier = link["id"]
             if identifier in seen:
                 raise InvalidResponse("Цитата вне текущего контекста или повтор цитаты")
             if fragments is not None:
@@ -371,17 +406,24 @@ def validate_response(
         data = json.loads(raw, object_pairs_hook=_unique_object)
     except json.JSONDecodeError as exc:
         raise InvalidResponse("Ожидается один JSON-объект без внешнего текста") from exc
+    minimal = prompt_version == "fragments-minimal-v2"
     if (
         not isinstance(data, dict)
-        or data.keys() != _FIELDS
+        or data.keys() != (_MINIMAL_FIELDS if minimal else _FIELDS)
         or data["status"] not in STATUSES
     ):
         raise InvalidResponse("Неверная схема ответа")
-    status, items, question, reason = (
-        data[k] for k in ("status", "claims", "clarification", "reason")
-    )
+    status, items, reason = (data[k] for k in ("status", "claims", "reason"))
+    question = data.get("clarification")
     if not isinstance(items, list) or len(items) > 6:
         raise InvalidResponse("claims должен быть списком до шести элементов")
+    if reason is not None and reason not in REASONS:
+        raise InvalidResponse("Неизвестная причина")
+    if minimal and status == "needs_clarification":
+        if reason not in _CLARIFICATION_QUESTIONS:
+            raise InvalidResponse("Причина не задаёт уточняющий вопрос")
+        russian = bool(re.search(r"[А-Яа-яЁё]", context.question.text))
+        question = _CLARIFICATION_QUESTIONS[reason][0 if russian else 1]
     if question is not None and (
         not _claim_text(question).endswith("?")
         or len(question) > 350
@@ -390,8 +432,6 @@ def validate_response(
         raise InvalidResponse(
             "Уточнение должно быть коротким вопросом без новых технических чисел"
         )
-    if reason is not None and reason not in REASONS:
-        raise InvalidResponse("Неизвестная причина")
     if status == "answered" and (
         not items or question is not None or reason is not None
     ):
@@ -416,8 +456,12 @@ def validate_response(
         fragments=context.fragment_citations()
         if prompt_version in FRAGMENT_PROMPTS
         else None,
-        id_only=prompt_version == "fragments-id-v1",
+        id_only=prompt_version in {"fragments-id-v1", "fragments-minimal-v2"},
+        direct_ids=minimal,
     )
+    question_text = _normalize(context.question.text).rstrip("?.! ")
+    if any(_normalize(claim.text).rstrip("?.! ") == question_text for claim in claims):
+        raise InvalidResponse("Утверждение повторяет вопрос и не содержит ответа")
     source_models = tuple(
         dict.fromkeys(
             c.source.model
@@ -530,22 +574,34 @@ class RAGPipeline:
             return len(system.encode("utf-8")) + len(user.encode("utf-8")) + 64
 
         def budget_count(evidence: str) -> int:
-            if self.evidence_format == "fragments":
-                # Both prompts receive the same excerpts and fit the longer template.
-                return max(
-                    count(evidence, repair, version=version)
-                    for version in FRAGMENT_PROMPTS
-                    for repair in repair_attempts
-                )
-            return count(evidence)
+            # Match excerpts across fragment variants and reserve the repair template.
+            versions = (
+                FRAGMENT_PROMPTS
+                if self.evidence_format == "fragments"
+                else (self.prompt_version,)
+            )
+            return max(
+                count(evidence, repair, version=version)
+                for version in versions
+                for repair in repair_attempts
+            )
 
         repair_attempts = (False, True) if self.repair_enabled else (False,)
         if budget_count("") > limit:
             raise PromptBudgetError("Промпт и пользовательский вопрос превышают окно")
-        # Fix the fragment ID prefix for matched copy/ID comparisons. Changing
-        # the prefix changes BPE token costs and can change the selected evidence.
+        # Keep IDs stable across response schemas for the same evidence-selection
+        # configuration. Page Oracle and the working pipeline have distinct scopes.
+        scope_inputs = (
+            query,
+            retrieval.hits,
+            self.retriever.method,
+            self.strategy,
+            self.context_window,
+            self.max_output_tokens,
+            self.repair_enabled,
+        )
         scope = (
-            sha256(repr((query, retrieval.hits)).encode("utf-8")).hexdigest()[:6]
+            sha256(repr(scope_inputs).encode("utf-8")).hexdigest()[:8]
             if self.evidence_format == "fragments"
             else token_hex(6)
         )
