@@ -84,7 +84,7 @@
 <details>
 <summary><strong>Дополнительная сводная визуализация корпуса</strong></summary>
 
-![Сводные характеристики PDF](reportEDA_images/07_notebook_overview.png)
+![Сводные характеристики PDF](overview.png)
 
 *Рис. 7. Длина документов, объём извлечённого текста, типы страниц и языки.*
 

@@ -4,7 +4,6 @@ data/pdf_manuals
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
-!data/processed/.gitkeep
 mlruns/
 .venv/
 __pycache__/
@@ -13,7 +12,6 @@ __pycache__/
 *.png
 .env
 test/
-.venv/
 .vscode/
 .uv-cache/
 .tmp/
