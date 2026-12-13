@@ -39,9 +39,11 @@ def dump(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, *, fields=None):
     with path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(
+            stream, fieldnames=fields or list(rows[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(rows)
 
@@ -126,6 +128,137 @@ def candidates():
     return bank, approved, queue
 
 
+AI_STAGES = {"ai_approved", "ai_corrected"}
+EXCLUDED = {"hold", "duplicate", "rejected", "needs_human_review", "ai_rejected"}
+
+
+def ai_reviews():
+    """Два непересекающихся диапазона MAN, решения относятся к шаблону e9189b3."""
+    reviews = {}
+    for filename in ("ai_a.json", "ai_b.json"):
+        batch = read(DATA / filename)
+        if reviews.keys() & batch.keys():
+            raise ValueError("Повтор ID между рецензиями")
+        reviews.update(batch)
+    return reviews
+
+
+def apply_ai_review(bank, queue, reviews):
+    """Сохранить исходные вопросы, происхождение правок и отдельный статус человека."""
+    if set(reviews) != {r["id"] for r in queue}:
+        raise ValueError("Набор AI-рецензий не совпадает с очередью")
+    result = []
+    with Path("data/jsons/v2/corpus_pages.jsonl").open(encoding="utf-8") as file:
+        pages = {(r["doc_id"], r["page_num"]) for r in map(json.loads, file)}
+    for base in queue:
+        q = base["id"]
+        original = bank[q]
+        review = reviews[q]
+        status = review["status"]
+        if (
+            status not in {"approved", "corrected", "needs_human_review", "rejected"}
+            or not review["reason"].strip()
+        ):
+            raise ValueError(f"Нет обоснованного решения {q}")
+        if set(review) - {"status", "reason", "answer", "sets"}:
+            raise ValueError(f"Неизвестное поле {q}")
+        if base["stage"] in EXCLUDED and status in {"approved", "corrected"}:
+            raise ValueError(f"Не разрешён конфликт {q}")
+        sets = review.get("sets", json.loads(base["page_sets"]))
+        if (
+            not isinstance(sets, list)
+            or not sets
+            or any(
+                not isinstance(g, list)
+                or not g
+                or any(type(p) is not int or (base["doc"], p) not in pages for p in g)
+                or len(set(g)) != len(g)
+                for g in sets
+            )
+        ):
+            raise ValueError(f"Неверные страницы {q}")
+        answer = review.get("answer", base["answer"])
+        before = [[e["page_num"] for e in group] for group in original["evidence_sets"]]
+        changed = sets != before or answer != original["reference_answer"]
+        if not answer.strip() or (status == "corrected" and not changed):
+            raise ValueError(f"Некорректная правка {q}")
+        if status == "approved" and changed:
+            status = "corrected"
+        row = {
+            k: v
+            for k, v in base.items()
+            if k not in {"decision", "date", "reviewer", "comment", "fingerprint"}
+        }
+        row.update(
+            stage="ai_" + status if status != "needs_human_review" else status,
+            original_answer=original["reference_answer"],
+            original_sets=dump(before),
+            answer=answer,
+            page_sets=dump(sets),
+            ai_reason=review["reason"],
+            review_source="ai",
+        )
+        row.update(
+            fingerprint=sha256(dump(row).encode()).hexdigest(),
+            decision="",
+            reviewer="",
+            date="",
+            comment="",
+        )
+        result.append(row)
+    return sorted(
+        result,
+        key=lambda r: (
+            r["stage"] != "needs_human_review",
+            r["priority"] != "критический",
+            r["id"],
+        ),
+    )
+
+
+def export_ai(queue, bank, output):
+    """Только кандидаты. Поле human_review не повышается до approved."""
+    with (output / "ai_reviewed.jsonl").open(
+        "w", encoding="utf-8", newline="\n"
+    ) as file:
+        for row in queue:
+            if row["stage"] not in AI_STAGES:
+                continue
+            r = bank[row["id"]]
+            record = {
+                k: r[k]
+                for k in (
+                    "id",
+                    "split",
+                    "question",
+                    "modality",
+                    "coverage_doc_id",
+                    "outcome",
+                    "visual_required",
+                    "human_review",
+                )
+            }
+            record.update(
+                reference_answer=row["answer"],
+                evidence_status="draft_sufficient_sets",
+                evidence_sets=[
+                    [{"doc_id": row["doc"], "page_num": p} for p in group]
+                    for group in json.loads(row["page_sets"])
+                ],
+                pdf_sha256=row["pdf_sha256"],
+                pdf_url=row["source"],
+                model_context=r.get("model_context"),
+                response_guidance="Ответ применим только к указанному руководству. Если модель неизвестна, уточните её или явно ограничьте ответ моделью из источника.",
+                fingerprint=row["fingerprint"],
+                ai_review={
+                    "source": "ai",
+                    "status": row["stage"].removeprefix("ai_"),
+                    "reason": row["ai_reason"],
+                },
+            )
+            file.write(dump(record) + "\n")
+
+
 def decisions(path, queue):
     output = {}
     if path:
@@ -149,10 +282,7 @@ def decisions(path, queue):
                 ):
                     raise ValueError(f"Неполное решение {q}")
                 date.fromisoformat(row["date"])
-                if row["decision"] == "approved" and expected["stage"] in {
-                    "hold",
-                    "duplicate",
-                }:
+                if row["decision"] == "approved" and expected["stage"] in EXCLUDED:
                     raise ValueError(f"Сначала разрешите конфликт {q}")
                 output[q] = row
     return output
@@ -222,9 +352,11 @@ def summarize(rows):
     groups = defaultdict(list)
     for row in rows:
         stage = row["stage"]
-        if stage in {"hold", "duplicate", "rejected"}:
+        if stage in EXCLUDED:
             continue
-        for label in [stage, "all_eligible"]:
+        for label in [stage, "all_eligible"] + (
+            ["ai_only"] if stage in AI_STAGES else []
+        ):
             groups[row["split"], label, row["method"]].append(row)
     for (split, label, method), items in sorted(groups.items()):
         result = {"split": split, "stage": label, "method": method, "n": len(items)}
@@ -246,11 +378,25 @@ def main():
     parser.add_argument("--chunks", type=Path, default=Path(".tmp/chunks.jsonl"))
     parser.add_argument("--output", type=Path, default=REPORT)
     parser.add_argument("--decisions", type=Path)
+    parser.add_argument(
+        "--ai-review",
+        action="store_true",
+        help="Применить AI-рецензии отдельно от решений экспертов",
+    )
     args = parser.parse_args()
     bank, approved, queue = candidates()
+    if args.ai_review:
+        queue = apply_ai_review(bank, queue, ai_reviews())
     votes = decisions(args.decisions, queue)
     output = args.output
-    if args.decisions and output.resolve() == REPORT.resolve():
+    if args.ai_review and output.resolve() == REPORT.resolve():
+        output = REPORT / "ai"
+    if not args.ai_review and output.resolve() == (REPORT / "ai").resolve():
+        parser.error("Этот каталог предназначен для AI-рецензий")
+    if args.decisions and output.resolve() in {
+        REPORT.resolve(),
+        (REPORT / "ai").resolve(),
+    }:
         parser.error("Для экспертного прогона укажите отдельный --output")
     output.mkdir(exist_ok=True, parents=True)
     if (
@@ -291,11 +437,11 @@ def main():
             tuple(row["manual_ids"]),
             frozenset(row["effective_scope"]),
         )
-        excluded = stage in {"hold", "duplicate", "rejected"}
+        excluded = stage in EXCLUDED
         values = (
             {}
             if excluded
-            else score(run, gold, allow_proposed=stage in {"draft", "pdf"})
+            else score(run, gold, allow_proposed=stage in {"draft", "pdf"} | AI_STAGES)
         )
         details.append(
             dict(
@@ -309,6 +455,13 @@ def main():
                 target_doc=bank[q]["coverage_doc_id"],
                 top10=" ".join(f"{d}/{p}" for d, p in unique_pages(run.hits)[:10]),
             )
+        )
+    if args.ai_review and args.decisions is None:
+        export_ai(queue, bank, output)
+        write_csv(
+            output / "needs_human_review.csv",
+            [r for r in queue if r["stage"] == "needs_human_review"],
+            fields=list(queue[0]),
         )
     write_csv(output / "review_template.csv", queue)
     write_csv(output / "per_question.csv", details)
