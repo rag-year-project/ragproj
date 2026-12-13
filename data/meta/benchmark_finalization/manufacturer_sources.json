@@ -1,0 +1,55 @@
+{
+  "MAN-1": {
+    "product_url": "https://www.baxi.co.uk/professional/products/boilers/combi-boilers/baxi-800-combi-2",
+    "corpus_sha256": "ef4851a1dc225b145f21af6b13ab13ecc65c9baa5675a3e5ca6d575de292ada8",
+    "current_pdf": "https://edge.sitecorecloud.io/bdrthermea1-platform-production-864a/media/Project/BaxiUK/BaxiUK/Files/Product-Literature/Boilers/Combi-boilers/Baxi-800-Combi-2/baxi-800-combi-2-installation-service-manual.pdf",
+    "current_sha256": "beb00e344eac74121c8fb9ee02f54747ee16b7cc322a23079ebf7eaa6c1c5c2f",
+    "questions": [
+      "PB-L051"
+    ]
+  },
+  "MAN-17": {
+    "product_url": "https://image-us.samsung.com/SamsungUS/support/policy/Refrigerator_Compressor_List_12202021.pdf#page=3",
+    "corpus_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+    "questions": [
+      "PB-L067"
+    ]
+  },
+  "MAN-33": {
+    "product_url": "https://pl.gorenje.com/produkty/gotowanie-i-pieczenie/plyty-grzejne/HOB-BG6FE-G0B-GW6D42CLI-GOR/p/000000000000737667",
+    "corpus_sha256": "3ed2ecb6ade0a16439d304518bcc8225fcb5f11d3a360917cb8997667d31e751",
+    "matched_pdf": "https://partners.gorenje.com/fts/GetDigitDoc.aspx?docName=830315pl.pdf&jezik=pl&sifra=737667&tipVsebine=1",
+    "current_pdf": "https://partners.gorenje.com/fts/GetDigitDoc.aspx?docName=943767pl.pdf&jezik=pl&sifra=737667&tipVsebine=1",
+    "current_sha256": "de8a04862eb19cf5b01d5ce59f7a634c0f96524f69978df6465c6ec64a6e83bd",
+    "questions": [
+      "PB-L047",
+      "PB-N33-2"
+    ]
+  },
+  "MAN-34": {
+    "product_url": "https://pl.gorenje.com/produkty/pranie-i-suszenie/pralki/WASHER-WFLE7014EVM-WNHEI74SAS-PL-GOR/p/000000000020010297",
+    "corpus_sha256": "19c507bb7c3204c7084223f560e48d469b943206bde7de8b88a5d7dff6ac7136",
+    "matched_pdf": "https://partners.gorenje.com/fts/GetDigitDoc.aspx?docName=20010297_pl.pdf&jezik=pl&sifra=20010297&tipVsebine=1",
+    "questions": [
+      "PB-L048",
+      "PB-N34-2"
+    ]
+  },
+  "MAN-36": {
+    "product_url": "https://www.moulinex-me.com/en/Food-Preparation/Meat-Mincers/HV3-6IN1-ME306/p/8010000095",
+    "corpus_sha256": "df93f69d464008ea78019723c23873ca81727030778be4928f67a02a5ea4cd0b",
+    "matched_pdf": "https://dam.groupeseb.com/m/2c9fe1449a97a1fa/original/8020000345-IFU.pdf",
+    "questions": [
+      "PB-L050",
+      "PB-N36-2"
+    ]
+  },
+  "MAN-71": {
+    "product_url": "https://delonghi.ru/product/kofemashina-delonghi-ecam450-55-s/",
+    "corpus_sha256": "e7c921c363d466b107cacbf5d0f3d3cd87350ac93c0783449db1cf154bd1db4e",
+    "matched_pdf": "https://delonghi.ru/upload/iblock/dfc/ubsms4e6arqbtioqtcbsrmi0kw6xlhjh/e5d4f90a_3a59_11ed_89c5_b6bf6b20654f.pdf",
+    "questions": [
+      "PB-N71-1"
+    ]
+  }
+}

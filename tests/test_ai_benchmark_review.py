@@ -27,7 +27,12 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(len(self.queue), 172)
         self.assertEqual(set(self.by_id), set(self.bank) - set(self.gold))
         self.assertEqual(self.by_id["PB-L112"]["stage"], "ai_rejected")
-        self.assertEqual(self.by_id["PB-N71-1"]["stage"], "needs_human_review")
+        self.assertEqual(self.by_id["PB-N71-1"]["stage"], "ai_approved")
+        self.assertEqual(
+            {q for q, r in self.by_id.items() if r["stage"] not in AI_STAGES},
+            {"PB-L112", "PB-L051", "PB-L067"},
+        )
+        self.assertEqual(self.by_id["PB-L050"]["page_sets"], "[[5,6]]")
         for q, sets in [
             ("PB-L097", [[19, 20], [109]]),
             ("PB-L040", [[42, 43]]),
@@ -35,6 +40,33 @@ class AIReviewTest(unittest.TestCase):
         ]:
             self.assertEqual(json.loads(self.by_id[q]["page_sets"]), sets)
             self.assertEqual(self.by_id[q]["stage"], "ai_corrected")
+
+    def test_manufacturer_sources(self):
+        sources = json.loads(
+            Path(
+                "data/meta/benchmark_finalization/manufacturer_sources.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(len(sources), 6)
+        ids = [q for doc in sources.values() for q in doc["questions"]]
+        self.assertEqual(len(set(ids)), 9)
+        for doc, source in sources.items():
+            for q in source["questions"]:
+                row = self.by_id[q]
+                self.assertEqual(row["doc"], doc)
+                self.assertEqual(row["pdf_sha256"], source["corpus_sha256"])
+                self.assertEqual(row["stage"] in AI_STAGES, "matched_pdf" in source)
+        replacements = [
+            json.loads(line)
+            for line in Path("data/meta/benchmark_finalization/replacements.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ]
+        self.assertEqual({r["replaces"] for r in replacements}, {"PB-L051", "PB-L067"})
+        for r in replacements:
+            self.assertNotIn(r["id"], self.bank)
+            self.assertEqual(r["human_review"]["status"], "pending")
+            self.assertNotEqual(r["question"], self.bank[r["replaces"]]["question"])
 
     def test_export_is_preliminary(self):
         with TemporaryDirectory() as name:

@@ -150,6 +150,11 @@ def apply_ai_review(bank, queue, reviews):
     result = []
     with Path("data/jsons/v2/corpus_pages.jsonl").open(encoding="utf-8") as file:
         pages = {(r["doc_id"], r["page_num"]) for r in map(json.loads, file)}
+    sources = {
+        q: (doc, source)
+        for doc, source in read(DATA / "manufacturer_sources.json").items()
+        for q in source["questions"]
+    }
     for base in queue:
         q = base["id"]
         original = bank[q]
@@ -162,7 +167,16 @@ def apply_ai_review(bank, queue, reviews):
             raise ValueError(f"Нет обоснованного решения {q}")
         if set(review) - {"status", "reason", "answer", "sets"}:
             raise ValueError(f"Неизвестное поле {q}")
-        if base["stage"] in EXCLUDED and status in {"approved", "corrected"}:
+        if q in sources:
+            doc, source = sources[q]
+            if doc != base["doc"] or source["corpus_sha256"] != base["pdf_sha256"]:
+                raise ValueError(f"Другая редакция руководства {q}")
+        resolved = q in sources and "matched_pdf" in sources[q][1]
+        if (
+            base["stage"] in EXCLUDED
+            and status in {"approved", "corrected"}
+            and not (base["stage"] == "hold" and resolved)
+        ):
             raise ValueError(f"Не разрешён конфликт {q}")
         sets = review.get("sets", json.loads(base["page_sets"]))
         if (
@@ -189,6 +203,10 @@ def apply_ai_review(bank, queue, reviews):
             for k, v in base.items()
             if k not in {"decision", "date", "reviewer", "comment", "fingerprint"}
         }
+        if q in sources:
+            row["note"] = (
+                "Проверка производителя 13.12.2026 — " + sources[q][1]["product_url"]
+            )
         row.update(
             stage="ai_" + status if status != "needs_human_review" else status,
             original_answer=original["reference_answer"],
@@ -218,6 +236,11 @@ def apply_ai_review(bank, queue, reviews):
 
 def export_ai(queue, bank, output):
     """Только кандидаты. Поле human_review не повышается до approved."""
+    urls = {
+        q: source["product_url"]
+        for source in read(DATA / "manufacturer_sources.json").values()
+        for q in source["questions"]
+    }
     with (output / "ai_reviewed.jsonl").open(
         "w", encoding="utf-8", newline="\n"
     ) as file:
@@ -256,6 +279,8 @@ def export_ai(queue, bank, output):
                     "reason": row["ai_reason"],
                 },
             )
+            if row["id"] in urls:
+                record["manufacturer_url"] = urls[row["id"]]
             file.write(dump(record) + "\n")
 
 
@@ -370,6 +395,114 @@ def summarize(rows):
         yield result
 
 
+def score_rows(rows, bank, queue, approved, votes, index):
+    lookup = {r["id"]: r for r in queue}
+    details = []
+    for row in rows:
+        q = row["id"]
+        stage = "gold_v2"
+        if q in approved:
+            gold = approved[q]
+        else:
+            candidate = lookup[q]
+            stage = votes.get(q, {}).get("decision", candidate["stage"])
+            gold = reference(candidate, stage == "approved")
+        run = RankedRun(
+            q,
+            tuple(RankedHit(**hit) for hit in row["hits"]),
+            tuple(row["manual_ids"]),
+            frozenset(row["effective_scope"]),
+        )
+        excluded = stage in EXCLUDED
+        values = (
+            {}
+            if excluded
+            else score(run, gold, allow_proposed=stage in {"draft", "pdf"} | AI_STAGES)
+        )
+        details.append(
+            dict(
+                id=q,
+                split=bank[q]["split"],
+                modality=bank[q]["modality"],
+                stage=stage,
+                method=row["method"],
+                result="excluded" if excluded else diagnose(gold, run, values, index),
+                **{k: values.get(k) for k in METRICS},
+                target_doc=bank[q]["coverage_doc_id"],
+                top10=" ".join(f"{d}/{p}" for d, p in unique_pages(run.hits)[:10]),
+            )
+        )
+    return details
+
+
+def score_replacements(bank, queue, manifest, index):
+    """Отдельный прогон изменённых вопросов, без повторного использования исходных рангов."""
+    path = DATA / "replacements.jsonl"
+    extra = REPORT / "ai/replacements"
+    meta = read(extra / "open_rankings_manifest.json")
+    if meta["bank_sha256"] != sha256(path.read_bytes()).hexdigest() or any(
+        meta[k] != manifest[k]
+        for k in (
+            "top_k",
+            "query_scenario",
+            "corpus_pages_sha256",
+            "chunks_sha256",
+            "e5_index_sha256",
+        )
+    ):
+        raise ValueError("Несовместимый прогон замен")
+    rejected = {
+        r["id"] for r in queue if r["stage"] == "ai_rejected" and not r["duplicate_of"]
+    }
+    new = {}
+    candidates = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        item = json.loads(line)
+        old = item["replaces"]
+        q = item["id"]
+        if (
+            old not in rejected
+            or q in bank
+            or q in new
+            or item["question"] == bank[old]["question"]
+            or any(
+                item[k] != bank[old][k]
+                for k in ("split", "coverage_doc_id", "modality")
+            )
+        ):
+            raise ValueError(f"Неверная замена {q}")
+        rejected.remove(old)
+        new[q] = item
+        doc = item["coverage_doc_id"]
+        groups = [[e["page_num"] for e in g] for g in item["evidence_sets"]]
+        if (
+            not groups
+            or any(not g for g in groups)
+            or any(
+                e["doc_id"] != doc or (doc, e["page_num"]) not in index
+                for g in item["evidence_sets"]
+                for e in g
+            )
+        ):
+            raise ValueError(f"Страницы замены {q}")
+        candidates.append(
+            {
+                "id": q,
+                "doc": doc,
+                "page_sets": dump(groups),
+                "modality": item["modality"],
+                "stage": "ai_corrected",
+            }
+        )
+    if rejected:
+        raise ValueError("Нет замены для отклонённого вопроса")
+    check_splits({**bank, **new})
+    with gzip.open(extra / "open_rankings.jsonl.gz", "rt", encoding="utf-8") as file:
+        rows = list(map(json.loads, file))
+    validate_runs(rows, new)
+    return score_rows(rows, new, candidates, {}, {}, index)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -420,43 +553,12 @@ def main():
     with gzip.open(args.rankings, "rt", encoding="utf-8") as file:
         rows = list(map(json.loads, file))
     validate_runs(rows, bank)
-    lookup = {r["id"]: r for r in queue}
-    details = []
-    for row in rows:
-        q = row["id"]
-        stage = "gold_v2"
-        if q in approved:
-            gold = approved[q]
-        else:
-            candidate = lookup[q]
-            stage = votes.get(q, {}).get("decision", candidate["stage"])
-            gold = reference(candidate, stage == "approved")
-        run = RankedRun(
-            q,
-            tuple(RankedHit(**hit) for hit in row["hits"]),
-            tuple(row["manual_ids"]),
-            frozenset(row["effective_scope"]),
-        )
-        excluded = stage in EXCLUDED
-        values = (
-            {}
-            if excluded
-            else score(run, gold, allow_proposed=stage in {"draft", "pdf"} | AI_STAGES)
-        )
-        details.append(
-            dict(
-                id=q,
-                split=bank[q]["split"],
-                modality=bank[q]["modality"],
-                stage=stage,
-                method=row["method"],
-                result="excluded" if excluded else diagnose(gold, run, values, index),
-                **{k: values.get(k) for k in METRICS},
-                target_doc=bank[q]["coverage_doc_id"],
-                top10=" ".join(f"{d}/{p}" for d, p in unique_pages(run.hits)[:10]),
-            )
-        )
+    details = score_rows(rows, bank, queue, approved, votes, index)
     if args.ai_review and args.decisions is None:
+        write_csv(
+            output / "replacement_results.csv",
+            score_replacements(bank, queue, manifest, index),
+        )
         export_ai(queue, bank, output)
         write_csv(
             output / "needs_human_review.csv",
