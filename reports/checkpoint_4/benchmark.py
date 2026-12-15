@@ -10,7 +10,7 @@ import sys
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, gettempdir
 from time import perf_counter
 from unittest.mock import patch
 from urllib.request import urlopen
@@ -45,6 +45,41 @@ def verify_runtime():
         raise SystemExit("Изменён код или lock-файл runtime")
 
 
+def wsl_config():
+    """Снимок штатного запуска в Ubuntu. Не сохранять произвольные аргументы."""
+
+    def wsl(*args):
+        return subprocess.check_output(["wsl.exe", "--", *args], text=True, timeout=60)
+
+    processes = wsl("ps", "-C", "llama-server", "-o", "args=").splitlines()
+    if len(processes) != 1:
+        raise ValueError("Ожидается один процесс llama-server в WSL")
+    args = processes[0].split()
+    flags = [
+        "--host",
+        "--port",
+        "--threads",
+        "--parallel",
+        "--n-gpu-layers",
+        "--ctx-size",
+        "--alias",
+    ]
+    result = {key: args[args.index(key) + 1] for key in flags}
+    result["jinja"] = "--jinja" in args
+    first = args[args.index("-m") + 1]
+    if (
+        not first.endswith("/" + MODEL + "-00001-of-00002.gguf")
+        or result["--alias"] != MODEL
+    ):
+        raise ValueError("Проверьте конфигурацию модели WSL")
+    second = first.replace("-00001-of-", "-00002-of-")
+    result["sha256"] = [
+        line.split()[0] for line in wsl("sha256sum", "--", first, second).splitlines()
+    ]
+    result["kernel"] = wsl("uname", "-r").strip()
+    return result
+
+
 def server_info():
     with urlopen(service.DEFAULT_URL + "/props", timeout=5) as response:
         props = json.load(response)
@@ -57,6 +92,9 @@ def server_info():
         "type": props["model_ftype"],
         "slots": props["total_slots"],
         "context": props["default_generation_settings"]["n_ctx"],
+        "wsl": wsl_config()
+        if sys.platform == "win32" and props["model_path"].startswith("/home/")
+        else None,
     }
 
 
@@ -239,6 +277,22 @@ def measure(app, query, mode, row):
 
 
 def run(mode, path, resume):
+    # ОС освобождает блокировку даже при аварийном завершении процесса.
+    name = hashlib.sha256(os.fsencode(os.path.normcase(path.resolve()))).hexdigest()
+    with (Path(gettempdir()) / f"cp4-{name}.lock").open("a+b") as lock:
+        lock.seek(0)
+        if sys.platform == "win32":
+            import msvcrt
+
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        collect(mode, path, resume)
+
+
+def collect(mode, path, resume):
     verify_runtime()
     os.environ.update(
         LLAMA_URL=service.DEFAULT_URL, LLAMA_MODEL=MODEL, RAG_TIMEOUT_SECONDS="180"
@@ -249,12 +303,14 @@ def run(mode, path, resume):
     if path.exists() and not resume:
         raise FileExistsError(path)
     cfg = settings(mode)
+    interrupted = False
     if resume:
         data = json.loads(path.read_bytes())
         if data["config"] != cfg:
             raise ValueError("Изменилась конфигурация или версия эксперимента")
         for row in data["rows"]:
             if row.get("pending"):
+                interrupted = True
                 row.pop("pending")
                 row["error"] = error(
                     InterruptedError("Прервано до сохранения, время неизвестно")
@@ -269,7 +325,7 @@ def run(mode, path, resume):
         raise ValueError("Нарушена последовательность")
     remaining = questions[len(data["rows"]) :]
     if not remaining:
-        if resume:
+        if interrupted:
             save(path, data)
         return
     session = {"started": now(), "tool_commit": git(HERE, "rev-parse", "HEAD")}
