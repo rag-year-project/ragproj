@@ -1,0 +1,25 @@
+{
+  "archive": "manuals-v2-e7.zip",
+  "sha256": "671b4df61a2cfea891dc0c9aad45f2c84b98dfd36227a38a5e1cfce70178ad61",
+  "files": {
+    "v2/corpus_manifest.json": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+    "v2/corpus_pages.jsonl": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+    "v2/document_metadata.json": "fc913c40738947e06e68ab9e95a4730247cfd793b4845513d986c1e98d6dcb99",
+    "v2/page_diagnostics.jsonl": "3b85661e88323aab013cc13f1476b0f29363b9a32fc48f8e86517df97cff9862",
+    "v2/SHA256SUMS": "abaa70869d80e0372453b90a395339b92792bc3341d76d8b9d088cdaced36e7d",
+    "v2_2/manual_profiles.jsonl": "a6610d896d26db00ae06f36e4e1668648b94c6c4119f6c912f7636f9fb6113d3",
+    "v2_2/model_index.json": "29107b6648bfe695d2686c615ebd8551d8f3cf93f0c2a5bc76eff16c8d883f4f",
+    "v2_2/SHA256SUMS": "e744aaf8c716cf97b5e27d41686c684764c6751c5679f6585ec716d1a1e43c79",
+    "v2_3/corpus_manifest.json": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+    "v2_3/corpus_pages.jsonl": "247e3961afc707ae96bbdba5be8ea486715f1c8ff8a9ca2401438267f39638b9",
+    "v2_3/page_expansions.jsonl": "25bbcc5a55622aa5f0c5a5ac631e36c1486de0ac6f17db401cfa2d221a2d67b5",
+    "v2_3/section_mapping.jsonl": "8f55746d14501727e893fa6dad8f486841c4672b5ab3b5cf573834496ffb1b86",
+    "v2_3/device_feature_matrix.jsonl": "ceb42a51960d1d6fc7e359e2eaca3b9207ae468c7c5183941cba6b3d05d271fa",
+    "v2_3/feature_applicability.jsonl": "dd6f5920e76895d7eab39f36151a02deb266b69e0f01785c2bbed6309ca37dca",
+    "v2_3/document_relations.jsonl": "86eb5378f764049d883c0c8372dd2fc7135419cced3a085adaeba397d2bb320e",
+    "v2_3/technical_lexicon.json": "bc5d442dfee97722e30ca5bb7af126716e4d2fb6c70c91d006abc633b5343e98",
+    "v2_3/SHA256SUMS": "c8135fcf3d17996181367e2420a3ba54715b922af9e353328ce8f51ec38da744",
+    "chunks.jsonl": "deeb1181ad60145ca79f87b4b7e3e312efdf6a066422ce23a497446ee22d095e",
+    "e5.npz": "a70c30a8bf26912d2b36b5edac14885743ae45f4ab82bf066d94605b459bea73"
+  }
+}

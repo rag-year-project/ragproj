@@ -1,8 +1,6 @@
-"""Рабочий текстовый RAG и сохранение фактических прогонов на открытых вопросах."""
+"""Ответы по руководствам с указанием физических страниц PDF."""
 
 import argparse
-import csv
-import gzip
 import json
 import sys
 from contextlib import nullcontext
@@ -11,7 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 
-from yearproj.config import CORPUS_DIR, LEXICAL_CONFIG, MVP_DATA, PROJECT_ROOT
+from yearproj.config import CORPUS_DIR, prepare
 from yearproj.context.context_builder import ContextBuilder, EvidenceBudgetError
 from yearproj.generation.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
 from yearproj.generation.rag_generation import GeneratorError, LlamaCppGenerator
@@ -24,13 +22,9 @@ from yearproj.pipeline.rag_pipeline import (
     fragment_schema,
 )
 from yearproj.rag_cli_output import format_result
-from yearproj.rag_run_journal import RunJournal, file_sha256, runtime_identity
-from yearproj.retrieval.rag_retrieval import RetrievalBackend, RetrievalRun
-from yearproj.retrieval.retrieval_contract import RankedHit
+from yearproj.retrieval.rag_retrieval import RetrievalBackend
 from yearproj.retrieval.staged_retrieval import Query
 
-OPEN_BANK = PROJECT_ROOT / "data/meta/benchmark_pilot_v1/development_validation.jsonl"
-GOLD_QUERIES = PROJECT_ROOT / "data/meta/lexical_v3/query_scenarios.csv"
 PROMPTS = (
     "grounded-v1",
     "structured-v1",
@@ -68,50 +62,6 @@ class _ObservedBackend:
         )
 
 
-class RecordedRetrieval:
-    """Подать те же архивные рабочие ранги во всех сравниваемых конфигурациях."""
-
-    def __init__(self, method: str, path: Path) -> None:
-        self.method = method
-        self.rows = {}
-        with gzip.open(path, "rt", encoding="utf-8") as stream:
-            for line in stream:
-                row = json.loads(line)
-                if row["method"] == method:
-                    self.rows[row["id"]] = row
-        self.case_id = ""
-
-    def search(self, query: Query, top_k: int = 10) -> RetrievalRun:
-        row = self.rows[self.case_id]
-        if Query(**row["query"]) != query:
-            raise ValueError("Вход не совпадает с записанным при ранжировании")
-        return RetrievalRun(
-            tuple(RankedHit(**hit) for hit in row["hits"][:top_k]),
-            tuple(row["manual_ids"]),
-            frozenset(row["effective_scope"]),
-            row["clarification"],
-            row["model_status"],
-        )
-
-
-def _cases(args):
-    if args.case_set == "gold":
-        from yearproj.evaluation.gold import load_approved_gold
-
-        _, approved = load_approved_gold()
-        refs = {str(row["q_id"]): row for row in approved["answers"]}
-        with GOLD_QUERIES.open(encoding="utf-8-sig", newline="") as stream:
-            for row in csv.DictReader(stream):
-                key = row["q_id"]
-                yield key, Query(row["q3"], row["brand"], row["category"]), refs[key]
-    else:
-        with OPEN_BANK.open(encoding="utf-8") as stream:
-            for line in stream:
-                row = json.loads(line)
-                if args.split is None or row["split"] == args.split:
-                    yield row["id"], Query(row["question"]), row
-
-
 def _diagnostics(row, context, retrieval, outcome, pipeline):
     """Дополнить пользовательский отчёт фактическим контекстом и этапами."""
     if retrieval is not None:
@@ -139,17 +89,13 @@ def _diagnostics(row, context, retrieval, outcome, pipeline):
         row.update(answer_mode=mode, generation_mode=mode)
 
 
-def _run(pipeline, qid, query, reference, args):
+def _run(pipeline, query, args):
     started = perf_counter()
-    if isinstance(pipeline.retriever, RecordedRetrieval):
-        pipeline.retriever.case_id = qid
     row = {
-        "q_id": qid,
+        "q_id": None,
         "question": query.text,
         "query": asdict(query),
-        "split": (reference or {}).get(
-            "split", "gold_v2" if args.case_set == "gold" else args.case_set
-        ),
+        "split": None,
         "config": args.label,
         "retriever": pipeline.retriever.method,
         "model": pipeline.generator.model_id,
@@ -242,59 +188,9 @@ def _run(pipeline, qid, query, reference, args):
                 }
                 for identifier, fragment in catalog.items()
             ]
-    if getattr(args, "user_mode", False):
-        _diagnostics(row, context, retrieval, outcome, pipeline)
-        row.setdefault("timings_ms", {"total": (perf_counter() - started) * 1000})
-    # Офлайн-эталон присоединяется после ответа и не входит в Query или промпт.
-    if reference:
-        row["reference_answer"] = reference["reference_answer"]
-        row["expected_outcome"] = reference.get(
-            "outcome", reference.get("answerability")
-        )
-        row["review_status"] = reference.get("human_review", {}).get(
-            "status", reference.get("status")
-        )
-        row["modality"] = reference.get("modality")
+    _diagnostics(row, context, retrieval, outcome, pipeline)
+    row.setdefault("timings_ms", {"total": (perf_counter() - started) * 1000})
     return row
-
-
-def run_configuration(args, pipeline, *, inputs: dict, **control) -> dict:
-    """Идентифицировать входные данные, код и параметры эксперимента."""
-    source = Path(__file__).resolve().parent
-    modules = (
-        "context/context_builder",
-        "generation/rag_extract",
-        "generation/rag_generation",
-        "generation/rag_prompt",
-        "generation/rag_recovery",
-        "pipeline/rag_pipeline",
-        "retrieval/rag_retrieval",
-        "retrieval/retrieval_contract",
-        "retrieval/staged_retrieval",
-    )
-    return {
-        "label": args.label,
-        "inputs": {name: file_sha256(path) for name, path in inputs.items()},
-        "code": {
-            **{name: file_sha256(source / f"{name}.py") for name in modules},
-            "entrypoint": file_sha256(Path(__file__)),
-            "lexical_config": file_sha256(LEXICAL_CONFIG),
-        },
-        "runtime": runtime_identity(args.runtime_manifest, resume=args.resume),
-        "model": pipeline.generator.model_id,
-        "decoding": args.decoding or "static",
-        "extractive": args.extractive,
-        "sampling": {"seed": 42, "temperature": 0.0, "timeout": args.timeout},
-        "retriever": pipeline.retriever.method,
-        "strategy": pipeline.strategy,
-        "format": pipeline.evidence_format,
-        "prompt": pipeline.prompt_version,
-        "repair_enabled": pipeline.repair_enabled,
-        "context_window": pipeline.context_window,
-        "max_output_tokens": pipeline.max_output_tokens,
-        "top_k": pipeline.top_k,
-        **control,
-    }
 
 
 def focused_schema() -> dict:
@@ -344,7 +240,7 @@ def _terminal(
         for question in _questions(args):
             prompts.clear()
             query = Query(question, args.brand, args.category, args.model)
-            row = _run(pipeline, None, query, None, args)
+            row = _run(pipeline, query, args)
             if args.verbose or args.json or args.output:
                 row["attempt_prompts"] = prompts
             encoded = (
@@ -370,24 +266,25 @@ def main(argv=None):
     inputs.add_argument(
         "--prepare",
         action="store_true",
-        help="Подготовить чанки и снимок E7 для локального запуска",
+        help="Скачать и проверить подготовленный корпус",
     )
     inputs.add_argument("--question")
     inputs.add_argument(
         "--interactive", action="store_true", help="Читать вопросы до EOF"
     )
-    inputs.add_argument("--case-set", choices=("gold", "open"))
     for name in ("brand", "category", "model", "label"):
         parser.add_argument(f"--{name}", default="")
-    parser.add_argument("--split", choices=("development", "validation"))
-    parser.add_argument("--ids", nargs="+")
-    parser.add_argument("--data", type=Path, default=CORPUS_DIR)
     parser.add_argument(
-        "--chunks", type=Path, help="Для CLI по умолчанию .tmp/rag-mvp/chunks.jsonl"
+        "--data", type=Path, help="Свой каталог подготовленного корпуса"
+    )
+    parser.add_argument(
+        "--archive", type=Path, help="Установить проверенный ZIP без сети с --prepare"
+    )
+    parser.add_argument(
+        "--chunks", type=Path, help="Фрагменты JSONL, по умолчанию из корпуса"
     )
     parser.add_argument("--expanded-snapshot", type=Path)
     parser.add_argument("--retriever", choices=("bm25", "tfidf", "e5"), default="bm25")
-    parser.add_argument("--rankings", type=Path)
     parser.add_argument("--e5-index", type=Path)
     parser.add_argument("--e5-model-dir", type=Path)
     parser.add_argument("--url", default="http://127.0.0.1:18081")
@@ -397,8 +294,6 @@ def main(argv=None):
         "--strict", action="store_true", help="Не восстанавливать частичный ответ"
     )
     parser.add_argument("--decoding", choices=DECODING)
-    parser.add_argument("--runtime-manifest", type=Path)
-    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--no-repair", action="store_true")
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--context-window", type=int, default=4096)
@@ -418,75 +313,48 @@ def main(argv=None):
     )
     parser.add_argument("--json", action="store_true", help="Печатать отчёт в JSONL")
     args = parser.parse_args(argv)
-    if args.prepare:
-        from yearproj.corpus_rag import export_chunks
-        from yearproj.corpus_release_audit import materialize
-
-        if (
-            args.data != CORPUS_DIR
-            or args.chunks
-            or args.expanded_snapshot
-            or args.output
-        ):
-            parser.error("--prepare работает со штатным корпусом и путями .tmp/rag-mvp")
-        count = export_chunks(MVP_DATA / "chunks.jsonl")
-        materialize(CORPUS_DIR, "v2_3", MVP_DATA / "e7")
-        print(f"Готово: {count} фрагментов и снимок E7 в {MVP_DATA}")
-        return 0
-    args.user_mode = args.case_set is None
-    if args.user_mode:
-        if args.question is not None and not args.question.strip():
-            parser.error("--question не должен быть пустым")
-        if args.ids or args.split or args.rankings or args.resume:
-            parser.error("--ids, --split, --rankings и --resume относятся к --case-set")
-        args.chunks = args.chunks or MVP_DATA / "chunks.jsonl"
-        if not args.chunks.is_file():
-            parser.error(
-                f"Не найдена выгрузка чанков {args.chunks}. Выполните yearproj --prepare или укажите --chunks."
-            )
-        if args.expanded_snapshot is None and (MVP_DATA / "e7").is_dir():
-            args.expanded_snapshot = MVP_DATA / "e7"
-    elif args.verbose or args.json or args.strict:
-        parser.error("--verbose, --json и --strict относятся к терминальному режиму")
-    if args.chunks is None:
-        parser.error("Для оценочного режима требуется --chunks")
+    if args.archive and not args.prepare:
+        parser.error("--archive используется с --prepare")
+    if args.prepare and (
+        args.data or args.chunks or args.expanded_snapshot or args.output
+    ):
+        parser.error("--prepare работает только со штатным каталогом кеша")
+    if args.question is not None and not args.question.strip():
+        parser.error("--question не должен быть пустым")
     args.prompt = args.prompt or (
-        "fragments-minimal-v2"
-        if args.user_mode and not args.extractive
-        else "grounded-v1"
+        "grounded-v1" if args.extractive else "fragments-minimal-v2"
     )
-    args.strategy = args.strategy or ("C3" if args.user_mode else "C1")
-    if (
-        args.user_mode
-        and args.prompt == "fragments-minimal-v2"
-        and args.decoding is None
-    ):
+    args.strategy = args.strategy or "C3"
+    if args.prompt == "fragments-minimal-v2" and args.decoding is None:
         args.decoding = "tagged"
-    if args.rankings and args.case_set != "open":
-        parser.error("--rankings используется только с открытым банком")
-    if args.case_set and not args.output:
-        parser.error("Для оценочного режима требуется --output")
-    if args.resume and (
-        args.output is None or args.case_set is None or args.runtime_manifest is None
-    ):
-        parser.error("--resume требует --case-set, --output и --runtime-manifest")
     if args.extractive and args.decoding in {"scoped", "tagged"}:
         parser.error(
             "Схема выбора извлечённых фрагментов используется с --decoding static"
         )
     if args.extractive and args.prompt in FRAGMENT_PROMPTS:
         parser.error("--extractive несовместим с fragments-copy-v1 и fragments-id-v1")
-    if args.rankings:
-        backend = RecordedRetrieval(args.retriever, args.rankings)
-    else:
-        backend = RetrievalBackend.load(
-            args.retriever,
-            args.data,
-            expanded_snapshot=args.expanded_snapshot,
-            chunks=args.chunks,
-            e5_index=args.e5_index,
-            e5_model_dir=args.e5_model_dir,
-        )
+    if args.data is None:
+        try:
+            prepare(CORPUS_DIR, args.archive)
+        except (OSError, ValueError) as exc:
+            parser.error(f"Ошибка подготовки корпуса {CORPUS_DIR}: {exc}")
+        args.data = CORPUS_DIR
+    if args.prepare:
+        print(f"Корпус проверен: {args.data}")
+        return 0
+    args.chunks = args.chunks or args.data / "chunks.jsonl"
+    if not args.chunks.is_file():
+        parser.error(f"Не найдены фрагменты: {args.chunks}")
+    if args.retriever == "e5" and args.e5_index is None:
+        args.e5_index = args.data / "e5.npz"
+    backend = RetrievalBackend.load(
+        args.retriever,
+        args.data,
+        expanded_snapshot=args.expanded_snapshot,
+        chunks=args.chunks,
+        e5_index=args.e5_index,
+        e5_model_dir=args.e5_model_dir,
+    )
     prompts = []
 
     def generator(*, extractive: bool, decoding: str | None):
@@ -497,12 +365,12 @@ def main(argv=None):
             decoding=decoding,
             timeout=args.timeout,
         )
-        if args.user_mode and (args.verbose or args.json or args.output):
+        if args.verbose or args.json or args.output:
             backend = _ObservedBackend(backend, prompts)
         return CitedExtractGenerator(backend) if extractive else backend
 
     recovery = {}
-    if args.user_mode and not args.strict:
+    if not args.strict:
         recovery["allow_recovery"] = True
         if not args.extractive:
             recovery["extractive_fallback"] = generator(
@@ -521,42 +389,13 @@ def main(argv=None):
         repair_enabled=not args.no_repair,
         **recovery,
     )
-    if args.user_mode:
-        try:
-            return _terminal(pipeline, args, prompts)
-        except FileExistsError:
-            parser.error(f"Отчёт уже существует: {args.output}")
-        except KeyboardInterrupt:
-            print(file=sys.stderr)
-            return 130
-    cases = [
-        (q_id, q, ref)
-        for q_id, q, ref in _cases(args)
-        if not args.ids or q_id in args.ids
-    ]
-    if not cases or args.ids and {case[0] for case in cases} != set(args.ids):
-        parser.error("Один или несколько ID отсутствуют во входной выборке")
-    inputs = {
-        "chunks": args.chunks,
-        "corpus_pages": args.data / "v2/corpus_pages.jsonl",
-        "corpus_manifest": args.data / "v2/corpus_manifest.json",
-        "questions": OPEN_BANK if args.case_set == "open" else GOLD_QUERIES,
-    }
-    if args.rankings is not None:
-        inputs["rankings"] = args.rankings
-    elif args.resume:
-        parser.error(
-            "Для воспроизводимого возобновления рабочего запуска нужны --rankings"
-        )
-    config = run_configuration(args, pipeline, inputs=inputs, split=args.split)
-    with RunJournal(args.output, config, resume=args.resume) as journal:
-        for q_id, query, ref in cases:
-            if q_id not in journal.rows:
-                journal.append(_run(pipeline, q_id, query, ref, args))
-                print(
-                    f"{q_id}: {journal.rows[q_id]['technical_error'] or 'completed'}",
-                    flush=True,
-                )
+    try:
+        return _terminal(pipeline, args, prompts)
+    except FileExistsError:
+        parser.error(f"Отчёт уже существует: {args.output}")
+    except KeyboardInterrupt:
+        print(file=sys.stderr)
+        return 130
 
 
 if __name__ == "__main__":

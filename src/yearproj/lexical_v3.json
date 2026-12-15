@@ -1,0 +1,44 @@
+{
+  "selected": {
+    "bm25": {
+      "stage1": "R05",
+      "stage2": "R09.5",
+      "configuration": "R13",
+      "plan": {
+        "first": "maxp",
+        "mode": "hard",
+        "depth": 5,
+        "restrict_context": true,
+        "limit_eligible": true,
+        "matrix": "",
+        "expand": true,
+        "sections": false,
+        "split": false,
+        "legacy": false
+      },
+      "analyzer": "chars",
+      "parameters": {},
+      "repeat_rank_sha256": "6754eebdbd357e9f4a48a03000725af223c13b3d59ab43f1429a7c633bdeb548"
+    },
+    "tfidf": {
+      "stage1": "R03",
+      "stage2": "R10",
+      "configuration": "R10",
+      "plan": {
+        "first": "full",
+        "mode": "soft",
+        "depth": 5,
+        "restrict_context": true,
+        "limit_eligible": true,
+        "matrix": "",
+        "expand": false,
+        "sections": false,
+        "split": false,
+        "legacy": false
+      },
+      "analyzer": "chars",
+      "parameters": {},
+      "repeat_rank_sha256": "c24e52da08eef1c5e6c28f95158c295e98155ea07b73763e1dac3ff919e50ba9"
+    }
+  }
+}

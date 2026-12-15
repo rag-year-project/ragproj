@@ -501,3 +501,31 @@ def load_corpus(
     if report.errors and not diagnostic:
         raise CorpusValidationError(report)
     return Corpus(documents or {}, pages, report)
+
+
+type PageKey = tuple[str, int]
+
+
+def _validate_page_key(key: PageKey) -> None:
+    """Проверить формат пары документа и физического номера страницы.
+
+    Args:
+        key: Ключ страницы. Каноничность ID относительно манифеста
+            проверяется при подготовке входных данных.
+
+    Raises:
+        ValueError: Ключ не является парой с непустым строковым ID
+            и положительным целочисленным номером страницы.
+    """
+    # bool и float могут сравниваться равными целому. Проверка
+    # типа исключает совпадение True или 1.0 с физической страницей 1.
+    if (
+        not isinstance(key, tuple)
+        or len(key) != 2
+        or not isinstance(key[0], str)
+        or not key[0]
+        or key[0] != key[0].strip()
+        or type(key[1]) is not int
+        or key[1] < 1
+    ):
+        raise ValueError(f"Некорректный ключ страницы: {key!r}")

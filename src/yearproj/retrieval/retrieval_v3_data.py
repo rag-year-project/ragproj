@@ -90,7 +90,7 @@ class Release:
 def load_release(root: Path, *, expanded_snapshot: Path | None = None) -> Release:
     """Сверить выпуски; после PR №11 можно указать каталог восстановленного E7."""
     v2, profiles_root, expanded_root = (root / f"v{version}" for version in ("2", "2_2", "2_3"))
-    for snapshot in (v2, profiles_root, profiles_root / "delonghi_pilot"):
+    for snapshot in (v2, profiles_root):
         verify_checksums(snapshot / "SHA256SUMS")
     restored = expanded_snapshot or expanded_root
     verify_checksums(expanded_root / "SHA256SUMS", {

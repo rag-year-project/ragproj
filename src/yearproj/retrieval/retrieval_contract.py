@@ -5,8 +5,7 @@ from dataclasses import asdict, dataclass
 from math import isfinite
 from typing import Protocol
 
-from yearproj.corpus.corpus_loader import Page
-from yearproj.evaluation.retrieval_metrics import PageKey, _validate_page_key
+from yearproj.corpus.corpus_loader import Page, PageKey, _validate_page_key
 
 from .staged_retrieval import DocumentSelection, Query
 
