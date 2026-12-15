@@ -139,6 +139,50 @@ def expert(q, row, review):
     return metrics
 
 
+def review_form(path, target):
+    """Пустые поля для рецензента, в порядке утверждений и цитат из журнала."""
+    data = json.loads(path.read_bytes())
+    if data["config"]["mode"] == "search" or any(
+        r.get("pending") for r in data["rows"]
+    ):
+        raise ValueError("Нужны завершённые ответы сервиса")
+    questions = {
+        q["id"]: q
+        for q in json.loads((HERE / "questions.json").read_bytes())["questions"]
+    }
+    reviews = {}
+    for r in data["rows"]:
+        if "error" in r:
+            continue
+        key = r["id"]
+        item = {
+            "claims": [
+                {
+                    "correctness": None,
+                    "faithfulness": None,
+                    "citation_correctness": [None] * len(c["citations"]),
+                }
+                for c in r["claims"]
+            ],
+            "note": "",
+        }
+        if key in COMPONENTS:
+            item.update(components=[None] * COMPONENTS[key], applicability=None)
+        elif questions[key]["expected"] == "needs_clarification":
+            item["clarification"] = None
+        else:
+            item["abstention"] = None
+        reviews[key] = item
+    with target.open("x", encoding="utf-8") as out:
+        json.dump(
+            {"run_sha256": digest(path), "reviewer": "", "reviews": reviews},
+            out,
+            ensure_ascii=False,
+            indent=2,
+        )
+        out.write("\n")
+
+
 def summary(path, review_path=None):
     data = json.loads(path.read_bytes())
     cfg = data["config"]
@@ -168,7 +212,7 @@ def summary(path, review_path=None):
         "planned": len(questions),
         "completed": len(done),
         "returned": len(ok),
-        "reviewed": len(reviews),
+        "review_entries": len(reviews),
         "rank_eligible_planned": sum(bool(q["groups"]) for q in questions),
         "build_s": [s.get("build_including_prepare_s") for s in data["sessions"]],
         "prepare_s": [s.get("prepare_s") for s in data["sessions"]],
@@ -211,6 +255,8 @@ def summary(path, review_path=None):
         for name, items in expert(q, r, reviews.get(q["id"])).items():
             values.setdefault(name, []).extend(items)
     # Не публиковать смещённую долю только по автоматически известным провалам.
+    if cfg["mode"] != "search":
+        result["grounded_decided"] = len(values.get("grounded_success", []))
     for name in list(values):
         if name == "grounded_success" or name.startswith("success_"):
             n = sum(
@@ -232,6 +278,10 @@ def summary(path, review_path=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    parser.add_argument("--review", type=Path)
+    review = parser.add_mutually_exclusive_group()
+    review.add_argument("--review", type=Path)
+    review.add_argument("--init-review", type=Path)
     args = parser.parse_args()
     print(json.dumps(summary(args.run, args.review), indent=2, ensure_ascii=False))
+    if args.init_review:
+        review_form(args.run, args.init_review)
