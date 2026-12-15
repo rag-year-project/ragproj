@@ -6,8 +6,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import Literal
 
-from yearproj.corpus.corpus_loader import Corpus, Page, load_corpus
-from yearproj.evaluation.retrieval_metrics import PageKey
+from yearproj.corpus.corpus_loader import Corpus, Page, PageKey, load_corpus
 
 from .dense_retrieval import CORPUS_V2_SHA256, DenseRetriever, sha256_file
 from .lexical_preprocessing import TextFeatures

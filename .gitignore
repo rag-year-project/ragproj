@@ -1,27 +1,17 @@
-bucket/
-data/corpus_pages_images
-data/pdf_manuals
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-mlruns/
+# Локальные окружения, секреты и кеши
 .venv/
+.uv-cache/
+.ruff_cache/
 __pycache__/
 .ipynb_checkpoints/
-*.pdf
-*.png
-.env
-test/
 .vscode/
-.uv-cache/
+.env
 .tmp/
-reports/eda/previews/
-reports/eda/pages_text.jsonl
-!reports/eda/overview.png
-!reports/eda/contact_sheet.png
+*.gguf
 
-# Local runs and generated EDA artifacts
+# Локальные данные соседней ветки research
+/data/
+/reports/
 /output/
 /outputs/
-/.ruff_cache/
-/reports/eda/questions.csv
+/test/

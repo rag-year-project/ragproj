@@ -16,26 +16,13 @@ from yearproj.retrieval.staged_retrieval import Query
 
 
 class TestPreparation(unittest.TestCase):
-    def test_prepare_uses_terminal_defaults(self):
+    def test_prepare_does_not_run_search(self):
         with (
-            TemporaryDirectory() as folder,
-            patch.object(run_text_rag, "MVP_DATA", Path(folder)),
-            patch("yearproj.corpus_rag.export_chunks", return_value=10077) as export,
-            patch("yearproj.corpus_release_audit.materialize") as snapshot,
+            patch.object(run_text_rag, "prepare") as prepare,
             redirect_stdout(StringIO()),
         ):
             self.assertEqual(run_text_rag.main(["--prepare"]), 0)
-            export.assert_called_once_with(Path(folder) / "chunks.jsonl")
-            snapshot.assert_called_once_with(
-                run_text_rag.CORPUS_DIR, "v2_3", Path(folder) / "e7"
-            )
-
-    def test_gold_mode_uses_approved_questions(self):
-        from argparse import Namespace
-
-        cases = list(run_text_rag._cases(Namespace(case_set="gold")))
-        self.assertEqual(len({case[0] for case in cases}), 15)
-        self.assertTrue(all(qid == str(ref["q_id"]) for qid, _, ref in cases))
+            prepare.assert_called_once_with(run_text_rag.CORPUS_DIR, None)
 
 
 class TerminalGenerator:
@@ -85,9 +72,7 @@ class TestTerminalRag(unittest.TestCase):
         self.backend = cleanup.enter_context(
             patch.object(run_text_rag, "LlamaCppGenerator", return_value=self.generator)
         )
-        cleanup.enter_context(
-            patch.object(run_text_rag, "_cases", side_effect=AssertionError)
-        )
+        cleanup.enter_context(patch.object(run_text_rag, "prepare"))
         self.stdout, self.stderr = StringIO(), StringIO()
         cleanup.enter_context(redirect_stdout(self.stdout))
         cleanup.enter_context(redirect_stderr(self.stderr))

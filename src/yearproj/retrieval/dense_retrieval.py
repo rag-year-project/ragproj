@@ -9,8 +9,7 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import NDArray
 
-from yearproj.corpus.corpus_loader import Page
-from yearproj.evaluation.retrieval_metrics import PageKey
+from yearproj.corpus.corpus_loader import Page, PageKey
 
 from .dense_encoder import E5, EncoderSpec
 from .lexical_retrieval import SearchResult, _LexicalCorpus, _rank_pages

@@ -9,9 +9,8 @@ from math import log
 from pathlib import Path
 from typing import Literal, Protocol
 
-from yearproj.corpus.corpus_loader import Page
+from yearproj.corpus.corpus_loader import Page, PageKey
 from yearproj.corpus_rag import DATA, load_corpus
-from yearproj.evaluation.retrieval_metrics import PageKey
 from yearproj.retrieval.lexical_retrieval import tokenize
 from yearproj.retrieval.retrieval_context import model_key
 from yearproj.retrieval.retrieval_contract import (
