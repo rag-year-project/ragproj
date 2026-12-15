@@ -10,8 +10,13 @@ New-Item -ItemType Directory -Force $Output | Out-Null
 $out = (Resolve-Path -LiteralPath $Output).Path
 $worktree = '.tmp/lexical-v2'
 if (-not (Test-Path -LiteralPath $worktree)) {
-    git fetch origin baseline/lexical-evaluation
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    foreach ($commit in $revision, $baseline) {
+        git cat-file -e "$commit^{commit}" 2>$null
+        if ($LASTEXITCODE -ne 0) {
+            git fetch --no-tags origin $commit
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
+    }
     git worktree add --detach $worktree $revision
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
@@ -48,8 +53,8 @@ $argsBoth = @(
     '--benchmark-sha256', 'f5c6162f787cd9ab21fa3fc491b55853098bf2bc389001fa03049ed5e289720b',
     '--primary-sha256', '71b8d144aa8afa0c24c0e8fab5321ec582cc1fd1d9bad05f861019cde8bb8e0c'
 )
-& $python -I -B -m yearproj.evaluation.retrieval_evaluation @argsBoth --manifest "$out/v1_manifest.json" --pages "$out/v1_pages.jsonl" --pages-sha256 '4b8a81a6bad0a93d8df4f19a2f798bca24b35739f57f8f670183f8bd2c9812d1' --corpus-revision $baseline --output "$out/lexical_v1.json"
+& $python -I -B -m yearproj.retrieval_evaluation @argsBoth --manifest "$out/v1_manifest.json" --pages "$out/v1_pages.jsonl" --pages-sha256 '4b8a81a6bad0a93d8df4f19a2f798bca24b35739f57f8f670183f8bd2c9812d1' --corpus-revision $baseline --output "$out/lexical_v1.json"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $hash = (Get-FileHash "$releasePath/corpus_pages.jsonl").Hash.ToLowerInvariant()
-& $python -I -B -m yearproj.evaluation.retrieval_evaluation @argsBoth --manifest "$releasePath/corpus_manifest.json" --pages "$releasePath/corpus_pages.jsonl" --pages-sha256 $hash --corpus-revision '2.0.0' --output "$out/lexical_v2.json"
+& $python -I -B -m yearproj.retrieval_evaluation @argsBoth --manifest "$releasePath/corpus_manifest.json" --pages "$releasePath/corpus_pages.jsonl" --pages-sha256 $hash --corpus-revision '2.0.0' --output "$out/lexical_v2.json"
 exit $LASTEXITCODE
