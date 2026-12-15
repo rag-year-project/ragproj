@@ -556,6 +556,7 @@ class RAGPipeline:
     repair_enabled: bool = True
     allow_recovery: bool = False
     extractive_fallback: CitedExtractGenerator | None = None
+    propagate_backend_errors: bool = False
 
     @property
     def evidence_format(self) -> Literal["expanded", "compact", "fragments"]:
@@ -660,6 +661,8 @@ class RAGPipeline:
                 return None
             generated = backend.generate(system, user, max_tokens=max_tokens)
         except (GeneratorError, TimeoutError) as exc:
+            if self.propagate_backend_errors:
+                raise
             reason = f"Дословное извлечение · {exc}"
             generated = exc.partial if isinstance(exc, GeneratorError) else None
         else:
@@ -738,6 +741,16 @@ class RAGPipeline:
             trace = self._answer(query)
         except GenerationRunError as error:
             if not self.allow_recovery:
+                raise
+            # В сервисе восстанавливаем ошибки формата и обрезанный вывод.
+            # Сбой связи нельзя скрывать ответом из предыдущей попытки.
+            if self.propagate_backend_errors and (
+                isinstance(error.cause, TimeoutError)
+                or (
+                    isinstance(error.cause, GeneratorError)
+                    and error.cause.kind not in {"truncated", "invalid_response"}
+                )
+            ):
                 raise
             rejections = [str(error.cause)]
             started = perf_counter()
