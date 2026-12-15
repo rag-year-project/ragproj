@@ -1,0 +1,121 @@
+{
+  "scope": "CPU integration smoke only, Gold #8 and one already used Development id",
+  "same_evidence_for_four_oracle_runs": true,
+  "evidence_sha256_without_request_ids": "c13392fdec35377929ae1831dd2def77d9ad33b23c42a144bb44c79d08bd23ac",
+  "resume_unchanged_sha256": "7a55e1b5e4b25011ff6134ccdcd02b45e9c939754f336732f1ace64dda49aef7",
+  "runs": {
+    "page": {
+      "q_id": "8",
+      "technical_error": null,
+      "status": "insufficient_evidence",
+      "latency_ms": {
+        "retrieval": 0.01252799995654641,
+        "context": 79.51362300002529,
+        "generation": 8809.20593299993,
+        "validation": 0.8111089999829346,
+        "total": 8892.229110000017
+      },
+      "prompt_tokens": 1804,
+      "completion_tokens": 26,
+      "validation_errors": [
+        null
+      ]
+    },
+    "evidence-tagged-revalidated": {
+      "q_id": "8",
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Утверждение повторяет вопрос и не содержит ответа"
+      },
+      "status": null,
+      "latency_ms": {
+        "retrieval": 0.020910999978696054,
+        "context": 19.1238310000017,
+        "generation": 7683.052077999946,
+        "validation": 0.4792019999513286,
+        "total": 7710.493012000029
+      },
+      "prompt_tokens": 1095,
+      "completion_tokens": 272,
+      "validation_errors": [
+        "Утверждение повторяет вопрос и не содержит ответа",
+        "Утверждение повторяет вопрос и не содержит ответа"
+      ]
+    },
+    "evidence-tagged": {
+      "q_id": "8",
+      "technical_error": null,
+      "status": "partial",
+      "latency_ms": {
+        "retrieval": 0.014952000015000522,
+        "context": 20.027613000024758,
+        "generation": 3541.576437999993,
+        "validation": 0.5688839999038464,
+        "total": 3563.704639999969
+      },
+      "prompt_tokens": 540,
+      "completion_tokens": 128,
+      "validation_errors": [
+        null
+      ]
+    },
+    "working": {
+      "q_id": "PB-L020",
+      "technical_error": {
+        "type": "timeout",
+        "message": "Истекло время запроса llama.cpp"
+      },
+      "status": null,
+      "latency_ms": {
+        "retrieval": 0.05458000009639363,
+        "context": 1013.7182139999368,
+        "generation": 80081.155567,
+        "validation": 0.0,
+        "total": 81103.33853600002
+      },
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validation_errors": [
+        null
+      ]
+    },
+    "evidence-minimal": {
+      "q_id": "8",
+      "technical_error": null,
+      "status": "insufficient_evidence",
+      "latency_ms": {
+        "retrieval": 0.016144000028361916,
+        "context": 19.89769499994054,
+        "generation": 2591.9931299999917,
+        "validation": 0.37184500001785636,
+        "total": 2613.71115299994
+      },
+      "prompt_tokens": 480,
+      "completion_tokens": 54,
+      "validation_errors": [
+        null
+      ]
+    },
+    "evidence-scoped": {
+      "q_id": "8",
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Частичный ответ требует утверждения и причины"
+      },
+      "status": null,
+      "latency_ms": {
+        "retrieval": 0.019088000044575892,
+        "context": 22.05586599995968,
+        "generation": 11065.985638000144,
+        "validation": 0.0725859999874956,
+        "total": 11093.044937999934
+      },
+      "prompt_tokens": 1095,
+      "completion_tokens": 268,
+      "validation_errors": [
+        "Частичный ответ требует утверждения и причины",
+        "Частичный ответ требует утверждения и причины"
+      ]
+    }
+  }
+}

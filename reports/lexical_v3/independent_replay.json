@@ -1,0 +1,14 @@
+{
+  "bm25": {
+    "q3_queries": 15,
+    "identical_ranks": true,
+    "identical_metrics": true,
+    "rank_sha256": "6754eebdbd357e9f4a48a03000725af223c13b3d59ab43f1429a7c633bdeb548"
+  },
+  "tfidf": {
+    "q3_queries": 15,
+    "identical_ranks": true,
+    "identical_metrics": true,
+    "rank_sha256": "c24e52da08eef1c5e6c28f95158c295e98155ea07b73763e1dac3ff919e50ba9"
+  }
+}

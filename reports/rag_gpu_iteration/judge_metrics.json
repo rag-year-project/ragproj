@@ -1,0 +1,675 @@
+{
+  "input_sha256": "52253cc45ed97ee844d23012bb2bf16e4d9801d374aa132f5349e152b5d47765",
+  "input_rows": 16,
+  "rows_selected_for_judging": 16,
+  "ragas": {
+    "version": "0.4.4",
+    "judge_model": "gemma-3-12b-it-q4_k_m",
+    "judge_revision": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b",
+    "judge_temperature": 0.0,
+    "judge_max_tokens": 1024,
+    "embedding_model": "bge-m3-q8_0",
+    "embedding_revision": "aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173",
+    "answer_relevancy_strictness": 3,
+    "metrics_requested": [
+      "faithfulness",
+      "context_recall",
+      "context_precision",
+      "answer_relevancy"
+    ],
+    "metric_timeout_seconds": 90,
+    "setup_error": null,
+    "computed_values": 24
+  },
+  "summary": [
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 6,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 6
+          }
+        },
+        "context_recall": {
+          "mean": 1.0,
+          "n": 6,
+          "null_reasons": {}
+        },
+        "context_precision": {
+          "mean": 0.7220594503118137,
+          "n": 6,
+          "null_reasons": {}
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 6
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "expected_outcome": "partial",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "expected_outcome": "answerable",
+      "status": "insufficient_evidence",
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "visual_reference_for_text_context": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "visual_reference_for_text_context": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 7,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 7
+          }
+        },
+        "context_recall": {
+          "mean": 1.0,
+          "n": 6,
+          "null_reasons": {
+            "visual_reference_for_text_context": 1
+          }
+        },
+        "context_precision": {
+          "mean": 0.7550602586603851,
+          "n": 6,
+          "null_reasons": {
+            "visual_reference_for_text_context": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 7
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "expected_outcome": "partial",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L001",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 20384.48769
+        },
+        "context_precision": {
+          "value": 0.3047619047542857,
+          "reason": null,
+          "elapsed_ms": 67908.310854
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L003",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 18438.797841
+        },
+        "context_precision": {
+          "value": 0.6635912698329749,
+          "reason": null,
+          "elapsed_ms": 63415.399127
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L004",
+      "status": null,
+      "expected_outcome": "partial",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L020",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 16347.593554
+        },
+        "context_precision": {
+          "value": 0.874999999978125,
+          "reason": null,
+          "elapsed_ms": 76063.387709
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L038",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 20979.9368
+        },
+        "context_precision": {
+          "value": 0.5422222222113778,
+          "reason": null,
+          "elapsed_ms": 68929.943152
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L048",
+      "status": "insufficient_evidence",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "visual_reference_for_text_context",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "visual_reference_for_text_context",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L096",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 30779.306694
+        },
+        "context_precision": {
+          "value": 0.99999999999,
+          "reason": null,
+          "elapsed_ms": 65832.341314
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-7b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L097",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 16531.888444
+        },
+        "context_precision": {
+          "value": 0.9467813051041186,
+          "reason": null,
+          "elapsed_ms": 58226.930447
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L001",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 20566.240625
+        },
+        "context_precision": {
+          "value": 0.3047619047542857,
+          "reason": null,
+          "elapsed_ms": 67162.632727
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L003",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 18838.968721
+        },
+        "context_precision": {
+          "value": 0.8782627865863614,
+          "reason": null,
+          "elapsed_ms": 63569.628672
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L004",
+      "status": null,
+      "expected_outcome": "partial",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L020",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 16418.786328
+        },
+        "context_precision": {
+          "value": 0.8583333333161666,
+          "reason": null,
+          "elapsed_ms": 75655.429392
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L038",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 19814.052329
+        },
+        "context_precision": {
+          "value": 0.5422222222113778,
+          "reason": null,
+          "elapsed_ms": 67058.074539
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L048",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "visual_reference_for_text_context",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "visual_reference_for_text_context",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L096",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 30089.685793
+        },
+        "context_precision": {
+          "value": 0.99999999999,
+          "reason": null,
+          "elapsed_ms": 64087.107072
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-8b-8192-768-C3-citation-v2-scoped-compact-yes-gpu99-default-bm25-open",
+      "split": "development",
+      "q_id": "PB-L097",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": null,
+          "elapsed_ms": 16449.729832
+        },
+        "context_precision": {
+          "value": 0.9467813051041186,
+          "reason": null,
+          "elapsed_ms": 58712.709246
+        }
+      }
+    }
+  ],
+  "human_reviews_scored": [],
+  "human_review_summary": []
+}

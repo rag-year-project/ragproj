@@ -1,0 +1,278 @@
+{
+  "oracle": {
+    "configurations": {
+      "oracle-1.5b-free": {
+        "questions_recorded": 4,
+        "structurally_valid": 0,
+        "end_to_end_technical_failures": 4,
+        "response_statuses": {},
+        "technical_types": {
+          "truncated": 1,
+          "timeout": 3
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "p50": 1653,
+          "p95": 2456.7
+        },
+        "completion_tokens": {
+          "n": 3,
+          "p50": 275,
+          "p95": 373.1
+        },
+        "latency_ms": {
+          "retrieval": {
+            "n": 4,
+            "p50": 0.015813999198144302,
+            "p95": 0.027725498875952326
+          },
+          "context": {
+            "n": 4,
+            "p50": 38.62216850029654,
+            "p95": 101.26986775103433
+          },
+          "generation": {
+            "n": 4,
+            "p50": 92205.91479549876,
+            "p95": 111838.67743194895
+          },
+          "validation": {
+            "n": 4,
+            "p50": 0.06040600055712275,
+            "p95": 0.1318875007200404
+          },
+          "total": {
+            "n": 4,
+            "p50": 92287.28812350164,
+            "p95": 111938.67112049993
+          }
+        },
+        "semantic_quality_requires_review": true
+      },
+      "oracle-1.5b-scoped": {
+        "questions_recorded": 4,
+        "structurally_valid": 0,
+        "end_to_end_technical_failures": 4,
+        "response_statuses": {},
+        "technical_types": {
+          "truncated": 3,
+          "InvalidResponse": 1
+        },
+        "prompt_tokens": {
+          "n": 4,
+          "p50": 4230.0,
+          "p95": 5239.3
+        },
+        "completion_tokens": {
+          "n": 4,
+          "p50": 661.0,
+          "p95": 756.55
+        },
+        "latency_ms": {
+          "retrieval": {
+            "n": 4,
+            "p50": 0.012529000741778873,
+            "p95": 0.022724551126884762
+          },
+          "context": {
+            "n": 4,
+            "p50": 37.778258500111406,
+            "p95": 48.06972895112267
+          },
+          "generation": {
+            "n": 4,
+            "p50": 92991.52412100011,
+            "p95": 113976.66272810036
+          },
+          "validation": {
+            "n": 4,
+            "p50": 0.1175620000140043,
+            "p95": 0.17038454971043393
+          },
+          "total": {
+            "n": 4,
+            "p50": 93034.64869000163,
+            "p95": 114025.84759025175
+          }
+        },
+        "semantic_quality_requires_review": true
+      },
+      "oracle-vl4b-conditional": {
+        "questions_recorded": 1,
+        "structurally_valid": 0,
+        "end_to_end_technical_failures": 1,
+        "response_statuses": {},
+        "technical_types": {
+          "InvalidResponse": 1
+        },
+        "prompt_tokens": {
+          "n": 1,
+          "p50": 3483,
+          "p95": null
+        },
+        "completion_tokens": {
+          "n": 1,
+          "p50": 223,
+          "p95": null
+        },
+        "latency_ms": {
+          "retrieval": {
+            "n": 1,
+            "p50": 0.009264000254916027,
+            "p95": null
+          },
+          "context": {
+            "n": 1,
+            "p50": 14.517014999000821,
+            "p95": null
+          },
+          "generation": {
+            "n": 1,
+            "p50": 108190.16924100288,
+            "p95": null
+          },
+          "validation": {
+            "n": 1,
+            "p50": 0.2340219980396796,
+            "p95": null
+          },
+          "total": {
+            "n": 1,
+            "p50": 108213.5495750008,
+            "p95": null
+          }
+        },
+        "semantic_quality_requires_review": true
+      },
+      "oracle-vl4b-free": {
+        "questions_recorded": 4,
+        "structurally_valid": 0,
+        "end_to_end_technical_failures": 4,
+        "response_statuses": {},
+        "technical_types": {
+          "truncated": 1,
+          "InvalidResponse": 3
+        },
+        "prompt_tokens": {
+          "n": 4,
+          "p50": 4224.0,
+          "p95": 5273.3
+        },
+        "completion_tokens": {
+          "n": 4,
+          "p50": 288.0,
+          "p95": 372.75
+        },
+        "latency_ms": {
+          "retrieval": {
+            "n": 4,
+            "p50": 0.009174000297207385,
+            "p95": 0.013276249956106767
+          },
+          "context": {
+            "n": 4,
+            "p50": 28.75530150049599,
+            "p95": 38.356282599124825
+          },
+          "generation": {
+            "n": 4,
+            "p50": 119971.8777570015,
+            "p95": 167558.46565969987
+          },
+          "validation": {
+            "n": 4,
+            "p50": 0.28897999800392427,
+            "p95": 0.3413890490264748
+          },
+          "total": {
+            "n": 4,
+            "p50": 120002.08048550121,
+            "p95": 167607.0983575015
+          }
+        },
+        "semantic_quality_requires_review": true
+      },
+      "oracle-vl4b-scoped": {
+        "questions_recorded": 4,
+        "structurally_valid": 3,
+        "end_to_end_technical_failures": 1,
+        "response_statuses": {
+          "insufficient_evidence": 3
+        },
+        "technical_types": {
+          "timeout": 1
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "p50": 2578,
+          "p95": 2625.7
+        },
+        "completion_tokens": {
+          "n": 3,
+          "p50": 35,
+          "p95": 35.0
+        },
+        "latency_ms": {
+          "retrieval": {
+            "n": 4,
+            "p50": 0.00795699997979682,
+            "p95": 0.05194325167394709
+          },
+          "context": {
+            "n": 4,
+            "p50": 45.55620649989578,
+            "p95": 108.58524569812289
+          },
+          "generation": {
+            "n": 4,
+            "p50": 102328.06346599864,
+            "p95": 147163.2496746004
+          },
+          "validation": {
+            "n": 4,
+            "p50": 0.07801699939591344,
+            "p95": 0.5646208479447523
+          },
+          "total": {
+            "n": 4,
+            "p50": 102409.92188149903,
+            "p95": 147233.28302940025
+          }
+        },
+        "semantic_quality_requires_review": true
+      }
+    },
+    "identical_context_by_question": {
+      "5": {
+        "configurations": 4,
+        "same_evidence": true
+      },
+      "6": {
+        "configurations": 4,
+        "same_evidence": true
+      },
+      "8": {
+        "configurations": 5,
+        "same_evidence": true
+      },
+      "14": {
+        "configurations": 4,
+        "same_evidence": true
+      }
+    }
+  },
+  "open_bank": {
+    "size": 184,
+    "by_modality": {
+      "Text": 58,
+      "Table": 46,
+      "Mixed": 63,
+      "Image": 15,
+      "unknown": 2
+    },
+    "visual_required": 12,
+    "with_new_generation_record": 0,
+    "without_new_generation_record": 184,
+    "configurations": {}
+  }
+}
