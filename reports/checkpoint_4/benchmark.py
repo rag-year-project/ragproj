@@ -1,0 +1,312 @@
+"""Сбор наблюдений CP4. Запускать из корня runtime через python -I."""
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+from datetime import UTC, datetime
+from importlib.metadata import version
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from time import perf_counter
+from unittest.mock import patch
+from urllib.request import urlopen
+
+from yearproj import config, service
+from yearproj.retrieval.staged_retrieval import Query
+
+HERE = Path(__file__).resolve().parent
+RUNTIME = Path.cwd().resolve()
+QUESTIONS = HERE / "questions.json"
+MODEL = "qwen2.5-7b-instruct-q4_k_m"
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", root, *args], text=True).strip()
+
+
+def digest(path):
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode()).hexdigest()
+
+
+def verify_runtime():
+    src = RUNTIME / "src/yearproj"
+    if not sys.flags.isolated or RUNTIME == HERE.parents[1]:
+        raise SystemExit("Нужны python -I и отдельный корень runtime")
+    for name, module in tuple(sys.modules.items()):
+        if name == "yearproj" or name.startswith("yearproj."):
+            if not Path(module.__file__).resolve().is_relative_to(src):
+                raise SystemExit(f"Чужой импорт {name}: {module.__file__}")
+    if git(RUNTIME, "status", "--porcelain", "--", "src", "pyproject.toml", "uv.lock"):
+        raise SystemExit("Изменён код или lock-файл runtime")
+
+
+def server_info():
+    with urlopen(service.DEFAULT_URL + "/props", timeout=5) as response:
+        props = json.load(response)
+    if props["model_alias"] != MODEL:
+        raise ValueError("Неверная модель llama.cpp")
+    return dict(
+        build=props["build_info"],
+        alias=MODEL,
+        file=Path(props["model_path"]).name,
+        type=props["model_ftype"],
+        slots=props["total_slots"],
+        context=props["default_generation_settings"]["n_ctx"],
+    )
+
+
+def settings(mode):
+    cpu = platform.processor()
+    ram = None
+    if sys.platform == "win32":
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+        ) as key:
+            cpu = winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
+        ram = int(
+            subprocess.check_output(
+                [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-Command",
+                    "(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory",
+                ]
+            )
+        )
+    return dict(
+        mode=mode,
+        runtime=git(RUNTIME, "rev-parse", "HEAD"),
+        benchmark_sha256=digest(Path(__file__)),
+        questions_sha256=digest(QUESTIONS),
+        corpus=config.RELEASE,
+        archive_sha256=config.ASSETS["sha256"],
+        retrieval=json.loads(config.LEXICAL_CONFIG.read_bytes())["selected"]["bm25"],
+        platform=platform.platform(),
+        cpu=cpu,
+        logical=os.cpu_count(),
+        ram_bytes=ram,
+        python=platform.python_version(),
+        uv=subprocess.check_output(["uv", "--version"], text=True).strip(),
+        packages={
+            p: version(p) for p in ("rank-bm25", "numpy", "scikit-learn", "scipy")
+        },
+        server=server_info() if mode != "search" else None,
+    )
+
+
+def save(path, data):
+    # Замена только собственного снимка. Обрыв записи сохраняет предыдущий JSON.
+    with NamedTemporaryFile(
+        "w", dir=path.parent, encoding="utf-8", delete=False
+    ) as out:
+        json.dump(data, out, ensure_ascii=False, indent=2, allow_nan=False)
+        out.write("\n")
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(out.name, path)
+
+
+def now():
+    return datetime.now(UTC).isoformat()
+
+
+def build(session):
+    prepare = service.prepare
+
+    def measured_prepare(data):
+        session["cached"] = data.exists()
+        start = perf_counter()
+        try:
+            return prepare(data)
+        finally:
+            session["prepare_s"] = perf_counter() - start
+
+    with patch.object(service, "prepare", measured_prepare):
+        start = perf_counter()
+        try:
+            app = service.build_service()
+        finally:
+            session["build_including_prepare_s"] = perf_counter() - start
+    pipe = app.pipeline
+    gen = pipe.generator
+    session["pipeline"] = dict(
+        method=pipe.retriever.method,
+        top_k=pipe.top_k,
+        strategy=pipe.strategy,
+        context=pipe.context_window,
+        output=pipe.max_output_tokens,
+        prompt=pipe.prompt_version,
+        repair=pipe.repair_enabled,
+        recovery=pipe.allow_recovery,
+        model=gen.model_id,
+        timeout_s=gen._timeout,
+        temperature=gen._temperature,
+        seed=gen._seed,
+        decoding=gen.decoding,
+        fallback=pipe.extractive_fallback.backend.decoding,
+    )
+    return app
+
+
+def ranking(run):
+    return dict(
+        manuals=list(run.manual_ids[:10]),
+        pages=[list(h.key) for h in run.hits],
+        scope=sorted(run.effective_scope),
+        model_status=run.model_status,
+        routing_question=run.clarification,
+    )
+
+
+def error(exc):
+    return {
+        "type": type(exc).__name__,
+        "message": str(exc),
+        "timeout": isinstance(exc, TimeoutError),
+    }
+
+
+def measure(app, query, mode, row):
+    pipe = app.pipeline
+    outcome = None
+    original = pipe.answer
+
+    def capture(q):
+        nonlocal outcome
+        try:
+            outcome = original(q)
+            return outcome
+        except service.GenerationRunError as exc:
+            outcome = exc
+            raise
+
+    with patch.object(pipe, "answer", capture):
+        start = perf_counter()
+        try:
+            if mode == "search":
+                result = pipe.retriever.search(query, top_k=pipe.top_k)
+            else:
+                result = app.ask(query)
+        except Exception as exc:
+            row["error"] = error(exc)
+        finally:
+            row["seconds"] = perf_counter() - start
+    if "error" not in row:
+        if mode == "search":
+            row["ranking"] = ranking(result)
+        else:
+            row["response"] = result
+    if outcome is not None:
+        row.update(
+            ranking=ranking(outcome.retrieval),
+            timings_ms=outcome.timings_ms,
+            attempts=len(outcome.attempts),
+            validation_errors=outcome.validation_errors,
+            prompt_tokens=outcome.prompt_tokens,
+            completion_tokens=outcome.completion_tokens,
+            context_pages=list(
+                dict.fromkeys(
+                    s.hit.key for e in outcome.context.evidence for s in e.sources
+                )
+            ),
+        )
+        if hasattr(outcome, "response"):
+            row.update(
+                answer_mode=outcome.answer_mode,
+                reason=outcome.response.reason,
+                claims=[
+                    dict(
+                        text=c.text,
+                        citations=[
+                            dict(
+                                doc_id=x.source.hit.doc_id,
+                                page=x.source.hit.page_num,
+                                quote=x.quote,
+                            )
+                            for x in c.citations
+                        ],
+                    )
+                    for c in outcome.response.claims
+                ],
+            )
+
+
+def run(mode, path, resume):
+    verify_runtime()
+    os.environ.update(
+        LLAMA_URL=service.DEFAULT_URL, LLAMA_MODEL=MODEL, RAG_TIMEOUT_SECONDS="180"
+    )
+    questions = json.loads(QUESTIONS.read_bytes())["questions"]
+    if mode == "pilot":
+        questions = questions[:1]
+    if path.exists() and not resume:
+        raise FileExistsError(path)
+    cfg = settings(mode)
+    if resume:
+        data = json.loads(path.read_bytes())
+        if data["config"] != cfg:
+            raise ValueError("Изменилась конфигурация или версия эксперимента")
+        for row in data["rows"]:
+            if row.get("pending"):
+                row.pop("pending")
+                row["error"] = error(
+                    InterruptedError("Прервано до сохранения, время неизвестно")
+                )
+    else:
+        data = dict(config=cfg, sessions=[], rows=[])
+        with path.open("x", encoding="utf-8") as out:
+            json.dump(data, out, ensure_ascii=False)
+    if [q["id"] for q in questions[: len(data["rows"])]] != [
+        r["id"] for r in data["rows"]
+    ]:
+        raise ValueError("Нарушена последовательность")
+    remaining = questions[len(data["rows"]) :]
+    if not remaining:
+        if resume:
+            save(path, data)
+        return
+    session = dict(started=now(), tool_commit=git(HERE, "rev-parse", "HEAD"))
+    data["sessions"].append(session)
+    save(path, data)
+    try:
+        app = build(session)
+        verify_runtime()
+    except Exception as exc:
+        session["error"] = error(exc)
+        save(path, data)
+        raise
+    for i, q in enumerate(remaining):
+        query = Query(**q["query"])
+        row = dict(
+            id=q["id"],
+            session=len(data["sessions"]),
+            first=i == 0,
+            started=now(),
+            pending=True,
+        )
+        data["rows"].append(row)
+        save(path, data)
+        measure(app, query, mode, row)
+        row.pop("pending")
+        save(path, data)
+        print(
+            row["id"],
+            round(row["seconds"], 3),
+            row.get("error", row.get("response", {}).get("status", "search")),
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("search", "pilot", "full"))
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    run(args.mode, args.output, args.resume)
