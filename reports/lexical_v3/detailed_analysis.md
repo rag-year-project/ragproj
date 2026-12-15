@@ -91,7 +91,7 @@
 | tfidf | chars | 6,306 | 5,441 | 32,929 | 11,203 | 1073,211 |
 
 
-Триграммы увеличили стоимость постраничного индекса приблизительно в 4–5 раз, а его численный объём примерно втрое. Заметная стоимость второго этапа BM25 согласуется с повторным скорингом после MaxP. Старые latency в полной таблице и новые latency глубины получены в разных сериях, поэтому сравнения скорости ведутся внутри каждой. [Разбивка индексов](index_performance.csv)
+Триграммы увеличили стоимость постраничного индекса приблизительно в 4–5 раз, а его численный объём примерно втрое. Заметная стоимость второго этапа BM25 согласуется с повторным скорингом после MaxP. Старые latency в полной таблице и новые latency глубины получены в разных сериях, поэтому сравнения скорости ведутся внутри каждой. [Разбивка индексов](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/index_performance.csv)
 
 ## 3. История и проверяемый вклад компонентов
 
@@ -183,7 +183,7 @@
 
 **Почему BM25 впереди по Hit@5.** Сопоставление финальных систем объединяет разные документные представления, а контролируемая таблица показывает максимум на словах 0,786 у обеих семей. В финале локальные совпадения MaxP поддерживают MAN‑70 для №12 и MAN‑71 для №13. Полнотекстовый TF‑IDF выше ранжирует некоторые удачные MAN — у него четыре первых места против двух у BM25 — и теряет MAN‑62 для №5, №6, №7 и MAN‑70 для №9. Вывод относится к выбранной паре архитектур и токенизаций на этом пилоте.
 
-Разложение score подтверждает локальные причины. Для №6 MAN‑65:100 набирает 70,24 против 50,32 на MAN‑62:26. «Горячий» даёт у лидера 8,30, а «чий» и «ячи» как триграммы дают ещё 7,42 и 6,50. Для №9 документное косинусное сходство TF‑IDF равно 0,189 у MAN‑71 и 0,163 у MAN‑70. При этом локальная страница MAN‑70:8 входит в top‑3 BM25 через «комплектацию» и фрагменты «промывки». Для полнотекстового TF‑IDF вклад токена в косинусный score распределён по страницам пропорционально частоте токена при фиксированном IDF и норме всего MAN. Сумма по физическим страницам совпадает с сохранённым score. В индивидуальных таблицах приведены пять крупнейших вкладов страниц для лидера и целевого MAN, а также слова и полные ранги Gold. [Сравнение MAN](document_ranking_comparison.csv) · [Индивидуальные выдачи](per_question_analysis.csv)
+Разложение score подтверждает локальные причины. Для №6 MAN‑65:100 набирает 70,24 против 50,32 на MAN‑62:26. «Горячий» даёт у лидера 8,30, а «чий» и «ячи» как триграммы дают ещё 7,42 и 6,50. Для №9 документное косинусное сходство TF‑IDF равно 0,189 у MAN‑71 и 0,163 у MAN‑70. При этом локальная страница MAN‑70:8 входит в top‑3 BM25 через «комплектацию» и фрагменты «промывки». Для полнотекстового TF‑IDF вклад токена в косинусный score распределён по страницам пропорционально частоте токена при фиксированном IDF и норме всего MAN. Сумма по физическим страницам совпадает с сохранённым score. В индивидуальных таблицах приведены пять крупнейших вкладов страниц для лидера и целевого MAN, а также слова и полные ранги Gold. [Сравнение MAN](document_ranking_comparison.csv) · [Индивидуальные выдачи](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/per_question_analysis.csv)
 
 ## 5. Почему теряются страницы
 
@@ -279,7 +279,7 @@ Q1 удаляет маркеры бренда из исходного текст
 | tfidf | multi_component_audit | True | 6 | 0,236 | 0,667 |
 
 
-Типы доказательств взяты из EDA. Намерение и многокомпонентность классифицированы вручную для этого аудита. «Многокомпонентный» означает вопрос с несколькими проверяемыми условиями или отдельными потребностями. Только один Table подтверждён, Table;Image представляет №14 без эталона. Падение для многокомпонентных заметно в обеих моделях. Диагностика неисправностей у TF‑IDF (0,083 на трёх вопросах) и комплектация №9 дают конкретные задачи для анализа, но размеры групп малы. [Разрезы типов](question_type_analysis.csv)
+Типы доказательств взяты из EDA. Намерение и многокомпонентность классифицированы вручную для этого аудита. «Многокомпонентный» означает вопрос с несколькими проверяемыми условиями или отдельными потребностями. Только один Table подтверждён, Table;Image представляет №14 без эталона. Падение для многокомпонентных заметно в обеих моделях. Диагностика неисправностей у TF‑IDF (0,083 на трёх вопросах) и комплектация №9 дают конкретные задачи для анализа, но размеры групп малы. [Разрезы типов](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/question_type_analysis.csv)
 
 ## 9. Все вопросы Q3
 
@@ -334,7 +334,7 @@ Q1 удаляет маркеры бренда из исходного текст
 
 **№15 · MAN-71.** Очистка от кофейных масел описана через мойку узлов, Gold указывает на MAN‑71. Обе модели нашли страницу 17, страницы 15 и 18 ниже десятки и в Oracle. Карточка указывает .G при .S в Gold. Источники бренда и категории — eda_snapshot_source_url_slug / eda_snapshot_source_url_slug. Лидеры MAN — MAN-71 у BM25 и MAN-68 у TF‑IDF.
 
-В CSV сохраняются исходный и оптимизированный тексты, признаки и их происхождение, ранги по контролям, первые пять MAN и десять страниц со score, первые страницы MaxP, вклад токенов, ранги всех подтверждённых страниц и изменения против словесного финального плана. [BM25](per_question_analysis_bm25.csv) · [TF‑IDF](per_question_analysis_tfidf.csv)
+В CSV сохраняются исходный и оптимизированный тексты, признаки и их происхождение, ранги по контролям, первые пять MAN и десять страниц со score, первые страницы MaxP, вклад токенов, ранги всех подтверждённых страниц и изменения против словесного финального плана. [BM25](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/per_question_analysis_bm25.csv) · [TF‑IDF](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/per_question_analysis_tfidf.csv)
 
 ## 10. Экспертное ревью
 
@@ -364,16 +364,16 @@ Q1 удаляет маркеры бренда из исходного текст
 
 ## 12. Графики и проверка материалов
 
-1. [Кривые Recall@K](analysis_figures/01_page_recall.png)
-2. [Hit@K по методам выбора MAN](analysis_figures/02_manual_hit.png)
-3. [Метрики v1–v3](analysis_figures/03_history.png)
-4. [Абляции](analysis_figures/04_component_ablation.png)
-5. [Тепловая карта Page Recall@10](analysis_figures/05_recall_heatmap.png)
-6. [Тепловая карта рангов MAN](analysis_figures/06_manual_rank_heatmap.png)
-7. [Обычная выдача и совпадающий Oracle](analysis_figures/07_matched_oracle.png)
-8. [Глубина отбора MAN](analysis_figures/08_manual_cutoff.png)
-9. [Разложение потерь](analysis_figures/09_errors.png)
-10. [Качество и latency](analysis_figures/10_latency_quality.png)
-11. [Сценарии Q0–Q4](analysis_figures/11_scenarios.png)
+1. [Кривые Recall@K](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/01_page_recall.png)
+2. [Hit@K по методам выбора MAN](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/02_manual_hit.png)
+3. [Метрики v1–v3](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/03_history.png)
+4. [Абляции](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/04_component_ablation.png)
+5. [Тепловая карта Page Recall@10](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/05_recall_heatmap.png)
+6. [Тепловая карта рангов MAN](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/06_manual_rank_heatmap.png)
+7. [Обычная выдача и совпадающий Oracle](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/07_matched_oracle.png)
+8. [Глубина отбора MAN](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/08_manual_cutoff.png)
+9. [Разложение потерь](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/09_errors.png)
+10. [Качество и latency](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/10_latency_quality.png)
+11. [Сценарии Q0–Q4](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/analysis_figures/11_scenarios.png)
 
 Аудит основан на 1 642 сохранённых записях ветки Baseline v3, исторических таблицах Baseline v2, 259 кандидатах v3 и повторных диагностических измерениях. Проверены идентичность рангов финала и архивной серии отсечения, суммы весов по каждому семейству, ссылки на графики и отсутствие изменений прежних отслеживаемых артефактов.

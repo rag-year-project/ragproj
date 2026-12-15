@@ -20,7 +20,7 @@
 - Строгая загрузка v2 и E7 вернула 85 документов и 5 022 физических страниц. На v2 и E7 выбранные анализаторы индексируют 4 971 страницу. Хеш исходного JSONL `ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73`, хеш E7 `247e3961afc707ae96bbdba5be8ea486715f1c8ff8a9ca2401438267f39638b9`. Проверены границы всех 1 270 расширений. Ни физические ключи, ни исходные цитаты при переключении корпуса не меняются.
 - Эталонные R00 Recall@1/5/10 и MRR@10 совпали с архивом v2. Отдельный контроль R01.84 исключил из области MAN-19. На Q3 это не изменило Recall@10 и Document Hit@5 ни у одной модели. В варианте TF-IDF Document MRR@10 изменился с 0,208 до 0,210. В прикладных прогонах MAN-19 исключён по флагу профиля.
 - Паспорта v2.2 индексируются для 84 MAN. При одинаковом контексте Q3 они дали Hit@5 0,643 у BM25 и 0,571 у TF-IDF. Против полных текстов это +0,071 у BM25 и −0,214 у TF-IDF. MaxP для BM25 достиг 0,786, а полный текст у TF‑IDF — 0,786. Объединение профиля и MaxP достигло 0,786 и 0,643. Профиль с метаданными и оглавлением имел 0,786 и 0,643. Сами метаданные и оглавление дали 0,286 и 0,214.
-- Для TF-IDF медианная длина top‑3 при агрегации Top‑N составляет 105 страниц при 59,5 в области поиска. Для остальных сочетаний MaxP/Top‑N она равна 62. Это описательная связь, которая включает различия по составу и языку инструкций. [Таблица длин](manual_length.csv)
+- Для TF-IDF медианная длина top‑3 при агрегации Top‑N составляет 105 страниц при 59,5 в области поиска. Для остальных сочетаний MaxP/Top‑N она равна 62. Это описательная связь, которая включает различия по составу и языку инструкций. [Таблица длин](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/manual_length.csv)
 - Подтверждённые признаки v2.3 не сдвинули Q3 относительно профилей. На DeLonghi у TF-IDF R08 повышает Hit@5 с 0,714 до 0,857 и Recall@5 с 0,667 до 0,810. Изменение связано с буквальным совпадением Cappuccino+ для MAN‑63 в DLQ‑01. Вариант редкости дал те же результаты, а постраничная полнота осталась 0,524. На BM25 документная метрика уже была 1,000. Узкий эффект соответствует небольшому числу подтверждённых применимостей.
 
 ## Второй этап и Q0–Q4
@@ -79,14 +79,14 @@ Document Recall@5 в многодокументном разрезе DeLonghi с
 | Файл | Содержание |
 | --- | --- |
 | [summary.csv](summary.csv) | Метрики всех сценариев, типов доказательств и наборов, объём выдачи, время обоих этапов |
-| [corpus_input_audit.json](corpus_input_audit.json) | Схемы, хеши и покрытие вспомогательных артефактов v2–v2.3 |
-| [run.json](run.json) | Версии, хеши входов, экспериментальные переключатели и размеры индексов |
+| [corpus_input_audit.json](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/corpus_input_audit.json) | Схемы, хеши и покрытие вспомогательных артефактов v2–v2.3 |
+| [lexical_v3.json](../../configs/retrieval/lexical_v3.json) | Версии, хеши входов, экспериментальные переключатели и размеры индексов |
 | `query_results.jsonl.gz` | 1 642 индивидуальных выдачи с областью, рангом, сопоставлением и судейской записью |
 | `top10_rankings.csv.gz` | Плоская таблица первых десяти MAN и страниц |
-| [error_examples.csv](error_examples.csv) | Промахи и неоднозначные запросы Q3 |
+| [error_examples.csv](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/error_examples.csv) | Промахи и неоднозначные запросы Q3 |
 | [blind_review_additions.csv](blind_review_additions.csv) | Новые кандидаты слепого ревью |
 | [independent_queries.csv](independent_queries.csv) · [independent_curator.csv](independent_curator.csv) | Кандидаты независимого набора и лист куратора |
-| [page_recall.png](page_recall.png) · [manual_hit.png](manual_hit.png) | Recall@K и качество ранжирования мануалов |
+| [page_recall.png](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/page_recall.png) · [manual_hit.png](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/manual_hit.png) | Recall@K и качество ранжирования мануалов |
 | [lexical_retrieval_v3.ipynb](../../notebooks/lexical_retrieval_v3.ipynb) | Выполненный Jupyter Notebook |
 | [lexical_v3_architecture.md](../../docs/lexical_v3_architecture.md) | Архитектура, формулы и команды воспроизведения |
 

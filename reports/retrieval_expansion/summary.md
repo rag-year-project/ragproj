@@ -160,4 +160,4 @@ Recall@k — макросредняя доля известных эталонн
 | E8 | 11 | 694 | 252,846 | 10,25 | 10,50 |
 | E9 | 11 | 694 | 252,846 | 10,25 | 10,50 |
 
-Машиночитаемые результаты доступны в [ablation_results.csv](ablation_results.csv) и [query_comparison.csv](query_comparison.csv). Разбор выдач приведён в [error_analysis.md](error_analysis.md).
+Машиночитаемые результаты доступны в [ablation_results.csv](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/retrieval_expansion/ablation_results.csv) и [query_comparison.csv](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/retrieval_expansion/query_comparison.csv). Разбор выдач приведён в [error_analysis.md](error_analysis.md).

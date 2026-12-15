@@ -26,7 +26,7 @@ v1 дал плоский BM25 и TF-IDF. v2 сравнил качество те
 
 ## 7. Абляции
 
-На Q3 структурированный фильтр при одинаковом тексте дал +0,089 BM25 и +0,083 TF-IDF Recall@10. Изолированное добавление триграмм в соответствующих парных конфигурациях дало +0,143 и +0,077. Жёсткий top-5 помогает BM25 (+0,143), но ухудшает сравниваемый TF-IDF (−0,071). Лемматизация и словесные биграммы в этих сравнениях уступили контролю. Полные сравнения по парам из [аудита абляций](../lexical_finalization/checkpoint_requirements.md).
+На Q3 структурированный фильтр при одинаковом тексте дал +0,089 BM25 и +0,083 TF-IDF Recall@10. Изолированное добавление триграмм в соответствующих парных конфигурациях дало +0,143 и +0,077. Жёсткий top-5 помогает BM25 (+0,143), но ухудшает сравниваемый TF-IDF (−0,071). Лемматизация и словесные биграммы в этих сравнениях уступили контролю. Полные сравнения по парам из [аудита абляций](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_finalization/checkpoint_requirements.md).
 
 ## 8. Основные результаты Q3
 
@@ -73,4 +73,4 @@ BM25 сильнее на подтверждённом пилоте по осно
 
 ## 14. Воспроизводимость
 
-Конфигурации и хеши зафиксированы в [run.json](../lexical_v3/run.json), архивы и таблицы доступны в исторических отчётах v3. Основные ранги проверяются `scripts/verify_lexical_v3_results.py` на закреплённых входах. Официальные метрики воспроизводятся командой `uv run --locked python scripts/regrade_lexical_pilot.py --output-dir /tmp/lexical-gold-v2`. Итоговый [ноутбук](../../notebooks/lexical_retrieval_finalization.ipynb) читает утверждённые результаты и показывает историческое сравнение. [Интеграционный аудит](../lexical_finalization/integration_audit.md)
+Конфигурации и хеши зафиксированы в [lexical_v3.json](../../configs/retrieval/lexical_v3.json), архивы и таблицы доступны в исторических отчётах v3. Основные ранги проверяются `scripts/verify_lexical_v3_results.py` на закреплённых входах. Официальные метрики воспроизводятся командой `uv run --locked python scripts/regrade_lexical_pilot.py --output-dir /tmp/lexical-gold-v2`. Итоговый [ноутбук](../../notebooks/lexical_retrieval_finalization.ipynb) читает утверждённые результаты и показывает историческое сравнение. [Интеграционный аудит](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_finalization/integration_audit.md)

@@ -13,7 +13,7 @@
 | [№14](https://github.com/rag-year-project/ragproj/pull/14) | `2e10ad6cebd180f62cde8ff78c7af2dbb71960b9` | Публичная оценка E5 и предыдущая экспозиция Q3 |
 | [№15](https://github.com/rag-year-project/ragproj/pull/15) | `9c217cf2793208baaa98b074b0385ab06c279f21` | Открытый Draft от PR №10, изменены пять файлов банка и валидатор |
 
-Все шесть удалённых HEAD совпали с заданием. PR №15 открыт в Draft, merge отсутствует, GitHub не показал запуски CI. Аудит выполнен в отдельной локальной ветке `evaluation/benchmark-pilot-review`. Канонические файлы и утверждённый Gold сверены с их `SHA256SUMS`. Снимок Gold v2 в `b7f2cf4` и `c45400b` идентичен. SHA-256 исторического CSV — `9bf4c92611a87c0e25a21d5746c8c2493eb5464244a57ec6e44683ecfeba776d`. SHA-256 страниц v2 — `ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73`. Хеши всех остальных открытых входов в [audit.json](audit.json).
+Все шесть удалённых HEAD совпали с заданием. PR №15 открыт в Draft, merge отсутствует, GitHub не показал запуски CI. Аудит выполнен в отдельной локальной ветке `evaluation/benchmark-pilot-review`. Канонические файлы и утверждённый Gold сверены с их `SHA256SUMS`. Снимок Gold v2 в `b7f2cf4` и `c45400b` идентичен. SHA-256 исторического CSV — `9bf4c92611a87c0e25a21d5746c8c2493eb5464244a57ec6e44683ecfeba776d`. SHA-256 страниц v2 — `ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73`. Хеши всех остальных открытых входов в [audit.json](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/audit.json).
 
 ## Открытая выборка
 
@@ -79,7 +79,7 @@
 - Для смысла использованы два ближайших соседа E5 для каждого вопроса Validation. Очередь — 94 пары. Например, PB-L028 / PB-L085 (0,9186) описывает отключение разных функций разных устройств. Высокий cosine не основание удалять вопрос. Семантический список требует ручного решения.
 - Среди 205 разных цитируемых ключей не обнаружено одинаковых нормализованных страниц разных MAN или пар выше 0,85 по символьной мере при минимуме текста 120 символов. Отдельная сверка всех содержательных страниц MAN-69 и MAN-71 дала 14 близких пар от 0,75, включая p6/p2 (0,9572), p9/p5 (0,9185), p19/p14 (0,8204) и p25/p20 (0,8160). Оба MAN находятся в Development. Язык, визуальные отличия и точная применимость требуют ручной сверки.
 
-[Символьные кандидаты](duplicate_candidates.csv) · [Точные совпадения](prior_exact_matches.csv) · [Близкие прежние формулировки](prior_near_matches.csv) · [Семантическая очередь](e5_cross_split_candidates.csv) · [Версии MAN-69 и MAN-71](man69_man71_page_candidates.csv)
+[Символьные кандидаты](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/duplicate_candidates.csv) · [Точные совпадения](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/prior_exact_matches.csv) · [Близкие прежние формулировки](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/prior_near_matches.csv) · [Семантическая очередь](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/e5_cross_split_candidates.csv) · [Версии MAN-69 и MAN-71](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/man69_man71_page_candidates.csv)
 
 ## Закрытый тест
 
@@ -126,4 +126,4 @@ PYTHONPATH=src "$COMBINED_VENV/bin/python" -m unittest discover -s tests
 
 Для диагностики используются scikit-learn из проверенного lock-файла совместной ветки PR №14 и закреплённый офлайн E5 `614241f622f53c4eeff9890bdc4f31cfecc418b3`. Удалите аргумент E5 для повтора только символьной части. Новых зависимостей в PR №15 не добавлено. Тестирование PR №15 — 11 тестов, все прошли. Формат и Ruff новых диагностик прошли. Проверка синтаксиса и diff запущена для изолированной аудитной ветки. Рабочие компоненты и исходные артефакты банка не менялись.
 
-[Машиночитаемая сводка](audit.json) · [SHA-256 PDF](pdf_sha256.csv) · [Приоритеты](priorities.md) · [Полная очередь](expert_queue.csv)
+[Машиночитаемая сводка](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/audit.json) · [SHA-256 PDF](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/benchmark_pilot_v1_audit/pdf_sha256.csv) · [Приоритеты](priorities.md) · [Полная очередь](expert_queue.csv)

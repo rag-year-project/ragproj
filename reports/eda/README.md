@@ -40,23 +40,23 @@ jupyter notebook reports/eda/notebooks/eda_full.ipynb
 
 Графики построены по снимку из 181 вопроса. Код оформления в едином стиле с рисунками 8–13 находится в разделе **3.7** ноутбука.
 
-![Длины формулировок](reportEDA_images/14_question_length.png)
+![Длины формулировок](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/eda/reportEDA_images/14_question_length.png)
 
 Авторские вопросы в медиане длиннее внешних: 16 против 13 токенов.
 
-![Частотность слов](reportEDA_images/15_question_terms.png)
+![Частотность слов](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/eda/reportEDA_images/15_question_terms.png)
 
 Показаны 12 наиболее частых основ слов; отрицания сохранены.
 
-![Ключевые термины TF-IDF](reportEDA_images/16_question_tfidf.png)
+![Ключевые термины TF-IDF](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/eda/reportEDA_images/16_question_tfidf.png)
 
 Вес отражает значимость термина в вопросах, а не только частоту его появления.
 
-![Подбор числа кластеров](reportEDA_images/17_question_cluster_scores.png)
+![Подбор числа кластеров](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/eda/reportEDA_images/17_question_cluster_scores.png)
 
 Лучшее среди проверенных допустимых решений — k=10; silhouette=0,0321 указывает на слабую разделимость.
 
-![Распределение кластеров](reportEDA_images/18_question_clusters.png)
+![Распределение кластеров](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/eda/reportEDA_images/18_question_clusters.png)
 
 180 ненулевых векторов; подписи — три термина центра каждого кластера, не экспертные тематические метки.
 

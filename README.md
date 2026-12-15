@@ -15,6 +15,32 @@
 
 [Итоговый отчёт чекпоинта 3](reports/checkpoint_3/README.md)
 
+## Эксперименты чекпоинта 3
+
+Код экспериментов, ноутбуки, документация и экспертная разметка входят в репозиторий. Для запуска помощника и пересчёта Gold v2 архив не нужен. Перед запуском исследовательских ноутбуков, GPU-аудитов или проверкой контрольных сумм старых прогонов восстановите дополнительные таблицы, графики и журналы в `reports/`.
+
+~~~bash
+python scripts/restore_checkpoint_reports.py
+~~~
+
+Команда читает локальную историю Git и добавляет только отсутствующие файлы. Если клонировали репозиторий с ограниченной глубиной, сначала выполните `git fetch origin tag v0.3.0`. Восстановленные файлы остаются локальными. Не добавляйте их повторно в коммит.
+
+### Материалы чекпоинта 3
+
+- [Настройки BM25 и TF-IDF](configs/retrieval/lexical_v3.json) и [ноутбук с результатами](notebooks/lexical_retrieval_finalization.ipynb).
+- [Эталон Gold v2](reports/lexical_finalization/official_gold_v2/) и [сравнение с E5](reports/dense_gold_v2/e5_summary.csv).
+- [Открытый банк вопросов](reports/benchmark_finalization/ai/team_report.md). Разметка после ИИ-проверки остаётся предварительной.
+
+[Архив v0.3.0](https://github.com/rag-year-project/ragproj/tree/v0.3.0) содержит [журналы и графики](https://github.com/rag-year-project/ragproj/tree/v0.3.0/reports), [исследовательские ноутбуки](https://github.com/rag-year-project/ragproj/tree/v0.3.0/notebooks) и [инструкции для GPU](https://github.com/rag-year-project/ragproj/blob/v0.3.0/docs/rag_gpu_runner.md).
+Для повторения старых экспериментов выгрузите код и данные вместе в отдельную папку из корня репозитория.
+
+~~~bash
+git fetch origin tag v0.3.0
+git archive --format=zip --prefix=checkpoint-3/ -o ../checkpoint-3.zip v0.3.0
+~~~
+
+Распакуйте архив и запускайте команды из папки `checkpoint-3`. Новые промежуточные результаты сохраняйте в `.tmp/` или `outputs/`.
+
 ## 🎯 1. Цель и предметная область
 
 ### Цель проекта
@@ -48,7 +74,7 @@
 ## Лексический поиск
 
 Команды для лексического поиска и тестирования приведены в
-[руководстве по BM25 и TF-IDF](docs/lexical_retrieval.md).
+[руководстве по BM25 и TF-IDF](docs/lexical_v3_architecture.md).
 
 ## Корпус для текстового RAG
 

@@ -1,6 +1,6 @@
 # Интеграционный аудит чекпоинта 3
 
-Проверка выполнена в отдельном worktree `/workspace/work/checkpoint3-finalization/integration`, на временной локальной ветке `integration/checkpoint-3-audit`. Начальная точка `main=df32b71f2a5d5fbadae2e6d512abb88c7a1b2479`. Порядок с учётом наследования: №1 → №2 → corpus-v2 → №5 → №6 → №7 → №3 → №4 → №8 → №9 → №10 → №11 → локальная финализация. Список закреплённых HEAD находится в [матрице](compatibility_matrix.csv).
+Проверка выполнена в отдельном worktree `/workspace/work/checkpoint3-finalization/integration`, на временной локальной ветке `integration/checkpoint-3-audit`. Начальная точка `main=df32b71f2a5d5fbadae2e6d512abb88c7a1b2479`. Порядок с учётом наследования: №1 → №2 → corpus-v2 → №5 → №6 → №7 → №3 → №4 → №8 → №9 → №10 → №11 → локальная финализация. Список закреплённых HEAD находится в [матрице](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_finalization/compatibility_matrix.csv).
 
 | Конфликт или зависимость | Наблюдение и разрешение в worktree |
 | --- | --- |

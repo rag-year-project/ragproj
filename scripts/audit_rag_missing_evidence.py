@@ -316,7 +316,7 @@ def main() -> None:
     )
     parser.add_argument("--e5-model-dir", type=Path, required=True)
     parser.add_argument(
-        "--plans", type=Path, default=ROOT / "reports/lexical_v3/run.json"
+        "--plans", type=Path, default=ROOT / "configs/retrieval/lexical_v3.json"
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

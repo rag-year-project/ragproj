@@ -54,4 +54,4 @@ uv run --locked python reports/context_citation_ablation/context_citation_ablati
   --output .tmp/context_citation_results.json
 ```
 
-Без `--dense-archive` остаются BM25 и TF-IDF. Для полного прогона скрипт сверяет SHA-256 экспорта чанков с архивом E5. Проверено, что запуск на одной ветке #13 с архивом E5 воспроизводит исходный JSON побайтно. [Сырые результаты](results.json.gz) содержат страницы, ID чанков и метрики по вопросам без текста инструкций. SHA-256 распакованного JSON: `18fb62a094e85d93e26ff956397ef905f90f4a41d7ded3d8921961ace0ceca5f`.
+Без `--dense-archive` остаются BM25 и TF-IDF. Для полного прогона скрипт сверяет SHA-256 экспорта чанков с архивом E5. Проверено, что запуск на одной ветке #13 с архивом E5 воспроизводит исходный JSON побайтно. [Сырые результаты](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/context_citation_ablation/results.json.gz) содержат страницы, ID чанков и метрики по вопросам без текста инструкций. SHA-256 распакованного JSON: `18fb62a094e85d93e26ff956397ef905f90f4a41d7ded3d8921961ace0ceca5f`.

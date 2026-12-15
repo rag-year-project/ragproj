@@ -67,7 +67,7 @@ class RetrievalBackend:
         chunks: Path | None = None,
         e5_index: Path | None = None,
         e5_model_dir: Path | None = None,
-        plans: Path = Path("reports/lexical_v3/run.json"),
+        plans: Path = Path("configs/retrieval/lexical_v3.json"),
     ) -> "RetrievalBackend":
         """Прочитать опубликованные настройки и один раз построить рабочие индексы."""
         if method not in {"bm25", "tfidf", "e5"}:

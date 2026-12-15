@@ -12,7 +12,7 @@ be1073f17caaa5536629c7c21fc180fb34a2962b470eabeb1768adef05bbf9a4  ./judge_gemma_
 6de64a3f82fad89078c51323eba45c0a27fb7e2b1813efa6ff982497a0b0f718  ./judge_runtime.txt
 db4b8c5a423d54ab6c8c5ea94e9a46f6e61d739f00959fe0837aef624fdb7522  ./qwen2.5-7b-chat_template.json
 3f52bcdef1f69e2b9f73a1177616c414013784f71206f428173214314ef82a46  ./qwen3-vl-8b-chat_template.json
-74ce1c47b040c4b0517154658ef7149897e185949accf48519020701786f2339  ./README.md
+24a2cb9384b1da15d3c71745e23e991f858417e7603a6fa1cd8c169077b55449  ./README.md
 20b4bf875bdd21afd33820c96e5218c59519d66034ad4e273de55230f67f842b  ./runs/qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/gpu-at-launch.csv
 75b2c8aae13085ebd1569d2507868acb3870fa1f27b1a48788c1c1cd54a3fceb  ./runs/qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/oracle.jsonl
 fff070ec5fc6a3b9f2916e4449b36617f2a8e2b89d391ed5f9c706d27376ea96  ./runs/qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/runtime.json
