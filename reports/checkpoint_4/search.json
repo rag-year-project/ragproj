@@ -1,0 +1,704 @@
+{
+  "config": {
+    "mode": "search",
+    "runtime": "34bd0b4e7384ef3364e05e86f50ddfacbb9c6d53",
+    "benchmark_sha256": "95183c14c7cb1c6891f31615302c9ccd81adeb154cd7843cde07a739965cc728",
+    "questions_sha256": "cbe1432fd1e8daa66ceebfb850baa3b017213a587901743aa1a2939edb92ae9e",
+    "corpus": "corpus-v2-e7.1",
+    "archive_sha256": "671b4df61a2cfea891dc0c9aad45f2c84b98dfd36227a38a5e1cfce70178ad61",
+    "retrieval": {
+      "stage1": "R05",
+      "stage2": "R09.5",
+      "configuration": "R13",
+      "plan": {
+        "first": "maxp",
+        "mode": "hard",
+        "depth": 5,
+        "restrict_context": true,
+        "limit_eligible": true,
+        "matrix": "",
+        "expand": true,
+        "sections": false,
+        "split": false,
+        "legacy": false
+      },
+      "analyzer": "chars",
+      "parameters": {},
+      "repeat_rank_sha256": "6754eebdbd357e9f4a48a03000725af223c13b3d59ab43f1429a7c633bdeb548"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+    "logical": 32,
+    "ram_bytes": 33959657472,
+    "python": "3.12.14",
+    "uv": "uv 0.12.17 (635500036 2026-09-18 x86_64-pc-windows-msvc)",
+    "packages": {
+      "rank-bm25": "0.2.2",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1"
+    },
+    "server": null
+  },
+  "sessions": [
+    {
+      "started": "2026-12-15T15:06:55.439835+00:00",
+      "tool_commit": "9bcc23d69b3d4966971ee802d8c2a3172670c4d7",
+      "cached": true,
+      "prepare_s": 0.03642490000493126,
+      "build_including_prepare_s": 11.420791700002155,
+      "pipeline": {
+        "method": "bm25",
+        "top_k": 10,
+        "strategy": "C3",
+        "context": 4096,
+        "output": 512,
+        "prompt": "fragments-minimal-v2",
+        "repair": true,
+        "recovery": true,
+        "model": "qwen2.5-7b-instruct-q4_k_m",
+        "timeout_s": 180.0,
+        "temperature": 0.0,
+        "seed": 42,
+        "decoding": "tagged",
+        "fallback": "static"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q01",
+      "session": 1,
+      "first": true,
+      "started": "2026-12-15T15:07:06.918807+00:00",
+      "seconds": 0.09086060000117868,
+      "ranking": {
+        "manuals": [
+          "MAN-23",
+          "MAN-26",
+          "MAN-25",
+          "MAN-22"
+        ],
+        "pages": [
+          [
+            "MAN-23",
+            12
+          ],
+          [
+            "MAN-23",
+            11
+          ],
+          [
+            "MAN-23",
+            3
+          ],
+          [
+            "MAN-23",
+            9
+          ],
+          [
+            "MAN-23",
+            10
+          ],
+          [
+            "MAN-23",
+            14
+          ],
+          [
+            "MAN-23",
+            15
+          ],
+          [
+            "MAN-23",
+            17
+          ],
+          [
+            "MAN-23",
+            16
+          ],
+          [
+            "MAN-23",
+            13
+          ]
+        ],
+        "scope": [
+          "MAN-23"
+        ],
+        "model_status": "confirmed",
+        "routing_question": ""
+      }
+    },
+    {
+      "id": "Q02",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.015067+00:00",
+      "seconds": 0.04938830000173766,
+      "ranking": {
+        "manuals": [
+          "MAN-77"
+        ],
+        "pages": [
+          [
+            "MAN-77",
+            76
+          ],
+          [
+            "MAN-77",
+            75
+          ],
+          [
+            "MAN-77",
+            79
+          ],
+          [
+            "MAN-77",
+            70
+          ],
+          [
+            "MAN-77",
+            80
+          ],
+          [
+            "MAN-77",
+            73
+          ],
+          [
+            "MAN-77",
+            71
+          ],
+          [
+            "MAN-77",
+            72
+          ],
+          [
+            "MAN-77",
+            74
+          ],
+          [
+            "MAN-77",
+            77
+          ]
+        ],
+        "scope": [
+          "MAN-77"
+        ],
+        "model_status": "confirmed",
+        "routing_question": ""
+      }
+    },
+    {
+      "id": "Q03",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.071909+00:00",
+      "seconds": 0.05325560000346741,
+      "ranking": {
+        "manuals": [
+          "MAN-23",
+          "MAN-22",
+          "MAN-25",
+          "MAN-26"
+        ],
+        "pages": [
+          [
+            "MAN-23",
+            12
+          ],
+          [
+            "MAN-22",
+            10
+          ],
+          [
+            "MAN-25",
+            11
+          ],
+          [
+            "MAN-25",
+            12
+          ],
+          [
+            "MAN-26",
+            12
+          ],
+          [
+            "MAN-23",
+            11
+          ],
+          [
+            "MAN-22",
+            9
+          ],
+          [
+            "MAN-25",
+            9
+          ],
+          [
+            "MAN-22",
+            11
+          ],
+          [
+            "MAN-23",
+            3
+          ]
+        ],
+        "scope": [
+          "MAN-22",
+          "MAN-23",
+          "MAN-25",
+          "MAN-26"
+        ],
+        "model_status": "unspecified",
+        "routing_question": "Какие кнопки или названия программ видны на панели?"
+      }
+    },
+    {
+      "id": "Q04",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.131248+00:00",
+      "seconds": 0.06037389999983134,
+      "ranking": {
+        "manuals": [
+          "MAN-84",
+          "MAN-72",
+          "MAN-62",
+          "MAN-31",
+          "MAN-65",
+          "MAN-22",
+          "MAN-29",
+          "MAN-59",
+          "MAN-64",
+          "MAN-28"
+        ],
+        "pages": [
+          [
+            "MAN-84",
+            14
+          ],
+          [
+            "MAN-72",
+            160
+          ],
+          [
+            "MAN-62",
+            20
+          ],
+          [
+            "MAN-31",
+            41
+          ],
+          [
+            "MAN-65",
+            96
+          ],
+          [
+            "MAN-65",
+            12
+          ],
+          [
+            "MAN-62",
+            7
+          ],
+          [
+            "MAN-31",
+            42
+          ],
+          [
+            "MAN-65",
+            83
+          ],
+          [
+            "MAN-65",
+            64
+          ]
+        ],
+        "scope": [
+          "MAN-31",
+          "MAN-62",
+          "MAN-65",
+          "MAN-72",
+          "MAN-84"
+        ],
+        "model_status": "unspecified",
+        "routing_question": "Какие кнопки или названия программ видны на панели?"
+      }
+    },
+    {
+      "id": "Q05",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.199930+00:00",
+      "seconds": 0.07042470000305912,
+      "ranking": {
+        "manuals": [
+          "MAN-74"
+        ],
+        "pages": [
+          [
+            "MAN-74",
+            69
+          ],
+          [
+            "MAN-74",
+            1
+          ],
+          [
+            "MAN-74",
+            11
+          ],
+          [
+            "MAN-74",
+            9
+          ],
+          [
+            "MAN-74",
+            8
+          ],
+          [
+            "MAN-74",
+            10
+          ],
+          [
+            "MAN-74",
+            3
+          ],
+          [
+            "MAN-74",
+            71
+          ],
+          [
+            "MAN-74",
+            12
+          ],
+          [
+            "MAN-74",
+            67
+          ]
+        ],
+        "scope": [
+          "MAN-74"
+        ],
+        "model_status": "unresolved",
+        "routing_question": "Какие кнопки или названия программ видны на панели?"
+      }
+    },
+    {
+      "id": "Q06",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.278483+00:00",
+      "seconds": 0.05499600000621285,
+      "ranking": {
+        "manuals": [
+          "MAN-28",
+          "MAN-29"
+        ],
+        "pages": [
+          [
+            "MAN-28",
+            15
+          ],
+          [
+            "MAN-29",
+            24
+          ],
+          [
+            "MAN-29",
+            22
+          ],
+          [
+            "MAN-29",
+            36
+          ],
+          [
+            "MAN-29",
+            25
+          ],
+          [
+            "MAN-28",
+            14
+          ],
+          [
+            "MAN-29",
+            23
+          ],
+          [
+            "MAN-28",
+            28
+          ],
+          [
+            "MAN-29",
+            39
+          ],
+          [
+            "MAN-29",
+            17
+          ]
+        ],
+        "scope": [
+          "MAN-28",
+          "MAN-29"
+        ],
+        "model_status": "unspecified",
+        "routing_question": ""
+      }
+    },
+    {
+      "id": "Q07",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.339902+00:00",
+      "seconds": 0.06499980000080541,
+      "ranking": {
+        "manuals": [
+          "MAN-25",
+          "MAN-22",
+          "MAN-23",
+          "MAN-26"
+        ],
+        "pages": [
+          [
+            "MAN-22",
+            9
+          ],
+          [
+            "MAN-23",
+            11
+          ],
+          [
+            "MAN-25",
+            12
+          ],
+          [
+            "MAN-22",
+            11
+          ],
+          [
+            "MAN-23",
+            12
+          ],
+          [
+            "MAN-26",
+            17
+          ],
+          [
+            "MAN-25",
+            11
+          ],
+          [
+            "MAN-26",
+            15
+          ],
+          [
+            "MAN-22",
+            10
+          ],
+          [
+            "MAN-26",
+            26
+          ]
+        ],
+        "scope": [
+          "MAN-22",
+          "MAN-23",
+          "MAN-25",
+          "MAN-26"
+        ],
+        "model_status": "catalogue_or_conflict",
+        "routing_question": "Какие кнопки или названия программ видны на панели?"
+      }
+    },
+    {
+      "id": "Q08",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.413118+00:00",
+      "seconds": 0.059661100000084843,
+      "ranking": {
+        "manuals": [
+          "MAN-77"
+        ],
+        "pages": [
+          [
+            "MAN-77",
+            76
+          ],
+          [
+            "MAN-77",
+            75
+          ],
+          [
+            "MAN-77",
+            71
+          ],
+          [
+            "MAN-77",
+            70
+          ],
+          [
+            "MAN-77",
+            77
+          ],
+          [
+            "MAN-77",
+            143
+          ],
+          [
+            "MAN-77",
+            80
+          ],
+          [
+            "MAN-77",
+            79
+          ],
+          [
+            "MAN-77",
+            141
+          ],
+          [
+            "MAN-77",
+            73
+          ]
+        ],
+        "scope": [
+          "MAN-77"
+        ],
+        "model_status": "confirmed",
+        "routing_question": ""
+      }
+    },
+    {
+      "id": "Q09",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.480901+00:00",
+      "seconds": 0.052300399998785,
+      "ranking": {
+        "manuals": [
+          "MAN-23",
+          "MAN-65",
+          "MAN-64",
+          "MAN-71",
+          "MAN-25",
+          "MAN-26",
+          "MAN-22",
+          "MAN-24",
+          "MAN-66",
+          "MAN-69"
+        ],
+        "pages": [
+          [
+            "MAN-23",
+            12
+          ],
+          [
+            "MAN-65",
+            15
+          ],
+          [
+            "MAN-64",
+            16
+          ],
+          [
+            "MAN-71",
+            4
+          ],
+          [
+            "MAN-23",
+            11
+          ],
+          [
+            "MAN-25",
+            11
+          ],
+          [
+            "MAN-25",
+            12
+          ],
+          [
+            "MAN-71",
+            25
+          ],
+          [
+            "MAN-23",
+            9
+          ],
+          [
+            "MAN-25",
+            8
+          ]
+        ],
+        "scope": [
+          "MAN-23",
+          "MAN-25",
+          "MAN-64",
+          "MAN-65",
+          "MAN-71"
+        ],
+        "model_status": "unspecified",
+        "routing_question": "Какие кнопки или названия программ видны на панели?"
+      }
+    },
+    {
+      "id": "Q10",
+      "session": 1,
+      "first": false,
+      "started": "2026-12-15T15:07:07.540279+00:00",
+      "seconds": 0.09277909999946132,
+      "ranking": {
+        "manuals": [
+          "MAN-28",
+          "MAN-29"
+        ],
+        "pages": [
+          [
+            "MAN-28",
+            41
+          ],
+          [
+            "MAN-28",
+            7
+          ],
+          [
+            "MAN-28",
+            2
+          ],
+          [
+            "MAN-28",
+            21
+          ],
+          [
+            "MAN-28",
+            23
+          ],
+          [
+            "MAN-28",
+            28
+          ],
+          [
+            "MAN-28",
+            29
+          ],
+          [
+            "MAN-28",
+            1
+          ],
+          [
+            "MAN-28",
+            39
+          ],
+          [
+            "MAN-28",
+            30
+          ]
+        ],
+        "scope": [
+          "MAN-28"
+        ],
+        "model_status": "confirmed",
+        "routing_question": ""
+      }
+    }
+  ]
+}

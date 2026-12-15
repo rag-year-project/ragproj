@@ -37,9 +37,10 @@ def verify_runtime():
     if not sys.flags.isolated or RUNTIME == HERE.parents[1]:
         raise SystemExit("Нужны python -I и отдельный корень runtime")
     for name, module in tuple(sys.modules.items()):
-        if name == "yearproj" or name.startswith("yearproj."):
-            if not Path(module.__file__).resolve().is_relative_to(src):
-                raise SystemExit(f"Чужой импорт {name}: {module.__file__}")
+        if (name == "yearproj" or name.startswith("yearproj.")) and not Path(
+            module.__file__
+        ).resolve().is_relative_to(src):
+            raise SystemExit(f"Чужой импорт {name}: {module.__file__}")
     if git(RUNTIME, "status", "--porcelain", "--", "src", "pyproject.toml", "uv.lock"):
         raise SystemExit("Изменён код или lock-файл runtime")
 
@@ -49,14 +50,14 @@ def server_info():
         props = json.load(response)
     if props["model_alias"] != MODEL:
         raise ValueError("Неверная модель llama.cpp")
-    return dict(
-        build=props["build_info"],
-        alias=MODEL,
-        file=Path(props["model_path"]).name,
-        type=props["model_ftype"],
-        slots=props["total_slots"],
-        context=props["default_generation_settings"]["n_ctx"],
-    )
+    return {
+        "build": props["build_info"],
+        "alias": MODEL,
+        "file": Path(props["model_path"]).name,
+        "type": props["model_ftype"],
+        "slots": props["total_slots"],
+        "context": props["default_generation_settings"]["n_ctx"],
+    }
 
 
 def settings(mode):
@@ -79,25 +80,25 @@ def settings(mode):
                 ]
             )
         )
-    return dict(
-        mode=mode,
-        runtime=git(RUNTIME, "rev-parse", "HEAD"),
-        benchmark_sha256=digest(Path(__file__)),
-        questions_sha256=digest(QUESTIONS),
-        corpus=config.RELEASE,
-        archive_sha256=config.ASSETS["sha256"],
-        retrieval=json.loads(config.LEXICAL_CONFIG.read_bytes())["selected"]["bm25"],
-        platform=platform.platform(),
-        cpu=cpu,
-        logical=os.cpu_count(),
-        ram_bytes=ram,
-        python=platform.python_version(),
-        uv=subprocess.check_output(["uv", "--version"], text=True).strip(),
-        packages={
+    return {
+        "mode": mode,
+        "runtime": git(RUNTIME, "rev-parse", "HEAD"),
+        "benchmark_sha256": digest(Path(__file__)),
+        "questions_sha256": digest(QUESTIONS),
+        "corpus": config.RELEASE,
+        "archive_sha256": config.ASSETS["sha256"],
+        "retrieval": json.loads(config.LEXICAL_CONFIG.read_bytes())["selected"]["bm25"],
+        "platform": platform.platform(),
+        "cpu": cpu,
+        "logical": os.cpu_count(),
+        "ram_bytes": ram,
+        "python": platform.python_version(),
+        "uv": subprocess.check_output(["uv", "--version"], text=True).strip(),
+        "packages": {
             p: version(p) for p in ("rank-bm25", "numpy", "scikit-learn", "scipy")
         },
-        server=server_info() if mode != "search" else None,
-    )
+        "server": server_info() if mode != "search" else None,
+    }
 
 
 def save(path, data):
@@ -135,33 +136,33 @@ def build(session):
             session["build_including_prepare_s"] = perf_counter() - start
     pipe = app.pipeline
     gen = pipe.generator
-    session["pipeline"] = dict(
-        method=pipe.retriever.method,
-        top_k=pipe.top_k,
-        strategy=pipe.strategy,
-        context=pipe.context_window,
-        output=pipe.max_output_tokens,
-        prompt=pipe.prompt_version,
-        repair=pipe.repair_enabled,
-        recovery=pipe.allow_recovery,
-        model=gen.model_id,
-        timeout_s=gen._timeout,
-        temperature=gen._temperature,
-        seed=gen._seed,
-        decoding=gen.decoding,
-        fallback=pipe.extractive_fallback.backend.decoding,
-    )
+    session["pipeline"] = {
+        "method": pipe.retriever.method,
+        "top_k": pipe.top_k,
+        "strategy": pipe.strategy,
+        "context": pipe.context_window,
+        "output": pipe.max_output_tokens,
+        "prompt": pipe.prompt_version,
+        "repair": pipe.repair_enabled,
+        "recovery": pipe.allow_recovery,
+        "model": gen.model_id,
+        "timeout_s": gen._timeout,
+        "temperature": gen._temperature,
+        "seed": gen._seed,
+        "decoding": gen.decoding,
+        "fallback": pipe.extractive_fallback.backend.decoding,
+    }
     return app
 
 
 def ranking(run):
-    return dict(
-        manuals=list(run.manual_ids[:10]),
-        pages=[list(h.key) for h in run.hits],
-        scope=sorted(run.effective_scope),
-        model_status=run.model_status,
-        routing_question=run.clarification,
-    )
+    return {
+        "manuals": list(run.manual_ids[:10]),
+        "pages": [list(h.key) for h in run.hits],
+        "scope": sorted(run.effective_scope),
+        "model_status": run.model_status,
+        "routing_question": run.clarification,
+    }
 
 
 def error(exc):
@@ -193,7 +194,7 @@ def measure(app, query, mode, row):
                 result = pipe.retriever.search(query, top_k=pipe.top_k)
             else:
                 result = app.ask(query)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 — сохраняем любой сбой конкретного запроса
             row["error"] = error(exc)
         finally:
             row["seconds"] = perf_counter() - start
@@ -221,17 +222,17 @@ def measure(app, query, mode, row):
                 answer_mode=outcome.answer_mode,
                 reason=outcome.response.reason,
                 claims=[
-                    dict(
-                        text=c.text,
-                        citations=[
-                            dict(
-                                doc_id=x.source.hit.doc_id,
-                                page=x.source.hit.page_num,
-                                quote=x.quote,
-                            )
+                    {
+                        "text": c.text,
+                        "citations": [
+                            {
+                                "doc_id": x.source.hit.doc_id,
+                                "page": x.source.hit.page_num,
+                                "quote": x.quote,
+                            }
                             for x in c.citations
                         ],
-                    )
+                    }
                     for c in outcome.response.claims
                 ],
             )
@@ -259,7 +260,7 @@ def run(mode, path, resume):
                     InterruptedError("Прервано до сохранения, время неизвестно")
                 )
     else:
-        data = dict(config=cfg, sessions=[], rows=[])
+        data = {"config": cfg, "sessions": [], "rows": []}
         with path.open("x", encoding="utf-8") as out:
             json.dump(data, out, ensure_ascii=False)
     if [q["id"] for q in questions[: len(data["rows"])]] != [
@@ -271,7 +272,7 @@ def run(mode, path, resume):
         if resume:
             save(path, data)
         return
-    session = dict(started=now(), tool_commit=git(HERE, "rev-parse", "HEAD"))
+    session = {"started": now(), "tool_commit": git(HERE, "rev-parse", "HEAD")}
     data["sessions"].append(session)
     save(path, data)
     try:
@@ -283,13 +284,13 @@ def run(mode, path, resume):
         raise
     for i, q in enumerate(remaining):
         query = Query(**q["query"])
-        row = dict(
-            id=q["id"],
-            session=len(data["sessions"]),
-            first=i == 0,
-            started=now(),
-            pending=True,
-        )
+        row = {
+            "id": q["id"],
+            "session": len(data["sessions"]),
+            "first": i == 0,
+            "started": now(),
+            "pending": True,
+        }
         data["rows"].append(row)
         save(path, data)
         measure(app, query, mode, row)
