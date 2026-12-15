@@ -10,6 +10,7 @@ from pathlib import Path
 from statistics import mean
 
 from evaluate_lexical_v3 import ROOT, _metrics, pilot_cases, read_csv
+
 from yearproj.lexical_preprocessing import TextFeatures
 from yearproj.retrieval_v3_data import load_release
 from yearproj.staged_retrieval import SearchPlan, StagedRetriever
@@ -32,7 +33,7 @@ def verify(inputs: Path) -> None:
     """Пересчитать метрики Q3 и повторить финал, Oracle и диагностическую глубину 2."""
     release = load_release(inputs / "data/jsons")
     cases = pilot_cases(inputs, release, "Q3")
-    config = json.loads((REPORT / "run.json").read_bytes())
+    config = json.loads((ROOT / "configs/retrieval/lexical_v3.json").read_bytes())
     table = read_csv(REPORT / "all_metrics.csv")
     experiment_keys = {(row["family"], row["scenario"], row["run"]) for row in table}
     _check(len(table) == 564 and len(experiment_keys) == 118, "Размер таблицы аудита")

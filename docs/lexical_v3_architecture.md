@@ -129,13 +129,13 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-path = Path("notebooks/lexical_retrieval_v3.ipynb")
+path = Path("notebooks/lexical_retrieval_finalization.ipynb")
 notebook = nbformat.read(path, as_version=4)
 NotebookClient(notebook, kernel_name="python3", timeout=120).execute()
 print("Выполненных кодовых ячеек:", sum(c.cell_type == "code" for c in notebook.cells))
 PY
 ```
 
-Полные артефакты и методология диагностики приведены в [детальном отчёте](../reports/lexical_v3/detailed_analysis.md). Для плоских контрольных экспериментов доступны отдельные инструкции [v1](lexical_retrieval.md) и [v2](../reports/lexical_v2/README.md#воспроизведение-и-следующий-независимый-набор).
+Полные артефакты и методология диагностики приведены в [детальном отчёте](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v3/detailed_analysis.md). Для плоских контрольных экспериментов доступны отдельные инструкции [v1](https://github.com/rag-year-project/ragproj/blob/v0.3.0/docs/lexical_retrieval.md) и [v2](https://github.com/rag-year-project/ragproj/blob/v0.3.0/reports/lexical_v2/README.md#воспроизведение-и-следующий-независимый-набор).
 
 Опубликованный финал BM25 использует MaxP, жёсткий top‑5 и символьные триграммы. Флаг query expansion включён, фактических словарных дополнений в Q3 нет. Финал TF‑IDF использует полный текст мануала, мягкий top‑5 и триграммы. Профильные представления, матрица, заголовки и E7 образуют отдельные исследовательские конфигурации. Бинарный nDCG в детальном аудите считается по известному Gold, а Complete Evidence Rate требует групп обязательных доказательств. Результаты пилота описывают наблюдаемую выборку. Независимая экспертная оценка остаётся открытой.

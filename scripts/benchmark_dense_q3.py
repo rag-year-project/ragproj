@@ -184,7 +184,7 @@ def main():
         raise ValueError("Сценарии Q3 и утверждённый Gold должны покрывать один набор вопросов")
     release = load_release(args.corpus_root, expanded_snapshot=args.expanded_snapshot)
     release = replace(release, original=replace(release.original, pages=eligible))
-    config = ROOT / "reports/lexical_v3/run.json"
+    config = ROOT / "configs/retrieval/lexical_v3.json"
     plan, analyzer, params = archived_bm25_plan(config)
     router = StagedRetriever(release, analyzer=analyzer, **params)
     model_load_ms, dense = _dense(args, index, gold, queries, router, plan)

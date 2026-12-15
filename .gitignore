@@ -19,3 +19,12 @@ reports/eda/previews/
 reports/eda/pages_text.jsonl
 !reports/eda/overview.png
 !reports/eda/contact_sheet.png
+
+# Local runs and generated EDA artifacts
+/output/
+/outputs/
+/.ruff_cache/
+/reports/eda/notebooks/
+/reports/eda/page_review_queue.csv
+/reports/eda/text_quality_review.csv
+/reports/eda/questions.csv

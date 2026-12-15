@@ -62,7 +62,7 @@ def main() -> None:
     lexical = plan = None
     if args.mode == "routed-bm25" or getattr(args, "with_evidence", False):
         release = load_release(args.corpus_root, expanded_snapshot=args.expanded_snapshot)
-        plan, analyzer, params = archived_bm25_plan(ROOT / "reports/lexical_v3/run.json")
+        plan, analyzer, params = archived_bm25_plan(ROOT / "configs/retrieval/lexical_v3.json")
         lexical = StagedRetriever(release, analyzer=analyzer, **params)
     if args.command == "search":
         context = extract_query(args.question, lexical.release) if lexical is not None else Query(args.question)
