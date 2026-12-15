@@ -80,9 +80,19 @@ class LlamaCppGeneratorTest(unittest.TestCase):
             self.generator.generate("Система", "Вопрос", max_tokens=64)
         self.assertEqual(raised.exception.kind, "timeout")
 
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
+    def test_docker_desktop_host(self, connection):
+        self.reply(connection, 200, {"input_tokens": 42})
+        client = LlamaCppGenerator("http://host.docker.internal:18081", timeout=180)
+        client.count_messages("Система", "Вопрос")
+        connection.assert_called_once_with("host.docker.internal", 18081, timeout=180)
+
     def test_remote_and_invalid_generation_args_are_rejected(self):
         for url in (
             "https://example.org",
+            "http://example.org",
+            "http://host.docker.internal.example.org",
+            "http://host.docker.internal@host",
             "http://127.0.0.1@host",
             "http://localhost/api",
         ):

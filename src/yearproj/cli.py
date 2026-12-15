@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from contextlib import nullcontext
 from dataclasses import asdict
@@ -265,15 +266,19 @@ def main(argv=None):
     parser.add_argument("--retriever", choices=("bm25", "tfidf", "e5"), default="bm25")
     parser.add_argument("--e5-index", type=Path)
     parser.add_argument("--e5-model-dir", type=Path)
-    parser.add_argument("--url", default=DEFAULT_URL)
-    parser.add_argument("--generator-model", default=DEFAULT_MODEL)
+    parser.add_argument("--url", default=os.getenv("LLAMA_URL", DEFAULT_URL))
+    parser.add_argument(
+        "--generator-model", default=os.getenv("LLAMA_MODEL", DEFAULT_MODEL)
+    )
     parser.add_argument("--extractive", action="store_true")
     parser.add_argument(
         "--strict", action="store_true", help="Не восстанавливать частичный ответ"
     )
     parser.add_argument("--decoding", choices=DECODING)
     parser.add_argument("--no-repair", action="store_true")
-    parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument(
+        "--timeout", type=float, default=os.getenv("RAG_TIMEOUT_SECONDS", "120")
+    )
     parser.add_argument("--context-window", type=int, default=4096)
     parser.add_argument("--max-output-tokens", type=int, default=512)
     parser.add_argument("--top-k", type=int, default=10)

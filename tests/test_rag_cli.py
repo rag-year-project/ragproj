@@ -1,6 +1,7 @@
 """Сквозные проверки терминала на небольшом корпусе и управляемом генераторе."""
 
 import json
+import os
 import unittest
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from io import StringIO
@@ -78,6 +79,33 @@ class TestTerminalRag(unittest.TestCase):
 
     def run_cli(self, *args):
         return run_text_rag.main(["--chunks", str(self.chunks), "--strict", *args])
+
+    @patch.dict(
+        os.environ,
+        LLAMA_URL="http://host.docker.internal:18081",
+        LLAMA_MODEL="local-7b",
+        RAG_TIMEOUT_SECONDS="180",
+    )
+    def test_model_environment_and_cli_overrides(self):
+        self.run_cli("--question", "Вопрос")
+        settings = self.backend.call_args.kwargs
+        self.assertEqual(settings["base_url"], "http://host.docker.internal:18081")
+        self.assertEqual(settings["model_id"], "local-7b")
+        self.assertEqual(settings["timeout"], 180.0)
+        self.run_cli(
+            "--question",
+            "Вопрос",
+            "--url",
+            "http://localhost:19191",
+            "--generator-model",
+            "other",
+            "--timeout",
+            "45",
+        )
+        settings = self.backend.call_args.kwargs
+        self.assertEqual(settings["base_url"], "http://localhost:19191")
+        self.assertEqual(settings["model_id"], "other")
+        self.assertEqual(settings["timeout"], 45.0)
 
     def test_custom_options_reach_shared_factory(self):
         with patch.object(run_text_rag, "_terminal", return_value=0) as terminal:

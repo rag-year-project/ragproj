@@ -88,7 +88,8 @@ class LlamaCppGenerator:
         address = urlsplit(base_url)
         if (
             address.scheme != "http"
-            or address.hostname not in {"127.0.0.1", "::1", "localhost"}
+            or address.hostname
+            not in {"127.0.0.1", "::1", "localhost", "host.docker.internal"}
             or address.username is not None
             or address.password is not None
             or address.path not in {"", "/"}

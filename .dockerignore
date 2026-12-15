@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!src/yearproj/**/*.py
+!src/yearproj/assets.json
+!src/yearproj/lexical_v3.json

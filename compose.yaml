@@ -1,0 +1,14 @@
+services:
+  rag:
+    build: .
+    environment:
+      LLAMA_URL: ${LLAMA_URL:-http://host.docker.internal:18081}
+      LLAMA_MODEL: ${LLAMA_MODEL:-qwen2.5-7b-instruct-q4_k_m}
+      YEARPROJ_CACHE: ${YEARPROJ_CACHE:-/var/lib/yearproj}
+      RAG_TIMEOUT_SECONDS: ${RAG_TIMEOUT_SECONDS:-180}
+      RAG_MODE: ${RAG_MODE:-live}
+    volumes:
+      - corpus:/var/lib/yearproj
+
+volumes:
+  corpus:
