@@ -1,0 +1,1043 @@
+{
+  "scope": "Literal regional evaluation. Routed estimates project full-page Tesseract words by their centers or re-render native extraction within the clip. Technical anchors are checked against saved full-page corpus text.",
+  "reference_sha256": "1bc5d47c4a9bd494c8446a556d43ea89d2758106831a985e78babe09d186b5cc",
+  "corpus_v2_sha256": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+  "versions": {
+    "pymupdf": "2.1",
+    "tesserocr": "2.11.0",
+    "paddleocr": "3.7.0",
+    "onnxruntime": "1.31.1",
+    "rapidfuzz": "3.14.7"
+  },
+  "regions": 13,
+  "metric_regions": 10,
+  "micro": {
+    "native_clip": {
+      "chars": 1206,
+      "words": 171,
+      "char_edits": 865,
+      "word_edits": 158,
+      "cer": 0.7172470978441128,
+      "wer": 0.9239766081871345
+    },
+    "tesseract_clip": {
+      "chars": 1206,
+      "words": 171,
+      "char_edits": 15,
+      "word_edits": 6,
+      "cer": 0.012437810945273632,
+      "wer": 0.03508771929824561
+    },
+    "paddleocr_clip": {
+      "chars": 1206,
+      "words": 171,
+      "char_edits": 10,
+      "word_edits": 4,
+      "cer": 0.008291873963515755,
+      "wer": 0.023391812865497075
+    },
+    "v1_routed_region": {
+      "chars": 1206,
+      "words": 171,
+      "char_edits": 312,
+      "word_edits": 76,
+      "cer": 0.25870646766169153,
+      "wer": 0.4444444444444444
+    },
+    "v2_routed_region": {
+      "chars": 1206,
+      "words": 171,
+      "char_edits": 2,
+      "word_edits": 1,
+      "cer": 0.001658374792703151,
+      "wer": 0.005847953216374269
+    }
+  },
+  "man70_micro": {
+    "native_clip": {
+      "chars": 639,
+      "words": 87,
+      "char_edits": 310,
+      "word_edits": 75,
+      "cer": 0.48513302034428796,
+      "wer": 0.8620689655172413
+    },
+    "tesseract_clip": {
+      "chars": 639,
+      "words": 87,
+      "char_edits": 12,
+      "word_edits": 5,
+      "cer": 0.018779342723004695,
+      "wer": 0.05747126436781609
+    },
+    "paddleocr_clip": {
+      "chars": 639,
+      "words": 87,
+      "char_edits": 9,
+      "word_edits": 3,
+      "cer": 0.014084507042253521,
+      "wer": 0.034482758620689655
+    },
+    "v1_routed_region": {
+      "chars": 639,
+      "words": 87,
+      "char_edits": 310,
+      "word_edits": 75,
+      "cer": 0.48513302034428796,
+      "wer": 0.8620689655172413
+    },
+    "v2_routed_region": {
+      "chars": 639,
+      "words": 87,
+      "char_edits": 0,
+      "word_edits": 0,
+      "cer": 0.0,
+      "wer": 0.0
+    }
+  },
+  "independent_micro": {
+    "native_clip": {
+      "chars": 88,
+      "words": 10,
+      "char_edits": 44,
+      "word_edits": 5,
+      "cer": 0.5,
+      "wer": 0.5
+    },
+    "tesseract_clip": {
+      "chars": 88,
+      "words": 10,
+      "char_edits": 7,
+      "word_edits": 3,
+      "cer": 0.07954545454545454,
+      "wer": 0.3
+    },
+    "paddleocr_clip": {
+      "chars": 88,
+      "words": 10,
+      "char_edits": 0,
+      "word_edits": 0,
+      "cer": 0.0,
+      "wer": 0.0
+    },
+    "v1_routed_region": {
+      "chars": 88,
+      "words": 10,
+      "char_edits": 14,
+      "word_edits": 4,
+      "cer": 0.1590909090909091,
+      "wer": 0.4
+    },
+    "v2_routed_region": {
+      "chars": 88,
+      "words": 10,
+      "char_edits": 2,
+      "word_edits": 1,
+      "cer": 0.022727272727272728,
+      "wer": 0.1
+    }
+  },
+  "check_totals": {
+    "total": 34,
+    "v1": 21,
+    "v2": 34
+  },
+  "checks_by_kind": {
+    "drink_name": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "duration": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "equipment_term": {
+      "total": 2,
+      "v1": 2,
+      "v2": 2
+    },
+    "error_code": {
+      "total": 2,
+      "v1": 2,
+      "v2": 2
+    },
+    "figure_number": {
+      "total": 1,
+      "v1": 1,
+      "v2": 1
+    },
+    "heading": {
+      "total": 3,
+      "v1": 2,
+      "v2": 3
+    },
+    "instruction": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "literal": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "model_code": {
+      "total": 1,
+      "v1": 1,
+      "v2": 1
+    },
+    "negation": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "part_code": {
+      "total": 2,
+      "v1": 2,
+      "v2": 2
+    },
+    "quantities": {
+      "total": 3,
+      "v1": 3,
+      "v2": 3
+    },
+    "quantity": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "section_heading": {
+      "total": 1,
+      "v1": 0,
+      "v2": 1
+    },
+    "table_term": {
+      "total": 2,
+      "v1": 2,
+      "v2": 2
+    },
+    "technical_terms": {
+      "total": 2,
+      "v1": 1,
+      "v2": 2
+    },
+    "term": {
+      "total": 2,
+      "v1": 0,
+      "v2": 2
+    },
+    "unit": {
+      "total": 4,
+      "v1": 3,
+      "v2": 4
+    },
+    "warning": {
+      "total": 3,
+      "v1": 2,
+      "v2": 3
+    }
+  },
+  "fragments": [
+    {
+      "fragment_id": 1,
+      "doc_id": "MAN-70",
+      "page_num": 1,
+      "clip": [
+        0.6,
+        0.078,
+        0.96,
+        0.11
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "independent_visual_reader",
+      "checks": [
+        {
+          "kind": "model_code",
+          "literal": "ECAM22X.6Y - 22X.8Y",
+          "v1": true,
+          "v2": true
+        }
+      ],
+      "reference": "ECAM22X.6Y - 22X.8Y",
+      "predictions": {
+        "native_clip": "ECAM22X.6Y - 22X.8Y",
+        "tesseract_clip": "FCAM?2X.6Y - 22X.8Y",
+        "paddleocr_clip": "ECAM22X.6Y - 22X.8Y",
+        "v1_routed_region": "ECAM22X.6Y - 22X.8Y",
+        "v2_routed_region": "ECAM22X.6Y - 22X.8Y"
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 19,
+          "words": 3,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "tesseract_clip": {
+          "chars": 19,
+          "words": 3,
+          "char_edits": 2,
+          "word_edits": 1
+        },
+        "paddleocr_clip": {
+          "chars": 19,
+          "words": 3,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 19,
+          "words": 3,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v2_routed_region": {
+          "chars": 19,
+          "words": 3,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 2,
+      "doc_id": "MAN-70",
+      "page_num": 10,
+      "clip": [
+        0.52,
+        0.03,
+        0.97,
+        0.12
+      ],
+      "metric_eligible": false,
+      "annotation_origin": "independent_visual_reader",
+      "checks": [
+        {
+          "kind": "section_heading",
+          "literal": "8.6 Ополаскивание",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "term",
+          "literal": "горячую воду",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "literal",
+          "literal": "внутреннюю систему машины",
+          "v1": false,
+          "v2": true
+        }
+      ]
+    },
+    {
+      "fragment_id": 3,
+      "doc_id": "MAN-70",
+      "page_num": 10,
+      "clip": [
+        0.52,
+        0.118,
+        0.938,
+        0.157
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "part_code",
+          "literal": "A16",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "quantity",
+          "literal": "100 мл",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "figure_number",
+          "literal": "5",
+          "v1": true,
+          "v2": true
+        }
+      ],
+      "reference": "1. Поместите под узел подачи кофе (A16) емкость мини-\nмального объема 100 мл (рис. 5).",
+      "predictions": {
+        "native_clip": "*\n1. \n/о21ст3т1 5о8 *C10 5о8(A3 'оф1 (A16) 12'ост6 23н3-\n2(06ноBо о-S12( 100 20 (р3с. 5).",
+        "tesseract_clip": "1. Поместите под узел подачи кофе (A16) емкость мини-\nмального объема 100 мл (рис. 5)",
+        "paddleocr_clip": "1. Поместите под узел подачи кофе (А16) емкость мини-\nмального объема 100 мл (рис. 5).",
+        "v1_routed_region": "*\n1. \n/о21ст3т1 5о8 *C10 5о8(A3 'оф1 (A16) 12'ост6 23н3-\n2(06ноBо о-S12( 100 20 (р3с. 5).",
+        "v2_routed_region": "1. Поместите под узел подачи кофе (A16) емкость мини-\nмального объема 100 мл (рис. 5)."
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 86,
+          "words": 15,
+          "char_edits": 40,
+          "word_edits": 12
+        },
+        "tesseract_clip": {
+          "chars": 86,
+          "words": 15,
+          "char_edits": 1,
+          "word_edits": 1
+        },
+        "paddleocr_clip": {
+          "chars": 86,
+          "words": 15,
+          "char_edits": 1,
+          "word_edits": 1
+        },
+        "v1_routed_region": {
+          "chars": 86,
+          "words": 15,
+          "char_edits": 40,
+          "word_edits": 12
+        },
+        "v2_routed_region": {
+          "chars": 86,
+          "words": 15,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 4,
+      "doc_id": "MAN-70",
+      "page_num": 10,
+      "clip": [
+        0.52,
+        0.159,
+        0.938,
+        0.234
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "part_code",
+          "literal": "B4",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "duration",
+          "literal": "5 секунд",
+          "v1": false,
+          "v2": true
+        }
+      ],
+      "reference": "2. Удерживайте нажатой кнопку (B4) минимум 5\nсекунд: подача начинается и останавливается автома-\nтически (если требуется остановить раньше, нажмите\nэту же кнопку).",
+      "predictions": {
+        "native_clip": "2. \n>81р93+(7т1 н(9(то7 'но5'* \n (B4) 23н32*2 5 \nс1'*н8: 5о8(A( н(A3н(1тс; 3 ост(н(+03+(1тс; (+то2(-\nт3A1с'3 (1с03 тр1-*1тс; ост(но+3т6 р(н6:1, н(923т1 \nэт* 91 'но5'*).",
+        "tesseract_clip": "Удерживайте нажатой кнопку (8) (B4) минимум 5\nсекунд: подача начинается и останавливается автома-\nтически (если требуется остановить раньше, нажмите\nэту же кнопку).",
+        "paddleocr_clip": "2.\nУдерживайте нажатой\nкнопку\n(B4)\nминимум 5\nCLEAN\nсекунд: подача начинается и останавливается автома-\nтически\n1 (если требуется остановить раньше, нажмите\nэту же кнопку).",
+        "v1_routed_region": "2. \n>81р93+(7т1 н(9(то7 'но5'* \n (B4) 23н32*2 5 \nс1'*н8: 5о8(A( н(A3н(1тс; 3 ост(н(+03+(1тс; (+то2(-\nт3A1с'3 (1с03 тр1-*1тс; ост(но+3т6 р(н6:1, н(923т1 \nэт* 91 'но5'*).",
+        "v2_routed_region": "2. Удерживайте нажатой кнопку (B4) минимум 5\nсекунд: подача начинается и останавливается автома-\nтически (если требуется остановить раньше, нажмите\nэту же кнопку)."
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 163,
+          "words": 22,
+          "char_edits": 85,
+          "word_edits": 19
+        },
+        "tesseract_clip": {
+          "chars": 163,
+          "words": 22,
+          "char_edits": 7,
+          "word_edits": 2
+        },
+        "paddleocr_clip": {
+          "chars": 163,
+          "words": 22,
+          "char_edits": 8,
+          "word_edits": 2
+        },
+        "v1_routed_region": {
+          "chars": 163,
+          "words": 22,
+          "char_edits": 85,
+          "word_edits": 19
+        },
+        "v2_routed_region": {
+          "chars": 163,
+          "words": 22,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 5,
+      "doc_id": "MAN-70",
+      "page_num": 14,
+      "clip": [
+        0.04,
+        0.16,
+        0.48,
+        0.3
+      ],
+      "metric_eligible": false,
+      "annotation_origin": "independent_visual_reader",
+      "checks": [
+        {
+          "kind": "quantities",
+          "literal": "250",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "quantities",
+          "literal": "20",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "quantities",
+          "literal": "420",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "unit",
+          "literal": "мл",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "drink_name",
+          "literal": "Hot water",
+          "v1": false,
+          "v2": true
+        }
+      ]
+    },
+    {
+      "fragment_id": 6,
+      "doc_id": "MAN-70",
+      "page_num": 15,
+      "clip": [
+        0.02,
+        0.025,
+        0.98,
+        0.077
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "independent_visual_reader",
+      "checks": [
+        {
+          "kind": "instruction",
+          "literal": "Выполните настройки машины",
+          "v1": false,
+          "v2": true
+        }
+      ],
+      "reference": "2. Выполните настройки машины:",
+      "predictions": {
+        "native_clip": "2. *BпDлнLте наCтHDйкL KаTLнB:",
+        "tesseract_clip": "2. Выполните настройки машины:\n-",
+        "paddleocr_clip": "2.\nВыполните настройки машины:",
+        "v1_routed_region": "2. *BпDлнLте наCтHDйкL KаTLнB:",
+        "v2_routed_region": "2. Выполните настройки машины:"
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 30,
+          "words": 4,
+          "char_edits": 12,
+          "word_edits": 3
+        },
+        "tesseract_clip": {
+          "chars": 30,
+          "words": 4,
+          "char_edits": 2,
+          "word_edits": 1
+        },
+        "paddleocr_clip": {
+          "chars": 30,
+          "words": 4,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 30,
+          "words": 4,
+          "char_edits": 12,
+          "word_edits": 3
+        },
+        "v2_routed_region": {
+          "chars": 30,
+          "words": 4,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 7,
+      "doc_id": "MAN-13",
+      "page_num": 6,
+      "clip": [
+        0.578,
+        0.125,
+        0.98,
+        0.15
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "independent_visual_reader",
+      "checks": [
+        {
+          "kind": "warning",
+          "literal": "WARNING",
+          "v1": true,
+          "v2": true
+        }
+      ],
+      "reference": "WARNING",
+      "predictions": {
+        "native_clip": "WARNING",
+        "tesseract_clip": "WARNING",
+        "paddleocr_clip": "WARNING",
+        "v1_routed_region": "WARNING",
+        "v2_routed_region": "WARNING"
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 7,
+          "words": 1,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "tesseract_clip": {
+          "chars": 7,
+          "words": 1,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "paddleocr_clip": {
+          "chars": 7,
+          "words": 1,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 7,
+          "words": 1,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v2_routed_region": {
+          "chars": 7,
+          "words": 1,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 8,
+      "doc_id": "MAN-54",
+      "page_num": 8,
+      "clip": [
+        0.05,
+        0.029,
+        0.77,
+        0.085
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "independent_visual_reader",
+      "checks": [
+        {
+          "kind": "heading",
+          "literal": "Accessories/Parts Identification",
+          "v1": true,
+          "v2": true
+        }
+      ],
+      "reference": "Accessories/Parts Identification",
+      "predictions": {
+        "native_clip": "",
+        "tesseract_clip": "Accessories/Parts Identification Cs",
+        "paddleocr_clip": "Accessories/Parts Identification",
+        "v1_routed_region": "Accessories/Parts Identification ©",
+        "v2_routed_region": "Accessories/Parts Identification ©"
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 32,
+          "words": 2,
+          "char_edits": 32,
+          "word_edits": 2
+        },
+        "tesseract_clip": {
+          "chars": 32,
+          "words": 2,
+          "char_edits": 3,
+          "word_edits": 1
+        },
+        "paddleocr_clip": {
+          "chars": 32,
+          "words": 2,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 32,
+          "words": 2,
+          "char_edits": 2,
+          "word_edits": 1
+        },
+        "v2_routed_region": {
+          "chars": 32,
+          "words": 2,
+          "char_edits": 2,
+          "word_edits": 1
+        }
+      }
+    },
+    {
+      "fragment_id": 9,
+      "doc_id": "MAN-1",
+      "page_num": 64,
+      "clip": [
+        0.423,
+        0.139,
+        0.925,
+        0.261
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "unit",
+          "literal": "230V",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "unit",
+          "literal": "50 Hz",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "unit",
+          "literal": "19mb",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "equipment_term",
+          "literal": "Earth Continuity",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "equipment_term",
+          "literal": "Short Circuit",
+          "v1": true,
+          "v2": true
+        }
+      ],
+      "reference": "10.1.1 Initial error fault finding checks\nCheck that gas, water and electrical supplies are available at the boiler.\nElectrical supply = 230V ~ 50 Hz.\nThe minimum gas pressure at the meter is 19mb.\nCarry out electrical system checks, i.e. Earth Continuity, Resistance to\nEarth, Short Circuit and Polarity with a suitable meter.\nEnsure all external controls are calling for heat and check all external\nand internal fuses.",
+      "predictions": {
+        "native_clip": "\u0014\u0013\u0011\u0014\u0011\u0014\u0003\n,QLWLDO\u0003HUURU\u0003IDXOW\u0003ILQGLQJ\u0003FKHFNV\n&KHFN\u0003WKDW\u0003JDV\u000f\u0003ZDWHU\u0003DQG\u0003HOHFWULFDO\u0003VXSSOLHV\u0003DUH\u0003DYDLODEOH\u0003DW\u0003WKH\u0003ERLOHU\u0011\n(OHFWULFDO\u0003VXSSO\\\u0003 \u0003\u0015\u0016\u00139\u0003a\u0003\u0018\u0013\u0003+]\u0011\n7KH\u0003PLQLPXP\u0003JDV\u0003SUHVVXUH\u0003DW\u0003WKH\u0003PHWHU\u0003LV\u0003\u0014\u001cPE\u0011\n&DUU\\\u0003RXW\u0003HOHFWULFDO\u0003V\\VWHP\u0003FKHFNV\u000f\u0003L\u0011H\u0011\u0003(DUWK\u0003&RQWLQXLW\\\u000f\u00035HVLVWDQFH\u0003WR\u0003\n(DUWK\u000f\u00036KRUW\u0003&LUFXLW\u0003DQG\u00033RODULW\\\u0003ZLWK\u0003D\u0003VXLWDEOH\u0003PHWHU\u0011\n(QVXUH\u0003DOO\u0003H[WHUQDO\u0003FRQWUROV\u0003DUH\u0003FDOOLQJ\u0003IRU\u0003KHDW\u0003DQG\u0003FKHFN\u0003DOO\u0003H[WHUQDO\u0003\nDQG\u0003LQWHUQDO\u0003IXVHV\u0011",
+        "tesseract_clip": "10.1.1 Initial error fault finding checks\n\nCheck that gas, water and electrical supplies are available at the boiler.\nElectrical supply = 230V ~ 50 Hz.\n\nThe minimum gas pressure at the meter is 19mb.\n\nCarry out electrical system checks, i.e. Earth Continuity, Resistance to\nEarth, Short Circuit and Polarity with a suitable meter.\n\nEnsure all external controls are calling for heat and check all external\nand internal fuses.",
+        "paddleocr_clip": "10.1.1\nInitial error fault finding checks\nCheck that gas, water and electrical supplies are available at the boiler.\nElectrical supply = 230V ~ 50 Hz.\nThe minimum gas pressure at the meter is 19mb.\nCarry out electrical system checks, i.e. Earth Continuity, Resistance to\nEarth, Short Circuit and Polarity with a suitable meter.\nEnsure all external controls are calling for heat and check all external\nand internal fuses.",
+        "v1_routed_region": "10.1.1 Initial error fault finding checks\nCheck that gas, water and electrical supplies are available at the boiler.\nElectrical supply = 230V ~ 50 Hz.\nThe minimum gas pressure at the meter is 19mb.\nCarry out electrical system checks, i.e. Earth Continuity, Resistance to\nEarth, Short Circuit and Polarity with a suitable meter.\nEnsure all external controls are calling for heat and check all external\nand internal fuses.",
+        "v2_routed_region": "10.1.1 Initial error fault finding checks\nCheck that gas, water and electrical supplies are available at the boiler.\nElectrical supply = 230V ~ 50 Hz.\nThe minimum gas pressure at the meter is 19mb.\nCarry out electrical system checks, i.e. Earth Continuity, Resistance to\nEarth, Short Circuit and Polarity with a suitable meter.\nEnsure all external controls are calling for heat and check all external\nand internal fuses."
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 420,
+          "words": 68,
+          "char_edits": 415,
+          "word_edits": 68
+        },
+        "tesseract_clip": {
+          "chars": 420,
+          "words": 68,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "paddleocr_clip": {
+          "chars": 420,
+          "words": 68,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 420,
+          "words": 68,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v2_routed_region": {
+          "chars": 420,
+          "words": 68,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 10,
+      "doc_id": "MAN-1",
+      "page_num": 64,
+      "clip": [
+        0.086,
+        0.378,
+        0.375,
+        0.706
+      ],
+      "metric_eligible": false,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "error_code",
+          "literal": "09",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "error_code",
+          "literal": "118",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "table_term",
+          "literal": "Gas valve connection cable",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "table_term",
+          "literal": "Primary system water pressure too low",
+          "v1": true,
+          "v2": true
+        }
+      ]
+    },
+    {
+      "fragment_id": 11,
+      "doc_id": "MAN-79",
+      "page_num": 4,
+      "clip": [
+        0.104,
+        0.52,
+        0.888,
+        0.612
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "heading",
+          "literal": "НАЗНАЧЕНИЕ",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "technical_terms",
+          "literal": "охлаждения, обогрева, осушения и вентиляции воздуха",
+          "v1": true,
+          "v2": true
+        }
+      ],
+      "reference": "НАЗНАЧЕНИЕ\nПрибор предназначен для охлаждения, обогрева, осушения и вентиляции воздуха в\nбытовых помещениях.",
+      "predictions": {
+        "native_clip": "",
+        "tesseract_clip": "НАЗНАЧЕНИЕ\n\nПрибор предназначен для охлаждения, обогрева, осушения и вентиляции воздуха в\nбытовых помещениях.",
+        "paddleocr_clip": "НА3НАЧЕНИЕ\nПрибор предназначен для охлаждения, обогрева, осушения и вентиляции воздуха в\nбытовых помещениях.",
+        "v1_routed_region": "НАЗНАЧЕНИЕ\nПрибор предназначен для охлаждения, обогрева, осушения и вентиляции воздуха в\nбытовых помещениях.",
+        "v2_routed_region": "НАЗНАЧЕНИЕ\nПрибор предназначен для охлаждения, обогрева, осушения и вентиляции воздуха в\nбытовых помещениях."
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 108,
+          "words": 13,
+          "char_edits": 108,
+          "word_edits": 13
+        },
+        "tesseract_clip": {
+          "chars": 108,
+          "words": 13,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "paddleocr_clip": {
+          "chars": 108,
+          "words": 13,
+          "char_edits": 1,
+          "word_edits": 1
+        },
+        "v1_routed_region": {
+          "chars": 108,
+          "words": 13,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v2_routed_region": {
+          "chars": 108,
+          "words": 13,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 12,
+      "doc_id": "MAN-70",
+      "page_num": 9,
+      "clip": [
+        0.063,
+        0.118,
+        0.48,
+        0.192
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "warning",
+          "literal": "Внимание!",
+          "v1": true,
+          "v2": true
+        },
+        {
+          "kind": "negation",
+          "literal": "Не используйте",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "technical_terms",
+          "literal": "карамелизированный кофе",
+          "v1": false,
+          "v2": true
+        }
+      ],
+      "reference": "Внимание!\nНе используйте зеленые, засахаренные зерна или караме-\nлизированный кофе, поскольку они могут приклеиться к\nкофемолке и вывести ее из строя.",
+      "predictions": {
+        "native_clip": "Внимание! \nН1 3с5о06C*7т1 C101н,1, C(с(.(р1нн,1 C1рн( 303 '(р(21-\n03C3ро+(нн,7 'оф1, 5ос'о06'* он3 2оB*т 5р3'013т6с; ' \n'оф12о0'1 3 +,+1ст3 11 3C стро;.",
+        "tesseract_clip": "Внимание!\nНе используйте зеленые, засахаренные зерна или караме-\nлизированный кофе, поскольку они могут приклеиться к\nкофемолке и вывести ее из строя.",
+        "paddleocr_clip": "Внимание!\nНе используйте зеленые, засахаренные зерна или караме-\nлизированный кофе, поскольку они могут приклеиться к\nкофемолке и вывести ее из строя.",
+        "v1_routed_region": "Внимание! \nН1 3с5о06C*7т1 C101н,1, C(с(.(р1нн,1 C1рн( 303 '(р(21-\n03C3ро+(нн,7 'оф1, 5ос'о06'* он3 2оB*т 5р3'013т6с; ' \n'оф12о0'1 3 +,+1ст3 11 3C стро;.",
+        "v2_routed_region": "Внимание!\nНе используйте зеленые, засахаренные зерна или караме-\nлизированный кофе, поскольку они могут приклеиться к\nкофемолке и вывести ее из строя."
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 150,
+          "words": 21,
+          "char_edits": 80,
+          "word_edits": 20
+        },
+        "tesseract_clip": {
+          "chars": 150,
+          "words": 21,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "paddleocr_clip": {
+          "chars": 150,
+          "words": 21,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 150,
+          "words": 21,
+          "char_edits": 80,
+          "word_edits": 20
+        },
+        "v2_routed_region": {
+          "chars": 150,
+          "words": 21,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    },
+    {
+      "fragment_id": 13,
+      "doc_id": "MAN-70",
+      "page_num": 25,
+      "clip": [
+        0.062,
+        0.044,
+        0.936,
+        0.101
+      ],
+      "metric_eligible": true,
+      "annotation_origin": "visual_followup",
+      "checks": [
+        {
+          "kind": "heading",
+          "literal": "УСТРАНЕНИЕ НЕИСПРАВНОСТЕЙ",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "warning",
+          "literal": "не может быть устранена",
+          "v1": false,
+          "v2": true
+        },
+        {
+          "kind": "term",
+          "literal": "центр технической поддержки",
+          "v1": false,
+          "v2": true
+        }
+      ],
+      "reference": "18. УСТРАНЕНИЕ НЕИСПРАВНОСТЕЙ\nНиже перечислены некоторые возможные неисправности.\nЕсли проблема не может быть устранена описанным образом, необходимо обратиться в центр технической поддержки.",
+      "predictions": {
+        "native_clip": "18. УС3РА(Е()Е (Е)СПРА*(ОС3Е9  \nН391 51р1A3с01н, н1'отор,1 +оC2о9н,1 н13с5р(+ност3.  \nQс03 5ро-012( н1 2о91т -,т6 *стр(н1н( о53с(нн,2 о-р(Cо2, н1о-.о832о о-р(т3т6с; + ц1нтр т1.н3A1с'о7 5о881р9'3.",
+        "tesseract_clip": "18. УСТРАНЕНИЕ НЕИСПРАВНОСТЕЙ\n\nНиже перечислены некоторые возможные неисправности.\nЕсли проблема не может быть устранена описанным образом, необходимо обратиться в центр технической поддержки.",
+        "paddleocr_clip": "18. УСТРАНЕНИЕ НЕИСПРАВНОСТЕЙ\nНиже перечислены некоторые возможные неисправности.\nЕсли проблема не может быть устранена описанным образом, необходимо обратиться в центр технической поддержки.",
+        "v1_routed_region": "18. УС3РА(Е()Е (Е)СПРА*(ОС3Е9  \nН391 51р1A3с01н, н1'отор,1 +оC2о9н,1 н13с5р(+ност3.  \nQс03 5ро-012( н1 2о91т -,т6 *стр(н1н( о53с(нн,2 о-р(Cо2, н1о-.о832о о-р(т3т6с; + ц1нтр т1.н3A1с'о7 5о881р9'3.",
+        "v2_routed_region": "18. УСТРАНЕНИЕ НЕИСПРАВНОСТЕЙ\nНиже перечислены некоторые возможные неисправности.\nЕсли проблема не может быть устранена описанным образом, необходимо обратиться в центр технической поддержки."
+      },
+      "distances": {
+        "native_clip": {
+          "chars": 191,
+          "words": 22,
+          "char_edits": 93,
+          "word_edits": 21
+        },
+        "tesseract_clip": {
+          "chars": 191,
+          "words": 22,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "paddleocr_clip": {
+          "chars": 191,
+          "words": 22,
+          "char_edits": 0,
+          "word_edits": 0
+        },
+        "v1_routed_region": {
+          "chars": 191,
+          "words": 22,
+          "char_edits": 93,
+          "word_edits": 21
+        },
+        "v2_routed_region": {
+          "chars": 191,
+          "words": 22,
+          "char_edits": 0,
+          "word_edits": 0
+        }
+      }
+    }
+  ]
+}

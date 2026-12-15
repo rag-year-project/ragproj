@@ -1,0 +1,10 @@
+version: 1.1.1-dev (build 13098, commit 7b9a6d7ec)
+built with GNU 13.3.0 for Linux x86_64
+a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908 7c1a10d202d8788dbe5628dc962254d10654c853cae6aaeca0618f05490d4a46
+9eba04c5d75ba5a1595e45de734d36bef4e5cb98 aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173
+judge_gpu_layers=35
+judge_context=16384
+embedding_context=8192
+embedding_pooling=cls
+server_sha256=c50a076eb2007a396e6c7345f1862b0a340fcc497d13ddb2abeccc567bad2680
+requirements_lock_sha256=b987827eaac11b30a921d8e6181685c90a856bdfc45b54654ab887bee7eb4a27

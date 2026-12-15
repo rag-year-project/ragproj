@@ -1,0 +1,39 @@
+{
+  "backend": "b13098/7b9a6d7ec0d29416186e768d3e8c3800f7f06821",
+  "model": "qwen2.5-0.5b-instruct-q4_k_m",
+  "synthetic_probe": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "citation_id": {
+        "type": "string",
+        "enum": [
+          "current:E1.1"
+        ]
+      }
+    },
+    "required": [
+      "citation_id"
+    ],
+    "additionalProperties": false
+  },
+  "requested_wrong_id": "previous:E9.9",
+  "runs": {
+    "free": {
+      "text": "{\"citation_id\":\"previous:E9.9\"}",
+      "input_tokens": 34,
+      "output_tokens": 11,
+      "raw_text": null,
+      "shown_contexts": null,
+      "finish_reason": "stop"
+    },
+    "static": {
+      "text": "{\"citation_id\":\"current:E1.1\"}",
+      "input_tokens": 34,
+      "output_tokens": 11,
+      "raw_text": null,
+      "shown_contexts": null,
+      "finish_reason": "stop"
+    }
+  }
+}

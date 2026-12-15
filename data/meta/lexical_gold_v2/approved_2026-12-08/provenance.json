@@ -1,0 +1,29 @@
+{
+  "approved_on": "2026-12-08",
+  "approval": "Явное утверждение владельцем задачи в проектном чате",
+  "reviewed_commit": "12b3c37cdcbef3844c40d52741ce5142ca502960",
+  "retrieval_source_commit": "36839938fa804ebc904cd7692ae79511111587a6",
+  "scope": {
+    "questions": 15,
+    "historical_positive_judgments": 38,
+    "new_judgments_by_grade": {
+      "0": 9,
+      "1": 6,
+      "2": 6,
+      "3": 2
+    },
+    "confirmed_answer_records": 15,
+    "confirmed_evidence_groups": 35,
+    "excluded_from_approval": {
+      "unverified_candidate_pairs": 513,
+      "preliminary_pr_10_questions": 146
+    }
+  },
+  "sources_sha256": {
+    "data/meta/lexical_gold_v2/pilot.json": "e76541b8bc9ed64999d0d0bcd612b9f9297099e10d267c4f8eff949699af6b0d",
+    "data/meta/rag_answer_gold/pilot_proposed.json": "2dddee7cd6b3c5286e84da7b95736be89e8f58dc6f7933a4a1c14b4953d41efd",
+    "reports/lexical_finalization/priority_review.csv": "1b519cf98411e3d1c918c7decabd2488be7ffed7e5d58767d421e3bbc6f20989",
+    "data/meta/lexical_pilot/extended.csv": "f5c6162f787cd9ab21fa3fc491b55853098bf2bc389001fa03049ed5e289720b",
+    "reports/lexical_v3/query_results.jsonl.gz": "b3c877b24bb1f8130f94d3e4f8b8068f8286d1e4c4bb238fe92b60c9944561e8"
+  }
+}

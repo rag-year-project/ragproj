@@ -1,0 +1,19 @@
+{
+  "old": 315,
+  "new": 259,
+  "total": 574,
+  "visual_review_pairs": 23,
+  "visual_pages": 22,
+  "visual_pdfs": 5,
+  "decisions": {
+    "propose_add": 8,
+    "propose_auxiliary": 6,
+    "propose_reject": 9
+  },
+  "routing": {
+    "target_pdf_review": 22,
+    "historical_confirmed": 38,
+    "similar_model_applicability_unknown": 382,
+    "different_category_review": 109
+  }
+}

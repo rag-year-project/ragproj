@@ -1,0 +1,5 @@
+family,run,queries,median_top3_physical_pages,median_scope_physical_pages
+bm25,R05,15,62,59.5
+bm25,R06,15,62,59.5
+tfidf,R05,15,62,59.5
+tfidf,R06,15,105,59.5

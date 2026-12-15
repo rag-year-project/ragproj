@@ -1,0 +1,1589 @@
+{
+  "scope": "published_gpu_diagnostic_open_development_only",
+  "commit": "4ece91c74c5e90a222ca978065d6f27c78124134",
+  "historical_sha256": {
+    "reports/rag_gpu_iteration/judge_input.jsonl": "52253cc45ed97ee844d23012bb2bf16e4d9801d374aa132f5349e152b5d47765",
+    "reports/rag_gpu_iteration/judge_metrics.json": "79567d8805331e5368904689c83627d3aef4593df90cf73dfe913e558a6d2a02",
+    "reports/rag_gpu_iteration/judge_gemma_calibration.json": "110ac9e4ac3b880cfe06a92bce7c729d22311405077faf591226d92c871430cc",
+    "data/meta/benchmark_pilot_v1/development_validation.jsonl": "3c3b9afff4241809248b02c4f5962c399c06a35c0147277ab161146d26ab656a"
+  },
+  "judge": {
+    "version": "0.4.4",
+    "judge_model": "gemma-3-12b-it-q4_k_m",
+    "judge_revision": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b",
+    "judge_temperature": 0.0,
+    "judge_max_tokens": 1024,
+    "embedding_model": "bge-m3-q8_0",
+    "embedding_revision": "aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173",
+    "answer_relevancy_strictness": 3,
+    "metrics_requested": [
+      "faithfulness",
+      "context_recall",
+      "context_precision",
+      "answer_relevancy"
+    ],
+    "metric_timeout_seconds": 90,
+    "setup_error": null,
+    "computed_values": 24
+  },
+  "denominators": [
+    {
+      "model": "qwen2.5-7b",
+      "rows": 8,
+      "full_labeled_page_groups": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "q_ids": [],
+          "full_labeled_page_groups_among_measured": 0,
+          "exclusions": {
+            "technical_failure": 7,
+            "no_factual_answer": 1
+          },
+          "excluded_q_ids": {
+            "PB-L001": "technical_failure",
+            "PB-L003": "technical_failure",
+            "PB-L004": "technical_failure",
+            "PB-L020": "technical_failure",
+            "PB-L038": "technical_failure",
+            "PB-L048": "no_factual_answer",
+            "PB-L096": "technical_failure",
+            "PB-L097": "technical_failure"
+          }
+        },
+        "context_recall": {
+          "mean": 1.0,
+          "n": 6,
+          "q_ids": [
+            "PB-L001",
+            "PB-L003",
+            "PB-L020",
+            "PB-L038",
+            "PB-L096",
+            "PB-L097"
+          ],
+          "full_labeled_page_groups_among_measured": 2,
+          "exclusions": {
+            "missing_resolvable_reference": 1,
+            "visual_reference_for_text_context": 1
+          },
+          "excluded_q_ids": {
+            "PB-L004": "missing_resolvable_reference",
+            "PB-L048": "visual_reference_for_text_context"
+          }
+        },
+        "context_precision": {
+          "mean": 0.7220594503118137,
+          "n": 6,
+          "q_ids": [
+            "PB-L001",
+            "PB-L003",
+            "PB-L020",
+            "PB-L038",
+            "PB-L096",
+            "PB-L097"
+          ],
+          "full_labeled_page_groups_among_measured": 2,
+          "exclusions": {
+            "missing_resolvable_reference": 1,
+            "visual_reference_for_text_context": 1
+          },
+          "excluded_q_ids": {
+            "PB-L004": "missing_resolvable_reference",
+            "PB-L048": "visual_reference_for_text_context"
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "q_ids": [],
+          "full_labeled_page_groups_among_measured": 0,
+          "exclusions": {
+            "technical_failure": 7,
+            "no_factual_answer": 1
+          },
+          "excluded_q_ids": {
+            "PB-L001": "technical_failure",
+            "PB-L003": "technical_failure",
+            "PB-L004": "technical_failure",
+            "PB-L020": "technical_failure",
+            "PB-L038": "technical_failure",
+            "PB-L048": "no_factual_answer",
+            "PB-L096": "technical_failure",
+            "PB-L097": "technical_failure"
+          }
+        }
+      }
+    },
+    {
+      "model": "qwen3-vl-8b",
+      "rows": 8,
+      "full_labeled_page_groups": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "q_ids": [],
+          "full_labeled_page_groups_among_measured": 0,
+          "exclusions": {
+            "technical_failure": 8
+          },
+          "excluded_q_ids": {
+            "PB-L001": "technical_failure",
+            "PB-L003": "technical_failure",
+            "PB-L004": "technical_failure",
+            "PB-L020": "technical_failure",
+            "PB-L038": "technical_failure",
+            "PB-L048": "technical_failure",
+            "PB-L096": "technical_failure",
+            "PB-L097": "technical_failure"
+          }
+        },
+        "context_recall": {
+          "mean": 1.0,
+          "n": 6,
+          "q_ids": [
+            "PB-L001",
+            "PB-L003",
+            "PB-L020",
+            "PB-L038",
+            "PB-L096",
+            "PB-L097"
+          ],
+          "full_labeled_page_groups_among_measured": 2,
+          "exclusions": {
+            "missing_resolvable_reference": 1,
+            "visual_reference_for_text_context": 1
+          },
+          "excluded_q_ids": {
+            "PB-L004": "missing_resolvable_reference",
+            "PB-L048": "visual_reference_for_text_context"
+          }
+        },
+        "context_precision": {
+          "mean": 0.7550602586603851,
+          "n": 6,
+          "q_ids": [
+            "PB-L001",
+            "PB-L003",
+            "PB-L020",
+            "PB-L038",
+            "PB-L096",
+            "PB-L097"
+          ],
+          "full_labeled_page_groups_among_measured": 2,
+          "exclusions": {
+            "missing_resolvable_reference": 1,
+            "visual_reference_for_text_context": 1
+          },
+          "excluded_q_ids": {
+            "PB-L004": "missing_resolvable_reference",
+            "PB-L048": "visual_reference_for_text_context"
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "q_ids": [],
+          "full_labeled_page_groups_among_measured": 0,
+          "exclusions": {
+            "technical_failure": 8
+          },
+          "excluded_q_ids": {
+            "PB-L001": "technical_failure",
+            "PB-L003": "technical_failure",
+            "PB-L004": "technical_failure",
+            "PB-L020": "technical_failure",
+            "PB-L038": "technical_failure",
+            "PB-L048": "technical_failure",
+            "PB-L096": "technical_failure",
+            "PB-L097": "technical_failure"
+          }
+        }
+      }
+    }
+  ],
+  "paired_context_audit": [
+    {
+      "q_id": "PB-L001",
+      "identical_ordered_context": true,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": true,
+      "case_evidence_note": "MAN-59 p20 has the porous matte ceramic and heating/cleaning passage; p19 is absent. A missing page group does not rule out support for the claims actually in p20.",
+      "per_model": [
+        {
+          "q_id": "PB-L001",
+          "model": "qwen2.5-7b",
+          "context_fragments": 10,
+          "context_sha256": "99fe633bfd08ed5c9532038b738e2511d3466e0dab30fa28d367e36cf608d220",
+          "reference_sha256": "0cd3d4ad7dc5ac404d98a9ae652ae4db358c01a0b5dfa5d3072786daaff249ce",
+          "context_metrics_input_sha256": "9e870100a9e5880c9cbca0c5b0428d08f8a662769a0f8e8b063dbe267d75c0c5",
+          "context_pages": [
+            [
+              "MAN-59",
+              13
+            ],
+            [
+              "MAN-65",
+              73
+            ],
+            [
+              "MAN-61",
+              21
+            ],
+            [
+              "MAN-65",
+              80
+            ],
+            [
+              "MAN-59",
+              8
+            ],
+            [
+              "MAN-83",
+              396
+            ],
+            [
+              "MAN-45",
+              85
+            ],
+            [
+              "MAN-61",
+              17
+            ],
+            [
+              "MAN-59",
+              20
+            ],
+            [
+              "MAN-61",
+              19
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-59",
+                19
+              ],
+              [
+                "MAN-59",
+                20
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.3047619047542857,
+              "reason": null
+            }
+          }
+        },
+        {
+          "q_id": "PB-L001",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 10,
+          "context_sha256": "99fe633bfd08ed5c9532038b738e2511d3466e0dab30fa28d367e36cf608d220",
+          "reference_sha256": "0cd3d4ad7dc5ac404d98a9ae652ae4db358c01a0b5dfa5d3072786daaff249ce",
+          "context_metrics_input_sha256": "9e870100a9e5880c9cbca0c5b0428d08f8a662769a0f8e8b063dbe267d75c0c5",
+          "context_pages": [
+            [
+              "MAN-59",
+              13
+            ],
+            [
+              "MAN-65",
+              73
+            ],
+            [
+              "MAN-61",
+              21
+            ],
+            [
+              "MAN-65",
+              80
+            ],
+            [
+              "MAN-59",
+              8
+            ],
+            [
+              "MAN-83",
+              396
+            ],
+            [
+              "MAN-45",
+              85
+            ],
+            [
+              "MAN-61",
+              17
+            ],
+            [
+              "MAN-59",
+              20
+            ],
+            [
+              "MAN-61",
+              19
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-59",
+                19
+              ],
+              [
+                "MAN-59",
+                20
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.3047619047542857,
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L003",
+      "identical_ordered_context": true,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": true,
+      "case_evidence_note": "MAN-61 p6–7 are absent and no MAN-61 fragment is present. The source list concerns other devices. Absence of microwave mode in the intended oven cannot be established from those fragments.",
+      "per_model": [
+        {
+          "q_id": "PB-L003",
+          "model": "qwen2.5-7b",
+          "context_fragments": 10,
+          "context_sha256": "dc2c9e87671bf904724a1b0acd7038c55f3665560388162ae801f4aa34407f2a",
+          "reference_sha256": "55382581bd4b3e8018f90e93d598064e51dce303f8d42af437545b2fe616a429",
+          "context_metrics_input_sha256": "c6a5d1d2cd1aec3fc0fe339514e29757b159537bc1842e9828da203f5b28f317",
+          "context_pages": [
+            [
+              "MAN-78",
+              16
+            ],
+            [
+              "MAN-85",
+              4
+            ],
+            [
+              "MAN-65",
+              58
+            ],
+            [
+              "MAN-62",
+              8
+            ],
+            [
+              "MAN-65",
+              93
+            ],
+            [
+              "MAN-64",
+              65
+            ],
+            [
+              "MAN-64",
+              55
+            ],
+            [
+              "MAN-65",
+              52
+            ],
+            [
+              "MAN-65",
+              100
+            ],
+            [
+              "MAN-64",
+              69
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-61",
+                6
+              ],
+              [
+                "MAN-61",
+                7
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.6635912698329749,
+              "reason": null
+            }
+          }
+        },
+        {
+          "q_id": "PB-L003",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 10,
+          "context_sha256": "dc2c9e87671bf904724a1b0acd7038c55f3665560388162ae801f4aa34407f2a",
+          "reference_sha256": "55382581bd4b3e8018f90e93d598064e51dce303f8d42af437545b2fe616a429",
+          "context_metrics_input_sha256": "c6a5d1d2cd1aec3fc0fe339514e29757b159537bc1842e9828da203f5b28f317",
+          "context_pages": [
+            [
+              "MAN-78",
+              16
+            ],
+            [
+              "MAN-85",
+              4
+            ],
+            [
+              "MAN-65",
+              58
+            ],
+            [
+              "MAN-62",
+              8
+            ],
+            [
+              "MAN-65",
+              93
+            ],
+            [
+              "MAN-64",
+              65
+            ],
+            [
+              "MAN-64",
+              55
+            ],
+            [
+              "MAN-65",
+              52
+            ],
+            [
+              "MAN-65",
+              100
+            ],
+            [
+              "MAN-64",
+              69
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-61",
+                6
+              ],
+              [
+                "MAN-61",
+                7
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.8782627865863614,
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L004",
+      "identical_ordered_context": true,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": true,
+      "case_evidence_note": "Partial expected answer. No specially reviewed resolvable reference was supplied.",
+      "per_model": [
+        {
+          "q_id": "PB-L004",
+          "model": "qwen2.5-7b",
+          "context_fragments": 12,
+          "context_sha256": "a7594389ab2502debe23406d70c975e7813dcdb4eec9438b1d37379716c52ae7",
+          "reference_sha256": "164425e504ee846754c8d57bfb135960bac2027a8c82794ccb687fc8a30bcc77",
+          "context_metrics_input_sha256": "6943e27ab1a70eb99392efae1b310c3d65651f161c2fdb89f9db5f7c77847f08",
+          "context_pages": [
+            [
+              "MAN-59",
+              26
+            ],
+            [
+              "MAN-59",
+              3
+            ],
+            [
+              "MAN-59",
+              20
+            ],
+            [
+              "MAN-22",
+              9
+            ],
+            [
+              "MAN-75",
+              40
+            ],
+            [
+              "MAN-22",
+              11
+            ],
+            [
+              "MAN-24",
+              8
+            ],
+            [
+              "MAN-24",
+              3
+            ],
+            [
+              "MAN-61",
+              18
+            ],
+            [
+              "MAN-22",
+              8
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-61",
+                8
+              ],
+              [
+                "MAN-61",
+                12
+              ],
+              [
+                "MAN-61",
+                13
+              ],
+              [
+                "MAN-61",
+                14
+              ],
+              [
+                "MAN-61",
+                15
+              ],
+              [
+                "MAN-61",
+                18
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": null,
+              "reason": "missing_resolvable_reference"
+            },
+            "context_precision": {
+              "value": null,
+              "reason": "missing_resolvable_reference"
+            }
+          }
+        },
+        {
+          "q_id": "PB-L004",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 12,
+          "context_sha256": "a7594389ab2502debe23406d70c975e7813dcdb4eec9438b1d37379716c52ae7",
+          "reference_sha256": "164425e504ee846754c8d57bfb135960bac2027a8c82794ccb687fc8a30bcc77",
+          "context_metrics_input_sha256": "6943e27ab1a70eb99392efae1b310c3d65651f161c2fdb89f9db5f7c77847f08",
+          "context_pages": [
+            [
+              "MAN-59",
+              26
+            ],
+            [
+              "MAN-59",
+              3
+            ],
+            [
+              "MAN-59",
+              20
+            ],
+            [
+              "MAN-22",
+              9
+            ],
+            [
+              "MAN-75",
+              40
+            ],
+            [
+              "MAN-22",
+              11
+            ],
+            [
+              "MAN-24",
+              8
+            ],
+            [
+              "MAN-24",
+              3
+            ],
+            [
+              "MAN-61",
+              18
+            ],
+            [
+              "MAN-22",
+              8
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-61",
+                8
+              ],
+              [
+                "MAN-61",
+                12
+              ],
+              [
+                "MAN-61",
+                13
+              ],
+              [
+                "MAN-61",
+                14
+              ],
+              [
+                "MAN-61",
+                15
+              ],
+              [
+                "MAN-61",
+                18
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": null,
+              "reason": "missing_resolvable_reference"
+            },
+            "context_precision": {
+              "value": null,
+              "reason": "missing_resolvable_reference"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L020",
+      "identical_ordered_context": true,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": true,
+      "case_evidence_note": "MAN-39 p6 (Placement of Oven) is absent along with all MAN-39 fragments. Other devices' installation instructions do not support the Panasonic model-specific clearances.",
+      "per_model": [
+        {
+          "q_id": "PB-L020",
+          "model": "qwen2.5-7b",
+          "context_fragments": 12,
+          "context_sha256": "a5555d235fa5cd13674921932410efba5776a9985e46274451f394b9b2a4bce0",
+          "reference_sha256": "411a662e0b874278b89dbd825b4f00cfae8b8747d77a6e9dd6d01446a1ac94b6",
+          "context_metrics_input_sha256": "bd976f730cb1558ab7e4801882528ed6ec48a12591176fd8fadfe2c3c85cf1c0",
+          "context_pages": [
+            [
+              "MAN-78",
+              30
+            ],
+            [
+              "MAN-78",
+              22
+            ],
+            [
+              "MAN-61",
+              31
+            ],
+            [
+              "MAN-78",
+              19
+            ],
+            [
+              "MAN-61",
+              9
+            ],
+            [
+              "MAN-30",
+              84
+            ],
+            [
+              "MAN-26",
+              10
+            ],
+            [
+              "MAN-31",
+              28
+            ],
+            [
+              "MAN-61",
+              33
+            ],
+            [
+              "MAN-31",
+              29
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-39",
+                6
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.874999999978125,
+              "reason": null
+            }
+          }
+        },
+        {
+          "q_id": "PB-L020",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 12,
+          "context_sha256": "a5555d235fa5cd13674921932410efba5776a9985e46274451f394b9b2a4bce0",
+          "reference_sha256": "411a662e0b874278b89dbd825b4f00cfae8b8747d77a6e9dd6d01446a1ac94b6",
+          "context_metrics_input_sha256": "bd976f730cb1558ab7e4801882528ed6ec48a12591176fd8fadfe2c3c85cf1c0",
+          "context_pages": [
+            [
+              "MAN-78",
+              30
+            ],
+            [
+              "MAN-78",
+              22
+            ],
+            [
+              "MAN-61",
+              31
+            ],
+            [
+              "MAN-78",
+              19
+            ],
+            [
+              "MAN-61",
+              9
+            ],
+            [
+              "MAN-30",
+              84
+            ],
+            [
+              "MAN-26",
+              10
+            ],
+            [
+              "MAN-31",
+              28
+            ],
+            [
+              "MAN-61",
+              33
+            ],
+            [
+              "MAN-31",
+              29
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-39",
+                6
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.8583333333161666,
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L038",
+      "identical_ordered_context": false,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": false,
+      "case_evidence_note": "MAN-28 p36 is present, including the drain failure row. A pass is plausible after checking the retained fragment and applicable model.",
+      "per_model": [
+        {
+          "q_id": "PB-L038",
+          "model": "qwen2.5-7b",
+          "context_fragments": 11,
+          "context_sha256": "07fe8ed105234c24fc3cb5bb59f09340b169485ad7970d502a672257acc026bd",
+          "reference_sha256": "52113c4e4e8e5b920e730d9133ec00de8b0337fccd23008714154709b442d91e",
+          "context_metrics_input_sha256": "bc90634b7eb16aca72e3323e73bf285316e0686a19d051bb740e8c76f4736728",
+          "context_pages": [
+            [
+              "MAN-29",
+              20
+            ],
+            [
+              "MAN-28",
+              36
+            ],
+            [
+              "MAN-29",
+              42
+            ],
+            [
+              "MAN-22",
+              13
+            ],
+            [
+              "MAN-29",
+              48
+            ],
+            [
+              "MAN-29",
+              17
+            ],
+            [
+              "MAN-23",
+              15
+            ],
+            [
+              "MAN-25",
+              15
+            ],
+            [
+              "MAN-28",
+              14
+            ],
+            [
+              "MAN-29",
+              7
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-28",
+                36
+              ]
+            ]
+          ],
+          "full_labeled_page_group": true,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.5422222222113778,
+              "reason": null
+            }
+          }
+        },
+        {
+          "q_id": "PB-L038",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 11,
+          "context_sha256": "4db404a9ccf9ff9f878be6422364c56fb217e8b7faadbcda0cfd4b463af09680",
+          "reference_sha256": "52113c4e4e8e5b920e730d9133ec00de8b0337fccd23008714154709b442d91e",
+          "context_metrics_input_sha256": "afaedb2e6f789c004ea2e6fb4ed8a5a67a3c7286c3ae819037f2586e1bbda6fe",
+          "context_pages": [
+            [
+              "MAN-29",
+              20
+            ],
+            [
+              "MAN-28",
+              36
+            ],
+            [
+              "MAN-29",
+              42
+            ],
+            [
+              "MAN-22",
+              13
+            ],
+            [
+              "MAN-29",
+              48
+            ],
+            [
+              "MAN-29",
+              17
+            ],
+            [
+              "MAN-23",
+              15
+            ],
+            [
+              "MAN-25",
+              15
+            ],
+            [
+              "MAN-28",
+              14
+            ],
+            [
+              "MAN-29",
+              7
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-28",
+                36
+              ]
+            ]
+          ],
+          "full_labeled_page_group": true,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.5422222222113778,
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L048",
+      "identical_ordered_context": true,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": true,
+      "case_evidence_note": "MAN-34 p8 figure required; the archived judge received text only.",
+      "per_model": [
+        {
+          "q_id": "PB-L048",
+          "model": "qwen2.5-7b",
+          "context_fragments": 10,
+          "context_sha256": "39e1c6ff678b428338c106049f983f552c2c1fe42f69fbf04546e3bac52276ee",
+          "reference_sha256": "e317b75249afcad6de68136b4234827152a2f0a890a3fd82883f5424a557e882",
+          "context_metrics_input_sha256": "05ce01fafaa6aa3398e22a0bd14d38ddeb7779b295d15cc0899347246c1538b9",
+          "context_pages": [
+            [
+              "MAN-77",
+              76
+            ],
+            [
+              "MAN-29",
+              20
+            ],
+            [
+              "MAN-62",
+              18
+            ],
+            [
+              "MAN-78",
+              4
+            ],
+            [
+              "MAN-71",
+              19
+            ],
+            [
+              "MAN-62",
+              7
+            ],
+            [
+              "MAN-71",
+              2
+            ],
+            [
+              "MAN-71",
+              5
+            ],
+            [
+              "MAN-71",
+              14
+            ],
+            [
+              "MAN-77",
+              75
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-34",
+                8
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "no_factual_answer"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "no_factual_answer"
+            },
+            "context_recall": {
+              "value": null,
+              "reason": "visual_reference_for_text_context"
+            },
+            "context_precision": {
+              "value": null,
+              "reason": "visual_reference_for_text_context"
+            }
+          }
+        },
+        {
+          "q_id": "PB-L048",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 10,
+          "context_sha256": "39e1c6ff678b428338c106049f983f552c2c1fe42f69fbf04546e3bac52276ee",
+          "reference_sha256": "e317b75249afcad6de68136b4234827152a2f0a890a3fd82883f5424a557e882",
+          "context_metrics_input_sha256": "05ce01fafaa6aa3398e22a0bd14d38ddeb7779b295d15cc0899347246c1538b9",
+          "context_pages": [
+            [
+              "MAN-77",
+              76
+            ],
+            [
+              "MAN-29",
+              20
+            ],
+            [
+              "MAN-62",
+              18
+            ],
+            [
+              "MAN-78",
+              4
+            ],
+            [
+              "MAN-71",
+              19
+            ],
+            [
+              "MAN-62",
+              7
+            ],
+            [
+              "MAN-71",
+              2
+            ],
+            [
+              "MAN-71",
+              5
+            ],
+            [
+              "MAN-71",
+              14
+            ],
+            [
+              "MAN-77",
+              75
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-34",
+                8
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": null,
+              "reason": "visual_reference_for_text_context"
+            },
+            "context_precision": {
+              "value": null,
+              "reason": "visual_reference_for_text_context"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L096",
+      "identical_ordered_context": true,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": true,
+      "case_evidence_note": "MAN-68 p35 is present and contains the Clean procedure, including steps, auto-stop and the post-cleaning handling of milk.",
+      "per_model": [
+        {
+          "q_id": "PB-L096",
+          "model": "qwen2.5-7b",
+          "context_fragments": 10,
+          "context_sha256": "ce9af9fae9616ce27f269d3a9840ab3fc6703215d5aa5a07116dc440fcb88a2e",
+          "reference_sha256": "2c22d8d543386ae994e50c112e4d084c28a6ad35be9168fd99ef4c8a663bb6e9",
+          "context_metrics_input_sha256": "304598e05e88aaf8a535396ab888972fef7cf29970d8cf2f5ec9b2db18a9bb47",
+          "context_pages": [
+            [
+              "MAN-68",
+              35
+            ],
+            [
+              "MAN-71",
+              12
+            ],
+            [
+              "MAN-64",
+              77
+            ],
+            [
+              "MAN-63",
+              30
+            ],
+            [
+              "MAN-63",
+              46
+            ],
+            [
+              "MAN-65",
+              70
+            ],
+            [
+              "MAN-64",
+              94
+            ],
+            [
+              "MAN-65",
+              37
+            ],
+            [
+              "MAN-63",
+              29
+            ],
+            [
+              "MAN-63",
+              31
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-68",
+                35
+              ]
+            ]
+          ],
+          "full_labeled_page_group": true,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.99999999999,
+              "reason": null
+            }
+          }
+        },
+        {
+          "q_id": "PB-L096",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 10,
+          "context_sha256": "ce9af9fae9616ce27f269d3a9840ab3fc6703215d5aa5a07116dc440fcb88a2e",
+          "reference_sha256": "2c22d8d543386ae994e50c112e4d084c28a6ad35be9168fd99ef4c8a663bb6e9",
+          "context_metrics_input_sha256": "304598e05e88aaf8a535396ab888972fef7cf29970d8cf2f5ec9b2db18a9bb47",
+          "context_pages": [
+            [
+              "MAN-68",
+              35
+            ],
+            [
+              "MAN-71",
+              12
+            ],
+            [
+              "MAN-64",
+              77
+            ],
+            [
+              "MAN-63",
+              30
+            ],
+            [
+              "MAN-63",
+              46
+            ],
+            [
+              "MAN-65",
+              70
+            ],
+            [
+              "MAN-64",
+              94
+            ],
+            [
+              "MAN-65",
+              37
+            ],
+            [
+              "MAN-63",
+              29
+            ],
+            [
+              "MAN-63",
+              31
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-68",
+                35
+              ]
+            ]
+          ],
+          "full_labeled_page_group": true,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.99999999999,
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "q_id": "PB-L097",
+      "identical_ordered_context": false,
+      "identical_ordered_pages": true,
+      "identical_reference": true,
+      "identical_context_metrics_input": false,
+      "case_evidence_note": "MAN-69 p20/p109 absent. MAN-71 p15 and MAN-63 p33 contain similar numerical values. A numerical match does not demonstrate scope for this device. For Russian MAN-69 the My procedure is on p19 and the table on p20.",
+      "per_model": [
+        {
+          "q_id": "PB-L097",
+          "model": "qwen2.5-7b",
+          "context_fragments": 10,
+          "context_sha256": "09060cdbb89b40e4daeda562b41bad1a73067110eeb07611a062b6d8f979e7f5",
+          "reference_sha256": "74c2bdf5504c8e315ac8cae7e0df0e19febcdf6dd31007193a1bac4c7a2acb71",
+          "context_metrics_input_sha256": "27088a49a4e704d8493eade116a1fbd732a36af4b17879b96f185edf402ffac9",
+          "context_pages": [
+            [
+              "MAN-68",
+              32
+            ],
+            [
+              "MAN-66",
+              10
+            ],
+            [
+              "MAN-63",
+              26
+            ],
+            [
+              "MAN-64",
+              26
+            ],
+            [
+              "MAN-64",
+              62
+            ],
+            [
+              "MAN-68",
+              13
+            ],
+            [
+              "MAN-66",
+              18
+            ],
+            [
+              "MAN-71",
+              15
+            ],
+            [
+              "MAN-63",
+              33
+            ],
+            [
+              "MAN-64",
+              33
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-69",
+                20
+              ]
+            ],
+            [
+              [
+                "MAN-69",
+                109
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.9467813051041186,
+              "reason": null
+            }
+          }
+        },
+        {
+          "q_id": "PB-L097",
+          "model": "qwen3-vl-8b",
+          "context_fragments": 10,
+          "context_sha256": "1fcbe7c82caae57c8b1eddac666e9008d2012d95d1e8094b94c23716b45716dc",
+          "reference_sha256": "74c2bdf5504c8e315ac8cae7e0df0e19febcdf6dd31007193a1bac4c7a2acb71",
+          "context_metrics_input_sha256": "6f9b474529a304a789999ac131f0f049ccb4567faf337c6bfc1cebe1f837deca",
+          "context_pages": [
+            [
+              "MAN-68",
+              32
+            ],
+            [
+              "MAN-66",
+              10
+            ],
+            [
+              "MAN-63",
+              26
+            ],
+            [
+              "MAN-64",
+              26
+            ],
+            [
+              "MAN-64",
+              62
+            ],
+            [
+              "MAN-68",
+              13
+            ],
+            [
+              "MAN-66",
+              18
+            ],
+            [
+              "MAN-71",
+              15
+            ],
+            [
+              "MAN-63",
+              33
+            ],
+            [
+              "MAN-64",
+              33
+            ]
+          ],
+          "labeled_page_groups": [
+            [
+              [
+                "MAN-69",
+                20
+              ]
+            ],
+            [
+              [
+                "MAN-69",
+                109
+              ]
+            ]
+          ],
+          "full_labeled_page_group": false,
+          "metrics": {
+            "faithfulness": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "answer_relevancy": {
+              "value": null,
+              "reason": "technical_failure"
+            },
+            "context_recall": {
+              "value": 1.0,
+              "reason": null
+            },
+            "context_precision": {
+              "value": 0.9467813051041186,
+              "reason": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

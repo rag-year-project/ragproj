@@ -1,0 +1,1438 @@
+{
+  "lexical_revision": "8828a9335b459976b0bc105b70f3d920fb895dd5",
+  "benchmark_sha256": {
+    "holdout": "ff5498437205261407598c7d1d624d0eb6afa2339d763828de8550d33e456495",
+    "primary": "71b8d144aa8afa0c24c0e8fab5321ec582cc1fd1d9bad05f861019cde8bb8e0c",
+    "extended": "f5c6162f787cd9ab21fa3fc491b55853098bf2bc389001fa03049ed5e289720b",
+    "delonghi_expected": "87a2bec54555905f039b1b2ac8406984c160ad864e017d9d8b30cd62f119fc6a",
+    "delonghi_queries": "1831a85fead0389b8ada2fb6dffd11213d5857a5f591bc6358ada5e95c3061cb"
+  },
+  "variants": {
+    "E8": {
+      "control": "E0",
+      "comparison": [
+        {
+          "model": "bm25",
+          "dataset": "holdout",
+          "recall_at_5": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.15625,
+            "after": 0.15625,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 4,
+            "after": 4,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 2,
+            "after": 2,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "primary",
+          "recall_at_5": {
+            "before": 0.025,
+            "after": 0.025,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.175,
+            "after": 0.175,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.04111111111111111,
+            "after": 0.04111111111111111,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 7,
+            "after": 7,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 9,
+            "after": 9,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "extended",
+          "recall_at_5": {
+            "before": 0.017857142857142856,
+            "after": 0.017857142857142856,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.16071428571428573,
+            "after": 0.16071428571428573,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.04126984126984127,
+            "after": 0.04126984126984127,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 13,
+            "after": 13,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "delonghi_no_model",
+          "recall_at_5": {
+            "before": 0.42857142857142855,
+            "after": 0.42857142857142855,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5714285714285714,
+            "after": 0.5714285714285714,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.22142857142857145,
+            "after": 0.22142857142857145,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 3,
+            "after": 3,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 3,
+            "after": 3,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 0.8571428571428571,
+            "after": 0.8571428571428571,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 0.8571428571428571,
+            "after": 0.8571428571428571,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.7142857142857143,
+            "after": 0.7142857142857143,
+            "delta": 0.0
+          },
+          "document_full_misses": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "delonghi_similar",
+          "recall_at_5": {
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 2,
+            "after": 2,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.75,
+            "after": 0.75,
+            "delta": 0.0
+          },
+          "document_full_misses": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "delonghi_clarification",
+          "recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "wrong_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "no_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "holdout",
+          "recall_at_5": {
+            "before": 0.375,
+            "after": 0.375,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.1261904761904762,
+            "after": 0.1261904761904762,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 4,
+            "after": 4,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 2,
+            "after": 2,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "primary",
+          "recall_at_5": {
+            "before": 0.1,
+            "after": 0.1,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.15,
+            "after": 0.15,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.1125,
+            "after": 0.1125,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 8,
+            "after": 8,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 7,
+            "after": 7,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "extended",
+          "recall_at_5": {
+            "before": 0.10714285714285714,
+            "after": 0.10714285714285714,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.14285714285714285,
+            "after": 0.14285714285714285,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.09464285714285714,
+            "after": 0.09464285714285714,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 11,
+            "after": 11,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 11,
+            "after": 11,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "delonghi_no_model",
+          "recall_at_5": {
+            "before": 0.38095238095238093,
+            "after": 0.38095238095238093,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5238095238095238,
+            "after": 0.5238095238095238,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.24659863945578234,
+            "after": 0.25,
+            "delta": 0.003401360544217663
+          },
+          "full_misses": {
+            "before": 3,
+            "after": 3,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 5,
+            "after": 5,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 0.9285714285714286,
+            "after": 0.9285714285714286,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.48095238095238096,
+            "after": 0.4880952380952381,
+            "delta": 0.0071428571428571175
+          },
+          "document_full_misses": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "delonghi_similar",
+          "recall_at_5": {
+            "before": 0.3333333333333333,
+            "after": 0.3333333333333333,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.3333333333333333,
+            "after": 0.3333333333333333,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 0.75,
+            "after": 0.75,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.625,
+            "after": 0.625,
+            "delta": 0.0
+          },
+          "document_full_misses": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "delonghi_clarification",
+          "recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "wrong_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "no_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        }
+      ]
+    },
+    "E9": {
+      "control": "E0",
+      "comparison": [
+        {
+          "model": "bm25",
+          "dataset": "holdout",
+          "recall_at_5": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.15625,
+            "after": 0.15625,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 4,
+            "after": 4,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 2,
+            "after": 2,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "primary",
+          "recall_at_5": {
+            "before": 0.025,
+            "after": 0.025,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.175,
+            "after": 0.175,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.04111111111111111,
+            "after": 0.04111111111111111,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 7,
+            "after": 7,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 9,
+            "after": 9,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "extended",
+          "recall_at_5": {
+            "before": 0.017857142857142856,
+            "after": 0.017857142857142856,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.16071428571428573,
+            "after": 0.16071428571428573,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.04126984126984127,
+            "after": 0.04126984126984127,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 13,
+            "after": 13,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "delonghi_no_model",
+          "recall_at_5": {
+            "before": 0.42857142857142855,
+            "after": 0.42857142857142855,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5714285714285714,
+            "after": 0.5714285714285714,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.22142857142857145,
+            "after": 0.22142857142857145,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 3,
+            "after": 3,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 3,
+            "after": 3,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 0.8571428571428571,
+            "after": 0.8571428571428571,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 0.8571428571428571,
+            "after": 0.8571428571428571,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.7142857142857143,
+            "after": 0.7142857142857143,
+            "delta": 0.0
+          },
+          "document_full_misses": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "delonghi_similar",
+          "recall_at_5": {
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 2,
+            "after": 2,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.75,
+            "after": 0.75,
+            "delta": 0.0
+          },
+          "document_full_misses": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        {
+          "model": "bm25",
+          "dataset": "delonghi_clarification",
+          "recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "wrong_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "no_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "holdout",
+          "recall_at_5": {
+            "before": 0.375,
+            "after": 0.375,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.1261904761904762,
+            "after": 0.1261904761904762,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 4,
+            "after": 4,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 2,
+            "after": 2,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "primary",
+          "recall_at_5": {
+            "before": 0.1,
+            "after": 0.1,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.15,
+            "after": 0.15,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.1125,
+            "after": 0.1125,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 8,
+            "after": 8,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 7,
+            "after": 7,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "extended",
+          "recall_at_5": {
+            "before": 0.10714285714285714,
+            "after": 0.10714285714285714,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.14285714285714285,
+            "after": 0.14285714285714285,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.09464285714285714,
+            "after": 0.09464285714285714,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 11,
+            "after": 11,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 11,
+            "after": 11,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "delonghi_no_model",
+          "recall_at_5": {
+            "before": 0.38095238095238093,
+            "after": 0.38095238095238093,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.5238095238095238,
+            "after": 0.5238095238095238,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.24659863945578234,
+            "after": 0.25,
+            "delta": 0.003401360544217663
+          },
+          "full_misses": {
+            "before": 3,
+            "after": 3,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 5,
+            "after": 5,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 0.9285714285714286,
+            "after": 0.9285714285714286,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.48095238095238096,
+            "after": 0.4880952380952381,
+            "delta": 0.0071428571428571175
+          },
+          "document_full_misses": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "delonghi_similar",
+          "recall_at_5": {
+            "before": 0.3333333333333333,
+            "after": 0.3333333333333333,
+            "delta": 0.0
+          },
+          "recall_at_10": {
+            "before": 0.3333333333333333,
+            "after": 0.3333333333333333,
+            "delta": 0.0
+          },
+          "mrr_at_10": {
+            "before": 0.5,
+            "after": 0.5,
+            "delta": 0.0
+          },
+          "full_misses": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "wrong_top_document": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "no_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": 0.75,
+            "after": 0.75,
+            "delta": 0.0
+          },
+          "document_recall_at_10": {
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0
+          },
+          "document_mrr_at_10": {
+            "before": 0.625,
+            "after": 0.625,
+            "delta": 0.0
+          },
+          "document_full_misses": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        {
+          "model": "tfidf",
+          "dataset": "delonghi_clarification",
+          "recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "wrong_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "no_top_document": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "nearby_top_document": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "document_recall_at_5": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_recall_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_mrr_at_10": {
+            "before": null,
+            "after": null,
+            "delta": null
+          },
+          "document_full_misses": {
+            "before": null,
+            "after": null,
+            "delta": null
+          }
+        }
+      ]
+    }
+  }
+}

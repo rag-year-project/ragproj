@@ -1,0 +1,7 @@
+﻿id,split,modality,stage,method,result,page_recall_10,page_rr_10,complete_evidence_10,doc_hit_5,target_doc,top10
+PB-L051-R1,development,Mixed,ai_corrected,bm25,routing,,,False,False,MAN-1,MAN-59/8 MAN-30/99 MAN-25/9 MAN-82/2 MAN-30/89 MAN-82/1 MAN-23/10 MAN-30/97 MAN-30/94 MAN-30/90
+PB-L067-R1,development,Table,ai_corrected,bm25,routing,0.0,0.0,False,False,MAN-17,MAN-76/19 MAN-76/20 MAN-78/29 MAN-59/37 MAN-61/25 MAN-59/23 MAN-59/24 MAN-76/12 MAN-78/34 MAN-78/36
+PB-L051-R1,development,Mixed,ai_corrected,tfidf,page,,,False,False,MAN-1,MAN-59/8 MAN-30/89 MAN-30/99 MAN-31/33 MAN-25/10 MAN-80/2 MAN-78/4 MAN-24/8 MAN-25/9 MAN-82/1
+PB-L067-R1,development,Table,ai_corrected,tfidf,page,0.0,0.0,False,False,MAN-17,MAN-61/25 MAN-76/19 MAN-17/127 MAN-85/28 MAN-77/78 MAN-59/23 MAN-31/46 MAN-45/88 MAN-85/27 MAN-31/39
+PB-L051-R1,development,Mixed,ai_corrected,e5,routing,,,False,False,MAN-1,MAN-59/8 MAN-59/1 MAN-23/6 MAN-30/1 MAN-30/99 MAN-30/93 MAN-30/91 MAN-23/27 MAN-23/7 MAN-59/9
+PB-L067-R1,development,Table,ai_corrected,e5,routing,0.0,0.0,False,False,MAN-17,MAN-26/42 MAN-76/1 MAN-78/18 MAN-78/46 MAN-59/23 MAN-78/1 MAN-59/4 MAN-61/7 MAN-78/37 MAN-26/8

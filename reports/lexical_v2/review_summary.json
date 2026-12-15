@@ -1,0 +1,10 @@
+{
+  "candidate_rows": 315,
+  "documents": 36,
+  "verified_original_pdfs": 36,
+  "fragment_status": {
+    "pdf_hash_checked_text": 309,
+    "pdf_hash_checked_visual_transcription": 6
+  },
+  "unavailable_documents": []
+}

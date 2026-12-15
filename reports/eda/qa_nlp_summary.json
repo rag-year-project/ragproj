@@ -1,0 +1,165 @@
+{
+  "questions": 181,
+  "median_words": 15.0,
+  "median_words_by_origin": {
+    "Внешний URL": 13.0,
+    "Свой вопрос": 16.0
+  },
+  "min_words": 3,
+  "max_words": 53,
+  "multiple_question_marks": 20,
+  "no_question_marks": 14,
+  "normalized_duplicates": 0,
+  "similar_pairs": 7,
+  "features": 404,
+  "nonzero_vectors": 180,
+  "k": 10,
+  "silhouette": 0.03211373904561802,
+  "clusters": [
+    {
+      "cluster": 0,
+      "size": 15,
+      "keywords": "rmc, redmond, redmond rmc, не, мультиварки, чаши",
+      "example_ids": "129, 34, 116"
+    },
+    {
+      "cluster": 1,
+      "size": 25,
+      "keywords": "пылесос, воды, режиме, не, док, станцию",
+      "example_ids": "147, 140, 149"
+    },
+    {
+      "cluster": 2,
+      "size": 13,
+      "keywords": "de longhi, de, longhi, кофе, напитка, eletta",
+      "example_ids": "95, 91, 97"
+    },
+    {
+      "cluster": 3,
+      "size": 16,
+      "keywords": "panasonic, nn, panasonic nn, nn sn77hs, sn77hs, микроволновки",
+      "example_ids": "123, 126, 124"
+    },
+    {
+      "cluster": 4,
+      "size": 25,
+      "keywords": "схеме, bosch, номером, обозначен, схеме панели, управления",
+      "example_ids": "78, 109, 75"
+    },
+    {
+      "cluster": 5,
+      "size": 12,
+      "keywords": "использовать, нет, духовки, инструкции, масла, эфирные",
+      "example_ids": "2, 165, 169"
+    },
+    {
+      "cluster": 6,
+      "size": 19,
+      "keywords": "означает, таблице, ошибка, неисправностей, таблице неисправностей, код",
+      "example_ids": "62, 58, 56"
+    },
+    {
+      "cluster": 7,
+      "size": 36,
+      "keywords": "фильтр, функция, очистки, рисунке, обогревателя, площадь",
+      "example_ids": "40, 133, 84"
+    },
+    {
+      "cluster": 8,
+      "size": 10,
+      "keywords": "блока, оставить, внутреннего, расстояние, блока управления, внутреннего блока",
+      "example_ids": "175, 152, 105"
+    },
+    {
+      "cluster": 9,
+      "size": 9,
+      "keywords": "полы, находится, pvcsdc, polaris pvcsdc, polaris, мыть",
+      "example_ids": "113, 102, 115"
+    }
+  ],
+  "top_frequency": [
+    {
+      "stem": "не",
+      "example_form": "не",
+      "count": 26
+    },
+    {
+      "stem": "схем",
+      "example_form": "схеме",
+      "count": 20
+    },
+    {
+      "stem": "panasonic",
+      "example_form": "panasonic",
+      "count": 19
+    },
+    {
+      "stem": "bosch",
+      "example_form": "bosch",
+      "count": 18
+    },
+    {
+      "stem": "вод",
+      "example_form": "воды",
+      "count": 17
+    },
+    {
+      "stem": "таблиц",
+      "example_form": "таблице",
+      "count": 17
+    },
+    {
+      "stem": "nn",
+      "example_form": "nn",
+      "count": 16
+    },
+    {
+      "stem": "rmc",
+      "example_form": "rmc",
+      "count": 15
+    }
+  ],
+  "top_tfidf": [
+    {
+      "term": "схем",
+      "example_form": "схеме",
+      "mean_tfidf": 0.031701950022020704
+    },
+    {
+      "term": "bosch",
+      "example_form": "bosch",
+      "mean_tfidf": 0.030834529995073228
+    },
+    {
+      "term": "не",
+      "example_form": "не",
+      "mean_tfidf": 0.028617521877930135
+    },
+    {
+      "term": "panasonic",
+      "example_form": "panasonic",
+      "mean_tfidf": 0.02700458834341849
+    },
+    {
+      "term": "вод",
+      "example_form": "воды",
+      "mean_tfidf": 0.02583638439803479
+    },
+    {
+      "term": "таблиц",
+      "example_form": "таблице",
+      "mean_tfidf": 0.024753611163013587
+    },
+    {
+      "term": "означа",
+      "example_form": "означает",
+      "mean_tfidf": 0.022021994403868178
+    },
+    {
+      "term": "nn",
+      "example_form": "nn",
+      "mean_tfidf": 0.021956079429482682
+    }
+  ],
+  "pos_status": "not computed: pymorphy3 unavailable"
+}

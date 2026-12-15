@@ -1,0 +1,13 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "available_cpus": 3,
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "protocol": "Три последовательных свежих процесса CLI и отдельная контрольная проверка основного набора. Каждый процесс строит BM25 перед TF-IDF, затем обслуживает вопросы в порядке CSV. Прогрев отдельно не проводился, кэш ОС не сбрасывался.",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+}

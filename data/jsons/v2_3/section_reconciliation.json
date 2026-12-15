@@ -1,0 +1,422 @@
+[
+  {
+    "doc_id": "MAN-1",
+    "toc_rows": 91,
+    "mapped_toc_rows": 76
+  },
+  {
+    "doc_id": "MAN-2",
+    "toc_rows": 15,
+    "mapped_toc_rows": 6
+  },
+  {
+    "doc_id": "MAN-3",
+    "toc_rows": 13,
+    "mapped_toc_rows": 2
+  },
+  {
+    "doc_id": "MAN-4",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-5",
+    "toc_rows": 8,
+    "mapped_toc_rows": 5
+  },
+  {
+    "doc_id": "MAN-6",
+    "toc_rows": 70,
+    "mapped_toc_rows": 53
+  },
+  {
+    "doc_id": "MAN-7",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-8",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-9",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-10",
+    "toc_rows": 35,
+    "mapped_toc_rows": 21
+  },
+  {
+    "doc_id": "MAN-11",
+    "toc_rows": 31,
+    "mapped_toc_rows": 5
+  },
+  {
+    "doc_id": "MAN-12",
+    "toc_rows": 35,
+    "mapped_toc_rows": 25
+  },
+  {
+    "doc_id": "MAN-13",
+    "toc_rows": 14,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-14",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-15",
+    "toc_rows": 35,
+    "mapped_toc_rows": 17
+  },
+  {
+    "doc_id": "MAN-16",
+    "toc_rows": 13,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-17",
+    "toc_rows": 78,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-18",
+    "toc_rows": 35,
+    "mapped_toc_rows": 17
+  },
+  {
+    "doc_id": "MAN-20",
+    "toc_rows": 35,
+    "mapped_toc_rows": 24
+  },
+  {
+    "doc_id": "MAN-21",
+    "toc_rows": 35,
+    "mapped_toc_rows": 31
+  },
+  {
+    "doc_id": "MAN-22",
+    "toc_rows": 35,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-23",
+    "toc_rows": 35,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-24",
+    "toc_rows": 35,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-25",
+    "toc_rows": 35,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-26",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-27",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-28",
+    "toc_rows": 18,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-29",
+    "toc_rows": 19,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-30",
+    "toc_rows": 11,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-31",
+    "toc_rows": 11,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-32",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-33",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-34",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-35",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-36",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-37",
+    "toc_rows": 33,
+    "mapped_toc_rows": 23
+  },
+  {
+    "doc_id": "MAN-38",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-39",
+    "toc_rows": 35,
+    "mapped_toc_rows": 20
+  },
+  {
+    "doc_id": "MAN-40",
+    "toc_rows": 29,
+    "mapped_toc_rows": 21
+  },
+  {
+    "doc_id": "MAN-41",
+    "toc_rows": 16,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-42",
+    "toc_rows": 10,
+    "mapped_toc_rows": 7
+  },
+  {
+    "doc_id": "MAN-43",
+    "toc_rows": 15,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-44",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-45",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-46",
+    "toc_rows": 7,
+    "mapped_toc_rows": 5
+  },
+  {
+    "doc_id": "MAN-47",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-48",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-49",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-50",
+    "toc_rows": 9,
+    "mapped_toc_rows": 8
+  },
+  {
+    "doc_id": "MAN-51",
+    "toc_rows": 12,
+    "mapped_toc_rows": 9
+  },
+  {
+    "doc_id": "MAN-52",
+    "toc_rows": 14,
+    "mapped_toc_rows": 11
+  },
+  {
+    "doc_id": "MAN-53",
+    "toc_rows": 13,
+    "mapped_toc_rows": 10
+  },
+  {
+    "doc_id": "MAN-54",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-55",
+    "toc_rows": 14,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-56",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-57",
+    "toc_rows": 16,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-58",
+    "toc_rows": 24,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-59",
+    "toc_rows": 35,
+    "mapped_toc_rows": 19
+  },
+  {
+    "doc_id": "MAN-60",
+    "toc_rows": 18,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-61",
+    "toc_rows": 22,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-62",
+    "toc_rows": 35,
+    "mapped_toc_rows": 23
+  },
+  {
+    "doc_id": "MAN-63",
+    "toc_rows": 35,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-64",
+    "toc_rows": 28,
+    "mapped_toc_rows": 18
+  },
+  {
+    "doc_id": "MAN-65",
+    "toc_rows": 35,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-66",
+    "toc_rows": 35,
+    "mapped_toc_rows": 27
+  },
+  {
+    "doc_id": "MAN-67",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-68",
+    "toc_rows": 27,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-69",
+    "toc_rows": 35,
+    "mapped_toc_rows": 24
+  },
+  {
+    "doc_id": "MAN-70",
+    "toc_rows": 15,
+    "mapped_toc_rows": 3
+  },
+  {
+    "doc_id": "MAN-71",
+    "toc_rows": 35,
+    "mapped_toc_rows": 23
+  },
+  {
+    "doc_id": "MAN-72",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-73",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-74",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-75",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-76",
+    "toc_rows": 20,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-77",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-78",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-79",
+    "toc_rows": 9,
+    "mapped_toc_rows": 7
+  },
+  {
+    "doc_id": "MAN-80",
+    "toc_rows": 16,
+    "mapped_toc_rows": 10
+  },
+  {
+    "doc_id": "MAN-81",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-82",
+    "toc_rows": 0,
+    "mapped_toc_rows": 0
+  },
+  {
+    "doc_id": "MAN-83",
+    "toc_rows": 70,
+    "mapped_toc_rows": 46
+  },
+  {
+    "doc_id": "MAN-84",
+    "toc_rows": 11,
+    "mapped_toc_rows": 9
+  },
+  {
+    "doc_id": "MAN-85",
+    "toc_rows": 26,
+    "mapped_toc_rows": 0
+  }
+]

@@ -1,0 +1,6113 @@
+{
+  "model": "qwen3-vl-8b",
+  "context_window": 4096,
+  "reserved_output_tokens": 768,
+  "max_prompt_tokens": 3328,
+  "prompt": "citation-v2",
+  "rankings_sha256": "1af86cf9f1303e0c87aa0c296de0464e1c49dd77ce7fa75c9d1de20a9ce3e103",
+  "chunks_sha256": "deeb1181ad60145ca79f87b4b7e3e312efdf6a066422ce23a497446ee22d095e",
+  "case_selector": "all Gold v2 BM25 Q3; first public BM25 ID per split and modality; add first public BM25 ID with a text anchor per split and modality when available",
+  "count_method": "llama.cpp /v1/chat/completions/input_tokens (chat template and tokenizer)",
+  "results": [
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3134,
+      "budgeted_prompt_tokens": 3134,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 3134,
+      "compact_same_evidence_tokens": 2392,
+      "expanded_same_evidence_bytes": 11082,
+      "compact_same_evidence_bytes": 9415,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 150.70798900001137
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3170,
+      "budgeted_prompt_tokens": 3170,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 4080,
+      "compact_same_evidence_tokens": 3170,
+      "expanded_same_evidence_bytes": 15021,
+      "compact_same_evidence_bytes": 12999,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          19
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 149.8869559999889
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3144,
+      "budgeted_prompt_tokens": 3144,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 3144,
+      "compact_same_evidence_tokens": 2401,
+      "expanded_same_evidence_bytes": 10906,
+      "compact_same_evidence_bytes": 9239,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 115.1600840000242
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "1",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3226,
+      "budgeted_prompt_tokens": 3226,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 4092,
+      "compact_same_evidence_tokens": 3226,
+      "expanded_same_evidence_bytes": 15221,
+      "compact_same_evidence_bytes": 13247,
+      "pages": [
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-61",
+          11
+        ],
+        [
+          "MAN-59",
+          18
+        ],
+        [
+          "MAN-61",
+          19
+        ],
+        [
+          "MAN-61",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 140.17938199998525
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3236,
+      "budgeted_prompt_tokens": 3236,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 3236,
+      "compact_same_evidence_tokens": 2545,
+      "expanded_same_evidence_bytes": 11912,
+      "compact_same_evidence_bytes": 10301,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 162.96967400000995
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3250,
+      "budgeted_prompt_tokens": 3250,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 4389,
+      "compact_same_evidence_tokens": 3250,
+      "expanded_same_evidence_bytes": 15510,
+      "compact_same_evidence_bytes": 12900,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-59",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 146.62704400001303
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3304,
+      "budgeted_prompt_tokens": 3304,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 3304,
+      "compact_same_evidence_tokens": 2607,
+      "expanded_same_evidence_bytes": 12455,
+      "compact_same_evidence_bytes": 10838,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-61",
+          23
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 134.77514700002757
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "2",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3186,
+      "budgeted_prompt_tokens": 3186,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 4261,
+      "compact_same_evidence_tokens": 3186,
+      "expanded_same_evidence_bytes": 15772,
+      "compact_same_evidence_bytes": 13397,
+      "pages": [
+        [
+          "MAN-59",
+          4
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          2
+        ],
+        [
+          "MAN-61",
+          33
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          31
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 138.23305300002175
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3236,
+      "budgeted_prompt_tokens": 3236,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 3236,
+      "compact_same_evidence_tokens": 2419,
+      "expanded_same_evidence_bytes": 11691,
+      "compact_same_evidence_bytes": 9940,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 184.48005099998
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3199,
+      "budgeted_prompt_tokens": 3199,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 4325,
+      "compact_same_evidence_tokens": 3199,
+      "expanded_same_evidence_bytes": 15907,
+      "compact_same_evidence_bytes": 13476,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 191.8374999999628
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3304,
+      "budgeted_prompt_tokens": 3304,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 3304,
+      "compact_same_evidence_tokens": 2488,
+      "expanded_same_evidence_bytes": 12222,
+      "compact_same_evidence_bytes": 10471,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 175.51287900005264
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "3",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3199,
+      "budgeted_prompt_tokens": 3199,
+      "system_question_tokens": 315,
+      "expanded_same_evidence_tokens": 4325,
+      "compact_same_evidence_tokens": 3199,
+      "expanded_same_evidence_bytes": 15907,
+      "compact_same_evidence_bytes": 13476,
+      "pages": [
+        [
+          "MAN-59",
+          17
+        ],
+        [
+          "MAN-59",
+          14
+        ],
+        [
+          "MAN-61",
+          6
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-59",
+          9
+        ],
+        [
+          "MAN-61",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.5,
+      "confirmed_cer_10": false,
+      "context_ms": 50.76385099999925
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3177,
+      "budgeted_prompt_tokens": 3177,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 3177,
+      "compact_same_evidence_tokens": 2464,
+      "expanded_same_evidence_bytes": 11318,
+      "compact_same_evidence_bytes": 9687,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 212.4802469999736
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3231,
+      "budgeted_prompt_tokens": 3231,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 4284,
+      "compact_same_evidence_tokens": 3231,
+      "expanded_same_evidence_bytes": 15527,
+      "compact_same_evidence_bytes": 13180,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-59",
+          9
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 219.47415800002545
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3280,
+      "budgeted_prompt_tokens": 3280,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 3280,
+      "compact_same_evidence_tokens": 2538,
+      "expanded_same_evidence_bytes": 11881,
+      "compact_same_evidence_bytes": 10214,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          21
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 216.89892000000555
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "4",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3320,
+      "budgeted_prompt_tokens": 3320,
+      "system_question_tokens": 340,
+      "expanded_same_evidence_tokens": 4198,
+      "compact_same_evidence_tokens": 3320,
+      "expanded_same_evidence_bytes": 15977,
+      "compact_same_evidence_bytes": 13991,
+      "pages": [
+        [
+          "MAN-61",
+          18
+        ],
+        [
+          "MAN-61",
+          8
+        ],
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-61",
+          3
+        ],
+        [
+          "MAN-61",
+          6
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.375,
+      "confirmed_cer_10": false,
+      "context_ms": 233.65343199998279
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3298,
+      "budgeted_prompt_tokens": 3298,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 3298,
+      "compact_same_evidence_tokens": 2551,
+      "expanded_same_evidence_bytes": 11505,
+      "compact_same_evidence_bytes": 9792,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 129.85835800003542
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3302,
+      "budgeted_prompt_tokens": 3302,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 4188,
+      "compact_same_evidence_tokens": 3302,
+      "expanded_same_evidence_bytes": 15058,
+      "compact_same_evidence_bytes": 13012,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-65",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 140.35649999999578
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3234,
+      "budgeted_prompt_tokens": 3234,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 3234,
+      "compact_same_evidence_tokens": 2494,
+      "expanded_same_evidence_bytes": 11208,
+      "compact_same_evidence_bytes": 9503,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-62",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 125.25861200003874
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "5",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3302,
+      "budgeted_prompt_tokens": 3302,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 4188,
+      "compact_same_evidence_tokens": 3302,
+      "expanded_same_evidence_bytes": 15058,
+      "compact_same_evidence_bytes": 13012,
+      "pages": [
+        [
+          "MAN-64",
+          34
+        ],
+        [
+          "MAN-65",
+          25
+        ],
+        [
+          "MAN-65",
+          31
+        ],
+        [
+          "MAN-64",
+          50
+        ],
+        [
+          "MAN-65",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 56.75493699999379
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3315,
+      "budgeted_prompt_tokens": 3315,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 3315,
+      "compact_same_evidence_tokens": 2582,
+      "expanded_same_evidence_bytes": 10491,
+      "compact_same_evidence_bytes": 8786,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-65",
+          50
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 87.87626599996656
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3193,
+      "budgeted_prompt_tokens": 3193,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 4071,
+      "compact_same_evidence_tokens": 3193,
+      "expanded_same_evidence_bytes": 12963,
+      "compact_same_evidence_bytes": 10921,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-64",
+          93
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 87.86891199997626
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3296,
+      "budgeted_prompt_tokens": 3296,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 3296,
+      "compact_same_evidence_tokens": 2565,
+      "expanded_same_evidence_bytes": 10490,
+      "compact_same_evidence_bytes": 8787,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-65",
+          50
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 83.39019699997152
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "6",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3328,
+      "budgeted_prompt_tokens": 3328,
+      "system_question_tokens": 322,
+      "expanded_same_evidence_tokens": 4196,
+      "compact_same_evidence_tokens": 3328,
+      "expanded_same_evidence_bytes": 13771,
+      "compact_same_evidence_bytes": 11739,
+      "pages": [
+        [
+          "MAN-65",
+          100
+        ],
+        [
+          "MAN-68",
+          57
+        ],
+        [
+          "MAN-64",
+          53
+        ],
+        [
+          "MAN-64",
+          101
+        ],
+        [
+          "MAN-64",
+          93
+        ],
+        [
+          "MAN-63",
+          50
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 83.71023999995941
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3137,
+      "budgeted_prompt_tokens": 3137,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 3137,
+      "compact_same_evidence_tokens": 2541,
+      "expanded_same_evidence_bytes": 10059,
+      "compact_same_evidence_bytes": 8695,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 207.30477699999028
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3256,
+      "budgeted_prompt_tokens": 3256,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 4158,
+      "compact_same_evidence_tokens": 3256,
+      "expanded_same_evidence_bytes": 13361,
+      "compact_same_evidence_bytes": 11309,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 214.22301399991284
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3231,
+      "budgeted_prompt_tokens": 3231,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 3231,
+      "compact_same_evidence_tokens": 2626,
+      "expanded_same_evidence_bytes": 10506,
+      "compact_same_evidence_bytes": 9134,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-62",
+          15
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.3333333333333333,
+      "confirmed_cer_10": false,
+      "context_ms": 197.5244920000705
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "7",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3292,
+      "budgeted_prompt_tokens": 3292,
+      "system_question_tokens": 371,
+      "expanded_same_evidence_tokens": 4190,
+      "compact_same_evidence_tokens": 3292,
+      "expanded_same_evidence_bytes": 13830,
+      "compact_same_evidence_bytes": 11776,
+      "pages": [
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-62",
+          15
+        ],
+        [
+          "MAN-68",
+          46
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.3333333333333333,
+      "confirmed_cer_10": false,
+      "context_ms": 222.02228399999058
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3127,
+      "budgeted_prompt_tokens": 3127,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 3127,
+      "compact_same_evidence_tokens": 2402,
+      "expanded_same_evidence_bytes": 9583,
+      "compact_same_evidence_bytes": 7878,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 108.68535700001303
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3284,
+      "budgeted_prompt_tokens": 3284,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 4301,
+      "compact_same_evidence_tokens": 3284,
+      "expanded_same_evidence_bytes": 13417,
+      "compact_same_evidence_bytes": 11034,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 105.7791329999418
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3035,
+      "budgeted_prompt_tokens": 3035,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 3035,
+      "compact_same_evidence_tokens": 2313,
+      "expanded_same_evidence_bytes": 9398,
+      "compact_same_evidence_bytes": 7699,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 89.75993100000323
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "8",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3280,
+      "budgeted_prompt_tokens": 3280,
+      "system_question_tokens": 323,
+      "expanded_same_evidence_tokens": 4298,
+      "compact_same_evidence_tokens": 3280,
+      "expanded_same_evidence_bytes": 13640,
+      "compact_same_evidence_bytes": 11257,
+      "pages": [
+        [
+          "MAN-64",
+          85
+        ],
+        [
+          "MAN-68",
+          44
+        ],
+        [
+          "MAN-65",
+          98
+        ],
+        [
+          "MAN-68",
+          52
+        ],
+        [
+          "MAN-65",
+          81
+        ],
+        [
+          "MAN-62",
+          17
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 95.7333070000459
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3130,
+      "budgeted_prompt_tokens": 3130,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 3130,
+      "compact_same_evidence_tokens": 2534,
+      "expanded_same_evidence_bytes": 10172,
+      "compact_same_evidence_bytes": 8806,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 192.76114299998426
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3270,
+      "budgeted_prompt_tokens": 3270,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 4165,
+      "compact_same_evidence_tokens": 3270,
+      "expanded_same_evidence_bytes": 13746,
+      "compact_same_evidence_bytes": 11698,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-71",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 197.53427900002407
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3199,
+      "budgeted_prompt_tokens": 3199,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 3199,
+      "compact_same_evidence_tokens": 2608,
+      "expanded_same_evidence_bytes": 10375,
+      "compact_same_evidence_bytes": 9015,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 175.29058499997063
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "9",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3271,
+      "budgeted_prompt_tokens": 3271,
+      "system_question_tokens": 358,
+      "expanded_same_evidence_tokens": 4158,
+      "compact_same_evidence_tokens": 3271,
+      "expanded_same_evidence_bytes": 13996,
+      "compact_same_evidence_bytes": 11956,
+      "pages": [
+        [
+          "MAN-64",
+          68
+        ],
+        [
+          "MAN-70",
+          8
+        ],
+        [
+          "MAN-71",
+          5
+        ],
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-71",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 175.3895489999877
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3270,
+      "budgeted_prompt_tokens": 3270,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 3270,
+      "compact_same_evidence_tokens": 2525,
+      "expanded_same_evidence_bytes": 11127,
+      "compact_same_evidence_bytes": 9412,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-65",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 157.76771599996664
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3307,
+      "budgeted_prompt_tokens": 3307,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 4342,
+      "compact_same_evidence_tokens": 3307,
+      "expanded_same_evidence_bytes": 15138,
+      "compact_same_evidence_bytes": 12741,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-66",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 162.43725799995445
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3322,
+      "budgeted_prompt_tokens": 3322,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 3322,
+      "compact_same_evidence_tokens": 2588,
+      "expanded_same_evidence_bytes": 11951,
+      "compact_same_evidence_bytes": 10244,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-66",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 155.4495240000051
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "10",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3293,
+      "budgeted_prompt_tokens": 3293,
+      "system_question_tokens": 337,
+      "expanded_same_evidence_tokens": 4322,
+      "compact_same_evidence_tokens": 3293,
+      "expanded_same_evidence_bytes": 15402,
+      "compact_same_evidence_bytes": 13009,
+      "pages": [
+        [
+          "MAN-68",
+          32
+        ],
+        [
+          "MAN-70",
+          11
+        ],
+        [
+          "MAN-70",
+          13
+        ],
+        [
+          "MAN-71",
+          10
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-66",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 1.0,
+      "confirmed_cer_10": true,
+      "context_ms": 163.22208999997656
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3211,
+      "budgeted_prompt_tokens": 3211,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 3211,
+      "compact_same_evidence_tokens": 2603,
+      "expanded_same_evidence_bytes": 10103,
+      "compact_same_evidence_bytes": 8729,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 203.36380499998086
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3224,
+      "budgeted_prompt_tokens": 3224,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 4136,
+      "compact_same_evidence_tokens": 3224,
+      "expanded_same_evidence_bytes": 12958,
+      "compact_same_evidence_bytes": 10900,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 194.92937300003632
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3205,
+      "budgeted_prompt_tokens": 3205,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 3205,
+      "compact_same_evidence_tokens": 2606,
+      "expanded_same_evidence_bytes": 10521,
+      "compact_same_evidence_bytes": 9147,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-69",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 195.3803760000028
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "11",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3302,
+      "budgeted_prompt_tokens": 3302,
+      "system_question_tokens": 359,
+      "expanded_same_evidence_tokens": 4201,
+      "compact_same_evidence_tokens": 3302,
+      "expanded_same_evidence_bytes": 13893,
+      "compact_same_evidence_bytes": 11829,
+      "pages": [
+        [
+          "MAN-62",
+          7
+        ],
+        [
+          "MAN-70",
+          22
+        ],
+        [
+          "MAN-71",
+          27
+        ],
+        [
+          "MAN-69",
+          13
+        ],
+        [
+          "MAN-69",
+          29
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 196.37222899996232
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3196,
+      "budgeted_prompt_tokens": 3196,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 3196,
+      "compact_same_evidence_tokens": 2600,
+      "expanded_same_evidence_bytes": 9995,
+      "compact_same_evidence_bytes": 8613,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 163.45424100006767
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3284,
+      "budgeted_prompt_tokens": 3284,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 4182,
+      "compact_same_evidence_tokens": 3284,
+      "expanded_same_evidence_bytes": 13301,
+      "compact_same_evidence_bytes": 11225,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 162.6922599999716
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3176,
+      "budgeted_prompt_tokens": 3176,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 3176,
+      "compact_same_evidence_tokens": 2590,
+      "expanded_same_evidence_bytes": 10422,
+      "compact_same_evidence_bytes": 9056,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ],
+        [
+          "MAN-64",
+          45
+        ],
+        [
+          "MAN-64",
+          42
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 161.9369339999821
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "12",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3302,
+      "budgeted_prompt_tokens": 3302,
+      "system_question_tokens": 345,
+      "expanded_same_evidence_tokens": 4180,
+      "compact_same_evidence_tokens": 3302,
+      "expanded_same_evidence_bytes": 13981,
+      "compact_same_evidence_bytes": 11929,
+      "pages": [
+        [
+          "MAN-66",
+          15
+        ],
+        [
+          "MAN-66",
+          14
+        ],
+        [
+          "MAN-64",
+          45
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 163.4242830000403
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3159,
+      "budgeted_prompt_tokens": 3159,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 3159,
+      "compact_same_evidence_tokens": 2404,
+      "expanded_same_evidence_bytes": 9294,
+      "compact_same_evidence_bytes": 7569,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 160.14996800004155
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3317,
+      "budgeted_prompt_tokens": 3317,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 4214,
+      "compact_same_evidence_tokens": 3317,
+      "expanded_same_evidence_bytes": 13418,
+      "compact_same_evidence_bytes": 11350,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 164.25654699992265
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3103,
+      "budgeted_prompt_tokens": 3103,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 3103,
+      "compact_same_evidence_tokens": 2502,
+      "expanded_same_evidence_bytes": 9900,
+      "compact_same_evidence_bytes": 8520,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 159.97435200006294
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "13",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3265,
+      "budgeted_prompt_tokens": 3265,
+      "system_question_tokens": 321,
+      "expanded_same_evidence_tokens": 4167,
+      "compact_same_evidence_tokens": 3265,
+      "expanded_same_evidence_bytes": 13703,
+      "compact_same_evidence_bytes": 11629,
+      "pages": [
+        [
+          "MAN-66",
+          10
+        ],
+        [
+          "MAN-62",
+          10
+        ],
+        [
+          "MAN-65",
+          39
+        ],
+        [
+          "MAN-66",
+          16
+        ],
+        [
+          "MAN-66",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 158.40708299992912
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3320,
+      "budgeted_prompt_tokens": 3320,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 3320,
+      "compact_same_evidence_tokens": 2557,
+      "expanded_same_evidence_bytes": 10069,
+      "compact_same_evidence_bytes": 8350,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 2,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 137.98134599994683
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3280,
+      "budgeted_prompt_tokens": 3280,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 4347,
+      "compact_same_evidence_tokens": 3280,
+      "expanded_same_evidence_bytes": 13556,
+      "compact_same_evidence_bytes": 11147,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-63",
+          12
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 136.35473800002273
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3131,
+      "budgeted_prompt_tokens": 3131,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 3131,
+      "compact_same_evidence_tokens": 2532,
+      "expanded_same_evidence_bytes": 10028,
+      "compact_same_evidence_bytes": 8658,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-65",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 139.24010599998837
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "14",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3304,
+      "budgeted_prompt_tokens": 3304,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 4202,
+      "compact_same_evidence_tokens": 3304,
+      "expanded_same_evidence_bytes": 14259,
+      "compact_same_evidence_bytes": 12203,
+      "pages": [
+        [
+          "MAN-62",
+          20
+        ],
+        [
+          "MAN-64",
+          13
+        ],
+        [
+          "MAN-63",
+          22
+        ],
+        [
+          "MAN-65",
+          13
+        ],
+        [
+          "MAN-63",
+          12
+        ],
+        [
+          "MAN-65",
+          64
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.0,
+      "confirmed_cer_10": false,
+      "context_ms": 139.20315899997604
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3164,
+      "budgeted_prompt_tokens": 3164,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 3164,
+      "compact_same_evidence_tokens": 2427,
+      "expanded_same_evidence_bytes": 10482,
+      "compact_same_evidence_bytes": 8773,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-68",
+          35
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 155.85741600000347
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3279,
+      "budgeted_prompt_tokens": 3279,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 4170,
+      "compact_same_evidence_tokens": 3279,
+      "expanded_same_evidence_bytes": 14199,
+      "compact_same_evidence_bytes": 12141,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 163.82330500005082
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3220,
+      "budgeted_prompt_tokens": 3220,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 3220,
+      "compact_same_evidence_tokens": 2482,
+      "expanded_same_evidence_bytes": 10733,
+      "compact_same_evidence_bytes": 9020,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ],
+        [
+          "MAN-68",
+          35
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 152.27056599997013
+    },
+    {
+      "dataset": "gold_v2",
+      "split": "gold_v2",
+      "id": "15",
+      "modality": "all",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3287,
+      "budgeted_prompt_tokens": 3287,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 4186,
+      "compact_same_evidence_tokens": 3287,
+      "expanded_same_evidence_bytes": 14421,
+      "compact_same_evidence_bytes": 12355,
+      "pages": [
+        [
+          "MAN-71",
+          25
+        ],
+        [
+          "MAN-71",
+          17
+        ],
+        [
+          "MAN-69",
+          17
+        ],
+        [
+          "MAN-65",
+          88
+        ],
+        [
+          "MAN-62",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": 0.25,
+      "confirmed_cer_10": false,
+      "context_ms": 161.52943200006575
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3279,
+      "budgeted_prompt_tokens": 3279,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 3279,
+      "compact_same_evidence_tokens": 2561,
+      "expanded_same_evidence_bytes": 11276,
+      "compact_same_evidence_bytes": 9627,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-83",
+          396
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 143.64434200001597
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3267,
+      "budgeted_prompt_tokens": 3267,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 4205,
+      "compact_same_evidence_tokens": 3267,
+      "expanded_same_evidence_bytes": 15098,
+      "compact_same_evidence_bytes": 13026,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-59",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 154.74968599994554
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3279,
+      "budgeted_prompt_tokens": 3279,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 3279,
+      "compact_same_evidence_tokens": 2561,
+      "expanded_same_evidence_bytes": 11276,
+      "compact_same_evidence_bytes": 9627,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-83",
+          396
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 54.58154600000853
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L001",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3324,
+      "budgeted_prompt_tokens": 3324,
+      "system_question_tokens": 319,
+      "expanded_same_evidence_tokens": 4351,
+      "compact_same_evidence_tokens": 3324,
+      "expanded_same_evidence_bytes": 15406,
+      "compact_same_evidence_bytes": 13075,
+      "pages": [
+        [
+          "MAN-59",
+          13
+        ],
+        [
+          "MAN-65",
+          73
+        ],
+        [
+          "MAN-61",
+          21
+        ],
+        [
+          "MAN-65",
+          80
+        ],
+        [
+          "MAN-59",
+          8
+        ],
+        [
+          "MAN-45",
+          85
+        ],
+        [
+          "MAN-83",
+          396
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 124.67827199998283
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3034,
+      "budgeted_prompt_tokens": 3034,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 3034,
+      "compact_same_evidence_tokens": 2303,
+      "expanded_same_evidence_bytes": 10497,
+      "compact_same_evidence_bytes": 8836,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 130.2131400000235
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3319,
+      "budgeted_prompt_tokens": 3319,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 4360,
+      "compact_same_evidence_tokens": 3319,
+      "expanded_same_evidence_bytes": 15332,
+      "compact_same_evidence_bytes": 12981,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 129.13605300002473
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3279,
+      "budgeted_prompt_tokens": 3279,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 3279,
+      "compact_same_evidence_tokens": 2557,
+      "expanded_same_evidence_bytes": 11552,
+      "compact_same_evidence_bytes": 9899,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-65",
+          93
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 117.64549599990914
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L003",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3256,
+      "budgeted_prompt_tokens": 3256,
+      "system_question_tokens": 318,
+      "expanded_same_evidence_tokens": 4278,
+      "compact_same_evidence_tokens": 3256,
+      "expanded_same_evidence_bytes": 15084,
+      "compact_same_evidence_bytes": 12745,
+      "pages": [
+        [
+          "MAN-78",
+          16
+        ],
+        [
+          "MAN-85",
+          4
+        ],
+        [
+          "MAN-65",
+          58
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-65",
+          93
+        ],
+        [
+          "MAN-64",
+          65
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 117.24184899992451
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3317,
+      "budgeted_prompt_tokens": 3317,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3317,
+      "compact_same_evidence_tokens": 2518,
+      "expanded_same_evidence_bytes": 10894,
+      "compact_same_evidence_bytes": 9169,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-24",
+          3
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 280.2405220000992
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3312,
+      "budgeted_prompt_tokens": 3312,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4365,
+      "compact_same_evidence_tokens": 3312,
+      "expanded_same_evidence_bytes": 16146,
+      "compact_same_evidence_bytes": 13817,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-75",
+          40
+        ],
+        [
+          "MAN-24",
+          8
+        ],
+        [
+          "MAN-24",
+          3
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 311.00300699995387
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3317,
+      "budgeted_prompt_tokens": 3317,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3317,
+      "compact_same_evidence_tokens": 2518,
+      "expanded_same_evidence_bytes": 10894,
+      "compact_same_evidence_bytes": 9169,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-24",
+          3
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 41.67595399997026
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L004",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3312,
+      "budgeted_prompt_tokens": 3312,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4365,
+      "compact_same_evidence_tokens": 3312,
+      "expanded_same_evidence_bytes": 16146,
+      "compact_same_evidence_bytes": 13817,
+      "pages": [
+        [
+          "MAN-59",
+          26
+        ],
+        [
+          "MAN-59",
+          3
+        ],
+        [
+          "MAN-59",
+          20
+        ],
+        [
+          "MAN-22",
+          9
+        ],
+        [
+          "MAN-75",
+          40
+        ],
+        [
+          "MAN-24",
+          8
+        ],
+        [
+          "MAN-24",
+          3
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 109.66767000002164
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 2967,
+      "budgeted_prompt_tokens": 2967,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 2967,
+      "compact_same_evidence_tokens": 2300,
+      "expanded_same_evidence_bytes": 9626,
+      "compact_same_evidence_bytes": 8037,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 126.01637800003118
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3128,
+      "budgeted_prompt_tokens": 3128,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 4069,
+      "compact_same_evidence_tokens": 3128,
+      "expanded_same_evidence_bytes": 14082,
+      "compact_same_evidence_bytes": 11855,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ],
+        [
+          "MAN-78",
+          44
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 124.95131899993339
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 2994,
+      "budgeted_prompt_tokens": 2994,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 2994,
+      "compact_same_evidence_tokens": 2334,
+      "expanded_same_evidence_bytes": 10026,
+      "compact_same_evidence_bytes": 8443,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 117.2808259999556
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L016",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3278,
+      "budgeted_prompt_tokens": 3278,
+      "system_question_tokens": 325,
+      "expanded_same_evidence_tokens": 4076,
+      "compact_same_evidence_tokens": 3278,
+      "expanded_same_evidence_bytes": 12287,
+      "compact_same_evidence_bytes": 10385,
+      "pages": [
+        [
+          "MAN-63",
+          56
+        ],
+        [
+          "MAN-61",
+          31
+        ],
+        [
+          "MAN-61",
+          9
+        ],
+        [
+          "MAN-73",
+          30
+        ],
+        [
+          "MAN-61",
+          25
+        ],
+        [
+          "MAN-78",
+          44
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 111.26570099997934
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3110,
+      "budgeted_prompt_tokens": 3110,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3110,
+      "compact_same_evidence_tokens": 2374,
+      "expanded_same_evidence_bytes": 10325,
+      "compact_same_evidence_bytes": 8628,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 129.42695000003823
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3325,
+      "budgeted_prompt_tokens": 3325,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4534,
+      "compact_same_evidence_tokens": 3325,
+      "expanded_same_evidence_bytes": 15237,
+      "compact_same_evidence_bytes": 12493,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-65",
+          77
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 117.88723799998024
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3110,
+      "budgeted_prompt_tokens": 3110,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3110,
+      "compact_same_evidence_tokens": 2374,
+      "expanded_same_evidence_bytes": 10325,
+      "compact_same_evidence_bytes": 8628,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 2.5098309999975754
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L017",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3237,
+      "budgeted_prompt_tokens": 3237,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4424,
+      "compact_same_evidence_tokens": 3237,
+      "expanded_same_evidence_bytes": 14937,
+      "compact_same_evidence_bytes": 12209,
+      "pages": [
+        [
+          "MAN-61",
+          17
+        ],
+        [
+          "MAN-68",
+          60
+        ],
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          33
+        ],
+        [
+          "MAN-59",
+          19
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-64",
+          103
+        ],
+        [
+          "MAN-65",
+          77
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 8,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 63.1088400000408
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3191,
+      "budgeted_prompt_tokens": 3191,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 3191,
+      "compact_same_evidence_tokens": 2598,
+      "expanded_same_evidence_bytes": 10133,
+      "compact_same_evidence_bytes": 8761,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 144.24961199995323
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3309,
+      "budgeted_prompt_tokens": 3309,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 4206,
+      "compact_same_evidence_tokens": 3309,
+      "expanded_same_evidence_bytes": 14518,
+      "compact_same_evidence_bytes": 12458,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-64",
+          4
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 125.46311300002344
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3108,
+      "budgeted_prompt_tokens": 3108,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 3108,
+      "compact_same_evidence_tokens": 2512,
+      "expanded_same_evidence_bytes": 10482,
+      "compact_same_evidence_bytes": 9112,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 109.46892000004027
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L023",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3318,
+      "budgeted_prompt_tokens": 3318,
+      "system_question_tokens": 326,
+      "expanded_same_evidence_tokens": 4342,
+      "compact_same_evidence_tokens": 3318,
+      "expanded_same_evidence_bytes": 15168,
+      "compact_same_evidence_bytes": 12781,
+      "pages": [
+        [
+          "MAN-63",
+          21
+        ],
+        [
+          "MAN-64",
+          70
+        ],
+        [
+          "MAN-66",
+          8
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-68",
+          19
+        ],
+        [
+          "MAN-68",
+          20
+        ],
+        [
+          "MAN-64",
+          4
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 122.02451400003156
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3247,
+      "budgeted_prompt_tokens": 3247,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 3247,
+      "compact_same_evidence_tokens": 2562,
+      "expanded_same_evidence_bytes": 9946,
+      "compact_same_evidence_bytes": 8343,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 152.68448500000886
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3264,
+      "budgeted_prompt_tokens": 3264,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 4064,
+      "compact_same_evidence_tokens": 3264,
+      "expanded_same_evidence_bytes": 12996,
+      "compact_same_evidence_bytes": 11092,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-54",
+          35
+        ],
+        [
+          "MAN-61",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 169.16120700000192
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3096,
+      "budgeted_prompt_tokens": 3096,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 3096,
+      "compact_same_evidence_tokens": 2425,
+      "expanded_same_evidence_bytes": 9316,
+      "compact_same_evidence_bytes": 7725,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 85.04508599992278
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L025",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3264,
+      "budgeted_prompt_tokens": 3264,
+      "system_question_tokens": 308,
+      "expanded_same_evidence_tokens": 4064,
+      "compact_same_evidence_tokens": 3264,
+      "expanded_same_evidence_bytes": 12996,
+      "compact_same_evidence_bytes": 11092,
+      "pages": [
+        [
+          "MAN-54",
+          39
+        ],
+        [
+          "MAN-54",
+          14
+        ],
+        [
+          "MAN-62",
+          8
+        ],
+        [
+          "MAN-78",
+          13
+        ],
+        [
+          "MAN-54",
+          35
+        ],
+        [
+          "MAN-61",
+          10
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 3.395988000079342
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3186,
+      "budgeted_prompt_tokens": 3186,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3186,
+      "compact_same_evidence_tokens": 2627,
+      "expanded_same_evidence_bytes": 9887,
+      "compact_same_evidence_bytes": 8587,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 148.64490799993746
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3296,
+      "budgeted_prompt_tokens": 3296,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4148,
+      "compact_same_evidence_tokens": 3296,
+      "expanded_same_evidence_bytes": 13171,
+      "compact_same_evidence_bytes": 11207,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ],
+        [
+          "MAN-78",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 141.16387299998223
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3186,
+      "budgeted_prompt_tokens": 3186,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3186,
+      "compact_same_evidence_tokens": 2627,
+      "expanded_same_evidence_bytes": 9887,
+      "compact_same_evidence_bytes": 8587,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 3.1899069999781204
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L110",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3296,
+      "budgeted_prompt_tokens": 3296,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4148,
+      "compact_same_evidence_tokens": 3296,
+      "expanded_same_evidence_bytes": 13171,
+      "compact_same_evidence_bytes": 11207,
+      "pages": [
+        [
+          "MAN-66",
+          21
+        ],
+        [
+          "MAN-78",
+          9
+        ],
+        [
+          "MAN-62",
+          17
+        ],
+        [
+          "MAN-77",
+          76
+        ],
+        [
+          "MAN-78",
+          22
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 31.572602999972332
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3103,
+      "budgeted_prompt_tokens": 3103,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 3103,
+      "compact_same_evidence_tokens": 2452,
+      "expanded_same_evidence_bytes": 10007,
+      "compact_same_evidence_bytes": 8462,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 122.80986400003258
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3328,
+      "budgeted_prompt_tokens": 3328,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 4242,
+      "compact_same_evidence_tokens": 3328,
+      "expanded_same_evidence_bytes": 13948,
+      "compact_same_evidence_bytes": 11783,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ],
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          43
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 123.13458500000252
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3103,
+      "budgeted_prompt_tokens": 3103,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 3103,
+      "compact_same_evidence_tokens": 2452,
+      "expanded_same_evidence_bytes": 10007,
+      "compact_same_evidence_bytes": 8462,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 2.690762999918661
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-L130",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3328,
+      "budgeted_prompt_tokens": 3328,
+      "system_question_tokens": 314,
+      "expanded_same_evidence_tokens": 4242,
+      "compact_same_evidence_tokens": 3328,
+      "expanded_same_evidence_bytes": 13948,
+      "compact_same_evidence_bytes": 11783,
+      "pages": [
+        [
+          "MAN-30",
+          88
+        ],
+        [
+          "MAN-30",
+          96
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-31",
+          41
+        ],
+        [
+          "MAN-31",
+          32
+        ],
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          43
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 7,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 2.43412999998327
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3126,
+      "budgeted_prompt_tokens": 3126,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 3126,
+      "compact_same_evidence_tokens": 2412,
+      "expanded_same_evidence_bytes": 9755,
+      "compact_same_evidence_bytes": 8134,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 144.27798600002006
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3309,
+      "budgeted_prompt_tokens": 3309,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 4436,
+      "compact_same_evidence_tokens": 3309,
+      "expanded_same_evidence_bytes": 14115,
+      "compact_same_evidence_bytes": 11545,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 140.03808699999354
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3099,
+      "budgeted_prompt_tokens": 3099,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 3099,
+      "compact_same_evidence_tokens": 2393,
+      "expanded_same_evidence_bytes": 9975,
+      "compact_same_evidence_bytes": 8344,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 126.6314260000172
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-L149",
+      "modality": "unknown",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3154,
+      "budgeted_prompt_tokens": 3154,
+      "system_question_tokens": 320,
+      "expanded_same_evidence_tokens": 4119,
+      "compact_same_evidence_tokens": 3154,
+      "expanded_same_evidence_bytes": 13558,
+      "compact_same_evidence_bytes": 11305,
+      "pages": [
+        [
+          "MAN-65",
+          50
+        ],
+        [
+          "MAN-85",
+          30
+        ],
+        [
+          "MAN-76",
+          16
+        ],
+        [
+          "MAN-74",
+          66
+        ],
+        [
+          "MAN-77",
+          75
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 0,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": null,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 0,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 135.8652769999935
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3277,
+      "budgeted_prompt_tokens": 3277,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 3277,
+      "compact_same_evidence_tokens": 2582,
+      "expanded_same_evidence_bytes": 11368,
+      "compact_same_evidence_bytes": 9795,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 172.5113050000573
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3283,
+      "budgeted_prompt_tokens": 3283,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 4404,
+      "compact_same_evidence_tokens": 3283,
+      "expanded_same_evidence_bytes": 15071,
+      "compact_same_evidence_bytes": 12547,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 192.85083299996586
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3323,
+      "budgeted_prompt_tokens": 3323,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 3323,
+      "compact_same_evidence_tokens": 2627,
+      "expanded_same_evidence_bytes": 11379,
+      "compact_same_evidence_bytes": 9798,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-78",
+          11
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 166.48491700004797
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N09-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3226,
+      "budgeted_prompt_tokens": 3226,
+      "system_question_tokens": 328,
+      "expanded_same_evidence_tokens": 4061,
+      "compact_same_evidence_tokens": 3226,
+      "expanded_same_evidence_bytes": 13932,
+      "compact_same_evidence_bytes": 12032,
+      "pages": [
+        [
+          "MAN-79",
+          15
+        ],
+        [
+          "MAN-79",
+          12
+        ],
+        [
+          "MAN-79",
+          8
+        ],
+        [
+          "MAN-78",
+          11
+        ],
+        [
+          "MAN-78",
+          36
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 175.3225449999718
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3323,
+      "budgeted_prompt_tokens": 3323,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 3323,
+      "compact_same_evidence_tokens": 2626,
+      "expanded_same_evidence_bytes": 13208,
+      "compact_same_evidence_bytes": 11635,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-84",
+          14
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 421.0945949999996
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3318,
+      "budgeted_prompt_tokens": 3318,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 4306,
+      "compact_same_evidence_tokens": 3318,
+      "expanded_same_evidence_bytes": 17067,
+      "compact_same_evidence_bytes": 14858,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 481.6730190000271
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3309,
+      "budgeted_prompt_tokens": 3309,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 3309,
+      "compact_same_evidence_tokens": 2607,
+      "expanded_same_evidence_bytes": 13237,
+      "compact_same_evidence_bytes": 11662,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 448.9484340000445
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N12-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3276,
+      "budgeted_prompt_tokens": 3276,
+      "system_question_tokens": 341,
+      "expanded_same_evidence_tokens": 4264,
+      "compact_same_evidence_tokens": 3276,
+      "expanded_same_evidence_bytes": 16719,
+      "compact_same_evidence_bytes": 14510,
+      "pages": [
+        [
+          "MAN-79",
+          23
+        ],
+        [
+          "MAN-29",
+          3
+        ],
+        [
+          "MAN-80",
+          15
+        ],
+        [
+          "MAN-82",
+          1
+        ],
+        [
+          "MAN-84",
+          14
+        ],
+        [
+          "MAN-79",
+          16
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 460.5152960000396
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3225,
+      "budgeted_prompt_tokens": 3225,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 3225,
+      "compact_same_evidence_tokens": 2493,
+      "expanded_same_evidence_bytes": 10087,
+      "compact_same_evidence_bytes": 8382,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 157.8383030000623
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3245,
+      "budgeted_prompt_tokens": 3245,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 4298,
+      "compact_same_evidence_tokens": 3245,
+      "expanded_same_evidence_bytes": 13915,
+      "compact_same_evidence_bytes": 11508,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ],
+        [
+          "MAN-65",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 172.30588600000374
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3225,
+      "budgeted_prompt_tokens": 3225,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 3225,
+      "compact_same_evidence_tokens": 2493,
+      "expanded_same_evidence_bytes": 10087,
+      "compact_same_evidence_bytes": 8382,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 52.675759999942784
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N13-2",
+      "modality": "Text",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3270,
+      "budgeted_prompt_tokens": 3270,
+      "system_question_tokens": 343,
+      "expanded_same_evidence_tokens": 4288,
+      "compact_same_evidence_tokens": 3270,
+      "expanded_same_evidence_bytes": 13830,
+      "compact_same_evidence_bytes": 11445,
+      "pages": [
+        [
+          "MAN-59",
+          7
+        ],
+        [
+          "MAN-65",
+          26
+        ],
+        [
+          "MAN-71",
+          8
+        ],
+        [
+          "MAN-18",
+          28
+        ],
+        [
+          "MAN-65",
+          32
+        ],
+        [
+          "MAN-18",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 138.49522800001068
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3059,
+      "budgeted_prompt_tokens": 3059,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3059,
+      "compact_same_evidence_tokens": 2513,
+      "expanded_same_evidence_bytes": 8800,
+      "compact_same_evidence_bytes": 7522,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 3,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 105.9433480000962
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3170,
+      "budgeted_prompt_tokens": 3170,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3981,
+      "compact_same_evidence_tokens": 3170,
+      "expanded_same_evidence_bytes": 11882,
+      "compact_same_evidence_bytes": 9980,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 86.63676200001191
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3197,
+      "budgeted_prompt_tokens": 3197,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 3197,
+      "compact_same_evidence_tokens": 2657,
+      "expanded_same_evidence_bytes": 9893,
+      "compact_same_evidence_bytes": 8617,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 88.15403599999172
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N15-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3302,
+      "budgeted_prompt_tokens": 3302,
+      "system_question_tokens": 332,
+      "expanded_same_evidence_tokens": 4106,
+      "compact_same_evidence_tokens": 3302,
+      "expanded_same_evidence_bytes": 12889,
+      "compact_same_evidence_bytes": 10993,
+      "pages": [
+        [
+          "MAN-30",
+          101
+        ],
+        [
+          "MAN-31",
+          47
+        ],
+        [
+          "MAN-69",
+          18
+        ],
+        [
+          "MAN-31",
+          33
+        ],
+        [
+          "MAN-30",
+          89
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 86.03900000002795
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3265,
+      "budgeted_prompt_tokens": 3265,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 3265,
+      "compact_same_evidence_tokens": 2573,
+      "expanded_same_evidence_bytes": 11221,
+      "compact_same_evidence_bytes": 9604,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 215.09510999999293
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3287,
+      "budgeted_prompt_tokens": 3287,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 4264,
+      "compact_same_evidence_tokens": 3287,
+      "expanded_same_evidence_bytes": 14671,
+      "compact_same_evidence_bytes": 12398,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ],
+        [
+          "MAN-66",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 213.45876899999894
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3265,
+      "budgeted_prompt_tokens": 3265,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 3265,
+      "compact_same_evidence_tokens": 2573,
+      "expanded_same_evidence_bytes": 11221,
+      "compact_same_evidence_bytes": 9604,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 100.68323999996664
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "validation",
+      "id": "PB-N48-2",
+      "modality": "Table",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3153,
+      "budgeted_prompt_tokens": 3153,
+      "system_question_tokens": 350,
+      "expanded_same_evidence_tokens": 3989,
+      "compact_same_evidence_tokens": 3153,
+      "expanded_same_evidence_bytes": 13859,
+      "compact_same_evidence_bytes": 11901,
+      "pages": [
+        [
+          "MAN-27",
+          54
+        ],
+        [
+          "MAN-66",
+          12
+        ],
+        [
+          "MAN-5",
+          8
+        ],
+        [
+          "MAN-31",
+          39
+        ],
+        [
+          "MAN-66",
+          32
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 5,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 184.4105180000497
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3293,
+      "budgeted_prompt_tokens": 3293,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 3293,
+      "compact_same_evidence_tokens": 2539,
+      "expanded_same_evidence_bytes": 10674,
+      "compact_same_evidence_bytes": 8971,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 167.58265199996458
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3085,
+      "budgeted_prompt_tokens": 3085,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 3997,
+      "compact_same_evidence_tokens": 3085,
+      "expanded_same_evidence_bytes": 13596,
+      "compact_same_evidence_bytes": 11558,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 177.67666200006715
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3293,
+      "budgeted_prompt_tokens": 3293,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 3293,
+      "compact_same_evidence_tokens": 2539,
+      "expanded_same_evidence_bytes": 10674,
+      "compact_same_evidence_bytes": 8971,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 47.33860499993625
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N64-1",
+      "modality": "Image",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3134,
+      "budgeted_prompt_tokens": 3134,
+      "system_question_tokens": 339,
+      "expanded_same_evidence_tokens": 4047,
+      "compact_same_evidence_tokens": 3134,
+      "expanded_same_evidence_bytes": 14057,
+      "compact_same_evidence_bytes": 12007,
+      "pages": [
+        [
+          "MAN-64",
+          67
+        ],
+        [
+          "MAN-64",
+          75
+        ],
+        [
+          "MAN-59",
+          11
+        ],
+        [
+          "MAN-61",
+          26
+        ],
+        [
+          "MAN-71",
+          19
+        ],
+        [
+          "MAN-59",
+          31
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 161.05921600001238
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3138,
+      "budgeted_prompt_tokens": 3138,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 3138,
+      "compact_same_evidence_tokens": 2562,
+      "expanded_same_evidence_bytes": 10188,
+      "compact_same_evidence_bytes": 8828,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 106.96791600003053
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C1",
+      "method": "bm25",
+      "prompt_tokens": 3232,
+      "budgeted_prompt_tokens": 3232,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 4110,
+      "compact_same_evidence_tokens": 3232,
+      "expanded_same_evidence_bytes": 13122,
+      "compact_same_evidence_bytes": 11070,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 97.67155899999125
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "expanded",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3138,
+      "budgeted_prompt_tokens": 3138,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 3138,
+      "compact_same_evidence_tokens": 2562,
+      "expanded_same_evidence_bytes": 10188,
+      "compact_same_evidence_bytes": 8828,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 4,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 2.2039360000007946
+    },
+    {
+      "dataset": "public_development_validation",
+      "split": "development",
+      "id": "PB-N65-2",
+      "modality": "Mixed",
+      "format": "compact",
+      "strategy": "C3",
+      "method": "bm25",
+      "prompt_tokens": 3294,
+      "budgeted_prompt_tokens": 3294,
+      "system_question_tokens": 356,
+      "expanded_same_evidence_tokens": 4169,
+      "compact_same_evidence_tokens": 3294,
+      "expanded_same_evidence_bytes": 13945,
+      "compact_same_evidence_bytes": 11895,
+      "pages": [
+        [
+          "MAN-65",
+          67
+        ],
+        [
+          "MAN-68",
+          26
+        ],
+        [
+          "MAN-65",
+          59
+        ],
+        [
+          "MAN-68",
+          27
+        ],
+        [
+          "MAN-64",
+          42
+        ],
+        [
+          "MAN-68",
+          28
+        ]
+      ],
+      "ranked_pages": 10,
+      "retained_ranked_pages": 6,
+      "fully_anchored_groups": 1,
+      "retained_fully_anchored_groups": 0,
+      "anchor_availability": 0.0,
+      "anchor_retention_from_ranked_pages": null,
+      "expected_anchors": 1,
+      "selected_anchors": 0,
+      "confirmed_recall_10": null,
+      "confirmed_cer_10": null,
+      "context_ms": 81.28273599993463
+    }
+  ]
+}

@@ -1,0 +1,812 @@
+category,kind,language,concept_id,term,term_length,ambiguous,attested_in_category,page_id,page_num,quote,review_status
+3D-принтер,adjustment,en,bed_leveling,bed leveling,multiword,False,True,MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p004,4,6.3.7 Mesh bed leveling,pending
+3D-принтер,adjustment,en,bed_leveling,bed levelling,multiword,False,True,MAN-21_Prusa_Research_Original_Prusa_MINI+_p054,54,"If you have trouble with the first layer calibration or mesh bed levelling, double-check the printer's",pending
+3D-принтер,adjustment,en,bed_leveling,build plate leveling,multiword,False,False,,,,pending
+3D-принтер,adjustment,ru,bed_leveling,выравнивание печатной платформы,multiword,False,False,,,,pending
+3D-принтер,adjustment,ru,bed_leveling,выравнивание стола,multiword,False,False,,,,pending
+3D-принтер,adjustment,ru,bed_leveling,калибровка стола,multiword,False,False,,,,pending
+3D-принтер,component,en,printing_bed,build plate,multiword,False,True,MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p016,16,wder coating directly on metal makes it very hard to damage this build plate. If a heated,pending
+3D-принтер,component,en,printing_bed,print bed,multiword,False,True,MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p020,20,find the position of the 4 calibration points on the print bed for proper bed leveling. You can,pending
+3D-принтер,component,en,printing_bed,printing bed,multiword,False,True,MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p054,54,overhangs and/or models larger than the printing bed.,pending
+3D-принтер,component,en,printing_bed,bed,short,True,True,MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p004,4,6.3.7 Mesh bed leveling,pending
+3D-принтер,component,ru,printing_bed,печатная платформа,multiword,False,False,,,,pending
+3D-принтер,component,ru,printing_bed,стол для печати,multiword,False,False,,,,pending
+Аэрогриль,mode,en,air_fry,air fry,multiword,False,True,MAN-51_Instant_Vortex_Mini_4QT_p006,6,"fire, and/or property damage. When using an air fry tray or cooking",pending
+Аэрогриль,mode,en,air_fry,air frying,multiword,False,True,MAN-51_Instant_Vortex_Mini_4QT_p002,2,hassle. We hope you fall in love with Instant Pot air frying and enjoy it,pending
+Аэрогриль,mode,en,dehydrate,dehydrate,short,False,True,MAN-51_Instant_Vortex_Mini_4QT_p010,10,Dehydrate,pending
+Аэрогриль,mode,en,dehydrate,dehydrating,short,False,True,MAN-52_Instant_Vortex_OdorErase_5_3QT_p019,19,Dehydrating uses low heat over a long period of time to safely dry,pending
+Аэрогриль,mode,en,dehydrate,dehydration,short,False,False,,,,pending
+Аэрогриль,mode,ru,air_fry,жарка горячим воздухом,multiword,False,False,,,,pending
+Аэрогриль,mode,ru,air_fry,обжаривание горячим воздухом,multiword,False,False,,,,pending
+Аэрогриль,mode,ru,dehydrate,сушка продуктов,multiword,False,False,,,,pending
+Аэрогриль,mode,ru,dehydrate,дегидратация,short,False,False,,,,pending
+Варочная панель,component,en,induction_cooking_zone,induction cooking zone,multiword,False,False,,,,pending
+Варочная панель,component,en,induction_cooking_zone,induction cooking zones,multiword,False,False,,,,pending
+Варочная панель,component,en,residual_heat_indicator,residual heat indicator,multiword,False,True,MAN-15_Bosch_Dishwasher_Series_800_p003,3,Residual heat indicator. . . . . . . . . . . . . . . . . . . . . . . . . 9,pending
+Варочная панель,component,ru,induction_cooking_zone,индукционная зона нагрева,multiword,False,False,,,,pending
+Варочная панель,component,ru,induction_cooking_zone,индукционная конфорка,multiword,False,False,,,,pending
+Варочная панель,component,ru,induction_cooking_zone,индукционные конфорки,multiword,False,False,,,,pending
+Варочная панель,component,ru,residual_heat_indicator,индикатор остаточного тепла,multiword,False,False,,,,pending
+Варочная панель,component,ru,residual_heat_indicator,индикатора остаточного тепла,multiword,False,False,,,,pending
+Варочная панель,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Варочная панель,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Варочная панель,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Варочная панель,function,en,child_lock,childproof lock,multiword,False,True,MAN-15_Bosch_Dishwasher_Series_800_p003,3,A Childproof lock. . . . . . . . . . . . . . . . . . . . . . . . . . 14,pending
+Варочная панель,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Варочная панель,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Варочная панель,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Варочная панель / Плита,component,en,induction_cooking_zone,induction cooking zone,multiword,False,False,,,,pending
+Варочная панель / Плита,component,en,induction_cooking_zone,induction cooking zones,multiword,False,False,,,,pending
+Варочная панель / Плита,component,en,residual_heat_indicator,residual heat indicator,multiword,False,False,,,,pending
+Варочная панель / Плита,component,ru,induction_cooking_zone,индукционная зона нагрева,multiword,False,True,MAN-31_Electrolux_EIS62443_p032,32,Индукционная зона нагрева,pending
+Варочная панель / Плита,component,ru,induction_cooking_zone,индукционная конфорка,multiword,False,True,MAN-30_Electrolux_CIV634_p088,88,Индукционная конфорка,pending
+Варочная панель / Плита,component,ru,induction_cooking_zone,индукционные конфорки,multiword,False,True,MAN-30_Electrolux_CIV634_p090,90,"Индукционные конфорки создают тепло,",pending
+Варочная панель / Плита,component,ru,residual_heat_indicator,индикатор остаточного тепла,multiword,False,True,MAN-30_Electrolux_CIV634_p090,90,OptiHeat Control (Трехступенчатый индикатор остаточного тепла): в процессе при‐,pending
+Варочная панель / Плита,component,ru,residual_heat_indicator,индикатора остаточного тепла,multiword,False,False,,,,pending
+Варочная панель / Плита,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Варочная панель / Плита,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Варочная панель / Плита,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Варочная панель / Плита,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Варочная панель / Плита,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Варочная панель / Плита,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Варочная панель / Плита,function,ru,child_lock,защита от детей,multiword,False,True,MAN-30_Electrolux_CIV634_p090,90,Работает Блокир. кнопок / Защита от детей.,pending
+Вертикальный пылесос,component,en,charging_dock,charging dock,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,charging_dock,charging station,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,charging_dock,recharging dock,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,dust_container,dust bin,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,dust_container,dust container,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,dust_container,dust cup,multiword,False,True,MAN-77_Dreame_R20_p015,15,"smart multi-surface brush. The smart multi-surface brush, dust cup and filter must all",pending
+Вертикальный пылесос,component,en,water_tank,water reservoir,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,water_tank,water tank,multiword,False,False,,,,pending
+Вертикальный пылесос,component,en,dust_container,dustbin,short,False,True,MAN-75_Roborock_H6_p006,6,Dustbin,pending
+Вертикальный пылесос,component,en,charging_dock,dock,short,True,False,,,,pending
+Вертикальный пылесос,component,ru,charging_dock,зарядная станция,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,charging_dock,зарядной станции,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,charging_dock,станция зарядки,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,dust_container,контейнер для пыли,multiword,False,True,MAN-77_Dreame_R20_p072,72,10. Контейнер для пыли,pending
+Вертикальный пылесос,component,ru,dust_container,контейнера для пыли,multiword,False,True,MAN-77_Dreame_R20_p072,72,контейнера для пыли,pending
+Вертикальный пылесос,component,ru,water_tank,бак для воды,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,water_tank,резервуар для воды,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,water_tank,резервуара для воды,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,water_tank,ёмкость для воды,multiword,False,False,,,,pending
+Вертикальный пылесос,component,ru,dust_container,контейнер-пылесборник,short,False,False,,,,pending
+Вертикальный пылесос,component,ru,charging_dock,док-станция,short,True,False,,,,pending
+Вертикальный пылесос,component,ru,dust_container,пылесборник,short,True,True,MAN-75_Roborock_H6_p035,35,Пылесборник,pending
+Встраиваемый духовой шкаф,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,function,en,child_lock,childproof lock,multiword,False,True,MAN-60_Bosch-HBF512BW1T_instr_p002,2,Childproof lock⁠ ⁠......................................................⁠ ⁠11,pending
+Встраиваемый духовой шкаф,function,en,rapid_heating,rapid heat-up,multiword,False,True,MAN-60_Bosch-HBF512BW1T_instr_p009,9,Only use rapid heat-up when a temperature of over,pending
+Встраиваемый духовой шкаф,function,en,rapid_heating,rapid heating,multiword,False,True,MAN-60_Bosch-HBF512BW1T_instr_p002,2,Rapid heating⁠ ⁠...........................................................⁠ ⁠,pending
+Встраиваемый духовой шкаф,function,en,rapid_heating,rapid preheating,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,function,ru,child_lock,блокировка от детей,multiword,False,True,MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p017,17,Блокировка от детей в духовом шкафу не влияет на,pending
+Встраиваемый духовой шкаф,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,function,ru,rapid_heating,быстрый нагрев,multiword,False,True,MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p003,3,Быстрый нагрев . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14,pending
+Встраиваемый духовой шкаф,function,ru,rapid_heating,быстрый разогрев,multiword,False,True,MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p009,9,"Быстрый разогрев рабочей камеры, без использования принадлежностей.",pending
+Встраиваемый духовой шкаф,mode,en,convection_grill,fan-assisted grill,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,en,convection_grill,hot air grilling,multiword,False,True,MAN-60_Bosch-HBF512BW1T_instr_p006,6,Hot air grilling,pending
+Встраиваемый духовой шкаф,mode,en,pizza_mode,pizza function,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,en,pizza_mode,pizza mode,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,en,pizza_mode,pizza setting,multiword,False,True,MAN-60_Bosch-HBF512BW1T_instr_p006,6,Pizza setting,pending
+Встраиваемый духовой шкаф,mode,en,top_bottom_heat,top and bottom heating,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,en,top_bottom_heat,top/bottom heating,multiword,False,True,MAN-60_Bosch-HBF512BW1T_instr_p006,6,Top/bottom heating,pending
+Встраиваемый духовой шкаф,mode,ru,convection_grill,гриль с вентилятором,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,ru,convection_grill,гриль с конвекцией,multiword,False,True,MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p009,9,Гриль с конвекцией,pending
+Встраиваемый духовой шкаф,mode,ru,pizza_mode,режим для пиццы,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,ru,pizza_mode,режим пиццы,multiword,False,True,MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p009,9,Режим пиццы,pending
+Встраиваемый духовой шкаф,mode,ru,pizza_mode,режим приготовления пиццы,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,ru,top_bottom_heat,верхний и нижний нагрев,multiword,False,False,,,,pending
+Встраиваемый духовой шкаф,mode,ru,top_bottom_heat,верхний/нижний жар,multiword,False,True,MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p009,9,Верхний/нижний жар,pending
+Встраиваемый духовой шкаф,mode,ru,top_bottom_heat,верхний/нижний нагрев,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,circulation_pump,circulating pump,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,circulation_pump,circulation pump,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,circulation_pump,circulator pump,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,expansion_vessel,expansion tank,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,expansion_vessel,expansion vessel,multiword,False,True,MAN-7_Vaillant_ecoTEC_exclusive_832_838_p013,13,expansion vessel,pending
+Газовый котел (Схемы узлов),component,en,heat_exchanger,heat exchanger,multiword,False,True,MAN-7_Vaillant_ecoTEC_exclusive_832_838_p003,3,06 Heat exchanger,pending
+Газовый котел (Схемы узлов),component,en,heat_exchanger,heat exchangers,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,pressure_relief_valve,pressure release valve,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,en,pressure_relief_valve,pressure relief valve,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,circulation_pump,циркуляционного насоса,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,circulation_pump,циркуляционный насос,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,expansion_vessel,расширительного бака,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,expansion_vessel,расширительный бак,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,pressure_relief_valve,клапан для сброса давления,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,pressure_relief_valve,клапан сброса давления,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,heat_exchanger,теплообменник,short,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,heat_exchanger,теплообменника,short,False,False,,,,pending
+Газовый котел (Схемы узлов),component,ru,heat_exchanger,теплообменники,short,False,False,,,,pending
+Газовый котел (Схемы узлов),control,en,room_thermostat,room thermostat,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),control,ru,room_thermostat,комнатного термостата,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),control,ru,room_thermostat,комнатный термостат,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,en,flame_detection,flame detection,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,en,flame_detection,flame sensing,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,en,frost_protection,anti-freeze protection,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,en,frost_protection,freeze protection,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,en,frost_protection,frost protection,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,ru,flame_detection,контроль пламени,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,ru,flame_detection,обнаружение пламени,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,ru,frost_protection,защита от замерзания,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),function,ru,frost_protection,предотвращение замерзания,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,en,central_heating,central heating,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,en,domestic_hot_water,domestic hot water,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,en,domestic_hot_water,dhw,short,False,True,MAN-7_Vaillant_ecoTEC_exclusive_832_838_p009,9,heat exchanger DHW (38 plates),pending
+Газовый котел (Схемы узлов),mode,ru,central_heating,центрального отопления,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,ru,central_heating,центральное отопление,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,ru,domestic_hot_water,горячего водоснабжения,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,ru,domestic_hot_water,горячее водоснабжение,multiword,False,False,,,,pending
+Газовый котел (Схемы узлов),mode,ru,domestic_hot_water,гвс,short,False,False,,,,pending
+Газовый котел / Водонагреватель,component,en,circulation_pump,circulating pump,multiword,False,True,MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p008,8,CIRCULATING PUMP WHERE POSSIBLE,pending
+Газовый котел / Водонагреватель,component,en,circulation_pump,circulation pump,multiword,False,True,MAN-12_Remeha_Avanta_Plus_Combi_p025,25,- at a water temperature below 7°C: the circulation pump is,pending
+Газовый котел / Водонагреватель,component,en,circulation_pump,circulator pump,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,en,expansion_vessel,expansion tank,multiword,False,True,MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p010,10,the feed and expansion tank.,pending
+Газовый котел / Водонагреватель,component,en,expansion_vessel,expansion vessel,multiword,False,True,MAN-1_Baxi_800_Combi_2_p003,3,Expansion vessel (CH only),pending
+Газовый котел / Водонагреватель,component,en,heat_exchanger,heat exchanger,multiword,False,True,MAN-1_Baxi_800_Combi_2_p005,5,Checking the burner and cleaning the heat exchanger,pending
+Газовый котел / Водонагреватель,component,en,heat_exchanger,heat exchangers,multiword,False,True,MAN-11_Ideal_Independent_+_Combi_C24-C35_p011,11,with boilers having aluminium heat exchangers may be used in the,pending
+Газовый котел / Водонагреватель,component,en,pressure_relief_valve,pressure release valve,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,en,pressure_relief_valve,pressure relief valve,multiword,False,True,MAN-1_Baxi_800_Combi_2_p003,3,Safety pressure relief valve,pending
+Газовый котел / Водонагреватель,component,ru,circulation_pump,циркуляционного насоса,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,circulation_pump,циркуляционный насос,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,expansion_vessel,расширительного бака,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,expansion_vessel,расширительный бак,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,pressure_relief_valve,клапан для сброса давления,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,pressure_relief_valve,клапан сброса давления,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,heat_exchanger,теплообменник,short,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,heat_exchanger,теплообменника,short,False,False,,,,pending
+Газовый котел / Водонагреватель,component,ru,heat_exchanger,теплообменники,short,False,False,,,,pending
+Газовый котел / Водонагреватель,control,en,room_thermostat,room thermostat,multiword,False,True,MAN-1_Baxi_800_Combi_2_p024,24,7212438 Baxi single channel wired programmable room thermostat,pending
+Газовый котел / Водонагреватель,control,ru,room_thermostat,комнатного термостата,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,control,ru,room_thermostat,комнатный термостат,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,function,en,flame_detection,flame detection,multiword,False,True,MAN-11_Ideal_Independent_+_Combi_C24-C35_p036,36,1.	 Remove ignition and flame detection,pending
+Газовый котел / Водонагреватель,function,en,flame_detection,flame sensing,multiword,False,True,MAN-1_Baxi_800_Combi_2_p068,68,2. Flame sensing electrode and lead connections,pending
+Газовый котел / Водонагреватель,function,en,frost_protection,anti-freeze protection,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,function,en,frost_protection,freeze protection,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,function,en,frost_protection,frost protection,multiword,False,True,MAN-1_Baxi_800_Combi_2_p003,3,Frost protection mode,pending
+Газовый котел / Водонагреватель,function,ru,flame_detection,контроль пламени,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,function,ru,flame_detection,обнаружение пламени,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,function,ru,frost_protection,защита от замерзания,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,function,ru,frost_protection,предотвращение замерзания,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,mode,en,central_heating,central heating,multiword,False,True,MAN-1_Baxi_800_Combi_2_p003,3,Central heating and domestic hot water production,pending
+Газовый котел / Водонагреватель,mode,en,domestic_hot_water,domestic hot water,multiword,False,True,MAN-1_Baxi_800_Combi_2_p003,3,Central heating and domestic hot water production,pending
+Газовый котел / Водонагреватель,mode,en,domestic_hot_water,dhw,short,False,True,MAN-1_Baxi_800_Combi_2_p005,5,DHW temperature sensor (NTC),pending
+Газовый котел / Водонагреватель,mode,ru,central_heating,центрального отопления,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,mode,ru,central_heating,центральное отопление,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,mode,ru,domestic_hot_water,горячего водоснабжения,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,mode,ru,domestic_hot_water,горячее водоснабжение,multiword,False,False,,,,pending
+Газовый котел / Водонагреватель,mode,ru,domestic_hot_water,гвс,short,False,False,,,,pending
+Комбинированная СВЧ-печь,component,en,turntable,turntable,short,False,True,MAN-39_Panasonic_NN-CD87KS_p044,44,"paper-towel-lined glass tray (Turntable), at least 1 inch",pending
+Комбинированная СВЧ-печь,component,ru,turntable,вращающийся поддон,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,component,ru,turntable,поворотный стол,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,component,ru,turntable,поворотный столик,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,function,en,child_lock,child safety lock,multiword,False,True,MAN-39_Panasonic_NN-CD87KS_p002,2,Setting the Child Safety Lock ................................... 17,pending
+Комбинированная СВЧ-печь,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,specification,en,microwave_power,microwave power,multiword,False,True,MAN-39_Panasonic_NN-CD87KS_p020,20,"There is no microwave 
+power on the Broil only",pending
+Комбинированная СВЧ-печь,specification,ru,microwave_power,мощность микроволн,multiword,False,False,,,,pending
+Комбинированная СВЧ-печь,specification,ru,microwave_power,мощность свч,multiword,False,False,,,,pending
+Кондиционер (мобильный),component,en,air_filter,air filter,multiword,False,False,,,,pending
+Кондиционер (мобильный),component,ru,air_filter,воздушного фильтра,multiword,False,True,MAN-80_Ballu_BPAC-09_CP_N1_24Y_p011,11,. Засорение воздушного фильтра частицами,pending
+Кондиционер (мобильный),component,ru,air_filter,воздушный фильтр,multiword,False,True,MAN-80_Ballu_BPAC-09_CP_N1_24Y_p011,11,Воздушный фильтр,pending
+Кондиционер (мобильный),component,ru,air_filter,фильтр воздуха,multiword,False,False,,,,pending
+Кондиционер (мобильный),control,en,remote_control,remote control,multiword,False,False,,,,pending
+Кондиционер (мобильный),control,en,remote_control,remote controller,multiword,False,False,,,,pending
+Кондиционер (мобильный),control,ru,remote_control,пульт дистанционного управления,multiword,False,True,MAN-80_Ballu_BPAC-09_CP_N1_24Y_p011,11,2. Пульт дистанционного управления,pending
+Кондиционер (мобильный),control,ru,remote_control,пульт ду,multiword,False,False,,,,pending
+Кондиционер (мобильный),control,ru,remote_control,пульта дистанционного управления,multiword,False,False,,,,pending
+Кондиционер (мобильный),function,en,frost_protection,anti-freeze protection,multiword,False,False,,,,pending
+Кондиционер (мобильный),function,en,frost_protection,freeze protection,multiword,False,False,,,,pending
+Кондиционер (мобильный),function,en,frost_protection,frost protection,multiword,False,False,,,,pending
+Кондиционер (мобильный),function,ru,frost_protection,защита от замерзания,multiword,False,False,,,,pending
+Кондиционер (мобильный),function,ru,frost_protection,предотвращение замерзания,multiword,False,False,,,,pending
+Кондиционер (мобильный),installation,en,wall_mounting_bracket,wall mounting bracket,multiword,False,False,,,,pending
+Кондиционер (мобильный),installation,en,wall_mounting_bracket,wall-mount bracket,multiword,False,False,,,,pending
+Кондиционер (мобильный),installation,ru,wall_mounting_bracket,кронштейн для крепления на стену,multiword,False,False,,,,pending
+Кондиционер (мобильный),installation,ru,wall_mounting_bracket,кронштейн для настенного монтажа,multiword,False,False,,,,pending
+Кондиционер (мобильный),installation,ru,wall_mounting_bracket,настенный монтажный кронштейн,multiword,False,False,,,,pending
+Кондиционер (мобильный),mode,en,dry_mode,dehumidification mode,multiword,False,False,,,,pending
+Кондиционер (мобильный),mode,en,dry_mode,dry mode,multiword,False,False,,,,pending
+Кондиционер (мобильный),mode,en,sleep_mode,night mode,multiword,False,False,,,,pending
+Кондиционер (мобильный),mode,en,sleep_mode,sleep mode,multiword,False,False,,,,pending
+Кондиционер (мобильный),mode,ru,dry_mode,режим осушения,multiword,False,True,MAN-80_Ballu_BPAC-09_CP_N1_24Y_p007,7,РЕЖИМ ОСУШЕНИЯ (ОВУ),pending
+Кондиционер (мобильный),mode,ru,dry_mode,режим осушения воздуха,multiword,False,False,,,,pending
+Кондиционер (мобильный),mode,ru,sleep_mode,ночной режим,multiword,False,True,MAN-80_Ballu_BPAC-09_CP_N1_24Y_p008,8,"В режимах ОСУШЕНИЕ и ВЕНТИЛЯЦИЯ ночной
+режим неактивен.",pending
+Кондиционер (мобильный),mode,ru,sleep_mode,режим сна,multiword,False,False,,,,pending
+Кондиционер (сплит-система),component,en,air_filter,air filter,multiword,False,False,,,,pending
+Кондиционер (сплит-система),component,ru,air_filter,воздушного фильтра,multiword,False,True,MAN-78_Haier_Coral_HSU-09HPL303_p037,37,При сильном загрязнении воздушного фильтра сильный шум может,pending
+Кондиционер (сплит-система),component,ru,air_filter,воздушный фильтр,multiword,False,True,MAN-78_Haier_Coral_HSU-09HPL303_p009,9,2. Воздушный фильтр(за панелью),pending
+Кондиционер (сплит-система),component,ru,air_filter,фильтр воздуха,multiword,False,False,,,,pending
+Кондиционер (сплит-система),control,en,remote_control,remote control,multiword,False,False,,,,pending
+Кондиционер (сплит-система),control,en,remote_control,remote controller,multiword,False,False,,,,pending
+Кондиционер (сплит-система),control,ru,remote_control,пульт дистанционного управления,multiword,False,True,MAN-78_Haier_Coral_HSU-09HPL303_p011,11,"Пульт 
+дистанционного 
+управления",pending
+Кондиционер (сплит-система),control,ru,remote_control,пульт ду,multiword,False,True,MAN-78_Haier_Coral_HSU-09HPL303_p003,3,Беспроводной пульт ДУ,pending
+Кондиционер (сплит-система),control,ru,remote_control,пульта дистанционного управления,multiword,False,True,MAN-78_Haier_Coral_HSU-09HPL303_p012,12,"Когда система перезапускается с помощью пульта дистанционного управления, она автоматически запоминает предыдущее заданное положение жалю",pending
+Кондиционер (сплит-система),function,en,frost_protection,anti-freeze protection,multiword,False,False,,,,pending
+Кондиционер (сплит-система),function,en,frost_protection,freeze protection,multiword,False,False,,,,pending
+Кондиционер (сплит-система),function,en,frost_protection,frost protection,multiword,False,False,,,,pending
+Кондиционер (сплит-система),function,ru,frost_protection,защита от замерзания,multiword,False,False,,,,pending
+Кондиционер (сплит-система),function,ru,frost_protection,предотвращение замерзания,multiword,False,False,,,,pending
+Кондиционер (сплит-система),installation,en,wall_mounting_bracket,wall mounting bracket,multiword,False,False,,,,pending
+Кондиционер (сплит-система),installation,en,wall_mounting_bracket,wall-mount bracket,multiword,False,False,,,,pending
+Кондиционер (сплит-система),installation,ru,wall_mounting_bracket,кронштейн для крепления на стену,multiword,False,False,,,,pending
+Кондиционер (сплит-система),installation,ru,wall_mounting_bracket,кронштейн для настенного монтажа,multiword,False,False,,,,pending
+Кондиционер (сплит-система),installation,ru,wall_mounting_bracket,настенный монтажный кронштейн,multiword,False,False,,,,pending
+Кондиционер (сплит-система),mode,en,dry_mode,dehumidification mode,multiword,False,False,,,,pending
+Кондиционер (сплит-система),mode,en,dry_mode,dry mode,multiword,False,False,,,,pending
+Кондиционер (сплит-система),mode,en,sleep_mode,night mode,multiword,False,False,,,,pending
+Кондиционер (сплит-система),mode,en,sleep_mode,sleep mode,multiword,False,False,,,,pending
+Кондиционер (сплит-система),mode,ru,dry_mode,режим осушения,multiword,False,True,MAN-78_Haier_Coral_HSU-09HPL303_p011,11,Режим АВТО --->режим Охлаждения--->режим Осушения --->режим,pending
+Кондиционер (сплит-система),mode,ru,dry_mode,режим осушения воздуха,multiword,False,False,,,,pending
+Кондиционер (сплит-система),mode,ru,sleep_mode,ночной режим,multiword,False,True,MAN-79_Ballu_BSOI-10HN8_ERP_p011,11,14. Кнопка З!еер (НОЧНОЙ РЕЖИМ).,pending
+Кондиционер (сплит-система),mode,ru,sleep_mode,режим сна,multiword,False,False,,,,pending
+Кофемашина,component,en,brew_unit,brew group,multiword,False,False,,,,pending
+Кофемашина,component,en,brew_unit,brew unit,multiword,False,False,,,,pending
+Кофемашина,component,en,brew_unit,brewing unit,multiword,False,False,,,,pending
+Кофемашина,component,en,coffee_drip_tray,drip tray,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p046,46,"7.	 ""EMPTY DRIP TRAY"" (Тамшы науасын",pending
+Кофемашина,component,en,coffee_grounds_container,coffee grounds container,multiword,False,False,,,,pending
+Кофемашина,component,en,coffee_grounds_container,grounds container,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p035,35,"TANK, EMPTY GROUNDS CONTAINER, т.б.).",pending
+Кофемашина,component,en,milk_carafe,milk carafe,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p039,39,MILK CARAFE DIAL TO,pending
+Кофемашина,component,en,milk_carafe,milk container,multiword,False,False,,,,pending
+Кофемашина,component,en,milk_frother,milk frother,multiword,False,False,,,,pending
+Кофемашина,component,en,removable_brew_unit,removable brew group,multiword,False,False,,,,pending
+Кофемашина,component,en,removable_brew_unit,removable brewing unit,multiword,False,False,,,,pending
+Кофемашина,component,en,removable_brew_unit,removable infuser,multiword,False,False,,,,pending
+Кофемашина,component,en,water_softener_filter,water softener filter,multiword,False,False,,,,pending
+Кофемашина,component,en,water_softener_filter,water softening filter,multiword,False,False,,,,pending
+Кофемашина,component,en,water_tank,water reservoir,multiword,False,False,,,,pending
+Кофемашина,component,en,water_tank,water tank,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p037,37,"""FILL WATER TANK AND BEANS CONTAINER""",pending
+Кофемашина,component,en,brew_unit,infuser,short,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p051,51,INSERT INFUSER,pending
+Кофемашина,component,en,milk_carafe,carafe,short,True,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p039,39,MILK CARAFE DIAL TO,pending
+Кофемашина,component,ru,brew_unit,заварочного узла,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Очистка заварочного узла...................................17,pending
+Кофемашина,component,ru,brew_unit,заварочный блок,multiword,False,True,MAN-63_kofemashina-delonghi-ecam310-60-gb_p038,38,Очистите заварочный блок без использования моющих,pending
+Кофемашина,component,ru,brew_unit,заварочный механизм,multiword,False,False,,,,pending
+Кофемашина,component,ru,brew_unit,заварочный узел,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,A20.	Заварочный узел,pending
+Кофемашина,component,ru,coffee_drip_tray,поддон для капель,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p019,19,«ОПОРОЖНИТЕ ПОДДОН ДЛЯ КАПЕЛЬ» (рис. 21):,pending
+Кофемашина,component,ru,coffee_drip_tray,поддон для сбора капель,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,A15.	Поддон для сбора капель,pending
+Кофемашина,component,ru,coffee_drip_tray,поддона для капель,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Очистка поддона для капель и лотка для сбора,pending
+Кофемашина,component,ru,coffee_grounds_container,контейнер для гущи,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p009,9,"сообщения (ЗАЛЕЙТЕ ВОДУ, ОЧИСТИТЕ КОНТЕЙНЕР 
+ДЛЯ ГУЩИ и др.), чьи значения приводятся в главе «17.",pending
+Кофемашина,component,ru,coffee_grounds_container,контейнер для кофейной гущи,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,A11.	Контейнер для кофейной гущи,pending
+Кофемашина,component,ru,coffee_grounds_container,контейнер для отработанного кофе,multiword,False,False,,,,pending
+Кофемашина,component,ru,coffee_grounds_container,контейнера для кофейной гущи,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Очистка контейнера для кофейной гущи............15,pending
+Кофемашина,component,ru,milk_carafe,контейнер для молока,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p059,59,E3.	 Контейнер для молока,pending
+Кофемашина,component,ru,milk_carafe,контейнера для молока,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p027,27,"Очистите крышку контейнера для молока,",pending
+Кофемашина,component,ru,milk_carafe,кувшин для молока,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Наполните и вставьте кувшин для молока.........12,pending
+Кофемашина,component,ru,milk_carafe,кувшина для молока,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Описание кувшина для молока (стр. 3 - E)............5,pending
+Кофемашина,component,ru,milk_carafe,молочный кувшин,multiword,False,False,,,,pending
+Кофемашина,component,ru,milk_frother,вспениватель молока,multiword,False,False,,,,pending
+Кофемашина,component,ru,removable_brew_unit,съёмный заварочный блок,multiword,False,False,,,,pending
+Кофемашина,component,ru,removable_brew_unit,съёмный заварочный узел,multiword,False,True,MAN-65_kofemashina-delonghi-ecam630-75-tsm_p073,73,"вам, когда нужно чистить съемный заварочный узел (A19) и носики",pending
+Кофемашина,component,ru,water_softener_filter,фильтр для смягчения воды,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,D4.	 Фильтр для смягчения воды (в некоторых моделях),pending
+Кофемашина,component,ru,water_softener_filter,фильтр смягчения воды,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,15.	ФИЛЬТР СМЯГЧЕНИЯ ВОДЫ ......................20,pending
+Кофемашина,component,ru,water_tank,бак для воды,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p016,16,Извлеките бак для воды (рис. 2).,pending
+Кофемашина,component,ru,water_tank,резервуар для воды,multiword,False,True,MAN-64_kofemashina-delonghi-ecam470-85-mb_p087,87,"19.	 Снимите резервуар для воды,долейте воду до максимального",pending
+Кофемашина,component,ru,water_tank,резервуара для воды,multiword,False,True,MAN-64_kofemashina-delonghi-ecam470-85-mb_p069,69,"Если фильтр вставлен, извлеките его (E4) из резервуара для 
+воды и нажмите «→»;",pending
+Кофемашина,component,ru,water_tank,ёмкость для воды,multiword,False,False,,,,pending
+Кофемашина,component,ru,coffee_drip_tray,каплесборник,short,False,True,MAN-70_kofemashinaa-delonghi-ecam220-60-b_p018,18,каплесборник).,pending
+Кофемашина,component,ru,milk_frother,капучинатор,short,False,True,MAN-66_de-longhi-kofemashina-ecam650-85-ms_p014,14,"придерживайте узел подачи, а другой поверните и снимите капучинатор, потянув его вниз (рис. 26).",pending
+Кофемашина,component,ru,coffee_drip_tray,поддон,short,True,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,A15.	Поддон для сбора капель,pending
+Кофемашина,control,en,grind_adjustment,adjusting the coffee mill,multiword,False,False,,,,pending
+Кофемашина,control,en,grind_adjustment,adjusting the grinder,multiword,False,False,,,,pending
+Кофемашина,control,en,grind_adjustment,grind adjustment,multiword,False,False,,,,pending
+Кофемашина,control,ru,grind_adjustment,настройка помола,multiword,False,False,,,,pending
+Кофемашина,control,ru,grind_adjustment,регулировка кофемолки,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Регулировка кофемолки......................................10,pending
+Кофемашина,control,ru,grind_adjustment,регулировка степени помола,multiword,False,False,,,,pending
+Кофемашина,maintenance,en,descaling,scale removal,multiword,False,False,,,,pending
+Кофемашина,maintenance,en,descaling,descale,short,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p029,29,Descale  ................................................... 32,pending
+Кофемашина,maintenance,en,descaling,descaling,short,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p045,45,"Дисплейде ""DESCALING NEEDED - PRESS OK",pending
+Кофемашина,maintenance,ru,descaling,очистка от накипи,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p018,18,общение «ТРЕБУЕТСЯ ОЧИСТКА ОТ НАКИПИ OK ДЛЯ НАЧАЛА,pending
+Кофемашина,maintenance,ru,descaling,удаление накипи,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Удаление накипи ....................................................7,pending
+Кофемашина,maintenance,ru,descaling,удаления накипи,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,B6.	 Аварийный сигнал необходимости удаления накипи,pending
+Кофемашина,maintenance,ru,descaling,декальцинация,short,False,False,,,,pending
+Кофемашина,operation,en,ground_coffee,ground coffee,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p036,36,"3.	 ""ADD GROUND COFFEE MAX. ONE SCOOP""",pending
+Кофемашина,operation,en,ground_coffee,pre-ground coffee,multiword,False,False,,,,pending
+Кофемашина,operation,en,ground_coffee,preground coffee,multiword,False,False,,,,pending
+Кофемашина,operation,en,milk_froth,frothed milk,multiword,False,False,,,,pending
+Кофемашина,operation,en,milk_froth,milk foam,multiword,False,False,,,,pending
+Кофемашина,operation,en,milk_froth,milk froth,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p052,52,TURN MILK FROTH,pending
+Кофемашина,operation,ru,ground_coffee,молотого кофе,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,"Приготовление кофе из предварительно молотого 
+кофе.................................................................",pending
+Кофемашина,operation,ru,ground_coffee,молотый кофе,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p010,10,Никогда не засыпайте молотый кофе в выключенный,pending
+Кофемашина,operation,ru,milk_froth,вспененное молоко,multiword,False,False,,,,pending
+Кофемашина,operation,ru,milk_froth,молочная пена,multiword,False,False,,,,pending
+Кофемашина,operation,ru,milk_froth,молочной пены,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p005,5,E5.	 Трубка подачи молочной пены (регулируется),pending
+Кофемашина,specification,en,water_hardness,water hardness,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p047,47,"""WATER 
+HARDNESS""",pending
+Кофемашина,specification,ru,water_hardness,жёсткости воды,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,14.	НАСТРОЙКА ЖЕСТКОСТИ ВОДЫ  . ..............20,pending
+Кофемашина,specification,ru,water_hardness,жёсткость воды,multiword,False,True,MAN-62_kofemashina-delonghi-ecam380-85-sb_p004,4,Жесткость воды .....................................................8,pending
+Кухонная машина,component,en,blend_whisk,whisk accessory,multiword,False,False,,,,pending
+Кухонная машина,component,en,blend_whisk,whisk attachment,multiword,False,False,,,,pending
+Кухонная машина,component,en,mixing_bowl,mixing bowl,multiword,False,True,MAN-43_Bosch_MUM5_UC_p004,4,WORKING WITH MIXING BOWL AND TOOLS  . . . . . . . . . . . . . . . 16,pending
+Кухонная машина,component,en,sausage_attachment,sausage attachment,multiword,False,False,,,,pending
+Кухонная машина,component,en,sausage_attachment,sausage nozzle,multiword,False,False,,,,pending
+Кухонная машина,component,en,sausage_attachment,sausage stuffing attachment,multiword,False,False,,,,pending
+Кухонная машина,component,en,universal_blade,universal blade,multiword,False,False,,,,pending
+Кухонная машина,component,en,universal_blade,universal knife,multiword,False,False,,,,pending
+Кухонная машина,component,ru,blend_whisk,венчик для взбивания,multiword,False,False,,,,pending
+Кухонная машина,component,ru,mixing_bowl,чаша для перемешивания,multiword,False,False,,,,pending
+Кухонная машина,component,ru,mixing_bowl,чаша для смешивания,multiword,False,False,,,,pending
+Кухонная машина,component,ru,sausage_attachment,насадка для колбас,multiword,False,False,,,,pending
+Кухонная машина,component,ru,sausage_attachment,насадка для колбасок,multiword,False,False,,,,pending
+Кухонная машина,component,ru,sausage_attachment,насадка для приготовления колбас,multiword,False,False,,,,pending
+Кухонная машина,component,ru,universal_blade,универсальное лезвие,multiword,False,False,,,,pending
+Кухонная машина,component,ru,universal_blade,универсальный нож,multiword,False,False,,,,pending
+Кухонная машина,component,ru,blend_whisk,насадка-венчик,short,False,False,,,,pending
+Кухонный комбайн,component,en,blend_whisk,whisk accessory,multiword,False,False,,,,pending
+Кухонный комбайн,component,en,blend_whisk,whisk attachment,multiword,False,False,,,,pending
+Кухонный комбайн,component,en,mixing_bowl,mixing bowl,multiword,False,True,MAN-42_Bosch_MCM6_AU_p003,3,"While the appliance is operating, never place fingers in the mixing 
+bowl. Always use the pusher for adding ingredients. After switching o",pending
+Кухонный комбайн,component,en,sausage_attachment,sausage attachment,multiword,False,False,,,,pending
+Кухонный комбайн,component,en,sausage_attachment,sausage nozzle,multiword,False,False,,,,pending
+Кухонный комбайн,component,en,sausage_attachment,sausage stuffing attachment,multiword,False,False,,,,pending
+Кухонный комбайн,component,en,universal_blade,universal blade,multiword,False,True,MAN-42_Bosch_MCM6_AU_p003,3,Grip the universal blade by the edge of the plastic handle only.,pending
+Кухонный комбайн,component,en,universal_blade,universal knife,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,blend_whisk,венчик для взбивания,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,mixing_bowl,чаша для перемешивания,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,mixing_bowl,чаша для смешивания,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,sausage_attachment,насадка для колбас,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,sausage_attachment,насадка для колбасок,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,sausage_attachment,насадка для приготовления колбас,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,universal_blade,универсальное лезвие,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,universal_blade,универсальный нож,multiword,False,False,,,,pending
+Кухонный комбайн,component,ru,blend_whisk,насадка-венчик,short,False,False,,,,pending
+Микроволновая печь,component,en,turntable,turntable,short,False,True,MAN-37_Panasonic_NN-SN67KS_p019,19,"of paper-towel-lined Glass Tray (Turntable), at least 1 inch (2.5 cm) apart. Do not cover. Turn over after",pending
+Микроволновая печь,component,ru,turntable,вращающийся поддон,multiword,False,False,,,,pending
+Микроволновая печь,component,ru,turntable,поворотный стол,multiword,False,False,,,,pending
+Микроволновая печь,component,ru,turntable,поворотный столик,multiword,False,False,,,,pending
+Микроволновая печь,function,en,child_lock,child lock,multiword,False,True,MAN-38_Panasonic_NN-SN651-661-671_p013,13,You can set Child Lock feature when the,pending
+Микроволновая печь,function,en,child_lock,child safety lock,multiword,False,True,MAN-37_Panasonic_NN-SN67KS_p002,2,Setting the Child Safety Lock.................................................................,pending
+Микроволновая печь,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Микроволновая печь,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Микроволновая печь,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Микроволновая печь,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Микроволновая печь,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Микроволновая печь,specification,en,microwave_power,microwave power,multiword,False,True,MAN-37_Panasonic_NN-SN67KS_p012,12,microwave power available for,pending
+Микроволновая печь,specification,ru,microwave_power,мощность микроволн,multiword,False,False,,,,pending
+Микроволновая печь,specification,ru,microwave_power,мощность свч,multiword,False,False,,,,pending
+Мультиварка,component,en,steam_valve,steam release valve,multiword,False,False,,,,pending
+Мультиварка,component,en,steam_valve,steam valve,multiword,False,False,,,,pending
+Мультиварка,component,ru,steam_valve,клапан для выпуска пара,multiword,False,False,,,,pending
+Мультиварка,component,ru,steam_valve,паровой клапан,multiword,False,True,MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p007,7,Паровой клапан.................................................................,pending
+Мультиварка,function,en,automatic_keep_warm,auto keep warm,multiword,False,False,,,,pending
+Мультиварка,function,en,automatic_keep_warm,automatic keep warm,multiword,False,False,,,,pending
+Мультиварка,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Мультиварка,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Мультиварка,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Мультиварка,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Мультиварка,function,en,delay_start,delay start,multiword,False,False,,,,pending
+Мультиварка,function,en,delay_start,delayed start,multiword,False,False,,,,pending
+Мультиварка,function,en,delay_start,start delay,multiword,False,False,,,,pending
+Мультиварка,function,en,keep_warm,keep food warm,multiword,False,False,,,,pending
+Мультиварка,function,en,keep_warm,keep warm,multiword,False,False,,,,pending
+Мультиварка,function,en,keep_warm,keeping food warm,multiword,False,False,,,,pending
+Мультиварка,function,en,keep_warm,keep-warm,short,False,False,,,,pending
+Мультиварка,function,ru,automatic_keep_warm,автоматическое поддержание тепла,multiword,False,False,,,,pending
+Мультиварка,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Мультиварка,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Мультиварка,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Мультиварка,function,ru,delay_start,задержка запуска,multiword,False,False,,,,pending
+Мультиварка,function,ru,delay_start,отложенный старт,multiword,False,True,MAN-23_REDMOND_RMC-M90_p003,3,Функция «Отложенный старт»................................................................,pending
+Мультиварка,function,ru,delay_start,отсрочка запуска,multiword,False,False,,,,pending
+Мультиварка,function,ru,delay_start,отсрочка старта,multiword,False,True,MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p003,3,Отсрочка старта программы.......................................................,pending
+Мультиварка,function,ru,keep_warm,поддержание блюда тёплым,multiword,False,False,,,,pending
+Мультиварка,function,ru,keep_warm,поддержание тепла,multiword,False,False,,,,pending
+Мультиварка,function,ru,keep_warm,поддержание температуры,multiword,True,True,MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p003,3,Поддержание температуры готовых блюд (автоподогрев).....................................,pending
+Мультиварка,function,ru,automatic_keep_warm,автоподогрев,short,False,True,MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p003,3,Поддержание температуры готовых блюд (автоподогрев)...........................................................9,pending
+Мультиварка-скороварка,component,en,steam_valve,steam release valve,multiword,False,False,,,,pending
+Мультиварка-скороварка,component,en,steam_valve,steam valve,multiword,False,False,,,,pending
+Мультиварка-скороварка,component,ru,steam_valve,клапан для выпуска пара,multiword,False,False,,,,pending
+Мультиварка-скороварка,component,ru,steam_valve,паровой клапан,multiword,False,True,MAN-24_REDMOND_RMC-PM380_p008,8,7.	 Съемный паровой клапан,pending
+Мультиварка-скороварка,function,en,automatic_keep_warm,auto keep warm,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,automatic_keep_warm,automatic keep warm,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,delay_start,delay start,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,delay_start,delayed start,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,delay_start,start delay,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,keep_warm,keep food warm,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,keep_warm,keep warm,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,keep_warm,keeping food warm,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,en,keep_warm,keep-warm,short,False,False,,,,pending
+Мультиварка-скороварка,function,ru,automatic_keep_warm,автоматическое поддержание тепла,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,delay_start,задержка запуска,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,delay_start,отложенный старт,multiword,False,True,MAN-24_REDMOND_RMC-PM380_p008,8,Отложенный старт.................................................................,pending
+Мультиварка-скороварка,function,ru,delay_start,отсрочка запуска,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,delay_start,отсрочка старта,multiword,False,True,MAN-24_REDMOND_RMC-PM380_p003,3,Отсрочка старта программы.......................................................,pending
+Мультиварка-скороварка,function,ru,keep_warm,поддержание блюда тёплым,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,keep_warm,поддержание тепла,multiword,False,False,,,,pending
+Мультиварка-скороварка,function,ru,keep_warm,поддержание температуры,multiword,True,True,MAN-24_REDMOND_RMC-PM380_p003,3,Поддержание температуры готовых блюд (автоподогрев).....................................,pending
+Мультиварка-скороварка,function,ru,automatic_keep_warm,автоподогрев,short,False,True,MAN-24_REDMOND_RMC-PM380_p003,3,Поддержание температуры готовых блюд (автоподогрев).........................................................10,pending
+Мясорубка,component,en,meat_grinder_screw,feed screw,multiword,False,True,MAN-32_Moulinex_HV10_p014,14,A2 Feed screw,pending
+Мясорубка,component,en,meat_grinder_screw,grinder auger,multiword,False,False,,,,pending
+Мясорубка,component,en,meat_grinder_screw,grinder screw,multiword,False,False,,,,pending
+Мясорубка,component,en,sausage_attachment,sausage attachment,multiword,False,False,,,,pending
+Мясорубка,component,en,sausage_attachment,sausage nozzle,multiword,False,False,,,,pending
+Мясорубка,component,en,sausage_attachment,sausage stuffing attachment,multiword,False,False,,,,pending
+Мясорубка,component,ru,meat_grinder_screw,шнек мясорубки,multiword,False,False,,,,pending
+Мясорубка,component,ru,sausage_attachment,насадка для колбас,multiword,False,False,,,,pending
+Мясорубка,component,ru,sausage_attachment,насадка для колбасок,multiword,False,True,MAN-36_Moulinex_HV3_ME306832_p005,5,14	 Насадка для колбасок,pending
+Мясорубка,component,ru,sausage_attachment,насадка для приготовления колбас,multiword,False,False,,,,pending
+Мясорубка,component,ru,meat_grinder_screw,шнек,short,False,True,MAN-32_Moulinex_HV10_p022,22,A2 Шнек,pending
+Обогреватель (инфракрасный),control,en,remote_control,remote control,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),control,en,remote_control,remote controller,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),control,ru,remote_control,пульт дистанционного управления,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),control,ru,remote_control,пульт ду,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),control,ru,remote_control,пульта дистанционного управления,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,en,child_lock,child lock,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,en,open_window_detection,open window detection,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,en,open_window_detection,open window function,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,ru,open_window_detection,функции «открытое окно»,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,ru,open_window_detection,функция «открытое окно»,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),function,ru,open_window_detection,функция открытого окна,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),installation,en,wall_mounting_bracket,wall mounting bracket,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),installation,en,wall_mounting_bracket,wall-mount bracket,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),installation,ru,wall_mounting_bracket,кронштейн для крепления на стену,multiword,False,True,MAN-81_Ballu_BIH-L-2.0_p002,2,Кронштейн для крепления на стену - 2 шт.,pending
+Обогреватель (инфракрасный),installation,ru,wall_mounting_bracket,кронштейн для настенного монтажа,multiword,False,False,,,,pending
+Обогреватель (инфракрасный),installation,ru,wall_mounting_bracket,настенный монтажный кронштейн,multiword,False,False,,,,pending
+Обогреватель (конвектор),control,en,remote_control,remote control,multiword,False,False,,,,pending
+Обогреватель (конвектор),control,en,remote_control,remote controller,multiword,False,False,,,,pending
+Обогреватель (конвектор),control,ru,remote_control,пульт дистанционного управления,multiword,False,False,,,,pending
+Обогреватель (конвектор),control,ru,remote_control,пульт ду,multiword,False,False,,,,pending
+Обогреватель (конвектор),control,ru,remote_control,пульта дистанционного управления,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,en,child_lock,child lock,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,en,open_window_detection,open window detection,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,en,open_window_detection,open window function,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,ru,open_window_detection,функции «открытое окно»,multiword,False,True,MAN-82_Ballu_BEC_EVI4-1500_p002,2,Индикация функции «Открытое окно».,pending
+Обогреватель (конвектор),function,ru,open_window_detection,функция «открытое окно»,multiword,False,False,,,,pending
+Обогреватель (конвектор),function,ru,open_window_detection,функция открытого окна,multiword,False,False,,,,pending
+Обогреватель (конвектор),installation,en,wall_mounting_bracket,wall mounting bracket,multiword,False,False,,,,pending
+Обогреватель (конвектор),installation,en,wall_mounting_bracket,wall-mount bracket,multiword,False,False,,,,pending
+Обогреватель (конвектор),installation,ru,wall_mounting_bracket,кронштейн для крепления на стену,multiword,False,False,,,,pending
+Обогреватель (конвектор),installation,ru,wall_mounting_bracket,кронштейн для настенного монтажа,multiword,False,False,,,,pending
+Обогреватель (конвектор),installation,ru,wall_mounting_bracket,настенный монтажный кронштейн,multiword,False,True,MAN-82_Ballu_BEC_EVI4-1500_p001,1,Настенный монтажный кронштейн.,pending
+Паровой утюг,component,en,iron_soleplate,sole plate,multiword,False,False,,,,pending
+Паровой утюг,component,en,water_tank,water reservoir,multiword,False,True,MAN-49_Panasonic_NI-S630_p007,7,the water reservoir. Please only use room-,pending
+Паровой утюг,component,en,water_tank,water tank,multiword,False,True,MAN-47_Bosch_TDS12_p005,5,Filling the water tank,pending
+Паровой утюг,component,en,iron_soleplate,soleplate,short,False,True,MAN-47_Bosch_TDS12_p005,5,Fabric protection soleplate cover,pending
+Паровой утюг,component,ru,iron_soleplate,подошва утюга,multiword,False,False,,,,pending
+Паровой утюг,component,ru,iron_soleplate,подошвы утюга,multiword,False,False,,,,pending
+Паровой утюг,component,ru,water_tank,бак для воды,multiword,False,False,,,,pending
+Паровой утюг,component,ru,water_tank,резервуар для воды,multiword,False,False,,,,pending
+Паровой утюг,component,ru,water_tank,резервуара для воды,multiword,False,False,,,,pending
+Паровой утюг,component,ru,water_tank,ёмкость для воды,multiword,False,False,,,,pending
+Паровой утюг,function,en,anti_drip,anti-drip function,multiword,False,False,,,,pending
+Паровой утюг,function,en,anti_drip,anti-drip system,multiword,False,True,MAN-47_Bosch_TDS12_p005,5,Anti-drip system,pending
+Паровой утюг,function,en,anti_drip,drip-stop system,multiword,False,False,,,,pending
+Паровой утюг,function,en,steam_burst,burst of steam,multiword,False,False,,,,pending
+Паровой утюг,function,en,steam_burst,shot of steam,multiword,False,True,MAN-47_Bosch_TDS12_p005,5,Shot of steam,pending
+Паровой утюг,function,en,steam_burst,steam boost,multiword,False,False,,,,pending
+Паровой утюг,function,en,steam_burst,steam burst,multiword,False,False,,,,pending
+Паровой утюг,function,ru,anti_drip,противокапельная система,multiword,False,False,,,,pending
+Паровой утюг,function,ru,anti_drip,система капля-стоп,multiword,False,False,,,,pending
+Паровой утюг,function,ru,steam_burst,парового удара,multiword,False,False,,,,pending
+Паровой утюг,function,ru,steam_burst,паровой удар,multiword,False,False,,,,pending
+Паровой утюг,maintenance,en,descaling,scale removal,multiword,False,False,,,,pending
+Паровой утюг,maintenance,en,descaling,descale,short,False,False,,,,pending
+Паровой утюг,maintenance,en,descaling,descaling,short,False,True,MAN-47_Bosch_TDS12_p005,5,Multiple descaling system,pending
+Паровой утюг,maintenance,ru,descaling,очистка от накипи,multiword,False,False,,,,pending
+Паровой утюг,maintenance,ru,descaling,удаление накипи,multiword,False,False,,,,pending
+Паровой утюг,maintenance,ru,descaling,удаления накипи,multiword,False,False,,,,pending
+Паровой утюг,maintenance,ru,descaling,декальцинация,short,False,False,,,,pending
+Плата / Контроллер котла,control,en,room_thermostat,room thermostat,multiword,False,False,,,,pending
+Плата / Контроллер котла,control,ru,room_thermostat,комнатного термостата,multiword,False,True,MAN-5_Baxi_AVS_75_Interface_Module_p002,2,4. Подсоединение комнатного термостата высокотемпературной зоны……………………………,pending
+Плата / Контроллер котла,control,ru,room_thermostat,комнатный термостат,multiword,False,True,MAN-5_Baxi_AVS_75_Interface_Module_p004,4,TA комнатный термостат,pending
+Погружной блендер,component,en,blend_whisk,whisk accessory,multiword,False,False,,,,pending
+Погружной блендер,component,en,blend_whisk,whisk attachment,multiword,False,False,,,,pending
+Погружной блендер,component,en,mixing_bowl,mixing bowl,multiword,False,False,,,,pending
+Погружной блендер,component,en,sausage_attachment,sausage attachment,multiword,False,False,,,,pending
+Погружной блендер,component,en,sausage_attachment,sausage nozzle,multiword,False,False,,,,pending
+Погружной блендер,component,en,sausage_attachment,sausage stuffing attachment,multiword,False,False,,,,pending
+Погружной блендер,component,en,universal_blade,universal blade,multiword,False,True,MAN-45_Bosch_MSM6M_ErgoMaster_p019,19,Universal blade,pending
+Погружной блендер,component,en,universal_blade,universal knife,multiword,False,False,,,,pending
+Погружной блендер,component,ru,blend_whisk,венчик для взбивания,multiword,False,True,MAN-45_Bosch_MSM6M_ErgoMaster_p085,85,"Категорически запрещено использовать ножку блендера или венчик для
+взбивания в емкости измельчителя.",pending
+Погружной блендер,component,ru,mixing_bowl,чаша для перемешивания,multiword,False,False,,,,pending
+Погружной блендер,component,ru,mixing_bowl,чаша для смешивания,multiword,False,False,,,,pending
+Погружной блендер,component,ru,sausage_attachment,насадка для колбас,multiword,False,False,,,,pending
+Погружной блендер,component,ru,sausage_attachment,насадка для колбасок,multiword,False,False,,,,pending
+Погружной блендер,component,ru,sausage_attachment,насадка для приготовления колбас,multiword,False,False,,,,pending
+Погружной блендер,component,ru,universal_blade,универсальное лезвие,multiword,False,False,,,,pending
+Погружной блендер,component,ru,universal_blade,универсальный нож,multiword,False,True,MAN-45_Bosch_MSM6M_ErgoMaster_p086,86,Универсальный нож,pending
+Погружной блендер,component,ru,blend_whisk,насадка-венчик,short,False,False,,,,pending
+Подогревательный ящик,function,en,keep_warm,keep food warm,multiword,False,True,MAN-57_Bosch-BIC510NB0_instr_p003,3,¡ To keep food warm and to warm cookware.,pending
+Подогревательный ящик,function,en,keep_warm,keep warm,multiword,False,True,MAN-58_Bosch-BIC7101B1_instr_p005,5,"If the ""Keep warm"" function is set over an extended",pending
+Подогревательный ящик,function,en,keep_warm,keeping food warm,multiword,False,True,MAN-57_Bosch-BIC510NB0_instr_p003,3,Keeping food warm.............................................  6,pending
+Подогревательный ящик,function,en,keep_warm,keep-warm,short,False,False,,,,pending
+Подогревательный ящик,function,ru,keep_warm,поддержание блюда тёплым,multiword,False,False,,,,pending
+Подогревательный ящик,function,ru,keep_warm,поддержание тепла,multiword,False,False,,,,pending
+Подогревательный ящик,function,ru,keep_warm,поддержание температуры,multiword,True,False,,,,pending
+Подогревательный ящик,mode,en,warming_plates,pre-heating cookware,multiword,False,True,MAN-58_Bosch-BIC7101B1_instr_p002,2,Pre-heating cookware⁠ ⁠.............................................⁠ ⁠6,pending
+Подогревательный ящик,mode,en,warming_plates,preheat cookware,multiword,False,True,MAN-57_Bosch-BIC510NB0_instr_p006,6,"8.2 Ending the ""Preheat cookware"" function",pending
+Подогревательный ящик,mode,en,warming_plates,preheating crockery,multiword,False,False,,,,pending
+Подогревательный ящик,mode,en,warming_plates,preheating tableware,multiword,False,True,MAN-57_Bosch-BIC510NB0_instr_p003,3,Preheating tableware..........................................  6,pending
+Подогревательный ящик,mode,ru,warming_plates,подогрев посуды,multiword,False,False,,,,pending
+Подогревательный ящик,mode,ru,warming_plates,подогрева посуды,multiword,False,False,,,,pending
+Посудомоечная машина,component,en,cutlery_basket,cutlery basket,multiword,False,False,,,,pending
+Посудомоечная машина,component,en,cutlery_basket,silverware basket,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p013,13,Silverware basket,pending
+Посудомоечная машина,component,en,drain_hose,drain hose,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p041,41,"Drain hose is kinked, clogged or",pending
+Посудомоечная машина,component,en,drain_hose,water drain hose,multiword,False,False,,,,pending
+Посудомоечная машина,component,en,inlet_hose,inlet hose,multiword,False,False,,,,pending
+Посудомоечная машина,component,en,inlet_hose,water inlet hose,multiword,False,False,,,,pending
+Посудомоечная машина,component,en,inlet_hose,water supply hose,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p044,44,Water supply hose is kinked.,pending
+Посудомоечная машина,component,en,spray_arm,spray arm,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p013,13,Upper spray arm,pending
+Посудомоечная машина,component,en,spray_arm,spray arms,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p018,18,spray arms.,pending
+Посудомоечная машина,component,ru,cutlery_basket,корзина для столовых приборов,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,cutlery_basket,корзинка для столовых приборов,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,drain_hose,сливного шланга,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,drain_hose,сливной шланг,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,drain_hose,шланг слива,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,inlet_hose,заливной шланг,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,inlet_hose,шланг подачи воды,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,inlet_hose,шланга подачи воды,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,spray_arm,коромысло разбрызгивателя,multiword,False,False,,,,pending
+Посудомоечная машина,component,ru,spray_arm,разбрызгиватели,short,False,False,,,,pending
+Посудомоечная машина,component,ru,spray_arm,разбрызгиватель,short,False,False,,,,pending
+Посудомоечная машина,consumable,en,rinse_aid,rinse aid,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p003,3,", Rinse Aid. . . . . . . . . . . . . . . . .15",pending
+Посудомоечная машина,consumable,en,rinse_aid,rinse-aid,short,False,False,,,,pending
+Посудомоечная машина,consumable,ru,rinse_aid,ополаскиватель,short,False,False,,,,pending
+Посудомоечная машина,consumable,ru,rinse_aid,ополаскивателя,short,False,False,,,,pending
+Посудомоечная машина,function,en,child_lock,child lock,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p042,42,Delay start or Child lock may be,pending
+Посудомоечная машина,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Посудомоечная машина,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Посудомоечная машина,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Посудомоечная машина,function,en,delay_start,delay start,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p013,13,Delay start button,pending
+Посудомоечная машина,function,en,delay_start,delayed start,multiword,False,False,,,,pending
+Посудомоечная машина,function,en,delay_start,start delay,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,child_lock,блокировка от детей,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,child_lock,защита от детей,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,delay_start,задержка запуска,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,delay_start,отложенный старт,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,delay_start,отсрочка запуска,multiword,False,False,,,,pending
+Посудомоечная машина,function,ru,delay_start,отсрочка старта,multiword,False,False,,,,pending
+Посудомоечная машина,specification,en,water_hardness,water hardness,multiword,False,True,MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p038,38,"Depending on use habits and water 
+hardness, the filter system will require",pending
+Посудомоечная машина,specification,ru,water_hardness,жёсткости воды,multiword,False,False,,,,pending
+Посудомоечная машина,specification,ru,water_hardness,жёсткость воды,multiword,False,False,,,,pending
+Посудомоечная машина,troubleshooting,en,water_leak,water leak,multiword,False,False,,,,pending
+Посудомоечная машина,troubleshooting,en,water_leak,water leakage,multiword,False,False,,,,pending
+Посудомоечная машина,troubleshooting,ru,water_leak,протечка воды,multiword,False,False,,,,pending
+Посудомоечная машина,troubleshooting,ru,water_leak,утечка воды,multiword,False,False,,,,pending
+Посудомоечная машина,troubleshooting,ru,water_leak,утечки воды,multiword,False,False,,,,pending
+Рисоварка,component,en,steam_valve,steam release valve,multiword,False,False,,,,pending
+Рисоварка,component,en,steam_valve,steam valve,multiword,False,False,,,,pending
+Рисоварка,component,ru,steam_valve,клапан для выпуска пара,multiword,False,False,,,,pending
+Рисоварка,component,ru,steam_valve,паровой клапан,multiword,False,False,,,,pending
+Рисоварка,function,en,automatic_keep_warm,auto keep warm,multiword,False,False,,,,pending
+Рисоварка,function,en,automatic_keep_warm,automatic keep warm,multiword,False,False,,,,pending
+Рисоварка,function,en,delay_start,delay start,multiword,False,False,,,,pending
+Рисоварка,function,en,delay_start,delayed start,multiword,False,False,,,,pending
+Рисоварка,function,en,delay_start,start delay,multiword,False,False,,,,pending
+Рисоварка,function,en,keep_warm,keep food warm,multiword,False,True,MAN-55_Panasonic_SR-DL105-DL185_p007,7,● Press this key to keep food warm.,pending
+Рисоварка,function,en,keep_warm,keep warm,multiword,False,True,MAN-55_Panasonic_SR-DL105-DL185_p001,1,Cooking rice or grains/Keep warm/Reheat..............10,pending
+Рисоварка,function,en,keep_warm,keeping food warm,multiword,False,False,,,,pending
+Рисоварка,function,en,keep_warm,keep-warm,short,False,False,,,,pending
+Рисоварка,function,ru,automatic_keep_warm,автоматическое поддержание тепла,multiword,False,False,,,,pending
+Рисоварка,function,ru,delay_start,задержка запуска,multiword,False,False,,,,pending
+Рисоварка,function,ru,delay_start,отложенный старт,multiword,False,False,,,,pending
+Рисоварка,function,ru,delay_start,отсрочка запуска,multiword,False,False,,,,pending
+Рисоварка,function,ru,delay_start,отсрочка старта,multiword,False,False,,,,pending
+Рисоварка,function,ru,keep_warm,поддержание блюда тёплым,multiword,False,False,,,,pending
+Рисоварка,function,ru,keep_warm,поддержание тепла,multiword,False,False,,,,pending
+Рисоварка,function,ru,keep_warm,поддержание температуры,multiword,True,False,,,,pending
+Рисоварка,function,ru,automatic_keep_warm,автоподогрев,short,False,False,,,,pending
+Робот-пылесос,component,en,charging_dock,charging dock,multiword,False,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p003,3,• Do not wipe the robot vacuum or charging dock with a wet cloth or rinse them with any liquid. After,pending
+Робот-пылесос,component,en,charging_dock,charging station,multiword,False,False,,,,pending
+Робот-пылесос,component,en,charging_dock,recharging dock,multiword,False,False,,,,pending
+Робот-пылесос,component,en,dust_container,dust bin,multiword,False,False,,,,pending
+Робот-пылесос,component,en,dust_container,dust container,multiword,False,False,,,,pending
+Робот-пылесос,component,en,dust_container,dust cup,multiword,False,False,,,,pending
+Робот-пылесос,component,en,side_brush,side brush,multiword,False,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p006,6,Side Brush,pending
+Робот-пылесос,component,en,side_brush,side brushes,multiword,False,False,,,,pending
+Робот-пылесос,component,en,water_tank,water reservoir,multiword,False,False,,,,pending
+Робот-пылесос,component,en,water_tank,water tank,multiword,False,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p006,6,Water Tank,pending
+Робот-пылесос,component,en,dust_container,dustbin,short,False,False,,,,pending
+Робот-пылесос,component,en,charging_dock,dock,short,True,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p003,3,• Do not wipe the robot vacuum or charging dock with a wet cloth or rinse them with any liquid. After,pending
+Робот-пылесос,component,ru,charging_dock,зарядная станция,multiword,False,False,,,,pending
+Робот-пылесос,component,ru,charging_dock,зарядной станции,multiword,False,False,,,,pending
+Робот-пылесос,component,ru,charging_dock,станция зарядки,multiword,False,False,,,,pending
+Робот-пылесос,component,ru,dust_container,контейнер для пыли,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p147,147,Контейнер для пыли,pending
+Робот-пылесос,component,ru,dust_container,контейнера для пыли,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p147,147,контейнера для пыли,pending
+Робот-пылесос,component,ru,side_brush,боковая щётка,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p146,146,Боковая щетка,pending
+Робот-пылесос,component,ru,side_brush,боковой щётки,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p148,148,"Зажим боковой 
+щетки",pending
+Робот-пылесос,component,ru,side_brush,боковые щётки,multiword,False,False,,,,pending
+Робот-пылесос,component,ru,water_tank,бак для воды,multiword,False,False,,,,pending
+Робот-пылесос,component,ru,water_tank,резервуар для воды,multiword,False,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p066,66,2. Откройте крышку робота-пылесоса и выньте резервуар для воды. Наполните,pending
+Робот-пылесос,component,ru,water_tank,резервуара для воды,multiword,False,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p071,71,"Убедитесь, что крышка резервуара для воды крепко закрыта.",pending
+Робот-пылесос,component,ru,water_tank,ёмкость для воды,multiword,False,True,MAN-73_Roborock_S6_MaxV_p011,11,Емкость для воды,pending
+Робот-пылесос,component,ru,dust_container,контейнер-пылесборник,short,False,False,,,,pending
+Робот-пылесос,component,ru,charging_dock,док-станция,short,True,True,MAN-73_Roborock_S6_MaxV_p008,8,о С Док-станция,pending
+Робот-пылесос,component,ru,dust_container,пылесборник,short,True,True,MAN-73_Roborock_S6_MaxV_p009,9,Пылесборник Робот,pending
+Робот-пылесос,mode,en,wet_mopping,wet mopping,multiword,False,False,,,,pending
+Робот-пылесос,mode,en,wet_mopping,mopping,short,False,True,MAN-74_Xiaomi_Robot_Vacuum_S10plus_p010,10,Use the Vacuuming & Mopping Function,pending
+Робот-пылесос,mode,ru,wet_mopping,влажная уборка,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p151,151,Сухая и влажная уборка,pending
+Робот-пылесос,mode,ru,wet_mopping,влажной уборки,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p151,151,· Перед началом влажной уборки выполняется промывка насадок для,pending
+Робот-пылесос,mode,ru,wet_mopping,влажную уборку,multiword,False,True,MAN-72_Dreame_L40_Ultra_CE_p151,151,"пыли, автоматически опустит модуль швабры и начнет влажную уборку.",pending
+Стиральная машина,component,en,drain_filter,drain filter,multiword,False,False,,,,pending
+Стиральная машина,component,en,drain_filter,drain pump filter,multiword,False,False,,,,pending
+Стиральная машина,component,en,drain_filter,pump filter,multiword,False,False,,,,pending
+Стиральная машина,component,en,drain_hose,drain hose,multiword,False,False,,,,pending
+Стиральная машина,component,en,drain_hose,water drain hose,multiword,False,False,,,,pending
+Стиральная машина,component,en,inlet_hose,inlet hose,multiword,False,False,,,,pending
+Стиральная машина,component,en,inlet_hose,water inlet hose,multiword,False,False,,,,pending
+Стиральная машина,component,en,inlet_hose,water supply hose,multiword,False,False,,,,pending
+Стиральная машина,component,ru,drain_filter,сливной фильтр,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p036,36,"Убедитесь, что сливной фильтр не засорен. При не‐",pending
+Стиральная машина,component,ru,drain_filter,фильтр сливного насоса,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p012,12,Фильтр сливного насоса,pending
+Стиральная машина,component,ru,drain_filter,фильтра сливного насоса,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p031,31,13.7 Очистка фильтра сливного насоса,pending
+Стиральная машина,component,ru,drain_hose,сливного шланга,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p006,6,"вытекание воды из сливного
+шланга. Это объясняется тем, что",pending
+Стиральная машина,component,ru,drain_hose,сливной шланг,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p006,6,"Запрещается удлинять сливной
+шланг более чем до 400 см. Для",pending
+Стиральная машина,component,ru,drain_hose,шланг слива,multiword,False,False,,,,pending
+Стиральная машина,component,ru,inlet_hose,заливной шланг,multiword,False,False,,,,pending
+Стиральная машина,component,ru,inlet_hose,шланг подачи воды,multiword,False,False,,,,pending
+Стиральная машина,component,ru,inlet_hose,шланга подачи воды,multiword,False,False,,,,pending
+Стиральная машина,function,en,child_lock,child lock,multiword,False,False,,,,pending
+Стиральная машина,function,en,child_lock,child safety lock,multiword,False,False,,,,pending
+Стиральная машина,function,en,child_lock,child-proof lock,multiword,False,False,,,,pending
+Стиральная машина,function,en,child_lock,childproof lock,multiword,False,False,,,,pending
+Стиральная машина,function,en,delay_start,delay start,multiword,False,False,,,,pending
+Стиральная машина,function,en,delay_start,delayed start,multiword,False,False,,,,pending
+Стиральная машина,function,en,delay_start,start delay,multiword,False,False,,,,pending
+Стиральная машина,function,ru,child_lock,блокировка от детей,multiword,False,True,MAN-29_Electrolux_EW9F1R61B_p047,47,"Отключите функцию «Блокировка от детей», если",pending
+Стиральная машина,function,ru,child_lock,детская блокировка,multiword,False,False,,,,pending
+Стиральная машина,function,ru,child_lock,защита от детей,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p022,22,9.2 Защита от детей,pending
+Стиральная машина,function,ru,delay_start,задержка запуска,multiword,False,False,,,,pending
+Стиральная машина,function,ru,delay_start,отложенный старт,multiword,False,True,MAN-29_Electrolux_EW9F1R61B_p047,47,"Если задана функция «Отложенный старт», отмени‐",pending
+Стиральная машина,function,ru,delay_start,отсрочка запуска,multiword,False,False,,,,pending
+Стиральная машина,function,ru,delay_start,отсрочка старта,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p012,12,Сенсорная кнопка Отсрочка старта,pending
+Стиральная машина,specification,en,spin_speed,spin speed,multiword,False,False,,,,pending
+Стиральная машина,specification,en,spin_speed,spinning speed,multiword,False,False,,,,pending
+Стиральная машина,specification,ru,spin_speed,обороты отжима,multiword,False,False,,,,pending
+Стиральная машина,specification,ru,spin_speed,скорости отжима,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p016,16,"скорости
+отжима",pending
+Стиральная машина,specification,ru,spin_speed,скорость отжима,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p014,14,"максимальную допустимую скорость
+отжима, за исключением программы",pending
+Стиральная машина,troubleshooting,en,water_leak,water leak,multiword,False,False,,,,pending
+Стиральная машина,troubleshooting,en,water_leak,water leakage,multiword,False,False,,,,pending
+Стиральная машина,troubleshooting,ru,water_leak,протечка воды,multiword,False,False,,,,pending
+Стиральная машина,troubleshooting,ru,water_leak,утечка воды,multiword,False,False,,,,pending
+Стиральная машина,troubleshooting,ru,water_leak,утечки воды,multiword,False,True,MAN-28_Electrolux_EW6S4R26W_p036,36,утечки воды отсутствуют.,pending
+Тепловой насос / Климат-система,component,en,air_filter,air filter,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,component,ru,air_filter,воздушного фильтра,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,component,ru,air_filter,воздушный фильтр,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,component,ru,air_filter,фильтр воздуха,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,control,en,remote_control,remote control,multiword,False,True,MAN-9_Viessmann_Vitocal_150-A_151-A_p015,15,"■Wireless remote control, if installed:",pending
+Тепловой насос / Климат-система,control,en,remote_control,remote controller,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,control,ru,remote_control,пульт дистанционного управления,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,control,ru,remote_control,пульт ду,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,control,ru,remote_control,пульта дистанционного управления,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,function,en,frost_protection,anti-freeze protection,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,function,en,frost_protection,freeze protection,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,function,en,frost_protection,frost protection,multiword,False,True,MAN-9_Viessmann_Vitocal_150-A_151-A_p006,6,Frost protection,pending
+Тепловой насос / Климат-система,function,ru,frost_protection,защита от замерзания,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,function,ru,frost_protection,предотвращение замерзания,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,installation,en,wall_mounting_bracket,wall mounting bracket,multiword,False,True,MAN-9_Viessmann_Vitocal_150-A_151-A_p025,25,■Use the wall mounting bracket set (accessories).,pending
+Тепловой насос / Климат-система,installation,en,wall_mounting_bracket,wall-mount bracket,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,installation,ru,wall_mounting_bracket,кронштейн для крепления на стену,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,installation,ru,wall_mounting_bracket,кронштейн для настенного монтажа,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,installation,ru,wall_mounting_bracket,настенный монтажный кронштейн,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,en,dry_mode,dehumidification mode,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,en,dry_mode,dry mode,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,en,sleep_mode,night mode,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,en,sleep_mode,sleep mode,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,ru,dry_mode,режим осушения,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,ru,dry_mode,режим осушения воздуха,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,ru,sleep_mode,ночной режим,multiword,False,False,,,,pending
+Тепловой насос / Климат-система,mode,ru,sleep_mode,режим сна,multiword,False,False,,,,pending
+Тостер,component,en,crumb_tray,crumb tray,multiword,False,True,MAN-56_Bosch_TAT3P42_p007,7,crumb tray inserted.,pending
+Тостер,component,ru,crumb_tray,поддон для крошек,multiword,False,False,,,,pending
+Тостер,component,ru,crumb_tray,поддон для сбора крошек,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),component,en,water_tank,water reservoir,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),component,en,water_tank,water tank,multiword,False,True,MAN-83_Boneco_U350_p033,33,water tank or water base; doing so will damage the,pending
+Увлажнитель (ультразвуковой),component,ru,water_tank,бак для воды,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),component,ru,water_tank,резервуар для воды,multiword,False,True,MAN-83_Boneco_U350_p393,393,непосредственно в резервуар для воды или в,pending
+Увлажнитель (ультразвуковой),component,ru,water_tank,резервуара для воды,multiword,False,True,MAN-83_Boneco_U350_p395,395,Очистка поддона и резервуара для воды,pending
+Увлажнитель (ультразвуковой),component,ru,water_tank,ёмкость для воды,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),control,en,remote_control,remote control,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),control,en,remote_control,remote controller,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),control,ru,remote_control,пульт дистанционного управления,multiword,False,True,MAN-85_Polaris_PUH_6060_p012,12,ПУЛЬТ ДИСТАНЦИОННОГО УПРАВЛЕНИЯ,pending
+Увлажнитель (ультразвуковой),control,ru,remote_control,пульт ду,multiword,False,True,MAN-84_Ballu_UHB-1500_p004,4,Пульт ДУ (в комплекте),pending
+Увлажнитель (ультразвуковой),control,ru,remote_control,пульта дистанционного управления,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),maintenance,en,descaling,scale removal,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),maintenance,en,descaling,descale,short,False,False,,,,pending
+Увлажнитель (ультразвуковой),maintenance,en,descaling,descaling,short,False,True,MAN-83_Boneco_U350_p024,24,Descaling and cleaning,pending
+Увлажнитель (ультразвуковой),maintenance,ru,descaling,очистка от накипи,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),maintenance,ru,descaling,удаление накипи,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),maintenance,ru,descaling,удаления накипи,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),maintenance,ru,descaling,декальцинация,short,False,False,,,,pending
+Увлажнитель (ультразвуковой),mode,en,warm_mist,warm mist,multiword,False,False,,,,pending
+Увлажнитель (ультразвуковой),mode,ru,warm_mist,режим тёплого пара,multiword,False,True,MAN-84_Ballu_UHB-1500_p007,7,Режим теплого пара (пастеризация),pending
+Увлажнитель (ультразвуковой),mode,ru,warm_mist,тёплый пар,multiword,False,True,MAN-84_Ballu_UHB-1500_p005,5,Теплый пар.,pending
+Увлажнитель (ультразвуковой),specification,en,humidity_level,humidity level,multiword,False,True,MAN-83_Boneco_U350_p032,32,mode. The desired relative humidity level (rH) is pre-set to,pending
+Увлажнитель (ультразвуковой),specification,ru,humidity_level,уровень влажности,multiword,False,True,MAN-84_Ballu_UHB-1500_p007,7,"Вы можете выбрать для себя комфортный уровень
+влажности. Нажатием клавиши (©) задайте уровень",pending
+Увлажнитель (ультразвуковой),specification,ru,humidity_level,уровня влажности,multiword,False,True,MAN-84_Ballu_UHB-1500_p004,4,"Увлажнитель предназначен для поднятия уровня
+влажности воздуха в помещении. Комфортные ус-",pending
+Утюг / Парогенератор,component,en,iron_soleplate,sole plate,multiword,False,False,,,,pending
+Утюг / Парогенератор,component,en,water_tank,water reservoir,multiword,False,False,,,,pending
+Утюг / Парогенератор,component,en,water_tank,water tank,multiword,False,True,MAN-27_Tefal_FV23XX_FV25XX_p007,7,Water tank filling*,pending
+Утюг / Парогенератор,component,en,iron_soleplate,soleplate,short,False,True,MAN-27_Tefal_FV23XX_FV25XX_p018,18,Soleplate cleaning*,pending
+Утюг / Парогенератор,component,ru,iron_soleplate,подошва утюга,multiword,False,False,,,,pending
+Утюг / Парогенератор,component,ru,iron_soleplate,подошвы утюга,multiword,False,False,,,,pending
+Утюг / Парогенератор,component,ru,water_tank,бак для воды,multiword,False,False,,,,pending
+Утюг / Парогенератор,component,ru,water_tank,резервуар для воды,multiword,False,False,,,,pending
+Утюг / Парогенератор,component,ru,water_tank,резервуара для воды,multiword,False,True,MAN-27_Tefal_FV23XX_FV25XX_p007,7,LT Vandens talpos pildymas • RU Заполнение резервуара для воды • HK 水箱注水• RC 水,pending
+Утюг / Парогенератор,component,ru,water_tank,ёмкость для воды,multiword,False,True,MAN-27_Tefal_FV23XX_FV25XX_p054,54,Емкость для воды переполнена.,pending
+Утюг / Парогенератор,function,en,anti_drip,anti-drip function,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,en,anti_drip,anti-drip system,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,en,anti_drip,drip-stop system,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,en,steam_burst,burst of steam,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,en,steam_burst,shot of steam,multiword,False,True,MAN-27_Tefal_FV23XX_FV25XX_p019,19,You are using the Shot of Steam,pending
+Утюг / Парогенератор,function,en,steam_burst,steam boost,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,en,steam_burst,steam burst,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,ru,anti_drip,противокапельная система,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,ru,anti_drip,система капля-стоп,multiword,False,False,,,,pending
+Утюг / Парогенератор,function,ru,steam_burst,парового удара,multiword,False,True,MAN-27_Tefal_FV23XX_FV25XX_p054,54,кнопку подачи парового удара.,pending
+Утюг / Парогенератор,function,ru,steam_burst,паровой удар,multiword,False,False,,,,pending
+Утюг / Парогенератор,maintenance,en,descaling,scale removal,multiword,False,False,,,,pending
+Утюг / Парогенератор,maintenance,en,descaling,descale,short,False,False,,,,pending
+Утюг / Парогенератор,maintenance,en,descaling,descaling,short,False,True,MAN-27_Tefal_FV23XX_FV25XX_p019,19,You are using chemical descaling,pending
+Утюг / Парогенератор,maintenance,ru,descaling,очистка от накипи,multiword,False,False,,,,pending
+Утюг / Парогенератор,maintenance,ru,descaling,удаление накипи,multiword,False,False,,,,pending
+Утюг / Парогенератор,maintenance,ru,descaling,удаления накипи,multiword,False,True,MAN-27_Tefal_FV23XX_FV25XX_p053,53,"р изготовлен для работы с водопроводной водой. Тем не менее, для удаления накипи необходимо регулярно",pending
+Утюг / Парогенератор,maintenance,ru,descaling,декальцинация,short,False,False,,,,pending
+Хлебопечка,component,en,kneading_paddle,kneading blade,multiword,False,True,MAN-54_Panasonic_SD-RD250_p003,3,"cleaning the inside of the bread pan or kneading blade. The cabinet may be cleaned with a cloth, dampened with a mild s",pending
+Хлебопечка,component,en,kneading_paddle,kneading paddle,multiword,False,False,,,,pending
+Хлебопечка,component,ru,kneading_paddle,лопасть для замеса теста,multiword,False,False,,,,pending
+Хлебопечка,component,ru,kneading_paddle,лопасть для замешивания,multiword,False,False,,,,pending
+Хлебопечка,component,ru,kneading_paddle,лопатка для замешивания,multiword,False,False,,,,pending
+Хлебопечка,function,en,delay_start,delay start,multiword,False,False,,,,pending
+Хлебопечка,function,en,delay_start,delayed start,multiword,False,False,,,,pending
+Хлебопечка,function,en,delay_start,start delay,multiword,False,False,,,,pending
+Хлебопечка,function,ru,delay_start,задержка запуска,multiword,False,False,,,,pending
+Хлебопечка,function,ru,delay_start,отложенный старт,multiword,False,False,,,,pending
+Хлебопечка,function,ru,delay_start,отсрочка запуска,multiword,False,False,,,,pending
+Хлебопечка,function,ru,delay_start,отсрочка старта,multiword,False,False,,,,pending
+Холодильник,component,en,ice_maker,ice maker,multiword,False,True,MAN-16_Samsung_RS2544_RS267_Side-by-Side_p004,4,·Vertical room next to the ice maker in the freezer,pending
+Холодильник,component,en,ice_maker,ice-maker,short,False,True,MAN-16_Samsung_RS2544_RS267_Side-by-Side_p007,7,Thermistor(Ice-Maker)               DA32-10108B,pending
+Холодильник,component,ru,ice_maker,генератор льда,multiword,False,False,,,,pending
+Холодильник,component,ru,ice_maker,устройство для приготовления льда,multiword,False,False,,,,pending
+Холодильник,component,ru,ice_maker,льдогенератор,short,False,False,,,,pending
+Холодильник,function,en,door_alarm,door alarm,multiword,False,True,MAN-16_Samsung_RS2544_RS267_Side-by-Side_p004,4,4) Door Alarm,pending
+Холодильник,function,en,door_alarm,door open alarm,multiword,False,True,MAN-16_Samsung_RS2544_RS267_Side-by-Side_p031,31,2) Door Open Alarm,pending
+Холодильник,function,ru,door_alarm,сигнал открытой двери,multiword,False,False,,,,pending
+Холодильник,function,ru,door_alarm,сигнализация открытой двери,multiword,False,False,,,,pending
+Холодильник,mode,en,defrost_cycle,defrost cycle,multiword,False,True,MAN-16_Samsung_RS2544_RS267_Side-by-Side_p027,27,2-4) A defrost cycle will be postponed until Quick Cool option is finished.,pending
+Холодильник,mode,en,defrost_cycle,defrosting cycle,multiword,False,False,,,,pending
+Холодильник,mode,en,quick_freeze,fast freeze,multiword,False,False,,,,pending
+Холодильник,mode,en,quick_freeze,power freeze,multiword,False,True,MAN-16_Samsung_RS2544_RS267_Side-by-Side_p023,23,9-3) Power Freeze and Power Cool Functions ····················· 25,pending
+Холодильник,mode,en,quick_freeze,quick freeze,multiword,False,False,,,,pending
+Холодильник,mode,ru,defrost_cycle,цикл оттаивания,multiword,False,False,,,,pending
+Холодильник,mode,ru,defrost_cycle,цикл размораживания,multiword,False,False,,,,pending
+Холодильник,mode,ru,quick_freeze,быстрая заморозка,multiword,False,False,,,,pending
+Холодильник,mode,ru,quick_freeze,быстрое замораживание,multiword,False,False,,,,pending
+Холодильник,mode,ru,quick_freeze,суперзаморозка,short,False,False,,,,pending

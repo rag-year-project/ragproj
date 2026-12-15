@@ -1,0 +1,596 @@
+{
+  "rows": 35,
+  "counts": {
+    "completion_token_limit": 9,
+    "inconsistent_status": 2,
+    "clarification_schema": 4,
+    "repair_prompt_exceeds_budget": 2,
+    "structurally_accepted": 12,
+    "backend_timeout": 2,
+    "citation_outside_span": 1,
+    "no_context_control": 1,
+    "invalid_extractive_pick": 1,
+    "insufficient_evidence": 1
+  },
+  "traces": [
+    {
+      "file": "G1-gold.jsonl",
+      "line": 1,
+      "configuration": "G1-gold",
+      "q_id": "5",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1538,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G1-gold.jsonl",
+      "line": 2,
+      "configuration": "G1-gold",
+      "q_id": "8",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 2873,
+      "observed_output_tokens": 477,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G1-gold.jsonl",
+      "line": 3,
+      "configuration": "G1-gold",
+      "q_id": "14",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1584,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G1-open.jsonl",
+      "line": 1,
+      "configuration": "G1-open",
+      "q_id": "PB-N65-3",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1445,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G1-open.jsonl",
+      "line": 2,
+      "configuration": "G1-open",
+      "q_id": "PB-L028",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "inconsistent_status",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Полный ответ требует утверждений и исключает уточнение"
+      },
+      "observed_input_tokens": 2901,
+      "observed_output_tokens": 596,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G1-open.jsonl",
+      "line": 3,
+      "configuration": "G1-open",
+      "q_id": "PB-N15-1",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "inconsistent_status",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Полный ответ требует утверждений и исключает уточнение"
+      },
+      "observed_input_tokens": 3125,
+      "observed_output_tokens": 318,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G2-gold.jsonl",
+      "line": 1,
+      "configuration": "G2-gold",
+      "q_id": "5",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "clarification_schema",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Уточнение должно быть коротким вопросом без новых технических чисел"
+      },
+      "observed_input_tokens": 3137,
+      "observed_output_tokens": 513,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G2-gold.jsonl",
+      "line": 2,
+      "configuration": "G2-gold",
+      "q_id": "8",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "clarification_schema",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Уточнение должно быть коротким вопросом без новых технических чисел"
+      },
+      "observed_input_tokens": 3051,
+      "observed_output_tokens": 309,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G2-gold.jsonl",
+      "line": 3,
+      "configuration": "G2-gold",
+      "q_id": "14",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1533,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G4-gold.jsonl",
+      "line": 1,
+      "configuration": "G4-gold",
+      "q_id": "5",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "repair_prompt_exceeds_budget",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "PromptBudgetError",
+        "message": "Исправляющий промпт не помещается в окно"
+      },
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G4-gold.jsonl",
+      "line": 2,
+      "configuration": "G4-gold",
+      "q_id": "8",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [
+        "irrelevant_generation"
+      ],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 1509,
+      "observed_output_tokens": 159,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G4-gold.jsonl",
+      "line": 3,
+      "configuration": "G4-gold",
+      "q_id": "14",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1573,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G5-gold.jsonl",
+      "line": 1,
+      "configuration": "G5-gold",
+      "q_id": "5",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1550,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G5-gold.jsonl",
+      "line": 2,
+      "configuration": "G5-gold",
+      "q_id": "8",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "clarification_schema",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Уточнение должно быть коротким вопросом без новых технических чисел"
+      },
+      "observed_input_tokens": 2873,
+      "observed_output_tokens": 355,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G5-gold.jsonl",
+      "line": 3,
+      "configuration": "G5-gold",
+      "q_id": "14",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1584,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G5-live-known.jsonl",
+      "line": 1,
+      "configuration": "G5-live-known",
+      "q_id": null,
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "backend_timeout",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "timeout",
+        "message": "Истекло время запроса llama.cpp"
+      },
+      "observed_input_tokens": 1580,
+      "observed_output_tokens": 236,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G5-open.jsonl",
+      "line": 1,
+      "configuration": "G5-open",
+      "q_id": "PB-N65-3",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "backend_timeout",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "timeout",
+        "message": "Истекло время запроса llama.cpp"
+      },
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "raw_attempt_count": 0
+    },
+    {
+      "file": "G5-open.jsonl",
+      "line": 2,
+      "configuration": "G5-open",
+      "q_id": "PB-L028",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "completion_token_limit",
+      "secondary_observations": [
+        "unparseable_raw_attempt"
+      ],
+      "response_status": null,
+      "technical_error": {
+        "type": "truncated",
+        "message": "Модель исчерпала резерв генерации"
+      },
+      "observed_input_tokens": 1439,
+      "observed_output_tokens": 340,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G5-open.jsonl",
+      "line": 3,
+      "configuration": "G5-open",
+      "q_id": "PB-N15-1",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "citation_outside_span",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Цитата выходит за текст указанного источника"
+      },
+      "observed_input_tokens": 3125,
+      "observed_output_tokens": 516,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "G7-oracle-extractive.jsonl",
+      "line": 1,
+      "configuration": "G7-oracle-extractive",
+      "q_id": "5",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 498,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G8-empty-working.jsonl",
+      "line": 1,
+      "configuration": "G8-empty-working",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "repair_prompt_exceeds_budget",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "PromptBudgetError",
+        "message": "Исправляющий промпт не помещается в окно"
+      },
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "G8-no-context.jsonl",
+      "line": 1,
+      "configuration": "G8-no-context",
+      "q_id": "8",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "no_context_control",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": null,
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "raw_attempt_count": 0
+    },
+    {
+      "file": "extractive-complete-sentence.jsonl",
+      "line": 1,
+      "configuration": "extractive-complete-sentence",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 517,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "extractive-live.jsonl",
+      "line": 1,
+      "configuration": "extractive-live",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 458,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "extractive-open.jsonl",
+      "line": 1,
+      "configuration": "extractive-open",
+      "q_id": "PB-N65-3",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [
+        "missing_answer_components"
+      ],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 652,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "extractive-open.jsonl",
+      "line": 2,
+      "configuration": "extractive-open",
+      "q_id": "PB-L028",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [
+        "wrong_model_and_action"
+      ],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 672,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "extractive-open.jsonl",
+      "line": 3,
+      "configuration": "extractive-open",
+      "q_id": "PB-N15-1",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [
+        "wrong_device_and_modality"
+      ],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 478,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "focused-live-known.jsonl",
+      "line": 1,
+      "configuration": "focused-live-known",
+      "q_id": null,
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "terminating_observation": "clarification_schema",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "InvalidResponse",
+        "message": "Уточнение должно быть коротким вопросом без новых технических чисел"
+      },
+      "observed_input_tokens": 2351,
+      "observed_output_tokens": 253,
+      "raw_attempt_count": 2
+    },
+    {
+      "file": "guarded-bm25-c1.jsonl",
+      "line": 1,
+      "configuration": "guarded-bm25-c1",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 329,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "guarded-bm25.jsonl",
+      "line": 1,
+      "configuration": "guarded-bm25",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 329,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "guarded-outside-corpus.jsonl",
+      "line": 1,
+      "configuration": "guarded-outside-corpus",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "invalid_extractive_pick",
+      "secondary_observations": [],
+      "response_status": null,
+      "technical_error": {
+        "type": "invalid_selection",
+        "message": "Некорректный выбор фрагмента"
+      },
+      "observed_input_tokens": 148,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "guarded-outside-final.jsonl",
+      "line": 1,
+      "configuration": "guarded-outside-final",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "insufficient_evidence",
+      "secondary_observations": [],
+      "response_status": "insufficient_evidence",
+      "technical_error": null,
+      "observed_input_tokens": 0,
+      "observed_output_tokens": 0,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "guarded-repeat-1.jsonl",
+      "line": 1,
+      "configuration": "guarded-repeat-1",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 329,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "guarded-repeat-2.jsonl",
+      "line": 1,
+      "configuration": "guarded-repeat-2",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 329,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    },
+    {
+      "file": "guarded-tfidf.jsonl",
+      "line": 1,
+      "configuration": "guarded-tfidf",
+      "q_id": null,
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "terminating_observation": "structurally_accepted",
+      "secondary_observations": [],
+      "response_status": "partial",
+      "technical_error": null,
+      "observed_input_tokens": 233,
+      "observed_output_tokens": 7,
+      "raw_attempt_count": 1
+    }
+  ]
+}

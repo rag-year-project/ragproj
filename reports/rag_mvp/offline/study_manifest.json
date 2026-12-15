@@ -1,0 +1,24 @@
+{
+  "bank_sha256": "3c3b9afff4241809248b02c4f5962c399c06a35c0147277ab161146d26ab656a",
+  "overlay_sha256": "39f5ab569721f09c8ee801e8368e2510bd42bb686a5e8e7042ed6df75b93f8c0",
+  "chunks_sha256": "deeb1181ad60145ca79f87b4b7e3e312efdf6a066422ce23a497446ee22d095e",
+  "open_rankings_sha256": "1af86cf9f1303e0c87aa0c296de0464e1c49dd77ce7fa75c9d1de20a9ce3e103",
+  "pr16_published_sha256_uncompressed": "18fb62a094e85d93e26ff956397ef905f90f4a41d7ded3d8921961ace0ceca5f",
+  "context_budget_unit": "utf8_bytes",
+  "public_query_scenario": "question_only_without_external_model_fields",
+  "gold_query_scenario": "archived_Q3_with_benchmark_brand_and_category",
+  "open_context_budgets": [
+    16384
+  ],
+  "gold_context_budgets": [
+    8192,
+    16384,
+    32768
+  ],
+  "latency_aggregate": "median",
+  "questions_by_split": {
+    "development": 137,
+    "validation": 47
+  },
+  "python": "3.12.14"
+}

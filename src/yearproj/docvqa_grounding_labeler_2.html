@@ -35,8 +35,8 @@
             <!-- Doc ID и Страница -->
             <div class="grid grid-cols-3 gap-2.5">
                 <div class="col-span-2">
-                    <label for="docId" class="block text-xs font-semibold text-slate-600 mb-1">Doc ID и модель:</label>
-                    <input type="text" id="docId" placeholder="MAN-001_Baxi_800_Combi" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-md text-xs focus:border-blue-600 focus:outline-none">
+                    <label for="docId" class="block text-xs font-semibold text-slate-600 mb-1">Doc ID:</label>
+                    <input type="text" id="docId" placeholder="MAN-1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-md text-xs focus:border-blue-600 focus:outline-none">
                 </div>
                 <div>
                     <label for="pageNum" class="block text-xs font-semibold text-slate-600 mb-1">Страница:</label>
@@ -225,7 +225,7 @@
                 drawCanvas.width = pageImg.naturalWidth;
                 drawCanvas.height = pageImg.naturalHeight;
                 imgInfo.textContent = `DEMO_page_024.png (${pageImg.naturalWidth} x ${pageImg.naturalHeight} px)`;
-                document.getElementById('docId').value = 'MAN-001_Baxi_800_Combi_2';
+                document.getElementById('docId').value = 'MAN-1';
                 document.getElementById('pageNum').value = 24;
                 redraw();
             };
@@ -331,7 +331,7 @@
         });
 
         document.getElementById('addBtn').addEventListener('click', () => {
-            const docId = document.getElementById('docId').value.trim() || 'MAN-DEFAULT';
+            const docId = document.getElementById('docId').value.trim();
             const pageNum = parseInt(document.getElementById('pageNum').value, 10) || 1;
             const qType = document.getElementById('qType').value;
             const question = document.getElementById('questionText').value.trim();
@@ -339,6 +339,11 @@
 
             if (!question || !answer) {
                 showToast('Заполните текст вопроса и эталонный ответ!', true);
+                return;
+            }
+
+            if (!/^MAN-[1-9][0-9]*$/.test(docId)) {
+                showToast('Укажите короткий Doc ID из манифеста, например MAN-1.', true);
                 return;
             }
 

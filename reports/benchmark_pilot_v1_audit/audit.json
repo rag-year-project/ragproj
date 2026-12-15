@@ -1,0 +1,321 @@
+{
+  "audit_scope": "open_only",
+  "gold_revision": "c45400bd4bb4db7d11d35aa7844c087bd9ffd9ad",
+  "diagnostic_e5_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "sha256": {
+    "data/meta/benchmark_pilot_v1/README.md": "db369ef8f7fa0ebfb981ff45a4fd377354822f01c7249eed0950a456dd471742",
+    "data/meta/benchmark_pilot_v1/coverage.csv": "0095ab0d14476d57f33e944ef6bba86c32d6006f889d23eb12097fc03947b12a",
+    "data/meta/benchmark_pilot_v1/development_validation.jsonl": "3c3b9afff4241809248b02c4f5962c399c06a35c0147277ab161146d26ab656a",
+    "data/meta/benchmark_pilot_v1/legacy_review.csv": "b9194588cc29b7bc9d3ee90990823cd2a7f36d45571380530098589a848bb247",
+    "data/meta/benchmark_pilot_v1/summary.json": "f3b9383220236d746d8a0e5a1d477ddcdc2d1b8a9fc3ccae5f0e6c14844c29fb",
+    "data/jsons/v2/corpus_pages.jsonl": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+    "data/jsons/v2/corpus_manifest.json": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+    "data/meta/retrieval_pilot/benchmark.csv": "9bf4c92611a87c0e25a21d5746c8c2493eb5464244a57ec6e44683ecfeba776d"
+  },
+  "rows": 184,
+  "unique_ids": 184,
+  "unique_normalized_questions": 184,
+  "manuals": 85,
+  "physical_pages": 5022,
+  "open_manuals": 84,
+  "question_type_field_missing": 184,
+  "coverage_open_count_distribution": {
+    "1": 11,
+    "2": 46,
+    "3": 27
+  },
+  "columns_missing": {
+    "id": 0,
+    "split": 0,
+    "coverage_doc_id": 0,
+    "question": 0,
+    "reference_answer": 0,
+    "source": 0,
+    "outcome": 0,
+    "modality": 0,
+    "model_context": 0,
+    "complexity": 0,
+    "visual_required": 0,
+    "evidence_status": 0,
+    "evidence_sets": 0,
+    "human_review": 0
+  },
+  "categories": {
+    "split": {
+      "development": 137,
+      "validation": 47
+    },
+    "source": {
+      "legacy_user_url": 61,
+      "legacy_authored": 74,
+      "new_assisted": 49
+    },
+    "outcome": {
+      "answerable": 178,
+      "partial": 6
+    },
+    "modality": {
+      "Text": 58,
+      "Table": 46,
+      "Mixed": 63,
+      "Image": 15,
+      "unknown": 2
+    },
+    "model_context": {
+      "unannotated": 135,
+      "known": 44,
+      "unknown": 5
+    },
+    "complexity": {
+      "unannotated": 135,
+      "simple": 10,
+      "compound": 39
+    },
+    "visual_required": {
+      "(null)": 58,
+      "False": 114,
+      "True": 12
+    },
+    "evidence_status": {
+      "historical_relevance": 12,
+      "draft_sufficient_sets": 172
+    },
+    "original_split": {
+      "train": 96,
+      "(null)": 49,
+      "test": 26,
+      "validation": 13
+    },
+    "legacy_review_status": {
+      "team_approved": 12,
+      "pdf_checked": 123,
+      "(null)": 49
+    },
+    "reference_source": {
+      "Gold v2 (b7f2cf4)": 12,
+      "PR #10": 123,
+      "(null)": 49
+    },
+    "source_check": {
+      "(null)": 135,
+      "original_pdf": 49
+    }
+  },
+  "by_split": {
+    "development": {
+      "rows": 137,
+      "manuals": 63,
+      "categories": {
+        "split": {
+          "development": 137
+        },
+        "source": {
+          "legacy_user_url": 40,
+          "legacy_authored": 56,
+          "new_assisted": 41
+        },
+        "outcome": {
+          "answerable": 131,
+          "partial": 6
+        },
+        "modality": {
+          "Text": 41,
+          "Table": 35,
+          "Mixed": 49,
+          "Image": 11,
+          "unknown": 1
+        },
+        "model_context": {
+          "unannotated": 96,
+          "known": 36,
+          "unknown": 5
+        },
+        "complexity": {
+          "unannotated": 96,
+          "simple": 9,
+          "compound": 32
+        },
+        "visual_required": {
+          "(null)": 51,
+          "False": 77,
+          "True": 9
+        },
+        "evidence_status": {
+          "historical_relevance": 12,
+          "draft_sufficient_sets": 125
+        },
+        "original_split": {
+          "train": 96,
+          "(null)": 41
+        },
+        "legacy_review_status": {
+          "team_approved": 12,
+          "pdf_checked": 84,
+          "(null)": 41
+        },
+        "reference_source": {
+          "Gold v2 (b7f2cf4)": 12,
+          "PR #10": 84,
+          "(null)": 41
+        },
+        "source_check": {
+          "(null)": 96,
+          "original_pdf": 41
+        }
+      }
+    },
+    "validation": {
+      "rows": 47,
+      "manuals": 21,
+      "categories": {
+        "split": {
+          "validation": 47
+        },
+        "source": {
+          "legacy_user_url": 21,
+          "legacy_authored": 18,
+          "new_assisted": 8
+        },
+        "outcome": {
+          "answerable": 47
+        },
+        "modality": {
+          "Table": 11,
+          "Mixed": 14,
+          "Text": 17,
+          "Image": 4,
+          "unknown": 1
+        },
+        "model_context": {
+          "unannotated": 39,
+          "known": 8
+        },
+        "complexity": {
+          "unannotated": 39,
+          "compound": 7,
+          "simple": 1
+        },
+        "visual_required": {
+          "False": 37,
+          "True": 3,
+          "(null)": 7
+        },
+        "evidence_status": {
+          "draft_sufficient_sets": 47
+        },
+        "original_split": {
+          "test": 26,
+          "validation": 13,
+          "(null)": 8
+        },
+        "legacy_review_status": {
+          "pdf_checked": 39,
+          "(null)": 8
+        },
+        "reference_source": {
+          "PR #10": 39,
+          "(null)": 8
+        },
+        "source_check": {
+          "(null)": 39,
+          "original_pdf": 8
+        }
+      }
+    }
+  },
+  "legacy_actions": {
+    "review_for_core": 135,
+    "reserve_with_pages": 25,
+    "resolve_issue_before_reuse": 20,
+    "out_of_corpus": 1
+  },
+  "human_reviews": {
+    "pending": 184
+  },
+  "evidence": {
+    "sets": 192,
+    "items": 218,
+    "unique_physical_pages": 205,
+    "items_without_anchor": 169,
+    "items_without_bbox": 198,
+    "bad_physical_keys": [],
+    "pages_in_both_splits": []
+  },
+  "man_in_both_splits": [],
+  "profile_families_in_both_splits": [],
+  "legacy_evidence_semantics": {
+    "approved_relevance_set": 12,
+    "required_pages": 123
+  },
+  "queue_findings": {
+    "no_verbatim_anchor": 135,
+    "no_bbox": 164,
+    "numeric_units_not_found_in_v2": 21,
+    "safety_screen": 17,
+    "manual_review": 21,
+    "unresolved_visual_requirement": 58,
+    "needs_gold_components": 12,
+    "needs_component_outcomes": 6,
+    "anchor_not_found_in_v2": 6
+  },
+  "prior_exact_by_source": {
+    "PR10": 135,
+    "EDA": 135,
+    "Gold_v2_q0": 12,
+    "Gold_v2_q1": 11,
+    "Gold_v2_q2": 10
+  },
+  "prior_exact_validation_unique_ids": [
+    "PB-L016",
+    "PB-L017",
+    "PB-L018",
+    "PB-L023",
+    "PB-L024",
+    "PB-L026",
+    "PB-L027",
+    "PB-L028",
+    "PB-L029",
+    "PB-L032",
+    "PB-L033",
+    "PB-L034",
+    "PB-L056",
+    "PB-L060",
+    "PB-L061",
+    "PB-L062",
+    "PB-L065",
+    "PB-L072",
+    "PB-L079",
+    "PB-L080",
+    "PB-L086",
+    "PB-L087",
+    "PB-L103",
+    "PB-L108",
+    "PB-L110",
+    "PB-L112",
+    "PB-L118",
+    "PB-L119",
+    "PB-L122",
+    "PB-L123",
+    "PB-L124",
+    "PB-L125",
+    "PB-L147",
+    "PB-L149",
+    "PB-L150",
+    "PB-L162",
+    "PB-L168",
+    "PB-L169",
+    "PB-L175"
+  ],
+  "candidate_counts": {
+    "public_pairs": 14,
+    "cross_split": 0,
+    "near_prior": 17,
+    "near_pages_across_man": 0,
+    "e5_cross_split_queue": 94,
+    "man69_man71_pages": 14
+  },
+  "pdf_verification": {
+    "match": 85
+  },
+  "sealed_checked": false
+}

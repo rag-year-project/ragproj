@@ -1,0 +1,1041 @@
+{
+  "input_sha256": "7107d18ffb44ae5d88bbda404a2b9290c2604c6689e3d119a3936ed4b2ae18ad",
+  "input_rows": 17,
+  "rows_selected_for_judging": 17,
+  "ragas": {
+    "version": "0.4.4",
+    "judge_model": null,
+    "judge_revision": null,
+    "judge_temperature": null,
+    "judge_max_tokens": null,
+    "embedding_model": null,
+    "embedding_revision": null,
+    "answer_relevancy_strictness": 3,
+    "metrics_requested": [
+      "faithfulness",
+      "context_recall",
+      "context_precision",
+      "answer_relevancy"
+    ],
+    "metric_timeout_seconds": 90,
+    "setup_error": null,
+    "computed_values": 0
+  },
+  "summary": [
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "expected_outcome": "partial",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "partial",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-conditional",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "expected_outcome": "partial",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "partial",
+      "status": "insufficient_evidence",
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "missing_resolvable_reference": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": "insufficient_evidence",
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": "insufficient_evidence",
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_factual_answer": 1
+          }
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "6",
+      "status": null,
+      "expected_outcome": "partial",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "6",
+      "status": null,
+      "expected_outcome": "partial",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen2.5-1.5b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-conditional",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "6",
+      "status": null,
+      "expected_outcome": "partial",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-free",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "6",
+      "status": "insufficient_evidence",
+      "expected_outcome": "partial",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "missing_resolvable_reference",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": "insufficient_evidence",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "qwen3-vl-4b-oracle-scoped",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": "insufficient_evidence",
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "no_factual_answer",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    }
+  ],
+  "human_reviews_scored": [],
+  "human_review_summary": []
+}

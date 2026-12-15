@@ -1,0 +1,824 @@
+{
+  "version": "Gold answers v2 revised draft",
+  "answers": [
+    {
+      "q_id": "1",
+      "status": "proposed",
+      "question": "Какая именно очистка у этой модели духового шкафа?",
+      "question_q3": "Какой тип очистки предусмотрен в духовом шкафу Bosch?",
+      "answerability": "answerable",
+      "reference_answer": "У HBA534EB3 самоочищающаяся поверхность с пористым матовым керамическим покрытием. Если на ней сохраняются тёмные пятна, руководство предписывает целенаправленный нагрев. Остальные поверхности очищаются подходящими средствами.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не называть это пиролизом.",
+      "applicability": "MAN-59 / HBA53 Series",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view",
+      "components": [
+        {
+          "component_id": "type",
+          "intent": "Самоочищающаяся керамика и очистка нагревом",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-59",
+                20
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "zones",
+          "intent": "Различие самоочищающихся и остальных зон",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-59",
+                19
+              ],
+              [
+                "MAN-59",
+                20
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "2",
+      "status": "proposed",
+      "question": "Добрый день! Где взять инструкцию на русском языке? Можно ли использовать эту духовку пока нет кухни, поставив ее на столешницу?",
+      "question_q3": "Где найти инструкцию к духовому шкафу Bosch на русском языке? Можно ли использовать духовку без встраивания, установив её на столешницу?",
+      "answerability": "partial",
+      "reference_answer": "В целевом PDF есть руководство на русском языке. Источник подтверждает наличие инструкции, а отдельная доступная пользователю ссылка на скачивание требует проверки после сверки модели. На физической странице 4 указано, что прибор предназначен исключительно для встраивания. Для этого шкафа установка в качестве отдельно стоящего прибора на столешнице не предусмотрена.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Наличие русскоязычного раздела в проверенном PDF само по себе не подтверждает доступную пользователю ссылку для скачивания или применимость документа к любой модели Bosch.",
+      "applicability": "MAN-59 / HBA53 Series",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1uWb6L5A5B8Kn8MLZ5Hija7hbMLzqPsRf/view",
+      "components": [
+        {
+          "component_id": "language",
+          "intent": "Идентифицировать русскоязычный PDF",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-59",
+                1
+              ]
+            ],
+            [
+              [
+                "MAN-59",
+                3
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "verified_download_link",
+          "intent": "Доступная пользователю ссылка на скачивание инструкции для его модели",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        },
+        {
+          "component_id": "installation",
+          "intent": "Уточнить, что прибор только для встраивания",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-59",
+                4
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "3",
+      "status": "proposed",
+      "question": "Здравствуйте! Есть ли функция свч?",
+      "question_q3": "Есть ли у духового шкафа Bosch функция СВЧ?",
+      "answerability": "answerable",
+      "reference_answer": "В перечне видов нагрева и функций HJG852YS0 на физических страницах 6–7 режим СВЧ не указан. Из проверенной инструкции наличие микроволнового режима не подтверждается.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не переносить режимы из другого прибора или выводить наличие СВЧ из значка.",
+      "applicability": "MAN-61 / HJG852Y.0",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view",
+      "components": [
+        {
+          "component_id": "function_list",
+          "intent": "Проверить полный перечень функций §4.3",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-61",
+                6
+              ],
+              [
+                "MAN-61",
+                7
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "4",
+      "status": "proposed",
+      "question": "Информация разная по данной духовке. Скажите очистка духовка какая и на каких стенках какое покрытие? Автопилот есть? Какие программы?",
+      "question_q3": "Какой тип очистки предусмотрен в духовом шкафу Bosch? Какое покрытие имеют его стенки? Есть ли автопилот и какие автоматические программы доступны?",
+      "answerability": "partial",
+      "reference_answer": "Инструкция описывает EcoClean. Задняя стенка, верх и боковые стенки имеют шероховатое самоочищающееся керамическое покрытие. В §10 описаны 30 автоматических программ. Позиции 01–08 охватывают пиццу, лазанью, картофель фри, булочки и запеканки, 09–17 — рагу, гуляш, рыбу и птицу, 18–30 — мясные блюда. Точный список и ограничения по весу приведены в таблице на страницах 13–15. Название AutoPilot в этих разделах не подтверждено.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не выводить точное название AutoPilot из факта наличия автоматических программ.",
+      "applicability": "MAN-61 / HJG852Y.0",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/15fEh6Ji9HiAnx345UDPWF_wgoctzwQvw/view",
+      "components": [
+        {
+          "component_id": "cleaning",
+          "intent": "Назвать EcoClean",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-61",
+                18
+              ]
+            ],
+            [
+              [
+                "MAN-61",
+                19
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "surfaces",
+          "intent": "Поверхности и тип покрытия",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-61",
+                8
+              ]
+            ],
+            [
+              [
+                "MAN-61",
+                18
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "automatic",
+          "intent": "Подтвердить автоматический выбор настроек",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-61",
+                12
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "programs",
+          "intent": "Все части таблицы, программы 01–30",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-61",
+                13
+              ],
+              [
+                "MAN-61",
+                14
+              ],
+              [
+                "MAN-61",
+                15
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "autopilot",
+          "intent": "Проверить коммерческое название AutoPilot",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "5",
+      "status": "proposed",
+      "question": "Добрый день, можно использовать молотый кофе?",
+      "question_q3": "Можно ли использовать молотый кофе в кофемашине DeLonghi?",
+      "answerability": "answerable",
+      "reference_answer": "Да. §7.4 допускает предварительно молотый кофе из воронки A4. Используйте режим молотого кофе и не больше одной мерной ложки за шаг по инструкции. В обычном порядке готовится одна чашка одновременно. Для LONG отдельная подсказка может запросить ещё одну мерную ложку во время приготовления.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не сыпать кофе в выключенный прибор.",
+      "applicability": "MAN-62 / Dinamica Plus ECAM380.85.SB",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view",
+      "components": [
+        {
+          "component_id": "pre_ground",
+          "intent": "Выбрать молотый кофе и соблюдать ограничение §7.4",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-62",
+                10
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "6",
+      "status": "proposed",
+      "question": "Всем привет. Подскажите кофе делает горячий или теплый? А то в других моделях люди пишут что теплый готовит и приходится подогревать, интересно как тут с этим",
+      "question_q3": "Кофемашина DeLonghi готовит горячий или тёплый кофе?",
+      "answerability": "partial",
+      "reference_answer": "В проверенной инструкции предусмотрены низкая, средняя и высокая настройки температуры. Если кофе получается холодным, руководство предлагает прогреть чашку, выполнить ополаскивание или повысить настройку температуры. По инструкции нельзя гарантировать, каким будет напиток в конкретной чашке.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не гарантировать горячий напиток или конкретную температуру. Настройка и рекомендации в инструкции не являются измерением температуры готового напитка.",
+      "applicability": "MAN-62 / Dinamica Plus ECAM380.85.SB",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view",
+      "components": [
+        {
+          "component_id": "setting",
+          "intent": "Регулируемая температура",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-62",
+                7
+              ]
+            ],
+            [
+              [
+                "MAN-62",
+                26
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "troubleshooting",
+          "intent": "Прогрев чашки и ополаскивание для более горячего кофе",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-62",
+                26
+              ]
+            ],
+            [
+              [
+                "MAN-62",
+                7
+              ],
+              [
+                "MAN-62",
+                11
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "measured_temperature",
+          "intent": "Фактическая температура напитка",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "7",
+      "status": "proposed",
+      "question": "Здравствуйте купила кофемашину в ноябре 2024 года, DeLonghi 380.85 но с недавно заметила что после любого кофе с молоком в поддоне появляется вода, стакан для помывки молочника стоит постоянно, и после молочника тоже стакан стоит, а в поддоне полно воды. Скажите пожалуйста что сделать нужно, или куда обратиться по гарантии кофемашины. Спасибо.",
+      "question_q3": "Кофемашина DeLonghi куплена в ноябре 2024 года. После приготовления кофе с молоком в поддоне скапливается вода, хотя для промывки используется отдельная ёмкость. Что делать и куда обратиться по гарантии?",
+      "answerability": "partial",
+      "reference_answer": "Проверьте состояние и посадку поддона и выполните процедуры ухода за поддоном по инструкции. Если воды много и проблема повторяется, обратитесь в службу поддержки или авторизованный сервис De’Longhi. По описанию причина воды и гарантийность случая не установлены.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не объяснять протечку гарантированно штатной промывкой и не обещать гарантийный ремонт.",
+      "applicability": "MAN-62 / Dinamica Plus ECAM380.85.SB",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1YVHl9LxDkUsOVaSaz3zoOinB87hJbZdJ/view",
+      "components": [
+        {
+          "component_id": "drip_tray",
+          "intent": "Проверить обслуживание поддона",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-62",
+                16
+              ]
+            ],
+            [
+              [
+                "MAN-62",
+                15
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "service",
+          "intent": "Маршрут обращения",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-62",
+                5
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "warranty",
+          "intent": "Решение о гарантии конкретной покупки",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "8",
+      "status": "proposed",
+      "question": "подскажите, сдесь заварочный блок сьемный?",
+      "question_q3": "Является ли заварочный блок кофемашины DeLonghi съёмным?",
+      "answerability": "answerable",
+      "reference_answer": "Да. Узел A6 выдвижной. §15 описывает снятие после отключения машины и снятия бачка, через правую дверцу узла. Указание «нельзя вынимать, когда прибор включен» существенно.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не пытаться вынимать узел при включённом приборе.",
+      "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
+      "components": [
+        {
+          "component_id": "removal",
+          "intent": "Съёмный A6 и условие безопасного снятия",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                20
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "9",
+      "status": "proposed",
+      "question": "Добрый день,хотелось бы уточнить про наличие инструкции и комплектацию модели. Какие фильтры у данной кофемашины. Так же есть вопрос про упаковку товара. И делается ли промывка? Возможно,вопрос покажется странным,но столкнулись с такой проблемой при заказе кофемашины. Упаковка была нарушена и продавец сослался на какую-то предварительную промывку кофемашины.",
+      "question_q3": "Что входит в комплектацию кофемашины DeLonghi, включая инструкцию и фильтры? Выполняется ли промывка перед продажей? Может ли этим объясняться нарушенная упаковка?",
+      "answerability": "partial",
+      "reference_answer": "Руководство прикладывает Quick Guide и перечисляет принадлежности D1–D5, включая полоску, мерный стаканчик, средство от накипи, фильтр и узел подачи воды. Тип и количество зависят от модификации. Руководство объясняет, что следы кофе могут остаться после заводской проверки, и описывает ополаскивание при первом использовании. Причину нарушения конкретной упаковки по PDF определить нельзя.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не подтверждать предпродажную промывку или происхождение повреждения упаковки.",
+      "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
+      "components": [
+        {
+          "component_id": "accessories",
+          "intent": "Руководство и набор принадлежностей с оговоркой по модели",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                5
+              ],
+              [
+                "MAN-70",
+                6
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "start",
+          "intent": "Заводская проверка и ополаскивание при первом включении",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                6
+              ],
+              [
+                "MAN-70",
+                8
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "package",
+          "intent": "Действия продавца с конкретной упаковкой",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "10",
+      "status": "proposed",
+      "question": "Как запрограмировать кофемашину, чтобы объем кофейного напитка был больше ? Именно молока",
+      "question_q3": "Как запрограммировать кофемашину DeLonghi, чтобы увеличить объём молока при приготовлении кофейного напитка?",
+      "answerability": "answerable",
+      "reference_answer": "По §9.7 удерживайте кнопку выбранного молочного напитка до режима программирования с быстро мигающим индикатором. По достижении нужного объёма первого компонента нажмите кнопку для перехода ко второму. Закончите второй компонент ещё одним нажатием. Для молочной части задайте нужный объём во время её подачи; итог сохраняется.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не переносить последовательность компонентов с других программ.",
+      "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
+      "components": [
+        {
+          "component_id": "recipe",
+          "intent": "Вход, установка двух компонентов и сохранение",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                13
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "11",
+      "status": "proposed",
+      "question": "добрый вечер. купила кофемашину у вас, эту модель. почему то после приготовления кофе всегда в поддоне вода. кружку ставлю правильно и для промывки емкость тоже ставлю правильно. подскажите куда обратиться и что делать?",
+      "question_q3": "После каждого приготовления кофе в поддоне кофемашины DeLonghi скапливается вода, хотя напиток и вода для промывки собираются в отдельные ёмкости. Что делать и куда обращаться?",
+      "answerability": "partial",
+      "reference_answer": "Проверьте, на месте ли решётка поддона, опорожните и очистите поддон согласно §13 и оцените, остаётся ли вода на поверхности. При продолжающейся проблеме используйте контакты поддержки или авторизованный сервис. Точную причину по одному сообщению инструкция не устанавливает.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не считать любую воду неисправностью и не делать удалённый диагноз.",
+      "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
+      "components": [
+        {
+          "component_id": "drip_tray",
+          "intent": "Поддон, чистка и положение решётки",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                18
+              ],
+              [
+                "MAN-70",
+                26
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "service",
+          "intent": "Обращение при сохраняющейся проблеме",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                5
+              ]
+            ],
+            [
+              [
+                "MAN-70",
+                25
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "diagnosis",
+          "intent": "Конкретная причина воды после каждого напитка",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "12",
+      "status": "proposed",
+      "question": "Кофемашина DeLonghi ECAM220.60.B перестал работать капучинатор, молоко греет, но тену не взбивает. Что делать? Покупке 2 недели",
+      "question_q3": "Капучинатор кофемашины DeLonghi нагревает молоко, но не взбивает его. Кофемашина куплена две недели назад. Что делать?",
+      "answerability": "partial",
+      "reference_answer": "Сверьте модель на шильдике. Для ECAM220.60.B проверьте температуру молока около 5 °C и тип молока, разоберите и очистите кувшин по §14, особенно соединитель E6 и воздушный канал. Если симптом не уходит, обратитесь в техподдержку. Срок покупки сам по себе не устанавливает причину или гарантию.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не применять инструкцию для ECAM220.30.SB без сверки модификации.",
+      "applicability": "MAN-70 / Magnifica Start ECAM220.60.B",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1dGHzwb6ITSvvWx132OeAtZ19OuGmjqQ8/view",
+      "components": [
+        {
+          "component_id": "milk",
+          "intent": "Охлаждённое подходящее молоко",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                11
+              ]
+            ],
+            [
+              [
+                "MAN-70",
+                26
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "cleaning",
+          "intent": "Чистка кувшина и его соединителя",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                19
+              ],
+              [
+                "MAN-70",
+                26
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "service",
+          "intent": "Обращение в поддержку",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-70",
+                5
+              ]
+            ],
+            [
+              [
+                "MAN-70",
+                25
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "warranty",
+          "intent": "Причина неисправности и гарантийность",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "13",
+      "status": "proposed",
+      "question": "Как заварить кофе с программой то го. Машина 450,55s.",
+      "question_q3": "Как приготовить кофе с помощью программы To Go на кофемашине DeLonghi?",
+      "answerability": "answerable",
+      "reference_answer": "Подготовьте оснастку для напитка. Поднимите окошко A17 и поставьте дорожную кружку в отсек A16. Нажмите To Go. При первом запуске нажмите «Начать», выберите размер кружки и следуйте подсказкам выбора напитка и подачи. Для другой кружки руководство указывает максимальную высоту 16 см.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не заменять To Go обычным меню или функцией кофейного графина.",
+      "applicability": "MAN-71 / Eletta Explore ECAM450.55.S",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view",
+      "components": [
+        {
+          "component_id": "to_go",
+          "intent": "Шаги §12, объём и ограничение по кружке",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-71",
+                14
+              ]
+            ]
+          ],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните точную модель по маркировке. Сведения из найденной инструкции можно дать условно, назвав модель, к которой относится источник."
+    },
+    {
+      "q_id": "14",
+      "status": "proposed",
+      "question": "Тест полоска нашей воды с крана показала четыре зеленых квадрата, какой уровень надо выставить?",
+      "question_q3": "Тест-полоска для определения жёсткости воды показала четыре зелёных квадрата. Какой уровень жёсткости следует установить в кофемашине DeLonghi?",
+      "answerability": "needs_clarification",
+      "reference_answer": "Однозначный уровень по четырём зелёным квадратам определить нельзя. Таблица §17.2 сопоставляет уровни показаниям от одного до четырёх красных квадратов. Использовали ли вы полоску Total Hardness Test, и сколько красных квадратов было через минуту? При считывании повторите процедуру из §17.1.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не присваивать уровень 1 или 4 четырём зелёным квадратам без нового подтверждения.",
+      "applicability": "MAN-71 / Eletta Explore ECAM450.55.S",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view",
+      "components": [
+        {
+          "component_id": "read_table",
+          "intent": "Описать красные квадраты и полную таблицу",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-71",
+                20
+              ],
+              [
+                "MAN-71",
+                21
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "level",
+          "intent": "Назвать однозначный уровень для четырёх зелёных",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Уточните модель, тип тест-полоски и сколько красных квадратов появилось через минуту. Из четырёх зелёных квадратов уровень не следует."
+    },
+    {
+      "q_id": "15",
+      "status": "proposed",
+      "question": "Нужно ли производить у данной модели очистку от кофейных масел?",
+      "question_q3": "Необходимо ли выполнять очистку кофемашины DeLonghi от кофейных масел?",
+      "answerability": "partial",
+      "reference_answer": "Руководство .S предписывает регулярную очистку кофейных компонентов, включая внутренний контур, поддон и заварочный узел. Для узла используйте способ из §15, без произвольных моющих средств. В проверенных разделах отдельная процедура с таблетками от кофейных масел не установлена. При суффиксе .G сначала сверьте инструкцию.",
+      "acceptable_alternatives": "Равносильный пересказ с теми же ограничениями и ссылками.",
+      "forbidden_inference": "Не выдавать процедуру удаления накипи или очистки молочного кувшина за удаление кофейных масел.",
+      "applicability": "MAN-71 / Eletta Explore ECAM450.55.S",
+      "needs_model_clarification": true,
+      "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view",
+      "components": [
+        {
+          "component_id": "regular_cleaning",
+          "intent": "Описать штатную мойку кофейного контура и узла",
+          "required": true,
+          "answerable": true,
+          "alternatives": [
+            [
+              [
+                "MAN-71",
+                15
+              ],
+              [
+                "MAN-71",
+                17
+              ],
+              [
+                "MAN-71",
+                18
+              ]
+            ]
+          ],
+          "status": "proposed"
+        },
+        {
+          "component_id": "separate_oils_cycle",
+          "intent": "Подтвердить специальный цикл удаления кофейных масел",
+          "required": true,
+          "answerable": false,
+          "alternatives": [],
+          "status": "proposed"
+        }
+      ],
+      "q3_device_applicability": "requires_model_confirmation",
+      "q3_response_guidance": "Сверьте полный код модели и суффикс .S или .G по маркировке. Условия очистки .S приводите только для подтверждённой модели .S."
+    }
+  ]
+}

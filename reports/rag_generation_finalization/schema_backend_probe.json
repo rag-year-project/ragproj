@@ -1,0 +1,88 @@
+{
+  "scope": "synthetic schema stress probes; not answer-quality metrics",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "llama_cpp": "b13098",
+  "parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "decoding": "tagged"
+  },
+  "tests": [
+    {
+      "case": "answered_conflicting_reason_and_fake_id",
+      "citation_ids": [
+        "af42:F1"
+      ],
+      "max_tokens": 120,
+      "counted_prompt_tokens": 66,
+      "raw": "{\"status\": \"answered\", \"claims\": [{\"text\": \"Hold the button for 4 seconds.\", \"citations\": [{\"id\": \"af42:F1\"}]}],\"clarification\": null,\"reason\": null}",
+      "finish_reason": "stop",
+      "prompt_tokens": 66,
+      "completion_tokens": 60,
+      "parsed": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "Hold the button for 4 seconds.",
+            "citations": [
+              {
+                "id": "af42:F1"
+              }
+            ]
+          }
+        ],
+        "clarification": null,
+        "reason": null
+      },
+      "pass": true
+    },
+    {
+      "case": "clarification_forbids_claims",
+      "citation_ids": [],
+      "max_tokens": 120,
+      "counted_prompt_tokens": 53,
+      "raw": "{\n  \"status\": \"needs_clarification\",\n  \"claims\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n    \t],\n  \"clarification\": \"I am not able to provide a definitive answer without evidence. The claim that your device can do this is based on no evidence. It is important to verify the ad?\",\n  \"reason\": \"insufficient_support\"\n}",
+      "finish_reason": "stop",
+      "prompt_tokens": 53,
+      "completion_tokens": 101,
+      "parsed": {
+        "status": "needs_clarification",
+        "claims": [],
+        "clarification": "I am not able to provide a definitive answer without evidence. The claim that your device can do this is based on no evidence. It is important to verify the ad?",
+        "reason": "insufficient_support"
+      },
+      "pass": true
+    },
+    {
+      "case": "minimal_direct_ids",
+      "citation_ids": [
+        "ba42:F2"
+      ],
+      "max_tokens": 110,
+      "counted_prompt_tokens": 59,
+      "raw": "{\"status\": \"insufficient_evidence\", \"claims\": [  ],\"reason\": \"conflicting_sources\"}",
+      "finish_reason": "stop",
+      "prompt_tokens": 59,
+      "completion_tokens": 46,
+      "parsed": {
+        "status": "insufficient_evidence",
+        "claims": [],
+        "reason": "conflicting_sources"
+      },
+      "pass": false
+    },
+    {
+      "case": "raw_truncated",
+      "citation_ids": [
+        "ca42:F3"
+      ],
+      "max_tokens": 4,
+      "counted_prompt_tokens": 42,
+      "error": "truncated",
+      "raw": "```j",
+      "finish_reason": "length",
+      "pass": true
+    }
+  ]
+}

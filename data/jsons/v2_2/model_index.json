@@ -1,0 +1,5601 @@
+{
+  "documents": [
+    {
+      "doc_id": "MAN-1",
+      "brand": "Baxi",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "800 Combi 2",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "825",
+          "key": "825",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-1_Baxi_800_Combi_2_p001",
+              "page_num": 1,
+              "excerpt": "Baxi Combi\n825"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "830",
+          "key": "830",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-1_Baxi_800_Combi_2_p001",
+              "page_num": 1,
+              "excerpt": "Baxi Combi\n825 - 830"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "836",
+          "key": "836",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-1_Baxi_800_Combi_2_p001",
+              "page_num": 1,
+              "excerpt": "Baxi Combi\n825 - 830 - 836"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "800 Combi 2",
+          "key": "800combi2",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "800 Combi 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-2",
+      "brand": "Baxi",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Combi 80e & 105e",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "Combi 80e",
+          "key": "combi80e",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-2_Baxi_Combi_80e_&_105e_p002",
+              "page_num": 2,
+              "excerpt": "Natural Gas\n\nBaxi Combi 80e"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "Combi 105e",
+          "key": "combi105e",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-2_Baxi_Combi_80e_&_105e_p002",
+              "page_num": 2,
+              "excerpt": "Natural Gas\n\nBaxi Combi 80e\nG.C.No 47 075 06\n\nBaxi Combi 105e"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "Combi 80e & 105e",
+          "key": "combi80e105e",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Combi 80e & 105e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-3",
+      "brand": "Baxi",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Solo 3 PFL",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "Solo 3 PFL",
+          "key": "solo3pfl",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Solo 3 PFL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-4",
+      "brand": "Baxi",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Boston 2 RS",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "Boston 2 RS",
+          "key": "boston2rs",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Boston 2 RS"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-4_Baxi_Boston_2_RS_p001",
+              "page_num": 1,
+              "excerpt": "Boston 2 RS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-5",
+      "brand": "Baxi",
+      "category": "Плата / Контроллер котла",
+      "eligible_for_lookup": true,
+      "catalog_model": "AVS 75 Interface Module",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "AVS 75 Interface Module",
+          "key": "avs75interfacemodule",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "AVS 75 Interface Module"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-6",
+      "brand": "Vaillant",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "ecoTEC plus VUW",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ecoTEC plus",
+          "key": "ecotecplus",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-6_Vaillant_ecoTEC_plus_VUW_p001",
+              "page_num": 1,
+              "excerpt": "ecoTEC plus"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "ecoTEC plus VUW",
+          "key": "ecotecplusvuw",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "ecoTEC plus VUW"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-7",
+      "brand": "Vaillant",
+      "category": "Газовый котел (Схемы узлов)",
+      "eligible_for_lookup": true,
+      "catalog_model": "ecoTEC exclusive 832/838",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "832",
+          "key": "832",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-7_Vaillant_ecoTEC_exclusive_832_838_p001",
+              "page_num": 1,
+              "excerpt": "ecoTEC exclusive 832"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "838",
+          "key": "838",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-7_Vaillant_ecoTEC_exclusive_832_838_p001",
+              "page_num": 1,
+              "excerpt": "ecoTEC exclusive 832, 838"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "ecoTEC exclusive",
+          "key": "ecotecexclusive",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-7_Vaillant_ecoTEC_exclusive_832_838_p001",
+              "page_num": 1,
+              "excerpt": "ecoTEC exclusive"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "ecoTEC exclusive 832/838",
+          "key": "ecotecexclusive832838",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "ecoTEC exclusive 832/838"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-8",
+      "brand": "Viessmann",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Vitodens 111-W",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "Vitodens 111-W",
+          "key": "vitodens111w",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Vitodens 111-W"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-8_Viessmann_Vitodens_111-W_p001",
+              "page_num": 1,
+              "excerpt": "Vitodens 111-W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-9",
+      "brand": "Viessmann",
+      "category": "Тепловой насос / Климат-система",
+      "eligible_for_lookup": true,
+      "catalog_model": "Vitocal 150-A / 151-A",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "Vitocal 150-A Compact",
+          "key": "vitocal150acompact",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-9_Viessmann_Vitocal_150-A_151-A_p001",
+              "page_num": 1,
+              "excerpt": "Vitocal 150-A Compact"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "Vitocal 150-A / 151-A",
+          "key": "vitocal150a151a",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Vitocal 150-A / 151-A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-10",
+      "brand": "Worcester Bosch",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Greenstar 12Ri - 24Ri",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "12Ri",
+          "key": "12ri",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p001",
+              "page_num": 1,
+              "excerpt": "GREENSTAR 12Ri, 15Ri"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "15Ri",
+          "key": "15ri",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p001",
+              "page_num": 1,
+              "excerpt": "GREENSTAR 12Ri, 15Ri"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "18Ri",
+          "key": "18ri",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p001",
+              "page_num": 1,
+              "excerpt": "GREENSTAR 12Ri, 15Ri, 18Ri"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "24Ri",
+          "key": "24ri",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p001",
+              "page_num": 1,
+              "excerpt": "GREENSTAR 12Ri, 15Ri, 18Ri & 24Ri"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "Greenstar",
+          "key": "greenstar",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-10_Worcester_Bosch_Greenstar_12Ri_-_24Ri_p001",
+              "page_num": 1,
+              "excerpt": "GREENSTAR"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "Greenstar 12Ri - 24Ri",
+          "key": "greenstar12ri24ri",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Greenstar 12Ri - 24Ri"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-11",
+      "brand": "Ideal",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Independent + Combi C24-C35",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "C24",
+          "key": "c24",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-11_Ideal_Independent_+_Combi_C24-C35_p001",
+              "page_num": 1,
+              "excerpt": "Independent + Combi\nC24"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "C30",
+          "key": "c30",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-11_Ideal_Independent_+_Combi_C24-C35_p001",
+              "page_num": 1,
+              "excerpt": "Independent + Combi\nC24, C30"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "C35",
+          "key": "c35",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-11_Ideal_Independent_+_Combi_C24-C35_p001",
+              "page_num": 1,
+              "excerpt": "Independent + Combi\nC24, C30, C35"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "Independent + Combi C24-C35",
+          "key": "independent+combic24c35",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Independent + Combi C24-C35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-12",
+      "brand": "Remeha",
+      "category": "Газовый котел / Водонагреватель",
+      "eligible_for_lookup": true,
+      "catalog_model": "Avanta Plus Combi",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "Avanta Plus Combi",
+          "key": "avantapluscombi",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Avanta Plus Combi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-13",
+      "brand": "Bosch",
+      "category": "Посудомоечная машина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Dishwasher SHSM63 / SHS863",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "SHSM63****",
+          "key": "shsm63",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p001",
+              "page_num": 1,
+              "excerpt": "Dishwasher\nSHSM63****"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "SHS863****",
+          "key": "shs863",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p001",
+              "page_num": 1,
+              "excerpt": "Dishwasher\nSHSM63****, SHS863****"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "SHS843****",
+          "key": "shs843",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p001",
+              "page_num": 1,
+              "excerpt": "Dishwasher\nSHSM63****, SHS863****, SHS843****"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "SHVM63****",
+          "key": "shvm63",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p001",
+              "page_num": 1,
+              "excerpt": "Dishwasher\nSHSM63****, SHS863****, SHS843**** \nSHVM63****"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "SHV863****",
+          "key": "shv863",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p001",
+              "page_num": 1,
+              "excerpt": "Dishwasher\nSHSM63****, SHS863****, SHS843**** \nSHVM63****, SHV863****"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "Dishwasher SHSM63 / SHS863",
+          "key": "dishwashershsm63shs863",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Dishwasher SHSM63 / SHS863"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-14",
+      "brand": "Bosch",
+      "category": "Посудомоечная машина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Dishwasher Classic Platform",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "Dishwasher Classic Platform",
+          "key": "dishwasherclassicplatform",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Dishwasher Classic Platform"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-15",
+      "brand": "Bosch",
+      "category": "Варочная панель",
+      "eligible_for_lookup": true,
+      "catalog_model": "PIE...B...",
+      "source_status": "source_category_conflict",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "PIE...B...",
+          "key": "pieb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p001",
+              "page_num": 1,
+              "excerpt": "PIE...B..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-16",
+      "brand": "Samsung",
+      "category": "Холодильник",
+      "eligible_for_lookup": true,
+      "catalog_model": "RS2544 / RS267 Side-by-Side",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "RS2544",
+          "key": "rs2544",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-16_Samsung_RS2544_RS267_Side-by-Side_p001",
+              "page_num": 1,
+              "excerpt": "RS2544\nRS2622\nRS2644\nRS2666\nRS2777\nModel:"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "RS2622",
+          "key": "rs2622",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-16_Samsung_RS2544_RS267_Side-by-Side_p001",
+              "page_num": 1,
+              "excerpt": "RS2622\nRS2644\nRS2666\nRS2777\nModel:"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "RS2644",
+          "key": "rs2644",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-16_Samsung_RS2544_RS267_Side-by-Side_p001",
+              "page_num": 1,
+              "excerpt": "RS2644\nRS2666\nRS2777\nModel:"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "RS2666",
+          "key": "rs2666",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-16_Samsung_RS2544_RS267_Side-by-Side_p001",
+              "page_num": 1,
+              "excerpt": "RS2666\nRS2777\nModel:"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "RS2777",
+          "key": "rs2777",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-16_Samsung_RS2544_RS267_Side-by-Side_p001",
+              "page_num": 1,
+              "excerpt": "RS2777\nModel:"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "RS2544 / RS267 Side-by-Side",
+          "key": "rs2544rs267sidebyside",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "RS2544 / RS267 Side-by-Side"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-17",
+      "brand": "Samsung",
+      "category": "Холодильник",
+      "eligible_for_lookup": true,
+      "catalog_model": "RF28 Sparkling Water French Door",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "RF28 Sparkling Water French Door",
+          "key": "rf28sparklingwaterfrenchdoor",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "RF28 Sparkling Water French Door"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-18",
+      "brand": "Bosch",
+      "category": "Холодильник",
+      "eligible_for_lookup": true,
+      "catalog_model": "Built-in Refrigerator B36",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "Built-in Refrigerator B36",
+          "key": "builtinrefrigeratorb36",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Built-in Refrigerator B36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-19",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": false,
+      "catalog_model": "Magnifica S (ECAM 22.110)",
+      "source_status": "exclude_review",
+      "designations": []
+    },
+    {
+      "doc_id": "MAN-20",
+      "brand": "Prusa Research",
+      "category": "3D-принтер",
+      "eligible_for_lookup": true,
+      "catalog_model": "Original Prusa i3 MK3S+",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "ORIGINAL PRUSA i3 MK3S+ KIT",
+          "key": "originalprusai3mk3s+kit",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p001",
+              "page_num": 1,
+              "excerpt": "USER MANUAL FOR 3D PRINTERS:\n– ORIGINAL PRUSA i3 MK3S+ KIT"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "ORIGINAL PRUSA i3 MK3S+",
+          "key": "originalprusai3mk3s+",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p001",
+              "page_num": 1,
+              "excerpt": "USER MANUAL FOR 3D PRINTERS:\n– ORIGINAL PRUSA i3 MK3S+"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "Original Prusa i3 MK3S+",
+          "key": "originalprusai3mk3s+",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Original Prusa i3 MK3S+"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-20_Prusa_Research_Original_Prusa_i3_MK3S+_p001",
+              "page_num": 1,
+              "excerpt": "ORIGINAL PRUSA i3 MK3S+"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-21",
+      "brand": "Prusa Research",
+      "category": "3D-принтер",
+      "eligible_for_lookup": true,
+      "catalog_model": "Original Prusa MINI+",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "Original Prusa MINI+",
+          "key": "originalprusamini+",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Original Prusa MINI+"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-21_Prusa_Research_Original_Prusa_MINI+_p001",
+              "page_num": 1,
+              "excerpt": "ORIGINAL PRUSA MINI+"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-22",
+      "brand": "REDMOND",
+      "category": "Мультиварка",
+      "eligible_for_lookup": true,
+      "catalog_model": "RMC-M25_RMC-M252_RMC-M253",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "RMC-M25",
+          "key": "rmcm25",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p001",
+              "page_num": 1,
+              "excerpt": "Мультиварка \nRMC-M25"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "RMC-M252",
+          "key": "rmcm252",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p001",
+              "page_num": 1,
+              "excerpt": "Мультиварка \nRMC-M25/RMC-M252"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "RMC-M253",
+          "key": "rmcm253",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p001",
+              "page_num": 1,
+              "excerpt": "Мультиварка \nRMC-M25/RMC-M252/RMC-M253"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "RMC-M25_RMC-M252_RMC-M253",
+          "key": "rmcm25rmcm252rmcm253",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "RMC-M25_RMC-M252_RMC-M253"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-23",
+      "brand": "REDMOND",
+      "category": "Мультиварка",
+      "eligible_for_lookup": true,
+      "catalog_model": "RMC-M90",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "RMC-M90",
+          "key": "rmcm90",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "RMC-M90"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-23_REDMOND_RMC-M90_p001",
+              "page_num": 1,
+              "excerpt": "RMC-M90"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-24",
+      "brand": "REDMOND",
+      "category": "Мультиварка-скороварка",
+      "eligible_for_lookup": true,
+      "catalog_model": "RMC-PM380",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "RMC-PM380",
+          "key": "rmcpm380",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "RMC-PM380"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-24_REDMOND_RMC-PM380_p001",
+              "page_num": 1,
+              "excerpt": "RMC-PM380"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-25",
+      "brand": "REDMOND",
+      "category": "Мультиварка",
+      "eligible_for_lookup": true,
+      "catalog_model": "SkyCooker_RMC-M42S",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "SkyCooker",
+          "key": "skycooker",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-25_REDMOND_SkyCooker_RMC-M42S_p001",
+              "page_num": 1,
+              "excerpt": "SkyCooker"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "RMC-M42S",
+          "key": "rmcm42s",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "SkyCooker_RMC-M42S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-26",
+      "brand": "REDMOND",
+      "category": "Мультиварка",
+      "eligible_for_lookup": true,
+      "catalog_model": "RMC-M4525",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "RMC-M4525",
+          "key": "rmcm4525",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "RMC-M4525"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p001",
+              "page_num": 1,
+              "excerpt": "RMC-M4525"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-27",
+      "brand": "Tefal",
+      "category": "Утюг / Парогенератор",
+      "eligible_for_lookup": true,
+      "catalog_model": "FV23XX_FV25XX",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "FV23XX_FV25XX",
+          "key": "fv23xxfv25xx",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "FV23XX_FV25XX"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-28",
+      "brand": "Electrolux",
+      "category": "Стиральная машина",
+      "eligible_for_lookup": true,
+      "catalog_model": "EW6S4R26W",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "EW6S4R26W",
+          "key": "ew6s4r26w",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "EW6S4R26W"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-28_Electrolux_EW6S4R26W_p001",
+              "page_num": 1,
+              "excerpt": "EW6S4R26W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-29",
+      "brand": "Electrolux",
+      "category": "Стиральная машина",
+      "eligible_for_lookup": true,
+      "catalog_model": "EW9F1R61B",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "EW9F1R61B",
+          "key": "ew9f1r61b",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "EW9F1R61B"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-29_Electrolux_EW9F1R61B_p001",
+              "page_num": 1,
+              "excerpt": "EW9F1R61B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-30",
+      "brand": "Electrolux",
+      "category": "Варочная панель / Плита",
+      "eligible_for_lookup": true,
+      "catalog_model": "CIV634",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "CIV634",
+          "key": "civ634",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "CIV634"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-30_Electrolux_CIV634_p001",
+              "page_num": 1,
+              "excerpt": "CIV634"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-31",
+      "brand": "Electrolux",
+      "category": "Варочная панель / Плита",
+      "eligible_for_lookup": true,
+      "catalog_model": "EIS62443",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "EIS62443",
+          "key": "eis62443",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "EIS62443"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-31_Electrolux_EIS62443_p001",
+              "page_num": 1,
+              "excerpt": "EIS62443"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-32",
+      "brand": "Moulinex",
+      "category": "Мясорубка",
+      "eligible_for_lookup": true,
+      "catalog_model": "HV10",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "HV10",
+          "key": "hv10",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "HV10"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-32_Moulinex_HV10_p002",
+              "page_num": 2,
+              "excerpt": "hv10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-33",
+      "brand": "Gorenje",
+      "category": "Варочная панель / Плита",
+      "eligible_for_lookup": true,
+      "catalog_model": "GW6D42CLI",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "BG3xA",
+          "key": "bg3xa",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG6xA",
+          "key": "bg6xa",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG6xB",
+          "key": "bg6xb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG6xD",
+          "key": "bg6xd",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG6xE",
+          "key": "bg6xe",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG7xA",
+          "key": "bg7xa",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG7xB",
+          "key": "bg7xb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG7xC",
+          "key": "bg7xc",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB - BG7xC"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG7xD",
+          "key": "bg7xd",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB - BG7xC\nBG7xD"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG9xA",
+          "key": "bg9xa",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB - BG7xC\nBG7xD - BG9xA"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG9xB",
+          "key": "bg9xb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB - BG7xC\nBG7xD - BG9xA - BG9xB"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG9xD",
+          "key": "bg9xd",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB - BG7xC\nBG7xD - BG9xA - BG9xB - BG9xD"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BG9xE",
+          "key": "bg9xe",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-33_Gorenje_GW6D42CLI_p001",
+              "page_num": 1,
+              "excerpt": "Płyta gazowa\nBG3xA - BG6xA - BG6xB - BG6xD\nBG6xE - BG7xA - BG7xB - BG7xC\nBG7xD - BG9xA - BG9xB - BG9xD\nBG9xE"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "GW6D42CLI",
+          "key": "gw6d42cli",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "GW6D42CLI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-34",
+      "brand": "Gorenje",
+      "category": "Стиральная машина",
+      "eligible_for_lookup": true,
+      "catalog_model": "WNHEI74SAS-PL",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "WNHEI74SAS-PL",
+          "key": "wnhei74saspl",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "WNHEI74SAS-PL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-35",
+      "brand": "Gorenje",
+      "category": "Варочная панель / Плита",
+      "eligible_for_lookup": true,
+      "catalog_model": "ITG623USC",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "ITG623USC",
+          "key": "itg623usc",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "ITG623USC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-36",
+      "brand": "Moulinex",
+      "category": "Мясорубка",
+      "eligible_for_lookup": true,
+      "catalog_model": "HV3_ME306832",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "HV3",
+          "key": "hv3",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "HV3_ME306832"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ME306832",
+          "key": "me306832",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "HV3_ME306832"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-37",
+      "brand": "Panasonic",
+      "category": "Микроволновая печь",
+      "eligible_for_lookup": true,
+      "catalog_model": "NN-SN67KS / NN-SN66KB / NN-SN65KW / NN-SN65KB",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN67KS",
+          "key": "nnsn67ks",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-37_Panasonic_NN-SN67KS_p001",
+              "page_num": 1,
+              "excerpt": "Model No. NN-SN67KS"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN66KB",
+          "key": "nnsn66kb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-37_Panasonic_NN-SN67KS_p001",
+              "page_num": 1,
+              "excerpt": "Model No. NN-SN67KS\n\nNN-SN66KB"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN65KW",
+          "key": "nnsn65kw",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-37_Panasonic_NN-SN67KS_p001",
+              "page_num": 1,
+              "excerpt": "Model No. NN-SN67KS\n\nNN-SN66KB\nNN-SN65KW"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN65KB",
+          "key": "nnsn65kb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-37_Panasonic_NN-SN67KS_p001",
+              "page_num": 1,
+              "excerpt": "Model No. NN-SN67KS\n\nNN-SN66KB\nNN-SN65KW\nNN-SN65KB"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "NN-SN67KS / NN-SN66KB / NN-SN65KW / NN-SN65KB",
+          "key": "nnsn67ksnnsn66kbnnsn65kwnnsn65kb",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "NN-SN67KS / NN-SN66KB / NN-SN65KW / NN-SN65KB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-38",
+      "brand": "Panasonic",
+      "category": "Микроволновая печь",
+      "eligible_for_lookup": true,
+      "catalog_model": "NN-SN651B/W / NN-SN661S / NN-SN671S",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN651B",
+          "key": "nnsn651b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-38_Panasonic_NN-SN651-661-671_p001",
+              "page_num": 1,
+              "excerpt": "Models no. nn-sn651b"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN651W",
+          "key": "nnsn651w",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-38_Panasonic_NN-SN651-661-671_p001",
+              "page_num": 1,
+              "excerpt": "Models no. nn-sn651b\nnn-sn651W"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN661S",
+          "key": "nnsn661s",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-38_Panasonic_NN-SN651-661-671_p001",
+              "page_num": 1,
+              "excerpt": "Models no. nn-sn651b\nnn-sn651W\nnn-sn661s"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN671S",
+          "key": "nnsn671s",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-38_Panasonic_NN-SN651-661-671_p001",
+              "page_num": 1,
+              "excerpt": "Models no. nn-sn651b\nnn-sn651W\nnn-sn661s\nnn-sn671s"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "NN-SN651B/W / NN-SN661S / NN-SN671S",
+          "key": "nnsn651bwnnsn661snnsn671s",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "NN-SN651B/W / NN-SN661S / NN-SN671S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-39",
+      "brand": "Panasonic",
+      "category": "Комбинированная СВЧ-печь",
+      "eligible_for_lookup": true,
+      "catalog_model": "NN-CD87KS",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "NN-CD87KS",
+          "key": "nncd87ks",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "NN-CD87KS"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-39_Panasonic_NN-CD87KS_p001",
+              "page_num": 1,
+              "excerpt": "NN-CD87KS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-40",
+      "brand": "Panasonic",
+      "category": "Микроволновая печь",
+      "eligible_for_lookup": true,
+      "catalog_model": "NN-SN77HS / NN-SN97HS",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN97HS",
+          "key": "nnsn97hs",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-40_Panasonic_NN-SN77HS-SN97HS_p001",
+              "page_num": 1,
+              "excerpt": "Model No. NN-SN97HS"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "NN-SN77HS",
+          "key": "nnsn77hs",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-40_Panasonic_NN-SN77HS-SN97HS_p001",
+              "page_num": 1,
+              "excerpt": "Model No. NN-SN97HS\n\nNN-SN77HS"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "NN-SN77HS / NN-SN97HS",
+          "key": "nnsn77hsnnsn97hs",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "NN-SN77HS / NN-SN97HS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-41",
+      "brand": "Bosch",
+      "category": "Микроволновая печь",
+      "eligible_for_lookup": true,
+      "catalog_model": "BFL524MB0B / BFL524MS0B / BFL523MS0B / BFL523MW0B / BFL523MB0B",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "BFL524MB0B",
+          "key": "bfl524mb0b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-41_Bosch_BFL523-BFL524_p001",
+              "page_num": 1,
+              "excerpt": "Microwave Oven\nBFL524MB0B"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "BFL524MS0B",
+          "key": "bfl524ms0b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-41_Bosch_BFL523-BFL524_p001",
+              "page_num": 1,
+              "excerpt": "Microwave Oven\nBFL524MB0B\nBFL524MS0B"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "BFL523MS0B",
+          "key": "bfl523ms0b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-41_Bosch_BFL523-BFL524_p001",
+              "page_num": 1,
+              "excerpt": "Microwave Oven\nBFL524MB0B\nBFL524MS0B\nBFL523MS0B"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "BFL523MW0B",
+          "key": "bfl523mw0b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-41_Bosch_BFL523-BFL524_p001",
+              "page_num": 1,
+              "excerpt": "Microwave Oven\nBFL524MB0B\nBFL524MS0B\nBFL523MS0B\nBFL523MW0B"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "BFL523MB0B",
+          "key": "bfl523mb0b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-41_Bosch_BFL523-BFL524_p001",
+              "page_num": 1,
+              "excerpt": "Microwave Oven\nBFL524MB0B\nBFL524MS0B\nBFL523MS0B\nBFL523MW0B\nBFL523MB0B"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "BFL524MB0B / BFL524MS0B / BFL523MS0B / BFL523MW0B / BFL523MB0B",
+          "key": "bfl524mb0bbfl524ms0bbfl523ms0bbfl523mw0bbfl523mb0b",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "BFL524MB0B / BFL524MS0B / BFL523MS0B / BFL523MW0B / BFL523MB0B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-42",
+      "brand": "Bosch",
+      "category": "Кухонный комбайн",
+      "eligible_for_lookup": true,
+      "catalog_model": "MCM6…AU",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "MCM6…AU",
+          "key": "mcm6au",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "MCM6…AU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-43",
+      "brand": "Bosch",
+      "category": "Кухонная машина",
+      "eligible_for_lookup": true,
+      "catalog_model": "MUM5…UC",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "MUM5…UC",
+          "key": "mum5uc",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "MUM5…UC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-44",
+      "brand": "Bosch",
+      "category": "Погружной блендер",
+      "eligible_for_lookup": true,
+      "catalog_model": "MSM6B… / MSMP…",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "MSM6B...",
+          "key": "msm6b",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-44_Bosch_MSM6B_MSMP_p001",
+              "page_num": 1,
+              "excerpt": "Hand blender\nMSM6B..."
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "MSMP...",
+          "key": "msmp",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-44_Bosch_MSM6B_MSMP_p001",
+              "page_num": 1,
+              "excerpt": "Hand blender\nMSM6B...\nMSMP..."
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "MSM6B… / MSMP…",
+          "key": "msm6bmsmp",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "MSM6B… / MSMP…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-45",
+      "brand": "Bosch",
+      "category": "Погружной блендер",
+      "eligible_for_lookup": true,
+      "catalog_model": "ErgoMaster Serie 6 MSM6M…",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ErgoMaster Serie 6",
+          "key": "ergomasterserie6",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-45_Bosch_MSM6M_ErgoMaster_p001",
+              "page_num": 1,
+              "excerpt": "ErgoMaster Serie 6"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "ErgoMaster Serie 6 MSM6M…",
+          "key": "ergomasterserie6msm6m",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "ErgoMaster Serie 6 MSM6M…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-46",
+      "brand": "Bosch",
+      "category": "Погружной блендер",
+      "eligible_for_lookup": true,
+      "catalog_model": "MSM64120GB",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "MSM64120GB",
+          "key": "msm64120gb",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "MSM64120GB"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-46_Bosch_MSM64120GB_p001",
+              "page_num": 1,
+              "excerpt": "MSM64120GB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-47",
+      "brand": "Bosch",
+      "category": "Паровой утюг",
+      "eligible_for_lookup": true,
+      "catalog_model": "TDS12… SensorSteam",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "TDS12..",
+          "key": "tds12",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-47_Bosch_TDS12_p001",
+              "page_num": 1,
+              "excerpt": "Operating instructions\nTDS12.."
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "TDS12… SensorSteam",
+          "key": "tds12sensorsteam",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "TDS12… SensorSteam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-48",
+      "brand": "Bosch",
+      "category": "Паровой утюг",
+      "eligible_for_lookup": true,
+      "catalog_model": "TDA23…GB",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "TDA23..GB",
+          "key": "tda23gb",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-48_Bosch_TDA23_GB_p001",
+              "page_num": 1,
+              "excerpt": "003 TDA23..GB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-49",
+      "brand": "Panasonic",
+      "category": "Паровой утюг",
+      "eligible_for_lookup": true,
+      "catalog_model": "NI-S630",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "NI-S630",
+          "key": "nis630",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "NI-S630"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-49_Panasonic_NI-S630_p001",
+              "page_num": 1,
+              "excerpt": "NI-S630"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-50",
+      "brand": "Panasonic",
+      "category": "Паровой утюг",
+      "eligible_for_lookup": true,
+      "catalog_model": "NI-WT980",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "NI-WT980",
+          "key": "niwt980",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "NI-WT980"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-50_Panasonic_NI-WT980_p001",
+              "page_num": 1,
+              "excerpt": "NI-WT980"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-51",
+      "brand": "Instant Pot",
+      "category": "Аэрогриль",
+      "eligible_for_lookup": true,
+      "catalog_model": "Vortex Mini / Mini Plus 4 QT",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "VORTEX ® MINI",
+          "key": "vortexmini",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-51_Instant_Vortex_Mini_4QT_p001",
+              "page_num": 1,
+              "excerpt": "get started\nINSTANT POT\n® VORTEX\n® MINI"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "VORTEX ® MINI PLUS",
+          "key": "vortexminiplus",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-51_Instant_Vortex_Mini_4QT_p001",
+              "page_num": 1,
+              "excerpt": "get started\nINSTANT POT\n® VORTEX\n® MINI \nAND VORTEX\n® MINI PLUS"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "Vortex Mini / Mini Plus 4 QT",
+          "key": "vortexminiminiplus4qt",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Vortex Mini / Mini Plus 4 QT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-52",
+      "brand": "Instant Pot",
+      "category": "Аэрогриль",
+      "eligible_for_lookup": true,
+      "catalog_model": "Vortex ClearCook & OdorErase 5.3 QT",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "Vortex ClearCook & OdorErase 5.3 QT",
+          "key": "vortexclearcookodorerase53qt",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Vortex ClearCook & OdorErase 5.3 QT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-53",
+      "brand": "Instant Pot",
+      "category": "Аэрогриль",
+      "eligible_for_lookup": true,
+      "catalog_model": "Vortex Chef Series ClearCook",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "catalog_label",
+          "value": "Vortex Chef Series ClearCook",
+          "key": "vortexchefseriesclearcook",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Vortex Chef Series ClearCook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-54",
+      "brand": "Panasonic",
+      "category": "Хлебопечка",
+      "eligible_for_lookup": true,
+      "catalog_model": "SD-RD250",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "SD-RD250",
+          "key": "sdrd250",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "SD-RD250"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-55",
+      "brand": "Panasonic",
+      "category": "Рисоварка",
+      "eligible_for_lookup": true,
+      "catalog_model": "SR-DL105 / SR-DL185",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "SR-DL105",
+          "key": "srdl105",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-55_Panasonic_SR-DL105-DL185_p001",
+              "page_num": 1,
+              "excerpt": "Model No.1.0 L  SR-DL105"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "SR-DL185",
+          "key": "srdl185",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-55_Panasonic_SR-DL105-DL185_p001",
+              "page_num": 1,
+              "excerpt": "Model No.1.0 L  SR-DL105\n1.8 L  SR-DL185"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "SR-DL105 / SR-DL185",
+          "key": "srdl105srdl185",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "SR-DL105 / SR-DL185"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-56",
+      "brand": "Bosch",
+      "category": "Тостер",
+      "eligible_for_lookup": true,
+      "catalog_model": "DesignLine TAT3P42…",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "TAT3P42...",
+          "key": "tat3p42",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-56_Bosch_TAT3P42_p001",
+              "page_num": 1,
+              "excerpt": "DesignLine\nTAT3P42..."
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "DesignLine",
+          "key": "designline",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-56_Bosch_TAT3P42_p001",
+              "page_num": 1,
+              "excerpt": "DesignLine"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "DesignLine TAT3P42…",
+          "key": "designlinetat3p42",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "DesignLine TAT3P42…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-57",
+      "brand": "Bosch",
+      "category": "Подогревательный ящик",
+      "eligible_for_lookup": true,
+      "catalog_model": "BIC510N / BID510N Series",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "BIC510N.0",
+          "key": "bic510n0",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-57_Bosch-BIC510NB0_instr_p001",
+              "page_num": 1,
+              "excerpt": "Warming drawer\nBIC510N.0"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "BID510N.0",
+          "key": "bid510n0",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-57_Bosch-BIC510NB0_instr_p001",
+              "page_num": 1,
+              "excerpt": "Warming drawer\nBIC510N.0\nBID510N.0"
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "BIC510N / BID510N Series",
+          "key": "bic510nbid510nseries",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "BIC510N / BID510N Series"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-58",
+      "brand": "Bosch",
+      "category": "Подогревательный ящик",
+      "eligible_for_lookup": true,
+      "catalog_model": "BIC7101 / BID7101 Series",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "BI.7101...",
+          "key": "bi7101",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-58_Bosch-BIC7101B1_instr_p001",
+              "page_num": 1,
+              "excerpt": "Warming drawer\nBI.7101..."
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "BI.9101...",
+          "key": "bi9101",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-58_Bosch-BIC7101B1_instr_p001",
+              "page_num": 1,
+              "excerpt": "Warming drawer\nBI.7101...\nBI.9101..."
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "BIC7101 / BID7101 Series",
+          "key": "bic7101bid7101series",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "BIC7101 / BID7101 Series"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-59",
+      "brand": "Bosch",
+      "category": "Встраиваемый духовой шкаф",
+      "eligible_for_lookup": true,
+      "catalog_model": "HBA53 Series",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "HBA53....",
+          "key": "hba53",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p001",
+              "page_num": 1,
+              "excerpt": "Встраиваемый духовой шкаф\nHBA53...."
+            }
+          ]
+        },
+        {
+          "kind": "catalog_label",
+          "value": "HBA53 Series",
+          "key": "hba53series",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "HBA53 Series"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-60",
+      "brand": "Bosch",
+      "category": "Встраиваемый духовой шкаф",
+      "eligible_for_lookup": true,
+      "catalog_model": "HBF512B.1T",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "HBF512B.1T",
+          "key": "hbf512b1t",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "HBF512B.1T"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-60_Bosch-HBF512BW1T_instr_p001",
+              "page_num": 1,
+              "excerpt": "HBF512B.1T"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-61",
+      "brand": "Bosch",
+      "category": "Встраиваемый духовой шкаф",
+      "eligible_for_lookup": true,
+      "catalog_model": "HJG852Y.0",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "HJG852Y.0",
+          "key": "hjg852y0",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "HJG852Y.0"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-61_Bosch-HJG852YS0_instr_p001",
+              "page_num": 1,
+              "excerpt": "HJG852Y.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-62",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Dinamica Plus ECAM380.85.SB",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ECAM38X.7Y",
+          "key": "ecam38x7y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p001",
+              "page_num": 1,
+              "excerpt": "ECAM38X.7Y - ECAM38X.8Y - ECAM38X.9Y\nКОФЕМАШИНА"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "ECAM38X.8Y",
+          "key": "ecam38x8y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p001",
+              "page_num": 1,
+              "excerpt": "ECAM38X.8Y - ECAM38X.9Y\nКОФЕМАШИНА"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "ECAM38X.9Y",
+          "key": "ecam38x9y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p001",
+              "page_num": 1,
+              "excerpt": "ECAM38X.9Y\nКОФЕМАШИНА"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Dinamica Plus",
+          "key": "dinamicaplus",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Dinamica Plus ECAM380.85.SB"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM380.85.SB",
+          "key": "ecam38085sb",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Dinamica Plus ECAM380.85.SB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-63",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Magnifica EVO ECAM310.60.GB",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ECAM31X.6Y",
+          "key": "ecam31x6y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p001",
+              "page_num": 1,
+              "excerpt": "ECAM31X.6Y - 31X.8Y\nИнструкции по применению"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "31X.8Y",
+          "key": "31x8y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p001",
+              "page_num": 1,
+              "excerpt": "31X.8Y\nИнструкции по применению"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Magnifica EVO",
+          "key": "magnificaevo",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Magnifica EVO ECAM310.60.GB"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM310.60.GB",
+          "key": "ecam31060gb",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Magnifica EVO ECAM310.60.GB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-64",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Eletta Explore ECAM470.85.MB",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ECAM47X.XY",
+          "key": "ecam47xxy",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p001",
+              "page_num": 1,
+              "excerpt": "Инструкции по применению\nECAM47X.XY"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Eletta Ultra",
+          "key": "elettaultra",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p002",
+              "page_num": 2,
+              "excerpt": "Eletta Ultra"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Eletta Explore",
+          "key": "elettaexplore",
+          "status": "conflicts_with_document_name",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta Explore ECAM470.85.MB"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p002",
+              "page_num": 2,
+              "excerpt": "Eletta Ultra"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM470.85.MB",
+          "key": "ecam47085mb",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta Explore ECAM470.85.MB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-65",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "PrimaDonna Class ECAM630.75.TSM",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ECAM630.35",
+          "key": "ecam63035",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p001",
+              "page_num": 1,
+              "excerpt": "Инструкции по применению\nECAM630.35"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "ECAM630.55",
+          "key": "ecam63055",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p001",
+              "page_num": 1,
+              "excerpt": "Инструкции по применению\nECAM630.35\nECAM630.55"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "ECAM630.75",
+          "key": "ecam63075",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p001",
+              "page_num": 1,
+              "excerpt": "Инструкции по применению\nECAM630.35\nECAM630.55 \nECAM630.75"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "PrimaDonna Class",
+          "key": "primadonnaclass",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "PrimaDonna Class ECAM630.75.TSM"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM630.75.TSM",
+          "key": "ecam63075tsm",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "PrimaDonna Class ECAM630.75.TSM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-66",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "PrimaDonna Elite ECAM650.85.MS",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "PrimaDonna Elite",
+          "key": "primadonnaelite",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "PrimaDonna Elite ECAM650.85.MS"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM650.85.MS",
+          "key": "ecam65085ms",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "PrimaDonna Elite ECAM650.85.MS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-67",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Eletta EVOLV EXAM420.55.BXL",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "EXAM42X.5Y",
+          "key": "exam42x5y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-67_kofemashina-delonghi-exam420-55-bxl_p001",
+              "page_num": 1,
+              "excerpt": "EXAM42X.5Y\nFEB42XY\nIT\t\nGuida rapida\nEN\t\nQuick guide"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "FEB42XY",
+          "key": "feb42xy",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-67_kofemashina-delonghi-exam420-55-bxl_p001",
+              "page_num": 1,
+              "excerpt": "FEB42XY\nIT\t\nGuida rapida\nEN\t\nQuick guide"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Eletta EVOLV",
+          "key": "elettaevolv",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta EVOLV EXAM420.55.BXL"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "EXAM420.55.BXL",
+          "key": "exam42055bxl",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta EVOLV EXAM420.55.BXL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-68",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Eletta EVOLV EXAM420.55.GR",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "EXAM42X.5Y",
+          "key": "exam42x5y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p001",
+              "page_num": 1,
+              "excerpt": "Инструкции по применению\nEXAM42X.5Y"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "FEB42XY",
+          "key": "feb42xy",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p001",
+              "page_num": 1,
+              "excerpt": "Инструкции по применению\nEXAM42X.5Y\nFEB42XY"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Eletta EVOLV",
+          "key": "elettaevolv",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta EVOLV EXAM420.55.GR"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "EXAM420.55.GR",
+          "key": "exam42055gr",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta EVOLV EXAM420.55.GR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-69",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Eletta Explore ECAM450.55.G EX:4",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ECAM45X.6Y",
+          "key": "ecam45x6y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p001",
+              "page_num": 1,
+              "excerpt": "ECAM45X.6Y - 45X.8Y\nKOFFIEMACHINE"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "45X.8Y",
+          "key": "45x8y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p001",
+              "page_num": 1,
+              "excerpt": "45X.8Y\nKOFFIEMACHINE"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Eletta Explore",
+          "key": "elettaexplore",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta Explore ECAM450.55.G EX:4"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM450.55.G EX:4",
+          "key": "ecam45055gex4",
+          "status": "conflicts_with_cover_scope",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta Explore ECAM450.55.G EX:4"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p001",
+              "page_num": 1,
+              "excerpt": "ECAM45X.6Y - 45X.8Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-70",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Magnifica Start ECAM220.60.B",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "series",
+          "value": "ECAM22X.6Y",
+          "key": "ecam22x6y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p001",
+              "page_num": 1,
+              "excerpt": "ECAM22X.6Y - 22X.8Y\n\nMAGNIFICA\nSTART\n\nКОФЕМАШИНА"
+            }
+          ]
+        },
+        {
+          "kind": "series",
+          "value": "22X.8Y",
+          "key": "22x8y",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p001",
+              "page_num": 1,
+              "excerpt": "22X.8Y\n\nMAGNIFICA\nSTART\n\nКОФЕМАШИНА"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Magnifica Start",
+          "key": "magnificastart",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p001",
+              "page_num": 1,
+              "excerpt": "MAGNIFICA\nSTART"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM220.60.B",
+          "key": "ecam22060b",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Magnifica Start ECAM220.60.B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-71",
+      "brand": "De'Longhi",
+      "category": "Кофемашина",
+      "eligible_for_lookup": true,
+      "catalog_model": "Eletta Explore ECAM450.55.S",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "Eletta Explore",
+          "key": "elettaexplore",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta Explore ECAM450.55.S"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "ECAM450.55.S",
+          "key": "ecam45055s",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Eletta Explore ECAM450.55.S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-72",
+      "brand": "Dreame",
+      "category": "Робот-пылесос",
+      "eligible_for_lookup": true,
+      "catalog_model": "L40 Ultra (CE)",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "L40 Ultra",
+          "key": "l40ultra",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "L40 Ultra (CE)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-73",
+      "brand": "Roborock",
+      "category": "Робот-пылесос",
+      "eligible_for_lookup": true,
+      "catalog_model": "S6 MaxV",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "S6 MaxV",
+          "key": "s6maxv",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "S6 MaxV"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-74",
+      "brand": "Xiaomi",
+      "category": "Робот-пылесос",
+      "eligible_for_lookup": true,
+      "catalog_model": "Robot Vacuum S10+",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "Robot Vacuum S10+",
+          "key": "robotvacuums10+",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-74_Xiaomi_Robot_Vacuum_S10plus_p001",
+              "page_num": 1,
+              "excerpt": "Robot Vacuum S10+"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "S10+",
+          "key": "s10+",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Robot Vacuum S10+"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-74_Xiaomi_Robot_Vacuum_S10plus_p001",
+              "page_num": 1,
+              "excerpt": "S10+"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-75",
+      "brand": "Roborock",
+      "category": "Вертикальный пылесос",
+      "eligible_for_lookup": true,
+      "catalog_model": "H6 (версия с ковровой щёткой)",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "H6",
+          "key": "h6",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "H6 (версия с ковровой щёткой)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-76",
+      "brand": "Polaris",
+      "category": "Вертикальный пылесос",
+      "eligible_for_lookup": true,
+      "catalog_model": "PVCSDC 8001",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "PVCSDC 8001",
+          "key": "pvcsdc8001",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "PVCSDC 8001"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-76_Polaris_PVCSDC_8001_p003",
+              "page_num": 3,
+              "excerpt": "PVCSDC 8001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-77",
+      "brand": "Dreame",
+      "category": "Вертикальный пылесос",
+      "eligible_for_lookup": true,
+      "catalog_model": "R20",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "R20",
+          "key": "r20",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "R20"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-77_Dreame_R20_p001",
+              "page_num": 1,
+              "excerpt": "R20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-78",
+      "brand": "Haier",
+      "category": "Кондиционер (сплит-система)",
+      "eligible_for_lookup": true,
+      "catalog_model": "Coral On-Off HSU-09HPL303/R3",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "compatible_model",
+          "value": "HSU-07HSL103/R3-W(IN)",
+          "key": "hsu07hsl103r3win",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-07HSL103/R3(OUT)",
+          "key": "hsu07hsl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-09HSL103/R3-W(IN)",
+          "key": "hsu09hsl103r3win",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-09HSL103/R3(OUT)",
+          "key": "hsu09hsl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-12HSL103/R3-W(IN)",
+          "key": "hsu12hsl103r3win",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT) \nHSU-12HSL103/R3-W(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-12HSL103/R3(OUT)",
+          "key": "hsu12hsl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT) \nHSU-12HSL103/R3-W(IN)/ HSU-12HSL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-18HSL103/R3-W(IN)",
+          "key": "hsu18hsl103r3win",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT) \nHSU-12HSL103/R3-W(IN)/ HSU-12HSL103/R3(OUT) \nHSU-18HSL103/R3-W(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-18HSL103/R3(OUT)",
+          "key": "hsu18hsl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT) \nHSU-12HSL103/R3-W(IN)/ HSU-12HSL103/R3(OUT) \nHSU-18HSL103/R3-W(IN)/ HSU-18HSL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-24HSL103/R3-W(IN)",
+          "key": "hsu24hsl103r3win",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT) \nHSU-12HSL103/R3-W(IN)/ HSU-12HSL103/R3(OUT) \nHSU-18HSL103/R3-W(IN)/ HSU-18HSL103/R3(OUT) \nHSU-24HSL103/R3-W(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-24HSL103/R3(OUT)",
+          "key": "hsu24hsl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "МОДЕЛИ\nHSU-07HSL103/R3-W(IN)/ HSU-07HSL103/R3(OUT) \nHSU-09HSL103/R3-W(IN)/ HSU-09HSL103/R3(OUT) \nHSU-12HSL103/R3-W(IN)/ HSU-12HSL103/R3(OUT) \nHSU-18HSL103/R3-W(IN)/ HSU-18HSL103/R3(OUT) \nHSU-24HSL103/R3-W(IN)/  HSU-24HSL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-07HPL303/R3(IN)",
+          "key": "hsu07hpl303r3in",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-07HPL303/R3(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-07HPL103/R3(OUT)",
+          "key": "hsu07hpl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-07HPL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-09HPL303/R3(IN)",
+          "key": "hsu09hpl303r3in",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-09HPL303/R3(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-09HPL103/R3(OUT)",
+          "key": "hsu09hpl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-09HPL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-12HPL303/R3(IN)",
+          "key": "hsu12hpl303r3in",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-12HPL303/R3(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-12HPL103/R3(OUT)",
+          "key": "hsu12hpl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-12HPL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-18HPL303/R3(IN)",
+          "key": "hsu18hpl303r3in",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-18HPL303/R3(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-18HPL103/R3(OUT)",
+          "key": "hsu18hpl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-18HPL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-24HPL303/R3(IN)",
+          "key": "hsu24hpl303r3in",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-24HPL303/R3(IN)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "HSU-24HPL103/R3(OUT)",
+          "key": "hsu24hpl103r3out",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-24HPL103/R3(OUT)"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "AS20PS1HRA-M",
+          "key": "as20ps1hram",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "AS20PS1HRA-M"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "AS25PS1HRA-M",
+          "key": "as25ps1hram",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "AS25PS1HRA-M"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "AS35PS1HRA-M",
+          "key": "as35ps1hram",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "AS35PS1HRA-M"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "AS50PS1HRA-M",
+          "key": "as50ps1hram",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "AS50PS1HRA-M"
+            }
+          ]
+        },
+        {
+          "kind": "compatible_model",
+          "value": "AS70PS1HRA-M",
+          "key": "as70ps1hram",
+          "status": "documented_scope",
+          "evidence": [
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "AS70PS1HRA-M"
+            }
+          ]
+        },
+        {
+          "kind": "commercial_name",
+          "value": "Coral On-Off",
+          "key": "coralonoff",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Coral On-Off HSU-09HPL303/R3"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "HSU-09HPL303/R3",
+          "key": "hsu09hpl303r3",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Coral On-Off HSU-09HPL303/R3"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p001",
+              "page_num": 1,
+              "excerpt": "HSU-09HPL303/R3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-79",
+      "brand": "Ballu",
+      "category": "Кондиционер (сплит-система)",
+      "eligible_for_lookup": true,
+      "catalog_model": "Odyssey Pro DC BSOI-10HN8/ERP",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "Odyssey Pro DC",
+          "key": "odysseyprodc",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Odyssey Pro DC BSOI-10HN8/ERP"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "BSOI-10HN8/ERP",
+          "key": "bsoi10hn8erp",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Odyssey Pro DC BSOI-10HN8/ERP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-80",
+      "brand": "Ballu",
+      "category": "Кондиционер (мобильный)",
+      "eligible_for_lookup": true,
+      "catalog_model": "Aura BPAC-09 CP/N1_24Y",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "Aura",
+          "key": "aura",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Aura BPAC-09 CP/N1_24Y"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "BPAC-09 CP/N1_24Y",
+          "key": "bpac09cpn124y",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Aura BPAC-09 CP/N1_24Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-81",
+      "brand": "Ballu",
+      "category": "Обогреватель (инфракрасный)",
+      "eligible_for_lookup": true,
+      "catalog_model": "BIH-L-2.0",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "BIH-L-2.0",
+          "key": "bihl20",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "BIH-L-2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-82",
+      "brand": "Ballu",
+      "category": "Обогреватель (конвектор)",
+      "eligible_for_lookup": true,
+      "catalog_model": "Evolution Digital Inverter BEC/EVI4-1500",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "commercial_name",
+          "value": "Evolution Digital Inverter",
+          "key": "evolutiondigitalinverter",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Evolution Digital Inverter BEC/EVI4-1500"
+            }
+          ]
+        },
+        {
+          "kind": "exact_model",
+          "value": "BEC/EVI4-1500",
+          "key": "becevi41500",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "Evolution Digital Inverter BEC/EVI4-1500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-83",
+      "brand": "Boneco",
+      "category": "Увлажнитель (ультразвуковой)",
+      "eligible_for_lookup": true,
+      "catalog_model": "U350",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "U350",
+          "key": "u350",
+          "status": "matched_pdf_text",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "U350"
+            },
+            {
+              "source": "corpus_v2_pdf_text",
+              "page_id": "MAN-83_Boneco_U350_p001",
+              "page_num": 1,
+              "excerpt": "U350"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-84",
+      "brand": "Ballu",
+      "category": "Увлажнитель (ультразвуковой)",
+      "eligible_for_lookup": true,
+      "catalog_model": "UHB-1500",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "UHB-1500",
+          "key": "uhb1500",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "UHB-1500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "MAN-85",
+      "brand": "Polaris",
+      "category": "Увлажнитель (ультразвуковой)",
+      "eligible_for_lookup": true,
+      "catalog_model": "PUH 6060 Wi-Fi IQ Home",
+      "source_status": "manifest_not_independently_verified",
+      "designations": [
+        {
+          "kind": "exact_model",
+          "value": "PUH 6060 Wi-Fi IQ Home",
+          "key": "puh6060wifiiqhome",
+          "status": "catalogue_only",
+          "evidence": [
+            {
+              "source": "v2_1_retrieval_metadata",
+              "page_id": null,
+              "page_num": null,
+              "excerpt": "PUH 6060 Wi-Fi IQ Home"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keys": {
+    "12ri": [
+      {
+        "doc_id": "MAN-10",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "15ri": [
+      {
+        "doc_id": "MAN-10",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "18ri": [
+      {
+        "doc_id": "MAN-10",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "22x8y": [
+      {
+        "doc_id": "MAN-70",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "24ri": [
+      {
+        "doc_id": "MAN-10",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "31x8y": [
+      {
+        "doc_id": "MAN-63",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "45x8y": [
+      {
+        "doc_id": "MAN-69",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "800combi2": [
+      {
+        "doc_id": "MAN-1",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "825": [
+      {
+        "doc_id": "MAN-1",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "830": [
+      {
+        "doc_id": "MAN-1",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "832": [
+      {
+        "doc_id": "MAN-7",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "836": [
+      {
+        "doc_id": "MAN-1",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "838": [
+      {
+        "doc_id": "MAN-7",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "as20ps1hram": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "as25ps1hram": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "as35ps1hram": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "as50ps1hram": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "as70ps1hram": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "aura": [
+      {
+        "doc_id": "MAN-80",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "avantapluscombi": [
+      {
+        "doc_id": "MAN-12",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "avs75interfacemodule": [
+      {
+        "doc_id": "MAN-5",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "becevi41500": [
+      {
+        "doc_id": "MAN-82",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "bfl523mb0b": [
+      {
+        "doc_id": "MAN-41",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bfl523ms0b": [
+      {
+        "doc_id": "MAN-41",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bfl523mw0b": [
+      {
+        "doc_id": "MAN-41",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bfl524mb0b": [
+      {
+        "doc_id": "MAN-41",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bfl524mb0bbfl524ms0bbfl523ms0bbfl523mw0bbfl523mb0b": [
+      {
+        "doc_id": "MAN-41",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "bfl524ms0b": [
+      {
+        "doc_id": "MAN-41",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bg3xa": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg6xa": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg6xb": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg6xd": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg6xe": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg7xa": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg7xb": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg7xc": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg7xd": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg9xa": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg9xb": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg9xd": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bg9xe": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bi7101": [
+      {
+        "doc_id": "MAN-58",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bi9101": [
+      {
+        "doc_id": "MAN-58",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "bic510n0": [
+      {
+        "doc_id": "MAN-57",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bic510nbid510nseries": [
+      {
+        "doc_id": "MAN-57",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "bic7101bid7101series": [
+      {
+        "doc_id": "MAN-58",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "bid510n0": [
+      {
+        "doc_id": "MAN-57",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "bihl20": [
+      {
+        "doc_id": "MAN-81",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "boston2rs": [
+      {
+        "doc_id": "MAN-4",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "bpac09cpn124y": [
+      {
+        "doc_id": "MAN-80",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "bsoi10hn8erp": [
+      {
+        "doc_id": "MAN-79",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "builtinrefrigeratorb36": [
+      {
+        "doc_id": "MAN-18",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "c24": [
+      {
+        "doc_id": "MAN-11",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "c30": [
+      {
+        "doc_id": "MAN-11",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "c35": [
+      {
+        "doc_id": "MAN-11",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "civ634": [
+      {
+        "doc_id": "MAN-30",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "combi105e": [
+      {
+        "doc_id": "MAN-2",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "combi80e": [
+      {
+        "doc_id": "MAN-2",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "combi80e105e": [
+      {
+        "doc_id": "MAN-2",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "coralonoff": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "designline": [
+      {
+        "doc_id": "MAN-56",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "designlinetat3p42": [
+      {
+        "doc_id": "MAN-56",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "dinamicaplus": [
+      {
+        "doc_id": "MAN-62",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "dishwasherclassicplatform": [
+      {
+        "doc_id": "MAN-14",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "dishwashershsm63shs863": [
+      {
+        "doc_id": "MAN-13",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam22060b": [
+      {
+        "doc_id": "MAN-70",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam22x6y": [
+      {
+        "doc_id": "MAN-70",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam31060gb": [
+      {
+        "doc_id": "MAN-63",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam31x6y": [
+      {
+        "doc_id": "MAN-63",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam38085sb": [
+      {
+        "doc_id": "MAN-62",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam38x7y": [
+      {
+        "doc_id": "MAN-62",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam38x8y": [
+      {
+        "doc_id": "MAN-62",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam38x9y": [
+      {
+        "doc_id": "MAN-62",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam45055s": [
+      {
+        "doc_id": "MAN-71",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam45x6y": [
+      {
+        "doc_id": "MAN-69",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam47085mb": [
+      {
+        "doc_id": "MAN-64",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam47xxy": [
+      {
+        "doc_id": "MAN-64",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam63035": [
+      {
+        "doc_id": "MAN-65",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam63055": [
+      {
+        "doc_id": "MAN-65",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam63075": [
+      {
+        "doc_id": "MAN-65",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecam63075tsm": [
+      {
+        "doc_id": "MAN-65",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecam65085ms": [
+      {
+        "doc_id": "MAN-66",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecotecexclusive": [
+      {
+        "doc_id": "MAN-7",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecotecexclusive832838": [
+      {
+        "doc_id": "MAN-7",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "ecotecplus": [
+      {
+        "doc_id": "MAN-6",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ecotecplusvuw": [
+      {
+        "doc_id": "MAN-6",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "eis62443": [
+      {
+        "doc_id": "MAN-31",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "elettaevolv": [
+      {
+        "doc_id": "MAN-67",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      },
+      {
+        "doc_id": "MAN-68",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "elettaexplore": [
+      {
+        "doc_id": "MAN-69",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      },
+      {
+        "doc_id": "MAN-71",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "elettaultra": [
+      {
+        "doc_id": "MAN-64",
+        "kind": "commercial_name",
+        "status": "documented_scope"
+      }
+    ],
+    "ergomasterserie6": [
+      {
+        "doc_id": "MAN-45",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "ergomasterserie6msm6m": [
+      {
+        "doc_id": "MAN-45",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "evolutiondigitalinverter": [
+      {
+        "doc_id": "MAN-82",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "ew6s4r26w": [
+      {
+        "doc_id": "MAN-28",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "ew9f1r61b": [
+      {
+        "doc_id": "MAN-29",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "exam42055bxl": [
+      {
+        "doc_id": "MAN-67",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "exam42055gr": [
+      {
+        "doc_id": "MAN-68",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "exam42x5y": [
+      {
+        "doc_id": "MAN-67",
+        "kind": "series",
+        "status": "documented_scope"
+      },
+      {
+        "doc_id": "MAN-68",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "feb42xy": [
+      {
+        "doc_id": "MAN-67",
+        "kind": "series",
+        "status": "documented_scope"
+      },
+      {
+        "doc_id": "MAN-68",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "fv23xxfv25xx": [
+      {
+        "doc_id": "MAN-27",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "greenstar": [
+      {
+        "doc_id": "MAN-10",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "greenstar12ri24ri": [
+      {
+        "doc_id": "MAN-10",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "gw6d42cli": [
+      {
+        "doc_id": "MAN-33",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "h6": [
+      {
+        "doc_id": "MAN-75",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "hba53": [
+      {
+        "doc_id": "MAN-59",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "hba53series": [
+      {
+        "doc_id": "MAN-59",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "hbf512b1t": [
+      {
+        "doc_id": "MAN-60",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "hjg852y0": [
+      {
+        "doc_id": "MAN-61",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "hsu07hpl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu07hpl303r3in": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu07hsl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu07hsl103r3win": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu09hpl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu09hpl303r3": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "hsu09hpl303r3in": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu09hsl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu09hsl103r3win": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu12hpl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu12hpl303r3in": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu12hsl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu12hsl103r3win": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu18hpl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu18hpl303r3in": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu18hsl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu18hsl103r3win": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu24hpl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu24hpl303r3in": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu24hsl103r3out": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hsu24hsl103r3win": [
+      {
+        "doc_id": "MAN-78",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "hv10": [
+      {
+        "doc_id": "MAN-32",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "hv3": [
+      {
+        "doc_id": "MAN-36",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "independent+combic24c35": [
+      {
+        "doc_id": "MAN-11",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "itg623usc": [
+      {
+        "doc_id": "MAN-35",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "l40ultra": [
+      {
+        "doc_id": "MAN-72",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "magnificaevo": [
+      {
+        "doc_id": "MAN-63",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "magnificastart": [
+      {
+        "doc_id": "MAN-70",
+        "kind": "commercial_name",
+        "status": "documented_scope"
+      }
+    ],
+    "mcm6au": [
+      {
+        "doc_id": "MAN-42",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "me306832": [
+      {
+        "doc_id": "MAN-36",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "msm64120gb": [
+      {
+        "doc_id": "MAN-46",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "msm6b": [
+      {
+        "doc_id": "MAN-44",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "msm6bmsmp": [
+      {
+        "doc_id": "MAN-44",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "msmp": [
+      {
+        "doc_id": "MAN-44",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "mum5uc": [
+      {
+        "doc_id": "MAN-43",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "nis630": [
+      {
+        "doc_id": "MAN-49",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "niwt980": [
+      {
+        "doc_id": "MAN-50",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "nncd87ks": [
+      {
+        "doc_id": "MAN-39",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "nnsn651b": [
+      {
+        "doc_id": "MAN-38",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn651bwnnsn661snnsn671s": [
+      {
+        "doc_id": "MAN-38",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "nnsn651w": [
+      {
+        "doc_id": "MAN-38",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn65kb": [
+      {
+        "doc_id": "MAN-37",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn65kw": [
+      {
+        "doc_id": "MAN-37",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn661s": [
+      {
+        "doc_id": "MAN-38",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn66kb": [
+      {
+        "doc_id": "MAN-37",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn671s": [
+      {
+        "doc_id": "MAN-38",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn67ks": [
+      {
+        "doc_id": "MAN-37",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn67ksnnsn66kbnnsn65kwnnsn65kb": [
+      {
+        "doc_id": "MAN-37",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "nnsn77hs": [
+      {
+        "doc_id": "MAN-40",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "nnsn77hsnnsn97hs": [
+      {
+        "doc_id": "MAN-40",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "nnsn97hs": [
+      {
+        "doc_id": "MAN-40",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "odysseyprodc": [
+      {
+        "doc_id": "MAN-79",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "originalprusai3mk3s+": [
+      {
+        "doc_id": "MAN-20",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      },
+      {
+        "doc_id": "MAN-20",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "originalprusai3mk3s+kit": [
+      {
+        "doc_id": "MAN-20",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "originalprusamini+": [
+      {
+        "doc_id": "MAN-21",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "pieb": [
+      {
+        "doc_id": "MAN-15",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "primadonnaclass": [
+      {
+        "doc_id": "MAN-65",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "primadonnaelite": [
+      {
+        "doc_id": "MAN-66",
+        "kind": "commercial_name",
+        "status": "catalogue_only"
+      }
+    ],
+    "puh6060wifiiqhome": [
+      {
+        "doc_id": "MAN-85",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "pvcsdc8001": [
+      {
+        "doc_id": "MAN-76",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "r20": [
+      {
+        "doc_id": "MAN-77",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "rf28sparklingwaterfrenchdoor": [
+      {
+        "doc_id": "MAN-17",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "rmcm25": [
+      {
+        "doc_id": "MAN-22",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rmcm252": [
+      {
+        "doc_id": "MAN-22",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rmcm253": [
+      {
+        "doc_id": "MAN-22",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rmcm25rmcm252rmcm253": [
+      {
+        "doc_id": "MAN-22",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "rmcm42s": [
+      {
+        "doc_id": "MAN-25",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "rmcm4525": [
+      {
+        "doc_id": "MAN-26",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "rmcm90": [
+      {
+        "doc_id": "MAN-23",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "rmcpm380": [
+      {
+        "doc_id": "MAN-24",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "robotvacuums10+": [
+      {
+        "doc_id": "MAN-74",
+        "kind": "commercial_name",
+        "status": "documented_scope"
+      }
+    ],
+    "rs2544": [
+      {
+        "doc_id": "MAN-16",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rs2544rs267sidebyside": [
+      {
+        "doc_id": "MAN-16",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "rs2622": [
+      {
+        "doc_id": "MAN-16",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rs2644": [
+      {
+        "doc_id": "MAN-16",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rs2666": [
+      {
+        "doc_id": "MAN-16",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "rs2777": [
+      {
+        "doc_id": "MAN-16",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "s10+": [
+      {
+        "doc_id": "MAN-74",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "s6maxv": [
+      {
+        "doc_id": "MAN-73",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "sdrd250": [
+      {
+        "doc_id": "MAN-54",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "shs843": [
+      {
+        "doc_id": "MAN-13",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "shs863": [
+      {
+        "doc_id": "MAN-13",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "shsm63": [
+      {
+        "doc_id": "MAN-13",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "shv863": [
+      {
+        "doc_id": "MAN-13",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "shvm63": [
+      {
+        "doc_id": "MAN-13",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "skycooker": [
+      {
+        "doc_id": "MAN-25",
+        "kind": "commercial_name",
+        "status": "documented_scope"
+      }
+    ],
+    "solo3pfl": [
+      {
+        "doc_id": "MAN-3",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "srdl105": [
+      {
+        "doc_id": "MAN-55",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "srdl105srdl185": [
+      {
+        "doc_id": "MAN-55",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "srdl185": [
+      {
+        "doc_id": "MAN-55",
+        "kind": "compatible_model",
+        "status": "documented_scope"
+      }
+    ],
+    "tat3p42": [
+      {
+        "doc_id": "MAN-56",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "tda23gb": [
+      {
+        "doc_id": "MAN-48",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "tds12": [
+      {
+        "doc_id": "MAN-47",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "tds12sensorsteam": [
+      {
+        "doc_id": "MAN-47",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "u350": [
+      {
+        "doc_id": "MAN-83",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "uhb1500": [
+      {
+        "doc_id": "MAN-84",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ],
+    "vitocal150a151a": [
+      {
+        "doc_id": "MAN-9",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "vitocal150acompact": [
+      {
+        "doc_id": "MAN-9",
+        "kind": "series",
+        "status": "documented_scope"
+      }
+    ],
+    "vitodens111w": [
+      {
+        "doc_id": "MAN-8",
+        "kind": "exact_model",
+        "status": "matched_pdf_text"
+      }
+    ],
+    "vortexchefseriesclearcook": [
+      {
+        "doc_id": "MAN-53",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "vortexclearcookodorerase53qt": [
+      {
+        "doc_id": "MAN-52",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "vortexmini": [
+      {
+        "doc_id": "MAN-51",
+        "kind": "commercial_name",
+        "status": "documented_scope"
+      }
+    ],
+    "vortexminiminiplus4qt": [
+      {
+        "doc_id": "MAN-51",
+        "kind": "catalog_label",
+        "status": "catalogue_only"
+      }
+    ],
+    "vortexminiplus": [
+      {
+        "doc_id": "MAN-51",
+        "kind": "commercial_name",
+        "status": "documented_scope"
+      }
+    ],
+    "wnhei74saspl": [
+      {
+        "doc_id": "MAN-34",
+        "kind": "exact_model",
+        "status": "catalogue_only"
+      }
+    ]
+  }
+}

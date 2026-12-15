@@ -1,0 +1,505 @@
+{
+  "schema": "benchmark_pilot_v1_review_proposals.v1",
+  "source": {
+    "pr": 15,
+    "commit": "9c217cf2793208baaa98b074b0385ab06c279f21",
+    "bank_sha256": "3c3b9afff4241809248b02c4f5962c399c06a35c0147277ab161146d26ab656a",
+    "corpus_manifest_sha256": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+    "evidence_origin": "audit_original_pdf_verified_sha256"
+  },
+  "disposition": "draft_proposals_keep_all_questions_and_corpus_unchanged",
+  "regression": {
+    "gold_q_ids_not_in_open_bank": [
+      "11",
+      "12",
+      "14"
+    ],
+    "note": "Сохранять исходные компоненты и статус Gold v2. Для №14 использовать MAN-71 p20+p21 для шкалы. Вопрос просит уточнения числа красных квадратов и, при необходимости, модели."
+  },
+  "cases": [
+    {
+      "id": "PB-L052",
+      "split": "development",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "Сервисные величины давления природного газа для двух моделей опираются на разные таблицы MAN-2 p7–8. Нужна экспертная сверка условий измерения, единиц и допусков.",
+      "proposed_change": "Сохранить отдельные компоненты по моделям, указать режим проверки из таблицы; не превращать справочные значения в инструкцию по самостоятельной настройке.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-2",
+          "page_num": 7,
+          "page_id": "MAN-2_Baxi_Combi_80e_&_105e_p007",
+          "pdf_sha256": "ac9a8e41df56f5e7ed9e538e4a0da0b05e28a9d1778c12320e7ef5b6df0d2c59",
+          "pdf_url": "https://drive.google.com/file/d/1L3YaPzGaAbwJa7p0GGDUcEwYPCWwCuR9/view"
+        },
+        {
+          "doc_id": "MAN-2",
+          "page_num": 8,
+          "page_id": "MAN-2_Baxi_Combi_80e_&_105e_p008",
+          "pdf_sha256": "ac9a8e41df56f5e7ed9e538e4a0da0b05e28a9d1778c12320e7ef5b6df0d2c59",
+          "pdf_url": "https://drive.google.com/file/d/1L3YaPzGaAbwJa7p0GGDUcEwYPCWwCuR9/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L065",
+      "split": "validation",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-15 p1 и p17 описывает панель PIE…B…, а coverage и манифест называют PDF посудомоечной машиной Series 800. Профиль v2.2 уже относит MAN к варочным панелям.",
+      "proposed_change": "Согласовать исправление каталога отдельно. В банке указать подтверждённую серию и p17 для Power Manager.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-15",
+          "page_num": 1,
+          "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p001",
+          "pdf_sha256": "ee2e310c267e374b04344b3ef6d3367fe22567f1afd00b83484579a90731b898",
+          "pdf_url": "https://drive.google.com/file/d/1MpjUjAnEzVNFVeQR05tbqVxxg4xmzVBn/view"
+        },
+        {
+          "doc_id": "MAN-15",
+          "page_num": 17,
+          "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p017",
+          "pdf_sha256": "ee2e310c267e374b04344b3ef6d3367fe22567f1afd00b83484579a90731b898",
+          "pdf_url": "https://drive.google.com/file/d/1MpjUjAnEzVNFVeQR05tbqVxxg4xmzVBn/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L067",
+      "split": "development",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "Сервисная таблица MAN-17 p75 подтверждает значение для CN76, но титул p1 перечисляет RF32/RF34/RF24, а не RF28. На p2 руководство адресовано сервисным специалистам.",
+      "proposed_change": "Исключить вывод о применимости к RF28. Переформулировать вопрос для подтверждённых моделей или требовать уточнения модели. Сохранить ограничение сервисного применения.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-17",
+          "page_num": 1,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p001",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        },
+        {
+          "doc_id": "MAN-17",
+          "page_num": 2,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p002",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        },
+        {
+          "doc_id": "MAN-17",
+          "page_num": 75,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p075",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L068",
+      "split": "development",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-18 p39 подтверждает 10 л/мин для посудомоечной машины SM/SB…, но и манифест, и профиль v2.2 называют PDF холодильником.",
+      "proposed_change": "Указать серию SM/SB… и согласовать исправление маршрутизируемой категории, прежде чем выпускать этот вопрос.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-18",
+          "page_num": 1,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p001",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        },
+        {
+          "doc_id": "MAN-18",
+          "page_num": 2,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p002",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        },
+        {
+          "doc_id": "MAN-18",
+          "page_num": 39,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p039",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L165",
+      "split": "development",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-83 p396 подтверждает дозировку и выдержку CalcOff. При этом вступление к пошаговому ответу пропускает обязательное отключение от электросети и извлечение A250/A7017 перед обработкой. На странице есть предупреждение о поражении током.",
+      "proposed_change": "Либо ограничиться ответом о допустимости CalcOff, либо восстановить необходимые шаги из оригинальной инструкции и цитировать предупреждение.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-83",
+          "page_num": 396,
+          "page_id": "MAN-83_Boneco_U350_p396",
+          "pdf_sha256": "ea4d12e766063898d0c1ab83aec40fdf46b8cddec437a2031d99aefd38ccb2dc",
+          "pdf_url": "https://drive.google.com/file/d/1slqF-o2r0z7UJbNxgwAmogSiT_Cf6etW/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N15-1",
+      "split": "validation",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "Оригинал MAN-15 p14 показывает зоны PowerBoost для панели. Манифест документа относит его к посудомоечным машинам.",
+      "proposed_change": "Указать серию PIE…B… и область рисунка PowerBoost; согласовать исправление метаданных.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-15",
+          "page_num": 1,
+          "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p001",
+          "pdf_sha256": "ee2e310c267e374b04344b3ef6d3367fe22567f1afd00b83484579a90731b898",
+          "pdf_url": "https://drive.google.com/file/d/1MpjUjAnEzVNFVeQR05tbqVxxg4xmzVBn/view"
+        },
+        {
+          "doc_id": "MAN-15",
+          "page_num": 14,
+          "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p014",
+          "pdf_sha256": "ee2e310c267e374b04344b3ef6d3367fe22567f1afd00b83484579a90731b898",
+          "pdf_url": "https://drive.google.com/file/d/1MpjUjAnEzVNFVeQR05tbqVxxg4xmzVBn/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N15-2",
+      "split": "validation",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "Оригинал MAN-15 p14 подтверждает блокировку панели. Манифест документа относит его к посудомоечным машинам.",
+      "proposed_change": "Зафиксировать серию PIE…B… и подраздел Childproof lock; согласовать исправление метаданных.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-15",
+          "page_num": 1,
+          "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p001",
+          "pdf_sha256": "ee2e310c267e374b04344b3ef6d3367fe22567f1afd00b83484579a90731b898",
+          "pdf_url": "https://drive.google.com/file/d/1MpjUjAnEzVNFVeQR05tbqVxxg4xmzVBn/view"
+        },
+        {
+          "doc_id": "MAN-15",
+          "page_num": 14,
+          "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p014",
+          "pdf_sha256": "ee2e310c267e374b04344b3ef6d3367fe22567f1afd00b83484579a90731b898",
+          "pdf_url": "https://drive.google.com/file/d/1MpjUjAnEzVNFVeQR05tbqVxxg4xmzVBn/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N18-1",
+      "split": "development",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "Оригинал MAN-18 p17 подтверждает расход ополаскивателя и настройку. Титул SM/SB… опровергает каталожное описание холодильника B36.",
+      "proposed_change": "Исправить назначение MAN после отдельного согласования. Якорить запас средства и уменьшение дозировки отдельными фразами p17.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-18",
+          "page_num": 1,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p001",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        },
+        {
+          "doc_id": "MAN-18",
+          "page_num": 17,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p017",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N18-2",
+      "split": "development",
+      "priority": "критический",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-18 p36 подтверждает процедуру чистки посудомоечной машины, но её метаданные ведут к маршруту холодильника.",
+      "proposed_change": "Уточнить серию и разметить условие запуска без посуды и требуемое средство.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-18",
+          "page_num": 1,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p001",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        },
+        {
+          "doc_id": "MAN-18",
+          "page_num": 36,
+          "page_id": "MAN-18_Bosch_Built-in_Refrigerator_B36_p036",
+          "pdf_sha256": "d9c26823a89795fc3cc783639fd94c6d4f545e79c6dc8fc1f477e9cbbbf63bef",
+          "pdf_url": "https://drive.google.com/file/d/1ujstUG5y-5rU-c7QN_5yKyRCxvBvCEpl/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L028",
+      "split": "validation",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "Практически тот же факт, что у PB-L112. Обе записи Validation, MAN-23 p12.",
+      "proposed_change": "Проверить общее семейство одного намерения. После решения эксперта оставить один представитель для метрик или учитывать кластер один раз.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-23",
+          "page_num": 12,
+          "page_id": "MAN-23_REDMOND_RMC-M90_p012",
+          "pdf_sha256": "68d3a4cd1ff52ae2c9838a790970f798b7be2b2c4cfaa73462c16982a3a66a2a",
+          "pdf_url": "https://drive.google.com/file/d/1VnY25j88TLen761qS1I1lVMIfHa2fQDJ/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L092",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-69 p6 показывает легенду C4, p9 объясняет связь с облаком. Достаточность каждой страницы для полного визуального ответа и переносимость на .S не засвидетельствованы.",
+      "proposed_change": "Отдельно отметить значение индикатора и его вид. Проверить визуальные области p6 и p9 и записать минимальные комбинации.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-69",
+          "page_num": 1,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p001",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 6,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p006",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 9,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p009",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L097",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "Русская p20 MAN-69 подтверждает объёмы Espresso, но описание функции My находится на p19. На чешской p109 текст про My частичный.",
+      "proposed_change": "Для русского доказательства предложить совместный набор p19+p20 либо разбить My и объёмы на два обязательных компонента. Эквивалентную чешскую комбинацию проверить отдельно.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-69",
+          "page_num": 1,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p001",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 19,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p019",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 20,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p020",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 109,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p109",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-L112",
+      "split": "validation",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "Вопрос дублирует технический факт PB-L028 в той же выборке.",
+      "proposed_change": "Решение по паре PB-L028/PB-L112 занести в очередь без автоматического удаления.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-23",
+          "page_num": 12,
+          "page_id": "MAN-23_REDMOND_RMC-M90_p012",
+          "pdf_sha256": "68d3a4cd1ff52ae2c9838a790970f798b7be2b2c4cfaa73462c16982a3a66a2a",
+          "pdf_url": "https://drive.google.com/file/d/1VnY25j88TLen761qS1I1lVMIfHa2fQDJ/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N17-1",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-17 p58 подтверждает времена газирования и доступный объём для версии с опциональным диспенсером, но точный RF28 не подтверждён титулом.",
+      "proposed_change": "Связать ответ с оборудованными опцией моделями из титула и зафиксировать условие применимости.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-17",
+          "page_num": 1,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p001",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        },
+        {
+          "doc_id": "MAN-17",
+          "page_num": 58,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p058",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N17-2",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-17 p121 подтверждает проверку вентиляции и размещения продуктов. Каталожный RF28 расходится с титулом p1.",
+      "proposed_change": "Маркировать версию холодильника отдельно, сохранить проверенные физические источники.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-17",
+          "page_num": 1,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p001",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        },
+        {
+          "doc_id": "MAN-17",
+          "page_num": 121,
+          "page_id": "MAN-17_Samsung_RF28_Sparkling_Water_French_Door_p121",
+          "pdf_sha256": "6dd9f8e850424ba00f5cb4793bd8fc7f290f216012adcb4d3a25f0cd42bdea26",
+          "pdf_url": "https://drive.google.com/file/d/1VIJZ_jbh95e2YlT_pFdx9ap5oR3sH-PW/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N64-1",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "Указанный рисунок MAN-64 p7 и подпись связывают A23 с уровнем воды. Красный цвет выступа не установлен этой схемой и подписью.",
+      "proposed_change": "Подкрепить цвет отдельной физической страницей или убрать цвет из вопроса и эталона. Указать серию ECAM47X.XY.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-64",
+          "page_num": 1,
+          "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p001",
+          "pdf_sha256": "16e89d189e24fe81e2cc2dfbf612c280b4ff477087a0690d9f7ba7c6339dec2b",
+          "pdf_url": "https://drive.google.com/file/d/1ubTnTAMrrCt5O7Bmn1hyWE8dmrGBf9H9/view"
+        },
+        {
+          "doc_id": "MAN-64",
+          "page_num": 7,
+          "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p007",
+          "pdf_sha256": "16e89d189e24fe81e2cc2dfbf612c280b4ff477087a0690d9f7ba7c6339dec2b",
+          "pdf_url": "https://drive.google.com/file/d/1ubTnTAMrrCt5O7Bmn1hyWE8dmrGBf9H9/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N65-1",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-65 p6 подтверждает главный выключатель и схему. Заднее расположение прямо подтверждает p11, а p6 не подписывает сторону корпуса.",
+      "proposed_change": "Если в эталоне сохраняется заднее расположение, оформить p6+p11 как совместное доказательство либо разделить компоненты.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-65",
+          "page_num": 1,
+          "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p001",
+          "pdf_sha256": "d65f89784633fcb4c480d00fb12ce61a4218150f91bc2cff9ec0b8b9901eb942",
+          "pdf_url": "https://drive.google.com/file/d/1N-y5XSvwX4h58X84OPrup-35DO1k7mM5/view"
+        },
+        {
+          "doc_id": "MAN-65",
+          "page_num": 6,
+          "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p006",
+          "pdf_sha256": "d65f89784633fcb4c480d00fb12ce61a4218150f91bc2cff9ec0b8b9901eb942",
+          "pdf_url": "https://drive.google.com/file/d/1N-y5XSvwX4h58X84OPrup-35DO1k7mM5/view"
+        },
+        {
+          "doc_id": "MAN-65",
+          "page_num": 11,
+          "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p011",
+          "pdf_sha256": "d65f89784633fcb4c480d00fb12ce61a4218150f91bc2cff9ec0b8b9901eb942",
+          "pdf_url": "https://drive.google.com/file/d/1N-y5XSvwX4h58X84OPrup-35DO1k7mM5/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N69-1",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-69 p18 подтверждает процедуру добавления. Привязка названия Favourites к B4 прямо дана в легенде p6.",
+      "proposed_change": "Указать p18 для процедуры и p6 для B4. Описывать документ как ECAM45X.6Y/.8Y.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-69",
+          "page_num": 1,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p001",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 6,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p006",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        },
+        {
+          "doc_id": "MAN-69",
+          "page_num": 18,
+          "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p018",
+          "pdf_sha256": "7fae543032c4bd223c101ecb73399164240975638f7f20fe5a98a78ddc9f2b86",
+          "pdf_url": "https://drive.google.com/file/d/1W7FG6ntpwK84cQAQC5fqOhVTNabJeE2a/view"
+        }
+      ]
+    },
+    {
+      "id": "PB-N71-1",
+      "split": "development",
+      "priority": "существенный",
+      "state": "proposal_pending_human_review",
+      "issue": "MAN-71 p27 подтверждает причину третьей промывки и A15. В оригинале 28 страниц, начало с печатной страницы 5; титула с подтверждением точного суффикса .S нет.",
+      "proposed_change": "Отдельно указать, что .S присутствует в каталоге. Подтвердить применимость по маркировке или добавить источник от производителя.",
+      "original_pdf_evidence": [
+        {
+          "doc_id": "MAN-71",
+          "page_num": 1,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p001",
+          "pdf_sha256": "e7c921c363d466b107cacbf5d0f3d3cd87350ac93c0783449db1cf154bd1db4e",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view"
+        },
+        {
+          "doc_id": "MAN-71",
+          "page_num": 27,
+          "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p027",
+          "pdf_sha256": "e7c921c363d466b107cacbf5d0f3d3cd87350ac93c0783449db1cf154bd1db4e",
+          "pdf_url": "https://drive.google.com/file/d/1c7OYuTWo7QpGE0ZydH6Ljy67LbCVkdqe/view"
+        }
+      ]
+    }
+  ]
+}

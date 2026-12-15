@@ -1,0 +1,10 @@
+{
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "backend_revision": "7b9a6d7ec0d29416186e768d3e8c3800f7f06821",
+  "chat_template": "4e9918361c284a93880606d182d64da6a9fe97cdc1f5c5a78c1c8840444246fc",
+  "weights": {
+    "qwen2.5-0.5b-instruct-q4_k_m.gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "device": "CPU",
+  "purpose": "integration_smoke_not_gpu_comparison"
+}

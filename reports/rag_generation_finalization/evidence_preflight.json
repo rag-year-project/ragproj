@@ -1,0 +1,79 @@
+{
+  "mode": "tokenizer_only_on_qwen2.5_0.5b_llama_b13098",
+  "context_window": 8192,
+  "max_reserved_output": 1536,
+  "cases": [
+    {
+      "id": "4",
+      "source_page_count": 5,
+      "spans": 6,
+      "fragment_count": 10,
+      "max_prompt_tokens": 951,
+      "textual_scope": "partial_documented_scope",
+      "limitations": [
+        "Таблица показывает примеры программ и верхний номер; наименование AutoPilot и точный вариант устройства этими интервалами не подтверждены."
+      ],
+      "pdf_hash_checked": true,
+      "catalog_context_sha256": "4a1f462cf202dfdf0dad7699faacbb510481e4db50c012579b6bc90fa9cc6d15"
+    },
+    {
+      "id": "5",
+      "source_page_count": 1,
+      "spans": 1,
+      "fragment_count": 11,
+      "max_prompt_tokens": 1063,
+      "textual_scope": "sufficient_for_target_manual",
+      "limitations": [],
+      "pdf_hash_checked": true,
+      "catalog_context_sha256": "179bdc7600a14c69a20f0dbc7cfb27a0a2b84c7ab30d08155c8834541e1333f1"
+    },
+    {
+      "id": "6",
+      "source_page_count": 2,
+      "spans": 2,
+      "fragment_count": 7,
+      "max_prompt_tokens": 800,
+      "textual_scope": "partial_documented_scope",
+      "limitations": [
+        "Руководство подтверждает настройки и прогрев; фактическая температура конкретного напитка не измерена."
+      ],
+      "pdf_hash_checked": true,
+      "catalog_context_sha256": "36725ff3c4da5cc5185a37f6701745f50543a6918e868c762e65de3e8e237df0"
+    },
+    {
+      "id": "8",
+      "source_page_count": 1,
+      "spans": 1,
+      "fragment_count": 4,
+      "max_prompt_tokens": 548,
+      "textual_scope": "sufficient_for_target_manual",
+      "limitations": [],
+      "pdf_hash_checked": true,
+      "catalog_context_sha256": "ebf33dd82158b60ba0b09a718cf181ce6156fa9e4ee1d775c6575067a6b654fc"
+    },
+    {
+      "id": "10",
+      "source_page_count": 1,
+      "spans": 1,
+      "fragment_count": 4,
+      "max_prompt_tokens": 585,
+      "textual_scope": "sufficient_for_target_manual",
+      "limitations": [],
+      "pdf_hash_checked": true,
+      "catalog_context_sha256": "09a44f94e9c36924741618ea44b3a23f81a32265290a4617cec2edc5792471fe"
+    },
+    {
+      "id": "14",
+      "source_page_count": 2,
+      "spans": 3,
+      "fragment_count": 5,
+      "max_prompt_tokens": 723,
+      "textual_scope": "clarification_only",
+      "limitations": [
+        "Цвет и число отметок полоски пользовательского устройства не видны. Текст описывает красные отметки; графическая таблица остаётся визуальным доказательством."
+      ],
+      "pdf_hash_checked": true,
+      "catalog_context_sha256": "607bff4949d170225df752506f47e830fe5ff96182c4df9aa37684faa2c4dfb7"
+    }
+  ]
+}

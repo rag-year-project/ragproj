@@ -1,0 +1,1194 @@
+{
+  "input_sha256": "6e0eb698ab061b50007c48de9ee9c20b31d3e616c95269d70d2ee320f96dabdd",
+  "input_rows": 21,
+  "rows_selected_for_judging": 21,
+  "ragas": {
+    "version": "0.4.4",
+    "judge_model": null,
+    "judge_revision": null,
+    "judge_temperature": null,
+    "judge_max_tokens": null,
+    "embedding_model": null,
+    "embedding_revision": null,
+    "answer_relevancy_strictness": 3,
+    "metrics_requested": [
+      "faithfulness",
+      "context_recall",
+      "context_precision",
+      "answer_relevancy"
+    ],
+    "metric_timeout_seconds": 90,
+    "setup_error": null,
+    "computed_values": 0
+  },
+  "summary": [
+    {
+      "configuration": "G1-gold",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G1-gold",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G1-open",
+      "split": "development",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G1-open",
+      "split": "validation",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G2-gold",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G2-gold",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G4-gold",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G4-gold",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": "partial",
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "partial_or_non_answerable_scenario": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G4-gold",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G5-gold",
+      "split": "gold_v2",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G5-gold",
+      "split": "gold_v2",
+      "expected_outcome": "needs_clarification",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "non_answerable_reference_scenario": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G5-open",
+      "split": "development",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "G5-open",
+      "split": "validation",
+      "expected_outcome": "answerable",
+      "status": null,
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "judge_not_configured": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "technical_failure": 2
+          }
+        }
+      }
+    },
+    {
+      "configuration": "extractive-open",
+      "split": "development",
+      "expected_outcome": "answerable",
+      "status": "partial",
+      "rows": 1,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_context": 1
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_context": 1
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_context": 1
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "partial_or_non_answerable_scenario": 1
+          }
+        }
+      }
+    },
+    {
+      "configuration": "extractive-open",
+      "split": "validation",
+      "expected_outcome": "answerable",
+      "status": "partial",
+      "rows": 2,
+      "metrics": {
+        "faithfulness": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_context": 2
+          }
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_context": 2
+          }
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "no_context": 2
+          }
+        },
+        "answer_relevancy": {
+          "mean": null,
+          "n": 0,
+          "null_reasons": {
+            "partial_or_non_answerable_scenario": 2
+          }
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "configuration": "G1-gold",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G1-gold",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G1-gold",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G1-open",
+      "split": "development",
+      "q_id": "PB-N65-3",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G1-open",
+      "split": "validation",
+      "q_id": "PB-L028",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G1-open",
+      "split": "validation",
+      "q_id": "PB-N15-1",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G2-gold",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G2-gold",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G2-gold",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G4-gold",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G4-gold",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": "partial",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "partial_or_non_answerable_scenario",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G4-gold",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G5-gold",
+      "split": "gold_v2",
+      "q_id": "5",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G5-gold",
+      "split": "gold_v2",
+      "q_id": "8",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G5-gold",
+      "split": "gold_v2",
+      "q_id": "14",
+      "status": null,
+      "expected_outcome": "needs_clarification",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "non_answerable_reference_scenario",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G5-open",
+      "split": "development",
+      "q_id": "PB-N65-3",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G5-open",
+      "split": "validation",
+      "q_id": "PB-L028",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "G5-open",
+      "split": "validation",
+      "q_id": "PB-N15-1",
+      "status": null,
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "technical_failure",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "judge_not_configured",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "extractive-open",
+      "split": "development",
+      "q_id": "PB-N65-3",
+      "status": "partial",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "partial_or_non_answerable_scenario",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "extractive-open",
+      "split": "validation",
+      "q_id": "PB-L028",
+      "status": "partial",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "partial_or_non_answerable_scenario",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        }
+      }
+    },
+    {
+      "configuration": "extractive-open",
+      "split": "validation",
+      "q_id": "PB-N15-1",
+      "status": "partial",
+      "expected_outcome": "answerable",
+      "metrics": {
+        "faithfulness": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        },
+        "answer_relevancy": {
+          "value": null,
+          "reason": "partial_or_non_answerable_scenario",
+          "elapsed_ms": null
+        },
+        "context_recall": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        },
+        "context_precision": {
+          "value": null,
+          "reason": "no_context",
+          "elapsed_ms": null
+        }
+      }
+    }
+  ],
+  "human_reviews_scored": [],
+  "human_review_summary": []
+}

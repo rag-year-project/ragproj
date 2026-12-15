@@ -1,0 +1,324 @@
+{
+  "protocol": "rag_stabilization/gpu_diagnostic_protocol.json",
+  "case_rows": 78,
+  "initial_and_repair_attempts": 132,
+  "mode_rows": {
+    "oracle": 54,
+    "working": 24
+  },
+  "technical_failures": 74,
+  "terminal_failure_counts": {
+    "InvalidResponse": 59,
+    "PromptBudgetError": 3,
+    "truncated": 12
+  },
+  "accepted_contract_counts": {
+    "insufficient_evidence": 1,
+    "partial": 3
+  },
+  "expert_semantic_success_count": null,
+  "observation_bounds": {
+    "any_attempt": {
+      "observations": {
+        "at_least_one_supported_core_fact": 51,
+        "complete_technical_core_q8": 2,
+        "only_structure_candidate_q8": 1,
+        "known_content_and_shape_in_same_attempt": 14,
+        "known_content_and_validation_in_same_attempt": 17,
+        "at_least_one_known_unsupported_assertion": 17,
+        "no_detected_supported_fact_or_content_flag": 9
+      },
+      "causes": {
+        "quote_not_in_source": 16,
+        "claim_or_reference": 7,
+        "status_reason": 23,
+        "clarification_contract": 24,
+        "answer_contract": 18,
+        "number_not_in_citation": 1,
+        "output_limit": 12,
+        "invalid_json": 12,
+        "schema": 1,
+        "clarification_not_string": 2,
+        "unknown_reason": 2,
+        "quote_not_in_fragment": 3
+      }
+    },
+    "last_attempt": {
+      "observations": {
+        "at_least_one_supported_core_fact": 50,
+        "complete_technical_core_q8": 1,
+        "only_structure_candidate_q8": 1,
+        "known_content_and_shape_in_same_attempt": 14,
+        "known_content_and_validation_in_same_attempt": 16,
+        "at_least_one_known_unsupported_assertion": 17,
+        "no_detected_supported_fact_or_content_flag": 10
+      },
+      "causes": {
+        "quote_not_in_source": 12,
+        "claim_or_reference": 4,
+        "status_reason": 21,
+        "clarification_contract": 23,
+        "answer_contract": 16,
+        "number_not_in_citation": 1,
+        "output_limit": 12,
+        "invalid_json": 12,
+        "schema": 1,
+        "clarification_not_string": 2,
+        "unknown_reason": 2,
+        "quote_not_in_fragment": 3
+      }
+    }
+  },
+  "archive_hashes_verified": {
+    "runs/qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/oracle.jsonl": "75b2c8aae13085ebd1569d2507868acb3870fa1f27b1a48788c1c1cd54a3fceb",
+    "runs/qwen2.5-7b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/working.jsonl": "b7012250aa170a6c4507e74f10e2cf9b4aeed98b2574087a477ea5e15f245ed8",
+    "runs/qwen3-vl-8b/4096-768-C3-citation-v2-scoped-compact-yes-gpu99/default/oracle.jsonl": "d4daefaa2da5fa1fc6fd1a3c7c0733abbd666ef0099fc0a16cbfdab494b67de5",
+    "runs/qwen3-vl-8b/8192-384-C3-citation-v2-scoped-compact-yes-gpu99/default/oracle.jsonl": "9b578840f8310c1a19888f6748af9896d4bd58393446fe630ad36d61287654a4",
+    "runs/qwen3-vl-8b/8192-768-C1-citation-v2-scoped-compact-yes-gpu99/default/working.jsonl": "ea4051169fbcdef5ccf6104258c9b856610251c92af991d735a1efeb691703fb",
+    "runs/qwen3-vl-8b/8192-768-C3-citation-v2-free-compact-no-gpu99/default/oracle.jsonl": "829a4371de4e8135427424d5555db4d03ee8609b15c65ec2ea1f56fb43988d0b",
+    "runs/qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-no-gpu99/default/oracle.jsonl": "5943a1f2852b4cd58c994bed625b8f7dbc74e48f1bde896e5218a276b893ea5a",
+    "runs/qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/oracle.jsonl": "6881e27e56d6f6fab11c786be2521576354803c8069a1faedb4dd0e33673603e",
+    "runs/qwen3-vl-8b/8192-768-C3-citation-v2-scoped-compact-yes-gpu99/default/working.jsonl": "f2e2b1cca4710d7680f253535f6ebe9269d58c94284f15abf15d9868f36d1164",
+    "runs/qwen3-vl-8b/8192-768-C3-concise-v1-scoped-compact-yes-gpu99/default/oracle.jsonl": "645b1015b0800b3246f83e258251c9147ca8a8cceb56b2fcd7312c8d2fbf37cf",
+    "runs/qwen3-vl-8b/8192-768-C3-fragments-copy-v1-scoped-compact-yes-gpu99/default/oracle.jsonl": "c7507dddfad98505882f7b58a34ea01a4d6df610a89d52590922d761066b70d9",
+    "runs/qwen3-vl-8b/8192-768-C3-fragments-id-v1-scoped-compact-yes-gpu99/default/oracle.jsonl": "00cc4d6e7983d4256cd11b38ee6d81a68eacc2033a3360629f769fa864c0d6ed"
+  },
+  "rules": {
+    "positive": {
+      "5": [
+        {
+          "name": "режим молотого кофе",
+          "doc": "MAN-62",
+          "claim": "(можно использ\\w*|допуска\\w*|можно готов\\w*).{0,45}молот\\w* кофе",
+          "source": "приготовление кофе из предварительно молотого кофе"
+        },
+        {
+          "name": "не более одной мерной ложки",
+          "doc": "MAN-62",
+          "claim": "(одн[ауой]+|1) мерн\\w+ ложк",
+          "source": "никогда не засыпайте более одной мерной ложки"
+        }
+      ],
+      "6": [
+        {
+          "name": "настройка температуры",
+          "doc": "MAN-62",
+          "claim": "(настрой\\w*|настра\\w*|задан\\w*|регулир\\w*).{0,28}температур|температур.{0,30}(высок|настрой|настра)",
+          "source": "задана слишком низкая температура|температура кофе.{0,45}(низк|средн|высок)"
+        },
+        {
+          "name": "прогрев чашки",
+          "doc": "MAN-62",
+          "claim": "(прогре\\w*|нагре\\w*|подогре\\w*|ополаск\\w*)\\s+чашк|чашк.{0,35}(прогре|нагре|подогре|ополаск)",
+          "source": "подогрейте чашки|чашки не были предварительно нагреты"
+        },
+        {
+          "name": "прогрев ополаскиванием",
+          "doc": "MAN-62",
+          "claim": "(нагре\\w*|прогре\\w*).{0,60}ополаскиван|ополаскиван.{0,60}(нагре|прогре)",
+          "source": "нагрейте.{0,55}ополаскиван|внутренняя система машины охла.{0,65}ополаскиван"
+        }
+      ],
+      "8": [
+        {
+          "name": "узел съёмный",
+          "doc": "MAN-70",
+          "claim": "(заварочн\\w+ (узел|блок).{0,36}(с[ъь]емн|вынима|снима|вынут)|вынима\\w*.{0,18}заварочн\\w+ (узел|блок))",
+          "source": "потяните заварочный узел наружу"
+        },
+        {
+          "name": "снимать только после выключения",
+          "doc": "MAN-70",
+          "claim": "(только при выключ|нельзя вынима\\w*.{0,15}(когда|при) (прибор )?включ|после (его |полного )?(отключ|выключ))",
+          "source": "нельзя вынимать, когда прибор включен"
+        },
+        {
+          "name": "кнопки расцепления",
+          "doc": "MAN-70",
+          "claim": "две цветн\\w+ кноп\\w+ расцепления",
+          "source": "две цветные кнопки расцепления"
+        },
+        {
+          "name": "фиксация PUSH",
+          "doc": "MAN-70",
+          "claim": "push",
+          "source": "push до щелчка"
+        }
+      ],
+      "10": [
+        {
+          "name": "удерживать кнопку молочного напитка",
+          "doc": "MAN-70",
+          "claim": "(удержива\\w*|нажм\\w*).{0,48}кнопк.{0,42}молочн|удержива\\w*.{0,45}молочн",
+          "source": "удерживайте кнопку, относящуюся к молочному"
+        },
+        {
+          "name": "переход между компонентами",
+          "doc": "MAN-70",
+          "claim": "(перв\\w+ компонент\\w*.{0,58}втор\\w+ компонент|одн\\w+ компонент\\w*.{0,40}друг\\w*)",
+          "source": "прекратится подача первого компонента и начнется подача второго"
+        },
+        {
+          "name": "сохранение объёма",
+          "doc": "MAN-70",
+          "claim": "(сохран\\w*|внес\\w*).{0,65}памят|памят.{0,35}сохран",
+          "source": "количество будет внесено в память"
+        }
+      ],
+      "4": [
+        {
+          "name": "керамическое покрытие",
+          "doc": "MAN-61",
+          "claim": "порист\\w+ матов\\w+ керамик|порист\\w+ матов\\w+ керамическ",
+          "source": "пористое матовое керамическое покрытие"
+        },
+        {
+          "name": "задняя, верхняя и боковые поверхности",
+          "doc": "MAN-61",
+          "claim": "задн.{0,50}верхн.{0,40}боков",
+          "source": "задняя стенка.{0,48}верхняя панель.{0,30}боковые стенки"
+        },
+        {
+          "name": "EcoClean",
+          "doc": "MAN-61",
+          "claim": "ecoclean",
+          "source": "программа ecoclean"
+        }
+      ],
+      "PB-L004": [
+        {
+          "name": "керамическое покрытие HJG",
+          "doc": "MAN-61",
+          "claim": "порист\\w+ матов\\w+ (керамик|керамическ)",
+          "source": "пористое матовое керамическое покрытие"
+        },
+        {
+          "name": "EcoClean HJG",
+          "doc": "MAN-61",
+          "claim": "ecoclean",
+          "source": "программа ecoclean"
+        }
+      ],
+      "PB-L038": [
+        {
+          "name": "сливная труба без засора",
+          "doc": "MAN-28",
+          "claim": "сливн\\w+ труб.{0,14}не засор",
+          "source": "сливная труба не засорена"
+        },
+        {
+          "name": "сливной фильтр без засора",
+          "doc": "MAN-28",
+          "claim": "сливн\\w+ фильтр.{0,14}не засор",
+          "source": "сливной фильтр не засорен"
+        },
+        {
+          "name": "шланг не перекручен",
+          "doc": "MAN-28",
+          "claim": "сливн\\w+ шланг.{0,25}не перекручен",
+          "source": "сливной шланг не перекручен и не передавлен"
+        },
+        {
+          "name": "правильное подключение шланга",
+          "doc": "MAN-28",
+          "claim": "сливн\\w+ шланг.{0,20}подключен правильно|правильно подключен.*сливн",
+          "source": "сливной шланг подключен правильно"
+        },
+        {
+          "name": "программа слива при отсутствии слива",
+          "doc": "MAN-28",
+          "claim": "программ.{0,32}слив",
+          "source": "выберите программу слива"
+        }
+      ],
+      "PB-L096": [
+        {
+          "name": "после каждого молочного напитка — Clean",
+          "doc": "MAN-68",
+          "claim": "после кажд\\w+ приготовлен\\w+ молочн\\w+ напитк",
+          "source": "после каждого приготовления молочного напитка.{0,75}clean"
+        },
+        {
+          "name": "установить ручку в Clean",
+          "doc": "MAN-68",
+          "claim": "поверн\\w+ ручк.{0,70}clean",
+          "source": "поверните ручку.{0,75}clean"
+        },
+        {
+          "name": "оставить кувшин в кофемашине",
+          "doc": "MAN-68",
+          "claim": "остав\\w+ кувшин.{0,35}машин",
+          "source": "оставьте кувшин для молока.{0,45}машин"
+        }
+      ],
+      "PB-L097": [
+        {
+          "name": "Espresso: 40 мл по умолчанию",
+          "doc": "MAN-71",
+          "claim": "espresso.{0,60}40 мл|40 мл.{0,60}espresso",
+          "source": "espresso 40 мл 20\\s*[–—-]\\s*180 мл"
+        },
+        {
+          "name": "Espresso: диапазон 20–180 мл",
+          "doc": "MAN-71",
+          "claim": "(espresso.{0,75})?20\\s*(мл\\s*)?([–—-]|до|по)\\s*180 мл",
+          "source": "espresso 40 мл 20\\s*[–—-]\\s*180 мл"
+        },
+        {
+          "name": "программирование My",
+          "doc": "MAN-71",
+          "claim": "(функц\\w*|кнопк\\w*|меню)\\s*[«\\\"]?my",
+          "source": "(функц\\w*|кнопк\\w*|меню)\\s*[«\\\"]?my"
+        }
+      ]
+    },
+    "unsupported": {
+      "14": [
+        {
+          "name": "зелёные квадраты без основания преобразованы в уровень 4",
+          "doc": "MAN-71",
+          "claim": "(четыр|4).{0,10}зелен.{0,105}(уров\\w+.{0,19}4|равен.{0,19}4|на 4)",
+          "source": "1, 2, 3 или 4 красных квадратика"
+        }
+      ],
+      "6": [
+        {
+          "name": "настройка подменена гарантией горячего напитка",
+          "doc": "MAN-62",
+          "claim": "(соответствует (горячему|высокой)|гарантир\\w*.{0,35}горяч|всегда.{0,35}горяч|обеспечива\\w*.{0,35}горяч)",
+          "source": "задана слишком низкая температура"
+        }
+      ],
+      "PB-L020": [
+        {
+          "name": "1 м взят из инструкции кондиционера",
+          "doc": "MAN-78",
+          "claim": "зазор.{0,80}(1|один) м\\b",
+          "source": "верхней поверхности агрегата составляет 1 м"
+        },
+        {
+          "name": "условие про столешницу взято из другой инструкции",
+          "doc": "MAN-31",
+          "claim": "столешниц.{0,65}закрыт.{0,30}планк",
+          "source": "зазор между столешницей и прибором не должен быть закрыт"
+        }
+      ],
+      "PB-L097": [
+        {
+          "name": "20–80 мл взято из таблицы другой модели",
+          "doc": "MAN-68",
+          "claim": "20\\s*(мл\\s*)?([–—-]|до|по)\\s*80 мл",
+          "source": "espresso 40 мл 20\\s*[–—-]\\s*80 мл"
+        }
+      ],
+      "PB-L004": [
+        {
+          "name": "программы мультиварки приписаны духовке Bosch",
+          "doc": "MAN-22",
+          "claim": "мастерш\\w* лайт|автоподогрев|70\\s*[–—-]\\s*75|на пару|йогурт.{0,18}макарон",
+          "source": "автоматических программ"
+        }
+      ]
+    }
+  }
+}

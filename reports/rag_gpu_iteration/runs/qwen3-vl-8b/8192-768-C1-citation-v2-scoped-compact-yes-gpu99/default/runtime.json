@@ -1,0 +1,24 @@
+{
+  "repository": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+  "model_revision": "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+  "weights": {
+    "Qwen3VL-8B-Instruct-Q4_K_M.gguf": "67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2"
+  },
+  "backend_revision": "7b9a6d7ec0d29416186e768d3e8c3800f7f06821",
+  "server_sha256": "c50a076eb2007a396e6c7345f1862b0a340fcc497d13ddb2abeccc567bad2680",
+  "chat_template": "9d879ef91075acbfb2df7e441fd79d60bacfca989cf6d511d2af45c681e94f10",
+  "quantization": "Q4_K_M",
+  "device": "CUDA",
+  "server_context": 8192,
+  "context_window": 8192,
+  "max_output_tokens": 768,
+  "strategy": "C1",
+  "prompt": "citation-v2",
+  "decoding": "scoped",
+  "citation_format": "compact",
+  "repair": true,
+  "gpu_layers_requested": 99,
+  "parallel_slots": 1,
+  "diagnostic_protocol_sha256": "cf704a5c7aea51e90bfd602f4776421a40a13b4cc2d9677f3336347977b2d0bf",
+  "multimodal_projector": false
+}

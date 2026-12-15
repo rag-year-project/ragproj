@@ -1,0 +1,1510 @@
+{
+  "cases": {
+    "PB-N09-2": {
+      "split": "development",
+      "modality": "Table",
+      "query": {
+        "text": "Как меняется работа компрессора и вентилятора наружного блока Vitocal 150-A/151-A в малошумном режиме?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-9_Viessmann_Vitocal_150-A_151-A_p109",
+        "anchor": "Outdoor unit low-noise mode",
+        "verbatim_normalized_match": true,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": "nfiguration explanations and references low-noise mode outdoor unit low-noise mode: during low-noise mode, the compressor and fan are operated at reduced speed. ■function e",
+        "whitespace_free_excerpt": null,
+        "text_source": "pymupdf",
+        "text_language": "en",
+        "physical_doc_page": [
+          "MAN-9",
+          109
+        ]
+      },
+      "catalogue": {
+        "brand": "Viessmann",
+        "model": "Vitocal 150-A / 151-A",
+        "category": "Тепловой насос / Климат-система"
+      },
+      "routing_profile": {
+        "brand": "Viessmann",
+        "category": "Тепловой насос / Климат-система",
+        "metadata_status": "manifest_not_independently_verified"
+      },
+      "literal_aliases_in_question": [
+        {
+          "alias": "vitocal150a151a",
+          "doc_id": "MAN-9",
+          "kind": "catalog_label",
+          "status": "catalogue_only"
+        }
+      ],
+      "shared_page_words": [
+        "a"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-78",
+              "MAN-80",
+              "MAN-30",
+              "MAN-31"
+            ],
+            "man_rank": 40,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Как меняется работа компрессора и вентилятора наружного блока Vitocal 150-A/151-A в малошумном режиме?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-78",
+              "MAN-80",
+              "MAN-30",
+              "MAN-31"
+            ],
+            "man_rank": 40,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 286,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-80",
+              "MAN-78",
+              "MAN-84",
+              "MAN-82"
+            ],
+            "man_rank": 48,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Как меняется работа компрессора и вентилятора наружного блока Vitocal 150-A/151-A в малошумном режиме?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-79",
+              "MAN-80",
+              "MAN-78",
+              "MAN-84",
+              "MAN-82"
+            ],
+            "man_rank": 48,
+            "page_rank": 3197,
+            "top10_hit": false,
+            "returned_pages": 3771,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-78",
+              "MAN-80",
+              "MAN-30",
+              "MAN-31"
+            ],
+            "man_rank": 40,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Как меняется работа компрессора и вентилятора наружного блока Vitocal 150-A/151-A в малошумном режиме?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-78",
+              "MAN-80",
+              "MAN-30",
+              "MAN-31"
+            ],
+            "man_rank": 40,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 325,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "Как меняется работа компрессора и вентилятора наружного блока Vitocal 150-A/151-A в малошумном режиме?",
+            "brand": "",
+            "category": "",
+            "model": "Vitocal 150-A/151-A"
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-9",
+            "MAN-79",
+            "MAN-78",
+            "MAN-80",
+            "MAN-30"
+          ],
+          "man_rank": 1,
+          "page_rank": 403,
+          "top10_hit": false,
+          "returned_pages": 429,
+          "effective_man_count": 5,
+          "model_status": "catalogue_or_conflict",
+          "failure_stage": "page_ranking_below_cutoff"
+        },
+        "wording_only": {
+          "query": {
+            "text": "Vitocal 150-A/151-A: компрессор и вентилятор в малошумном режиме.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": false,
+          "top5_man": [
+            "MAN-79",
+            "MAN-78",
+            "MAN-30",
+            "MAN-31",
+            "MAN-59"
+          ],
+          "man_rank": 12,
+          "page_rank": null,
+          "top10_hit": false,
+          "returned_pages": 308,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "document_routing"
+        }
+      }
+    },
+    "PB-N12-2": {
+      "split": "validation",
+      "modality": "Text",
+      "query": {
+        "text": "Как часто инструкция Remeha Avanta Plus рекомендует осмотр? Какой результат измерения тока ионизации указан как повод для обслуживания?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-12_Remeha_Avanta_Plus_Combi_p043",
+        "anchor": "lower than 3 or higher than 9",
+        "verbatim_normalized_match": true,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": "ry out maintenance if the ionisation read-out value is lower than 3 or higher than 9μa. only remeha spare parts/materials should be used. all service and maintenance must be ",
+        "whitespace_free_excerpt": null,
+        "text_source": "pymupdf",
+        "text_language": "en",
+        "physical_doc_page": [
+          "MAN-12",
+          43
+        ]
+      },
+      "catalogue": {
+        "brand": "Remeha",
+        "model": "Avanta Plus Combi",
+        "category": "Газовый котел / Водонагреватель"
+      },
+      "routing_profile": {
+        "brand": "Remeha",
+        "category": "Газовый котел / Водонагреватель",
+        "metadata_status": "manifest_not_independently_verified"
+      },
+      "literal_aliases_in_question": [],
+      "shared_page_words": [
+        "avanta",
+        "plus",
+        "remeha"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-29",
+              "MAN-84",
+              "MAN-80",
+              "MAN-82"
+            ],
+            "man_rank": 39,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Как часто инструкция Remeha Avanta Plus рекомендует осмотр? Какой результат измерения тока ионизации указан как повод для обслуживания?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-29",
+              "MAN-84",
+              "MAN-80",
+              "MAN-82"
+            ],
+            "man_rank": 39,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 116,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-84",
+              "MAN-80",
+              "MAN-79",
+              "MAN-82",
+              "MAN-64"
+            ],
+            "man_rank": 29,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Как часто инструкция Remeha Avanta Plus рекомендует осмотр? Какой результат измерения тока ионизации указан как повод для обслуживания?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-84",
+              "MAN-80",
+              "MAN-79",
+              "MAN-82",
+              "MAN-64"
+            ],
+            "man_rank": 29,
+            "page_rank": 629,
+            "top10_hit": false,
+            "returned_pages": 3994,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-29",
+              "MAN-84",
+              "MAN-80",
+              "MAN-82"
+            ],
+            "man_rank": 39,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Как часто инструкция Remeha Avanta Plus рекомендует осмотр? Какой результат измерения тока ионизации указан как повод для обслуживания?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-79",
+              "MAN-29",
+              "MAN-84",
+              "MAN-80",
+              "MAN-82"
+            ],
+            "man_rank": 39,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 119,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "Как часто инструкция Avanta Plus рекомендует осмотр? Какой результат измерения тока ионизации указан как повод для обслуживания?",
+            "brand": "Remeha",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-12"
+          ],
+          "man_rank": 1,
+          "page_rank": 15,
+          "top10_hit": false,
+          "returned_pages": 64,
+          "effective_man_count": 1,
+          "model_status": "unspecified",
+          "failure_stage": "page_ranking_below_cutoff"
+        },
+        "wording_only": {
+          "query": {
+            "text": "Remeha Avanta Plus: периодичность осмотра и ток ионизации для обслуживания.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": false,
+          "top5_man": [
+            "MAN-84",
+            "MAN-78",
+            "MAN-80",
+            "MAN-65",
+            "MAN-79"
+          ],
+          "man_rank": 20,
+          "page_rank": null,
+          "top10_hit": false,
+          "returned_pages": 247,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "document_routing"
+        }
+      }
+    },
+    "PB-N13-2": {
+      "split": "development",
+      "modality": "Text",
+      "query": {
+        "text": "Можно ли совместить Extra Dry с циклом Rinse у Bosch SHSM63/SHS863, и за счёт чего Extra Dry сушит лучше?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-13_Bosch_Dishwasher_SHSM63_SHS863_p030",
+        "anchor": "Used in combination with a wash cycle (except Rinse)",
+        "verbatim_normalized_match": true,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": "ycle time and energy usage may be increased. extra dry used in combination with a wash cycle (except rinse), the extra dry option raises the temperature and extends the drying time to further enhan",
+        "whitespace_free_excerpt": null,
+        "text_source": "pymupdf",
+        "text_language": "en",
+        "physical_doc_page": [
+          "MAN-13",
+          30
+        ]
+      },
+      "catalogue": {
+        "brand": "Bosch",
+        "model": "Dishwasher SHSM63 / SHS863",
+        "category": "Посудомоечная машина"
+      },
+      "routing_profile": {
+        "brand": "Bosch",
+        "category": "Посудомоечная машина",
+        "metadata_status": "manifest_not_independently_verified"
+      },
+      "literal_aliases_in_question": [
+        {
+          "alias": "shs863",
+          "doc_id": "MAN-13",
+          "kind": "series",
+          "status": "documented_scope"
+        },
+        {
+          "alias": "shsm63",
+          "doc_id": "MAN-13",
+          "kind": "series",
+          "status": "documented_scope"
+        }
+      ],
+      "shared_page_words": [
+        "dry",
+        "extra",
+        "rinse"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-59",
+              "MAN-65",
+              "MAN-18",
+              "MAN-71",
+              "MAN-14"
+            ],
+            "man_rank": 6,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Можно ли совместить Extra Dry с циклом Rinse у Bosch SHSM63/SHS863, и за счёт чего Extra Dry сушит лучше?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-59",
+              "MAN-65",
+              "MAN-18",
+              "MAN-71",
+              "MAN-14"
+            ],
+            "man_rank": 6,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 238,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-73",
+              "MAN-65",
+              "MAN-29",
+              "MAN-59",
+              "MAN-28"
+            ],
+            "man_rank": 32,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Можно ли совместить Extra Dry с циклом Rinse у Bosch SHSM63/SHS863, и за счёт чего Extra Dry сушит лучше?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-73",
+              "MAN-65",
+              "MAN-29",
+              "MAN-59",
+              "MAN-28"
+            ],
+            "man_rank": 32,
+            "page_rank": 22,
+            "top10_hit": false,
+            "returned_pages": 3963,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-59",
+              "MAN-65",
+              "MAN-18",
+              "MAN-71",
+              "MAN-14"
+            ],
+            "man_rank": 6,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "Можно ли совместить Extra Dry с циклом Rinse у Bosch SHSM63/SHS863, и за счёт чего Extra Dry сушит лучше?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-59",
+              "MAN-65",
+              "MAN-18",
+              "MAN-71",
+              "MAN-14"
+            ],
+            "man_rank": 6,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 245,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "Можно ли совместить Extra Dry с циклом Rinse у SHSM63/SHS863, и за счёт чего Extra Dry сушит лучше?",
+            "brand": "Bosch",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-59",
+            "MAN-18",
+            "MAN-14",
+            "MAN-13",
+            "MAN-61"
+          ],
+          "man_rank": 4,
+          "page_rank": 6,
+          "top10_hit": true,
+          "returned_pages": 185,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": null
+        },
+        "wording_only": {
+          "query": {
+            "text": "Bosch SHSM63/SHS863: Extra Dry вместе с Rinse и улучшение сушки.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": false,
+          "top5_man": [
+            "MAN-59",
+            "MAN-18",
+            "MAN-32",
+            "MAN-61",
+            "MAN-29"
+          ],
+          "man_rank": 9,
+          "page_rank": null,
+          "top10_hit": false,
+          "returned_pages": 210,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "document_routing"
+        }
+      }
+    },
+    "PB-N15-1": {
+      "split": "validation",
+      "modality": "Image",
+      "query": {
+        "text": "На схеме PowerBoost для панели Bosch PIE…B… какие зоны входят в группу 2?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-15_Bosch_Dishwasher_Series_800_p014",
+        "anchor": "PowerBoost function",
+        "verbatim_normalized_match": true,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": "en powerboost function 14 vpowerboost function power boost f unct i onthe powerboost function enables you to hea",
+        "whitespace_free_excerpt": null,
+        "text_source": "pymupdf_cleaned",
+        "text_language": "en",
+        "physical_doc_page": [
+          "MAN-15",
+          14
+        ]
+      },
+      "catalogue": {
+        "brand": "Bosch",
+        "model": "Dishwasher Series 800",
+        "category": "Посудомоечная машина"
+      },
+      "routing_profile": {
+        "brand": "Bosch",
+        "category": "Варочная панель",
+        "metadata_status": "source_category_conflict"
+      },
+      "literal_aliases_in_question": [
+        {
+          "alias": "pieb",
+          "doc_id": "MAN-15",
+          "kind": "series",
+          "status": "documented_scope"
+        }
+      ],
+      "shared_page_words": [
+        "2",
+        "powerboost"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-30",
+              "MAN-31",
+              "MAN-69",
+              "MAN-5",
+              "MAN-27"
+            ],
+            "man_rank": 6,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "На схеме PowerBoost для панели Bosch PIE…B… какие зоны входят в группу 2?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-30",
+              "MAN-31",
+              "MAN-69",
+              "MAN-5",
+              "MAN-27"
+            ],
+            "man_rank": 6,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 383,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-68",
+              "MAN-5",
+              "MAN-66",
+              "MAN-70",
+              "MAN-59"
+            ],
+            "man_rank": 39,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "На схеме PowerBoost для панели Bosch PIE…B… какие зоны входят в группу 2?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-5",
+              "MAN-66",
+              "MAN-70",
+              "MAN-59"
+            ],
+            "man_rank": 39,
+            "page_rank": 140,
+            "top10_hit": false,
+            "returned_pages": 4246,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-30",
+              "MAN-31",
+              "MAN-69",
+              "MAN-5",
+              "MAN-27"
+            ],
+            "man_rank": 6,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "На схеме PowerBoost для панели Bosch PIE…B… какие зоны входят в группу 2?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-30",
+              "MAN-31",
+              "MAN-69",
+              "MAN-5",
+              "MAN-27"
+            ],
+            "man_rank": 6,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 409,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "На схеме PowerBoost для панели PIE…B… какие зоны входят в группу 2?",
+            "brand": "Bosch",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-15",
+            "MAN-59",
+            "MAN-61",
+            "MAN-45",
+            "MAN-41"
+          ],
+          "man_rank": 1,
+          "page_rank": 1,
+          "top10_hit": true,
+          "returned_pages": 182,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": null
+        },
+        "wording_only": {
+          "query": {
+            "text": "Bosch PIE…B…: зоны группы 2 на схеме PowerBoost.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-30",
+            "MAN-31",
+            "MAN-15",
+            "MAN-5",
+            "MAN-42"
+          ],
+          "man_rank": 3,
+          "page_rank": 5,
+          "top10_hit": true,
+          "returned_pages": 234,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": null
+        }
+      }
+    },
+    "PB-N48-2": {
+      "split": "validation",
+      "modality": "Table",
+      "query": {
+        "text": "У Bosch TDA23…GB какая ступень регулятора пара соответствует температуре с двумя точками и какая — режиму от трёх точек до max?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-48_Bosch_TDA23_GB_p002",
+        "anchor": "Steam Regulator Setting",
+        "verbatim_normalized_match": true,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": "am will automatically be produced: temperature setting steam regulator setting ••• to “max” 2 •• 1",
+        "whitespace_free_excerpt": null,
+        "text_source": "pymupdf",
+        "text_language": "en",
+        "physical_doc_page": [
+          "MAN-48",
+          2
+        ]
+      },
+      "catalogue": {
+        "brand": "Bosch",
+        "model": "TDA23…GB",
+        "category": "Паровой утюг"
+      },
+      "routing_profile": {
+        "brand": "Bosch",
+        "category": "Паровой утюг",
+        "metadata_status": "manifest_not_independently_verified"
+      },
+      "literal_aliases_in_question": [
+        {
+          "alias": "tda23gb",
+          "doc_id": "MAN-48",
+          "kind": "series",
+          "status": "documented_scope"
+        }
+      ],
+      "shared_page_words": [
+        "max"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-27",
+              "MAN-31",
+              "MAN-5",
+              "MAN-79",
+              "MAN-66"
+            ],
+            "man_rank": 55,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "У Bosch TDA23…GB какая ступень регулятора пара соответствует температуре с двумя точками и какая — режиму от трёх точек до max?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-27",
+              "MAN-31",
+              "MAN-5",
+              "MAN-79",
+              "MAN-66"
+            ],
+            "man_rank": 55,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 154,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-5",
+              "MAN-79",
+              "MAN-81",
+              "MAN-82",
+              "MAN-80"
+            ],
+            "man_rank": 48,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "У Bosch TDA23…GB какая ступень регулятора пара соответствует температуре с двумя точками и какая — режиму от трёх точек до max?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-5",
+              "MAN-79",
+              "MAN-81",
+              "MAN-82",
+              "MAN-80"
+            ],
+            "man_rank": 48,
+            "page_rank": 1842,
+            "top10_hit": false,
+            "returned_pages": 2417,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": false,
+            "target_in_top5_man": false,
+            "top5_man": [
+              "MAN-27",
+              "MAN-31",
+              "MAN-5",
+              "MAN-79",
+              "MAN-66"
+            ],
+            "man_rank": 55,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "У Bosch TDA23…GB какая ступень регулятора пара соответствует температуре с двумя точками и какая — режиму от трёх точек до max?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": false,
+            "top5_man": [
+              "MAN-27",
+              "MAN-31",
+              "MAN-5",
+              "MAN-79",
+              "MAN-66"
+            ],
+            "man_rank": 55,
+            "page_rank": null,
+            "top10_hit": false,
+            "returned_pages": 171,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "document_routing"
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "У TDA23…GB какая ступень регулятора пара соответствует температуре с двумя точками и какая — режиму от трёх точек до max?",
+            "brand": "Bosch",
+            "category": "",
+            "model": "TDA23…GB"
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-48",
+            "MAN-59",
+            "MAN-61",
+            "MAN-45",
+            "MAN-18"
+          ],
+          "man_rank": 1,
+          "page_rank": 2,
+          "top10_hit": true,
+          "returned_pages": 2,
+          "effective_man_count": 1,
+          "model_status": "confirmed",
+          "failure_stage": null
+        },
+        "wording_only": {
+          "query": {
+            "text": "Bosch TDA23…GB: регулятор пара, две точки и три точки до max.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": false,
+          "top5_man": [
+            "MAN-27",
+            "MAN-62",
+            "MAN-31",
+            "MAN-66",
+            "MAN-69"
+          ],
+          "man_rank": 53,
+          "page_rank": null,
+          "top10_hit": false,
+          "returned_pages": 335,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "document_routing"
+        }
+      }
+    },
+    "PB-N64-1": {
+      "split": "development",
+      "modality": "Image",
+      "query": {
+        "text": "На схеме De’Longhi Eletta Ultra под каким номером показан красный выступ на решётке и о чём он сообщает?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p007",
+        "anchor": "Индикатор уровня воды в поддоне для сбора капель",
+        "verbatim_normalized_match": false,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": null,
+        "whitespace_free_excerpt": "поддонаa22.поддондлясборакапельa23.индикаторуровняводывподдонедлясборакапельa14a15a16a17a23a18a19a20a21a22a3a10",
+        "text_source": "pymupdf",
+        "text_language": "ru",
+        "physical_doc_page": [
+          "MAN-64",
+          7
+        ]
+      },
+      "catalogue": {
+        "brand": "De'Longhi",
+        "model": "Eletta Explore ECAM470.85.MB",
+        "category": "Кофемашина"
+      },
+      "routing_profile": {
+        "brand": "De'Longhi",
+        "category": "Кофемашина",
+        "metadata_status": "manifest_not_independently_verified"
+      },
+      "literal_aliases_in_question": [
+        {
+          "alias": "elettaultra",
+          "doc_id": "MAN-64",
+          "kind": "commercial_name",
+          "status": "documented_scope"
+        }
+      ],
+      "shared_page_words": [
+        "и"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": true,
+            "top5_man": [
+              "MAN-61",
+              "MAN-64",
+              "MAN-59",
+              "MAN-71",
+              "MAN-62"
+            ],
+            "man_rank": 2,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "На схеме De’Longhi Eletta Ultra под каким номером показан красный выступ на решётке и о чём он сообщает?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-61",
+              "MAN-64",
+              "MAN-59",
+              "MAN-71",
+              "MAN-62"
+            ],
+            "man_rank": 2,
+            "page_rank": 218,
+            "top10_hit": false,
+            "returned_pages": 326,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": true,
+            "top5_man": [
+              "MAN-59",
+              "MAN-61",
+              "MAN-64",
+              "MAN-65",
+              "MAN-82"
+            ],
+            "man_rank": 3,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "На схеме De’Longhi Eletta Ultra под каким номером показан красный выступ на решётке и о чём он сообщает?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-59",
+              "MAN-61",
+              "MAN-64",
+              "MAN-65",
+              "MAN-82"
+            ],
+            "man_rank": 3,
+            "page_rank": 207,
+            "top10_hit": false,
+            "returned_pages": 4040,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": true,
+            "top5_man": [
+              "MAN-61",
+              "MAN-64",
+              "MAN-59",
+              "MAN-71",
+              "MAN-62"
+            ],
+            "man_rank": 2,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "На схеме De’Longhi Eletta Ultra под каким номером показан красный выступ на решётке и о чём он сообщает?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-61",
+              "MAN-64",
+              "MAN-59",
+              "MAN-71",
+              "MAN-62"
+            ],
+            "man_rank": 2,
+            "page_rank": 33,
+            "top10_hit": false,
+            "returned_pages": 335,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "На схеме Eletta Ultra под каким номером показан красный выступ на решётке и о чём он сообщает?",
+            "brand": "De'Longhi",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-65",
+            "MAN-64",
+            "MAN-70",
+            "MAN-71",
+            "MAN-69"
+          ],
+          "man_rank": 2,
+          "page_rank": 241,
+          "top10_hit": false,
+          "returned_pages": 399,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "page_ranking_below_cutoff"
+        },
+        "wording_only": {
+          "query": {
+            "text": "De’Longhi Eletta Ultra: номер и назначение красного выступа на решётке.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-59",
+            "MAN-61",
+            "MAN-64",
+            "MAN-66",
+            "MAN-81"
+          ],
+          "man_rank": 3,
+          "page_rank": 139,
+          "top10_hit": false,
+          "returned_pages": 211,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "page_ranking_below_cutoff"
+        }
+      }
+    },
+    "PB-N65-2": {
+      "split": "development",
+      "modality": "Mixed",
+      "query": {
+        "text": "У De’Longhi PrimaDonna Aromatic какая деталь на схеме кувшина показана на самом конце изогнутого носика и к какому варианту LatteCrema она относится?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "evidence": {
+        "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p010",
+        "anchor": "Удлинитель узла подачи молока",
+        "verbatim_normalized_match": true,
+        "match_after_whitespace_removal": true,
+        "canonical_excerpt": ". узел подачи latte crema (регулируемый по высоте) e4. удлинитель узла подачи молока (только для latte crema hot) e5. соединитель-муфта для кувшина для молока (снимается для ",
+        "whitespace_free_excerpt": null,
+        "text_source": "pymupdf",
+        "text_language": "ru",
+        "physical_doc_page": [
+          "MAN-65",
+          10
+        ]
+      },
+      "catalogue": {
+        "brand": "De'Longhi",
+        "model": "PrimaDonna Class ECAM630.75.TSM",
+        "category": "Кофемашина"
+      },
+      "routing_profile": {
+        "brand": "De'Longhi",
+        "category": "Кофемашина",
+        "metadata_status": "manifest_not_independently_verified"
+      },
+      "literal_aliases_in_question": [],
+      "shared_page_words": [
+        "кувшина"
+      ],
+      "methods": {
+        "bm25": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-65",
+              "MAN-64",
+              "MAN-63",
+              "MAN-71"
+            ],
+            "man_rank": 2,
+            "page_rank_at_10": null,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "У De’Longhi PrimaDonna Aromatic какая деталь на схеме кувшина показана на самом конце изогнутого носика и к какому варианту LatteCrema она относится?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-65",
+              "MAN-64",
+              "MAN-63",
+              "MAN-71"
+            ],
+            "man_rank": 2,
+            "page_rank": 183,
+            "top10_hit": false,
+            "returned_pages": 349,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "tfidf": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-65",
+              "MAN-64",
+              "MAN-70",
+              "MAN-63"
+            ],
+            "man_rank": 2,
+            "page_rank_at_10": null,
+            "effective_man_count": 84,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "У De’Longhi PrimaDonna Aromatic какая деталь на схеме кувшина показана на самом конце изогнутого носика и к какому варианту LatteCrema она относится?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-65",
+              "MAN-64",
+              "MAN-70",
+              "MAN-63"
+            ],
+            "man_rank": 2,
+            "page_rank": 30,
+            "top10_hit": false,
+            "returned_pages": 4374,
+            "effective_man_count": 84,
+            "model_status": "unspecified",
+            "failure_stage": "page_ranking_below_cutoff"
+          }
+        },
+        "e5": {
+          "archived": {
+            "target_in_effective_scope": true,
+            "target_in_top5_man": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-65",
+              "MAN-64",
+              "MAN-63",
+              "MAN-71"
+            ],
+            "man_rank": 2,
+            "page_rank_at_10": 2,
+            "effective_man_count": 5,
+            "model_status": "unspecified"
+          },
+          "same_configuration_deep": {
+            "query": {
+              "text": "У De’Longhi PrimaDonna Aromatic какая деталь на схеме кувшина показана на самом конце изогнутого носика и к какому варианту LatteCrema она относится?",
+              "brand": "",
+              "category": "",
+              "model": ""
+            },
+            "target_in_effective_scope": true,
+            "top5_man": [
+              "MAN-68",
+              "MAN-65",
+              "MAN-64",
+              "MAN-63",
+              "MAN-71"
+            ],
+            "man_rank": 2,
+            "page_rank": 2,
+            "top10_hit": true,
+            "returned_pages": 357,
+            "effective_man_count": 5,
+            "model_status": "unspecified",
+            "failure_stage": null
+          }
+        }
+      },
+      "bm25_diagnostics": {
+        "user_text_metadata": {
+          "query": {
+            "text": "У PrimaDonna Aromatic какая деталь на схеме кувшина показана на самом конце изогнутого носика и к какому варианту LatteCrema она относится?",
+            "brand": "De'Longhi",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-68",
+            "MAN-64",
+            "MAN-65",
+            "MAN-63",
+            "MAN-62"
+          ],
+          "man_rank": 3,
+          "page_rank": 168,
+          "top10_hit": false,
+          "returned_pages": 443,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "page_ranking_below_cutoff"
+        },
+        "wording_only": {
+          "query": {
+            "text": "De’Longhi PrimaDonna Aromatic: деталь на конце носика и вариант LatteCrema.",
+            "brand": "",
+            "category": "",
+            "model": ""
+          },
+          "target_in_effective_scope": true,
+          "top5_man": [
+            "MAN-65",
+            "MAN-64",
+            "MAN-68",
+            "MAN-63",
+            "MAN-75"
+          ],
+          "man_rank": 1,
+          "page_rank": 155,
+          "top10_hit": false,
+          "returned_pages": 373,
+          "effective_man_count": 5,
+          "model_status": "unspecified",
+          "failure_stage": "page_ranking_below_cutoff"
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "gpu_study": "be08a66b46b7b46415686fbf4b1d6cfce6faf43b4519fec4c2e98c215cfa9cff",
+    "open_rankings": "1af86cf9f1303e0c87aa0c296de0464e1c49dd77ce7fa75c9d1de20a9ce3e103",
+    "question_bank": "3c3b9afff4241809248b02c4f5962c399c06a35c0147277ab161146d26ab656a",
+    "chunks": "deeb1181ad60145ca79f87b4b7e3e312efdf6a066422ce23a497446ee22d095e",
+    "pages": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73"
+  },
+  "methodology": "Семь открытых якорей из BM25 C3 GPU-среза. Полное ранжирование в прежней эффективной области, сначала сверены top-10 и области. Два отдельных диагностических варианта BM25 использовали только видимый вопрос, без документных эталонов. Это post-hoc срез."
+}

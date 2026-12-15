@@ -1,0 +1,8 @@
+{
+  "model": "bge-m3-q8_0",
+  "device": "CPU",
+  "embedding_dimension": 1024,
+  "same_topic_cosine": 0.9399033630739515,
+  "unrelated_cosine": 0.32638290629157085,
+  "sanity_passed": true
+}

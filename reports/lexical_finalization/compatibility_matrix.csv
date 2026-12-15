@@ -1,0 +1,13 @@
+pr,head,base_or_pr_parent,isolated_merge,interface_status,action_before_main
+1,aad7be89,EDA,passed,EDA reports and bank available,none_for_lexical
+2,dfbb7cbd,OCR,passed,historical pages preserved,none_for_lexical
+none,ef2af538,corpus-v2,passed,canonical page keys,keep pinned release
+5,56cb851b,corpus-v2,passed,metadata and table sidecars,none_for_lexical
+6,932a0b4a,corpus-v2.1,passed,profile and model index,none_for_lexical
+7,355525e0,corpus-v2.2,passed,section and E7 sidecars,none_for_lexical
+3,3ef14574,lexical core,resolved_in_worktree,README and uv.lock conflict,agree shared README and lockfile
+4,33fde96c,lexical evaluation,passed,archived confirmed results preserved,none_for_lexical
+8,36839938,lexical v3,passed,rankings and archive verified,none_for_lexical
+9,63408240,EDA,resolved_in_worktree,precomputed E5 vectors usable,agree dense script entry point and pin encoder stack
+10,d1cbb98f,corpus-v2.2,passed,181 rows and alternative evidence parsed,confirm preliminary benchmark and keep model route separate
+11,e2bc9c6b,corpus-v2.3,resolved_in_worktree,canon and chunks verified,agree README and explicit historical E7 materialization

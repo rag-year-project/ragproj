@@ -1,0 +1,16 @@
+{
+  "version": "2.1.0-candidate",
+  "base_sha256": "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73",
+  "documents": 85,
+  "physical_pages": 5022,
+  "contextualized_pages": 4969,
+  "table_attempts": {
+    "no_eligible_grid": 413,
+    "candidate_grid": 567
+  },
+  "table_candidates": {
+    "pymupdf_grid": 686,
+    "tesseract_words_on_native_grid": 2
+  },
+  "table_candidate_pages": 567
+}

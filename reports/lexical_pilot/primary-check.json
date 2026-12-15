@@ -1,0 +1,1992 @@
+{
+  "format_version": 1,
+  "started_at_utc": "2026-12-06T12:05:20+00:00",
+  "mode": "global",
+  "score_confirmed": true,
+  "top_k": 10,
+  "corpus_revision": "dfbb7cbde06b3d43cf35233b0660d0ce8f858c7f",
+  "code_revision": "8828a9335b459976b0bc105b70f3d920fb895dd5",
+  "hashes": {
+    "manifest": "892cc1a2048b1366c47ec7bae88f0c1913fecaf065f8026c443ee68f980e0d15",
+    "pages": "4b8a81a6bad0a93d8df4f19a2f798bca24b35739f57f8f670183f8bd2c9812d1",
+    "benchmark": "71b8d144aa8afa0c24c0e8fab5321ec582cc1fd1d9bad05f861019cde8bb8e0c"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "rank-bm25": "0.2.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0"
+  },
+  "documents": 85,
+  "pages": 5022,
+  "benchmark_size": 10,
+  "confirmed_questions": 10,
+  "models": {
+    "bm25": {
+      "parameters": {
+        "k1": 1.5,
+        "b": 0.75,
+        "epsilon": 0.25
+      },
+      "index_build_ns": 596706126,
+      "indexed_pages": 4971,
+      "summary": {
+        "evaluated_questions": 10,
+        "unjudged_questions": 0,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.1,
+        "mrr_at_10": 0.01111111111111111
+      },
+      "median_query_ns": 23560098.0,
+      "queries": [
+        {
+          "q_id": "1",
+          "question": "Какая именно очистка у этой модели духового шкафа?",
+          "annotation_status": "confirmed",
+          "query_ns": 24810992,
+          "relevant_pages": [
+            [
+              "MAN-59",
+              19
+            ],
+            [
+              "MAN-59",
+              20
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-59",
+              "page_num": 8,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p008",
+              "rank": 1,
+              "score": 19.998514148937726
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 73,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p073",
+              "rank": 2,
+              "score": 16.358940537900825
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 13,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p013",
+              "rank": 3,
+              "score": 15.003525224637693
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 7,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p007",
+              "rank": 4,
+              "score": 13.684977733858666
+            },
+            {
+              "doc_id": "MAN-61",
+              "page_num": 21,
+              "page_id": "MAN-61_Bosch-HJG852YS0_instr_p021",
+              "rank": 5,
+              "score": 13.578871869300015
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 23,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p023",
+              "rank": 6,
+              "score": 13.171039868951466
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 80,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p080",
+              "rank": 7,
+              "score": 12.85528337494724
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 26,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p026",
+              "rank": 8,
+              "score": 12.404144345194645
+            },
+            {
+              "doc_id": "MAN-83",
+              "page_num": 396,
+              "page_id": "MAN-83_Boneco_U350_p396",
+              "rank": 9,
+              "score": 12.239423320919283
+            },
+            {
+              "doc_id": "MAN-61",
+              "page_num": 29,
+              "page_id": "MAN-61_Bosch-HJG852YS0_instr_p029",
+              "rank": 10,
+              "score": 11.967782182362724
+            }
+          ]
+        },
+        {
+          "q_id": "3",
+          "question": "Здравствуйте! Есть ли функция свч?",
+          "annotation_status": "confirmed",
+          "query_ns": 17311634,
+          "relevant_pages": [
+            [
+              "MAN-61",
+              6
+            ],
+            [
+              "MAN-61",
+              7
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-26",
+              "page_num": 5,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p005",
+              "rank": 1,
+              "score": 10.97013647334336
+            },
+            {
+              "doc_id": "MAN-74",
+              "page_num": 70,
+              "page_id": "MAN-74_Xiaomi_Robot_Vacuum_S10plus_p070",
+              "rank": 2,
+              "score": 10.866669816372823
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 66,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p066",
+              "rank": 3,
+              "score": 10.711342197618617
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 58,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p058",
+              "rank": 4,
+              "score": 10.239979592252572
+            },
+            {
+              "doc_id": "MAN-26",
+              "page_num": 12,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p012",
+              "rank": 5,
+              "score": 9.946981277520571
+            },
+            {
+              "doc_id": "MAN-31",
+              "page_num": 35,
+              "page_id": "MAN-31_Electrolux_EIS62443_p035",
+              "rank": 6,
+              "score": 9.856376650951429
+            },
+            {
+              "doc_id": "MAN-78",
+              "page_num": 26,
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p026",
+              "rank": 7,
+              "score": 8.973453392189924
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 57,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p057",
+              "rank": 8,
+              "score": 8.932943913497818
+            },
+            {
+              "doc_id": "MAN-23",
+              "page_num": 9,
+              "page_id": "MAN-23_REDMOND_RMC-M90_p009",
+              "rank": 9,
+              "score": 8.865590559435276
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 25,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p025",
+              "rank": 10,
+              "score": 8.850009242441516
+            }
+          ]
+        },
+        {
+          "q_id": "4",
+          "question": "Информация разная по данной духовке. Скажите очистка духовка какая и на каких стенках какое покрытие? Автопилот есть? Какие программы?",
+          "annotation_status": "confirmed",
+          "query_ns": 35550818,
+          "relevant_pages": [
+            [
+              "MAN-61",
+              8
+            ],
+            [
+              "MAN-61",
+              12
+            ],
+            [
+              "MAN-61",
+              13
+            ],
+            [
+              "MAN-61",
+              14
+            ],
+            [
+              "MAN-61",
+              15
+            ],
+            [
+              "MAN-61",
+              18
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-59",
+              "page_num": 26,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p026",
+              "rank": 1,
+              "score": 26.797246222488617
+            },
+            {
+              "doc_id": "MAN-26",
+              "page_num": 5,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p005",
+              "rank": 2,
+              "score": 26.767629497400222
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 68,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p068",
+              "rank": 3,
+              "score": 26.396653188389337
+            },
+            {
+              "doc_id": "MAN-29",
+              "page_num": 22,
+              "page_id": "MAN-29_Electrolux_EW9F1R61B_p022",
+              "rank": 4,
+              "score": 25.17372196432423
+            },
+            {
+              "doc_id": "MAN-22",
+              "page_num": 7,
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p007",
+              "rank": 5,
+              "score": 23.663972256252286
+            },
+            {
+              "doc_id": "MAN-25",
+              "page_num": 8,
+              "page_id": "MAN-25_REDMOND_SkyCooker_RMC-M42S_p008",
+              "rank": 6,
+              "score": 23.623235792876734
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 71,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p071",
+              "rank": 7,
+              "score": 22.33254327953405
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 3,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p003",
+              "rank": 8,
+              "score": 21.584047204269975
+            },
+            {
+              "doc_id": "MAN-29",
+              "page_num": 3,
+              "page_id": "MAN-29_Electrolux_EW9F1R61B_p003",
+              "rank": 9,
+              "score": 21.46422908390017
+            },
+            {
+              "doc_id": "MAN-73",
+              "page_num": 4,
+              "page_id": "MAN-73_Roborock_S6_MaxV_p004",
+              "rank": 10,
+              "score": 21.42832712749847
+            }
+          ]
+        },
+        {
+          "q_id": "5",
+          "question": "Добрый день, можно использовать молотый кофе?",
+          "annotation_status": "confirmed",
+          "query_ns": 13832918,
+          "relevant_pages": [
+            [
+              "MAN-62",
+              10
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "reciprocal_rank_at_10": 0.1111111111111111
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-64",
+              "page_num": 34,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p034",
+              "rank": 1,
+              "score": 18.67405893772835
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 72,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p072",
+              "rank": 2,
+              "score": 17.188974039109507
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 25,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p025",
+              "rank": 3,
+              "score": 16.99744843632369
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 31,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p031",
+              "rank": 4,
+              "score": 16.440690937824527
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 28,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p028",
+              "rank": 5,
+              "score": 16.353576534706562
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 51,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p051",
+              "rank": 6,
+              "score": 16.312486264433453
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 26,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p026",
+              "rank": 7,
+              "score": 16.17357750663361
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 47,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p047",
+              "rank": 8,
+              "score": 15.93239141586616
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 10,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p010",
+              "rank": 9,
+              "score": 15.918631924513972
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 46,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p046",
+              "rank": 10,
+              "score": 15.876709632456015
+            }
+          ]
+        },
+        {
+          "q_id": "6",
+          "question": "Всем привет. Подскажите кофе делает горячий или теплый? А то в других моделях люди пишут что теплый готовит и приходится подогревать, интересно как тут с этим",
+          "annotation_status": "confirmed",
+          "query_ns": 42279894,
+          "relevant_pages": [
+            [
+              "MAN-62",
+              7
+            ],
+            [
+              "MAN-62",
+              11
+            ],
+            [
+              "MAN-62",
+              26
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-66",
+              "page_num": 2,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p002",
+              "rank": 1,
+              "score": 38.56056368547612
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 39,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p039",
+              "rank": 2,
+              "score": 37.80896227069167
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 36,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p036",
+              "rank": 3,
+              "score": 29.806540883361155
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 20,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p020",
+              "rank": 4,
+              "score": 29.153120262486244
+            },
+            {
+              "doc_id": "MAN-78",
+              "page_num": 14,
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p014",
+              "rank": 5,
+              "score": 28.92651309264733
+            },
+            {
+              "doc_id": "MAN-85",
+              "page_num": 12,
+              "page_id": "MAN-85_Polaris_PUH_6060_p012",
+              "rank": 6,
+              "score": 28.72686968038634
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 25,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p025",
+              "rank": 7,
+              "score": 28.679368303841304
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 19,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p019",
+              "rank": 8,
+              "score": 28.031004763043203
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 24,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p024",
+              "rank": 9,
+              "score": 27.57840046860743
+            },
+            {
+              "doc_id": "MAN-85",
+              "page_num": 24,
+              "page_id": "MAN-85_Polaris_PUH_6060_p024",
+              "rank": 10,
+              "score": 27.546672749762322
+            }
+          ]
+        },
+        {
+          "q_id": "8",
+          "question": "подскажите, сдесь заварочный блок сьемный?",
+          "annotation_status": "confirmed",
+          "query_ns": 16683624,
+          "relevant_pages": [
+            [
+              "MAN-70",
+              5
+            ],
+            [
+              "MAN-70",
+              20
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-68",
+              "page_num": 44,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p044",
+              "rank": 1,
+              "score": 14.850588726248805
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 52,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p052",
+              "rank": 2,
+              "score": 13.706435307590318
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 45,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p045",
+              "rank": 3,
+              "score": 13.670541157903996
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 98,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p098",
+              "rank": 4,
+              "score": 13.265410831845054
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 38,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p038",
+              "rank": 5,
+              "score": 13.081607408034298
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 34,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p034",
+              "rank": 6,
+              "score": 11.602643948436386
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 81,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p081",
+              "rank": 7,
+              "score": 9.798659060203496
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 85,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p085",
+              "rank": 8,
+              "score": 9.472929518737494
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 17,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p017",
+              "rank": 9,
+              "score": 9.177034459896756
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 22,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p022",
+              "rank": 10,
+              "score": 9.091390493897887
+            }
+          ]
+        },
+        {
+          "q_id": "10",
+          "question": "Как запрограмировать кофемашину, чтобы объем кофейного напитка был больше ? Именно молока",
+          "annotation_status": "confirmed",
+          "query_ns": 69725156,
+          "relevant_pages": [
+            [
+              "MAN-70",
+              13
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-64",
+              "page_num": 49,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p049",
+              "rank": 1,
+              "score": 23.458013550846893
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 94,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p094",
+              "rank": 2,
+              "score": 23.40037531692763
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 27,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p027",
+              "rank": 3,
+              "score": 22.430052553864734
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 30,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p030",
+              "rank": 4,
+              "score": 22.150174108963686
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 43,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p043",
+              "rank": 5,
+              "score": 22.041153460505086
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 28,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p028",
+              "rank": 6,
+              "score": 21.99022986244352
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 60,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p060",
+              "rank": 7,
+              "score": 21.483648168193568
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 58,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p058",
+              "rank": 8,
+              "score": 21.384616402471128
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 24,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p024",
+              "rank": 9,
+              "score": 20.74545143768549
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 93,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p093",
+              "rank": 10,
+              "score": 20.30778081153235
+            }
+          ]
+        },
+        {
+          "q_id": "12",
+          "question": "Кофемашина DeLonghi ECAM220.60.B перестал работать капучинатор, молоко греет, но тену не взбивает. Что делать? Покупке 2 недели",
+          "annotation_status": "confirmed",
+          "query_ns": 38182764,
+          "relevant_pages": [
+            [
+              "MAN-70",
+              11
+            ],
+            [
+              "MAN-70",
+              19
+            ],
+            [
+              "MAN-70",
+              25
+            ],
+            [
+              "MAN-70",
+              26
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-68",
+              "page_num": 27,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p027",
+              "rank": 1,
+              "score": 23.667625901951226
+            },
+            {
+              "doc_id": "MAN-85",
+              "page_num": 27,
+              "page_id": "MAN-85_Polaris_PUH_6060_p027",
+              "rank": 2,
+              "score": 20.654234026653878
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 33,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p033",
+              "rank": 3,
+              "score": 20.29976238107928
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 42,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p042",
+              "rank": 4,
+              "score": 20.269670882384123
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 15,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p015",
+              "rank": 5,
+              "score": 19.2585290531938
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 32,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p032",
+              "rank": 6,
+              "score": 19.175062284487836
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 38,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p038",
+              "rank": 7,
+              "score": 18.89076229906865
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 59,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p059",
+              "rank": 8,
+              "score": 18.88743864644257
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 28,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p028",
+              "rank": 9,
+              "score": 18.686252426425042
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 30,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p030",
+              "rank": 10,
+              "score": 18.535210368445227
+            }
+          ]
+        },
+        {
+          "q_id": "13",
+          "question": "Как заварить кофе с программой то го. Машина 450,55s.",
+          "annotation_status": "confirmed",
+          "query_ns": 22309204,
+          "relevant_pages": [
+            [
+              "MAN-71",
+              14
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-64",
+              "page_num": 31,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p031",
+              "rank": 1,
+              "score": 23.81638865434776
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 38,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p038",
+              "rank": 2,
+              "score": 21.021406068468835
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 43,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p043",
+              "rank": 3,
+              "score": 19.924257001063108
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 59,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p059",
+              "rank": 4,
+              "score": 18.474651247731362
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 16,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p016",
+              "rank": 5,
+              "score": 18.340111980449013
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 44,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p044",
+              "rank": 6,
+              "score": 17.92859887988515
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 29,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p029",
+              "rank": 7,
+              "score": 17.887921048954837
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 60,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p060",
+              "rank": 8,
+              "score": 17.777159811751975
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 32,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p032",
+              "rank": 9,
+              "score": 16.4889538734879
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 27,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p027",
+              "rank": 10,
+              "score": 16.444453233954693
+            }
+          ]
+        },
+        {
+          "q_id": "15",
+          "question": "Нужно ли производить у данной модели очистку от кофейных масел?",
+          "annotation_status": "confirmed",
+          "query_ns": 19677397,
+          "relevant_pages": [
+            [
+              "MAN-71",
+              15
+            ],
+            [
+              "MAN-71",
+              17
+            ],
+            [
+              "MAN-71",
+              18
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-85",
+              "page_num": 8,
+              "page_id": "MAN-85_Polaris_PUH_6060_p008",
+              "rank": 1,
+              "score": 20.805384980521904
+            },
+            {
+              "doc_id": "MAN-85",
+              "page_num": 29,
+              "page_id": "MAN-85_Polaris_PUH_6060_p029",
+              "rank": 2,
+              "score": 19.004216463684706
+            },
+            {
+              "doc_id": "MAN-26",
+              "page_num": 24,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p024",
+              "rank": 3,
+              "score": 18.748355353072693
+            },
+            {
+              "doc_id": "MAN-25",
+              "page_num": 15,
+              "page_id": "MAN-25_REDMOND_SkyCooker_RMC-M42S_p015",
+              "rank": 4,
+              "score": 17.745358564002874
+            },
+            {
+              "doc_id": "MAN-26",
+              "page_num": 31,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p031",
+              "rank": 5,
+              "score": 16.659671980519285
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 42,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p042",
+              "rank": 6,
+              "score": 15.292117276941735
+            },
+            {
+              "doc_id": "MAN-22",
+              "page_num": 13,
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p013",
+              "rank": 7,
+              "score": 15.282730046664422
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 80,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p080",
+              "rank": 8,
+              "score": 14.809403786925682
+            },
+            {
+              "doc_id": "MAN-76",
+              "page_num": 13,
+              "page_id": "MAN-76_Polaris_PVCSDC_8001_p013",
+              "rank": 9,
+              "score": 14.761869603039226
+            },
+            {
+              "doc_id": "MAN-45",
+              "page_num": 88,
+              "page_id": "MAN-45_Bosch_MSM6M_ErgoMaster_p088",
+              "rank": 10,
+              "score": 14.674912220830729
+            }
+          ]
+        }
+      ]
+    },
+    "tfidf": {
+      "parameters": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 1,
+        "smooth_idf": true,
+        "sublinear_tf": false,
+        "norm": "l2"
+      },
+      "index_build_ns": 1029197190,
+      "indexed_pages": 4971,
+      "summary": {
+        "evaluated_questions": 10,
+        "unjudged_questions": 0,
+        "recall_at_1": 0.1,
+        "recall_at_5": 0.1,
+        "recall_at_10": 0.1,
+        "mrr_at_10": 0.1
+      },
+      "median_query_ns": 7271665.5,
+      "queries": [
+        {
+          "q_id": "1",
+          "question": "Какая именно очистка у этой модели духового шкафа?",
+          "annotation_status": "confirmed",
+          "query_ns": 7610197,
+          "relevant_pages": [
+            [
+              "MAN-59",
+              19
+            ],
+            [
+              "MAN-59",
+              20
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-68",
+              "page_num": 3,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p003",
+              "rank": 1,
+              "score": 0.11914931865688647
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 4,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p004",
+              "rank": 2,
+              "score": 0.11557077631045565
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 5,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p005",
+              "rank": 3,
+              "score": 0.10020127168944175
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 5,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p005",
+              "rank": 4,
+              "score": 0.08117217876539362
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 4,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p004",
+              "rank": 5,
+              "score": 0.07161017071580857
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 1,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p001",
+              "rank": 6,
+              "score": 0.07156262155774393
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 68,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p068",
+              "rank": 7,
+              "score": 0.07003061172516717
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 5,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p005",
+              "rank": 8,
+              "score": 0.06739539403271902
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 8,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p008",
+              "rank": 9,
+              "score": 0.06695302955741385
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 73,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p073",
+              "rank": 10,
+              "score": 0.06377171779141211
+            }
+          ]
+        },
+        {
+          "q_id": "3",
+          "question": "Здравствуйте! Есть ли функция свч?",
+          "annotation_status": "confirmed",
+          "query_ns": 8856129,
+          "relevant_pages": [
+            [
+              "MAN-61",
+              6
+            ],
+            [
+              "MAN-61",
+              7
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-26",
+              "page_num": 5,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p005",
+              "rank": 1,
+              "score": 0.3891108605198298
+            },
+            {
+              "doc_id": "MAN-78",
+              "page_num": 26,
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p026",
+              "rank": 2,
+              "score": 0.23034941020301233
+            },
+            {
+              "doc_id": "MAN-78",
+              "page_num": 20,
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p020",
+              "rank": 3,
+              "score": 0.1711604497666063
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 66,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p066",
+              "rank": 4,
+              "score": 0.10935994299849745
+            },
+            {
+              "doc_id": "MAN-25",
+              "page_num": 8,
+              "page_id": "MAN-25_REDMOND_SkyCooker_RMC-M42S_p008",
+              "rank": 5,
+              "score": 0.10826773863842397
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 58,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p058",
+              "rank": 6,
+              "score": 0.10492935868151851
+            },
+            {
+              "doc_id": "MAN-31",
+              "page_num": 39,
+              "page_id": "MAN-31_Electrolux_EIS62443_p039",
+              "rank": 7,
+              "score": 0.08962318588590036
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 60,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p060",
+              "rank": 8,
+              "score": 0.08947389574740863
+            },
+            {
+              "doc_id": "MAN-79",
+              "page_num": 10,
+              "page_id": "MAN-79_Ballu_BSOI-10HN8_ERP_p010",
+              "rank": 9,
+              "score": 0.08851941141828118
+            },
+            {
+              "doc_id": "MAN-26",
+              "page_num": 3,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p003",
+              "rank": 10,
+              "score": 0.08815621792781676
+            }
+          ]
+        },
+        {
+          "q_id": "4",
+          "question": "Информация разная по данной духовке. Скажите очистка духовка какая и на каких стенках какое покрытие? Автопилот есть? Какие программы?",
+          "annotation_status": "confirmed",
+          "query_ns": 7794836,
+          "relevant_pages": [
+            [
+              "MAN-61",
+              8
+            ],
+            [
+              "MAN-61",
+              12
+            ],
+            [
+              "MAN-61",
+              13
+            ],
+            [
+              "MAN-61",
+              14
+            ],
+            [
+              "MAN-61",
+              15
+            ],
+            [
+              "MAN-61",
+              18
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-26",
+              "page_num": 5,
+              "page_id": "MAN-26_REDMOND_RMC-M4525_p005",
+              "rank": 1,
+              "score": 0.1885986668004619
+            },
+            {
+              "doc_id": "MAN-59",
+              "page_num": 26,
+              "page_id": "MAN-59_bosch_hba534eb3_instrukcia_233226_12082025_p026",
+              "rank": 2,
+              "score": 0.1310234146581615
+            },
+            {
+              "doc_id": "MAN-29",
+              "page_num": 37,
+              "page_id": "MAN-29_Electrolux_EW9F1R61B_p037",
+              "rank": 3,
+              "score": 0.1141113085124645
+            },
+            {
+              "doc_id": "MAN-73",
+              "page_num": 2,
+              "page_id": "MAN-73_Roborock_S6_MaxV_p002",
+              "rank": 4,
+              "score": 0.11013232504009479
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 4,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p004",
+              "rank": 5,
+              "score": 0.10763475744013598
+            },
+            {
+              "doc_id": "MAN-22",
+              "page_num": 10,
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p010",
+              "rank": 6,
+              "score": 0.10669214622371313
+            },
+            {
+              "doc_id": "MAN-23",
+              "page_num": 12,
+              "page_id": "MAN-23_REDMOND_RMC-M90_p012",
+              "rank": 7,
+              "score": 0.10425875546166369
+            },
+            {
+              "doc_id": "MAN-28",
+              "page_num": 26,
+              "page_id": "MAN-28_Electrolux_EW6S4R26W_p026",
+              "rank": 8,
+              "score": 0.10399638306840411
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 68,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p068",
+              "rank": 9,
+              "score": 0.10388789510308596
+            },
+            {
+              "doc_id": "MAN-22",
+              "page_num": 9,
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p009",
+              "rank": 10,
+              "score": 0.10305415415915756
+            }
+          ]
+        },
+        {
+          "q_id": "5",
+          "question": "Добрый день, можно использовать молотый кофе?",
+          "annotation_status": "confirmed",
+          "query_ns": 6458507,
+          "relevant_pages": [
+            [
+              "MAN-62",
+              10
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 1.0,
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "reciprocal_rank_at_10": 1.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-62",
+              "page_num": 10,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p010",
+              "rank": 1,
+              "score": 0.25737745101023896
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 11,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p011",
+              "rank": 2,
+              "score": 0.22718746639205928
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 14,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p014",
+              "rank": 3,
+              "score": 0.22101907910238042
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 26,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p026",
+              "rank": 4,
+              "score": 0.21918512536776996
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 26,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p026",
+              "rank": 5,
+              "score": 0.2117280823410444
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 28,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p028",
+              "rank": 6,
+              "score": 0.2085007202082697
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 34,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p034",
+              "rank": 7,
+              "score": 0.19593010120774296
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 27,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p027",
+              "rank": 8,
+              "score": 0.19494443539495226
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 22,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p022",
+              "rank": 9,
+              "score": 0.19432063188054632
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 9,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p009",
+              "rank": 10,
+              "score": 0.19275200007800508
+            }
+          ]
+        },
+        {
+          "q_id": "6",
+          "question": "Всем привет. Подскажите кофе делает горячий или теплый? А то в других моделях люди пишут что теплый готовит и приходится подогревать, интересно как тут с этим",
+          "annotation_status": "confirmed",
+          "query_ns": 6911592,
+          "relevant_pages": [
+            [
+              "MAN-62",
+              7
+            ],
+            [
+              "MAN-62",
+              11
+            ],
+            [
+              "MAN-62",
+              26
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-85",
+              "page_num": 11,
+              "page_id": "MAN-85_Polaris_PUH_6060_p011",
+              "rank": 1,
+              "score": 0.1510252841344532
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 2,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p002",
+              "rank": 2,
+              "score": 0.14014355005542162
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 11,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p011",
+              "rank": 3,
+              "score": 0.1258647415719505
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 26,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p026",
+              "rank": 4,
+              "score": 0.1240330025780572
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 101,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p101",
+              "rank": 5,
+              "score": 0.12298254582159181
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 50,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p050",
+              "rank": 6,
+              "score": 0.122701654322635
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 100,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p100",
+              "rank": 7,
+              "score": 0.12111059937468166
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 31,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p031",
+              "rank": 8,
+              "score": 0.11980383101998027
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 57,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p057",
+              "rank": 9,
+              "score": 0.11391243704660556
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 10,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p010",
+              "rank": 10,
+              "score": 0.11335567421609213
+            }
+          ]
+        },
+        {
+          "q_id": "8",
+          "question": "подскажите, сдесь заварочный блок сьемный?",
+          "annotation_status": "confirmed",
+          "query_ns": 6549294,
+          "relevant_pages": [
+            [
+              "MAN-70",
+              5
+            ],
+            [
+              "MAN-70",
+              20
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-65",
+              "page_num": 81,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p081",
+              "rank": 1,
+              "score": 0.308884461533489
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 38,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p038",
+              "rank": 2,
+              "score": 0.285198498642596
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 44,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p044",
+              "rank": 3,
+              "score": 0.2735835523135285
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 85,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p085",
+              "rank": 4,
+              "score": 0.25218226260578663
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 17,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p017",
+              "rank": 5,
+              "score": 0.23585857973022856
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 22,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p022",
+              "rank": 6,
+              "score": 0.22161013339719063
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 52,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p052",
+              "rank": 7,
+              "score": 0.21885179529601903
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 78,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p078",
+              "rank": 8,
+              "score": 0.20308609809385036
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 60,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p060",
+              "rank": 9,
+              "score": 0.20244291723793936
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 80,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p080",
+              "rank": 10,
+              "score": 0.19598866918041835
+            }
+          ]
+        },
+        {
+          "q_id": "10",
+          "question": "Как запрограмировать кофемашину, чтобы объем кофейного напитка был больше ? Именно молока",
+          "annotation_status": "confirmed",
+          "query_ns": 6933134,
+          "relevant_pages": [
+            [
+              "MAN-70",
+              13
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-63",
+              "page_num": 30,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p030",
+              "rank": 1,
+              "score": 0.16697027180232368
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 29,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p029",
+              "rank": 2,
+              "score": 0.145836102806347
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 13,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p013",
+              "rank": 3,
+              "score": 0.14333916028390592
+            },
+            {
+              "doc_id": "MAN-71",
+              "page_num": 12,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p012",
+              "rank": 4,
+              "score": 0.13911131687325162
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 35,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p035",
+              "rank": 5,
+              "score": 0.13839746742215997
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 12,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p012",
+              "rank": 6,
+              "score": 0.1371287693502632
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 49,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p049",
+              "rank": 7,
+              "score": 0.1359284718941084
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 60,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p060",
+              "rank": 8,
+              "score": 0.1338195673758111
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 77,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p077",
+              "rank": 9,
+              "score": 0.13335316716156526
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 17,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p017",
+              "rank": 10,
+              "score": 0.13167737745150404
+            }
+          ]
+        },
+        {
+          "q_id": "12",
+          "question": "Кофемашина DeLonghi ECAM220.60.B перестал работать капучинатор, молоко греет, но тену не взбивает. Что делать? Покупке 2 недели",
+          "annotation_status": "confirmed",
+          "query_ns": 8452791,
+          "relevant_pages": [
+            [
+              "MAN-70",
+              11
+            ],
+            [
+              "MAN-70",
+              19
+            ],
+            [
+              "MAN-70",
+              25
+            ],
+            [
+              "MAN-70",
+              26
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-77",
+              "page_num": 5,
+              "page_id": "MAN-77_Dreame_R20_p005",
+              "rank": 1,
+              "score": 0.1355552940541356
+            },
+            {
+              "doc_id": "MAN-32",
+              "page_num": 30,
+              "page_id": "MAN-32_Moulinex_HV10_p030",
+              "rank": 2,
+              "score": 0.1207009767511256
+            },
+            {
+              "doc_id": "MAN-67",
+              "page_num": 22,
+              "page_id": "MAN-67_kofemashina-delonghi-exam420-55-bxl_p022",
+              "rank": 3,
+              "score": 0.11769105462578044
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 132,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p132",
+              "rank": 4,
+              "score": 0.11546361612765722
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 59,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p059",
+              "rank": 5,
+              "score": 0.10991052491211757
+            },
+            {
+              "doc_id": "MAN-29",
+              "page_num": 47,
+              "page_id": "MAN-29_Electrolux_EW9F1R61B_p047",
+              "rank": 6,
+              "score": 0.10626552494765672
+            },
+            {
+              "doc_id": "MAN-28",
+              "page_num": 35,
+              "page_id": "MAN-28_Electrolux_EW6S4R26W_p035",
+              "rank": 7,
+              "score": 0.10052511346956687
+            },
+            {
+              "doc_id": "MAN-25",
+              "page_num": 6,
+              "page_id": "MAN-25_REDMOND_SkyCooker_RMC-M42S_p006",
+              "rank": 8,
+              "score": 0.09098465111377971
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 33,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p033",
+              "rank": 9,
+              "score": 0.09028503207098651
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 42,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p042",
+              "rank": 10,
+              "score": 0.08476439350195858
+            }
+          ]
+        },
+        {
+          "q_id": "13",
+          "question": "Как заварить кофе с программой то го. Машина 450,55s.",
+          "annotation_status": "confirmed",
+          "query_ns": 6006865,
+          "relevant_pages": [
+            [
+              "MAN-71",
+              14
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-71",
+              "page_num": 26,
+              "page_id": "MAN-71_kofemashina-delonghi-ecam450-55-s_p026",
+              "rank": 1,
+              "score": 0.16711933612205718
+            },
+            {
+              "doc_id": "MAN-62",
+              "page_num": 10,
+              "page_id": "MAN-62_kofemashina-delonghi-ecam380-85-sb_p010",
+              "rank": 2,
+              "score": 0.16543081531701964
+            },
+            {
+              "doc_id": "MAN-68",
+              "page_num": 58,
+              "page_id": "MAN-68_kofemashina-delonghi-exam420-55-gr_p058",
+              "rank": 3,
+              "score": 0.14716309689700466
+            },
+            {
+              "doc_id": "MAN-66",
+              "page_num": 11,
+              "page_id": "MAN-66_de-longhi-kofemashina-ecam650-85-ms_p011",
+              "rank": 4,
+              "score": 0.1466882730344019
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 101,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p101",
+              "rank": 5,
+              "score": 0.1433373895788593
+            },
+            {
+              "doc_id": "MAN-39",
+              "page_num": 19,
+              "page_id": "MAN-39_Panasonic_NN-CD87KS_p019",
+              "rank": 6,
+              "score": 0.14244938233903962
+            },
+            {
+              "doc_id": "MAN-39",
+              "page_num": 50,
+              "page_id": "MAN-39_Panasonic_NN-CD87KS_p050",
+              "rank": 7,
+              "score": 0.14175388894046873
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 31,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p031",
+              "rank": 8,
+              "score": 0.13955342491091324
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 44,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p044",
+              "rank": 9,
+              "score": 0.13462817493547033
+            },
+            {
+              "doc_id": "MAN-63",
+              "page_num": 51,
+              "page_id": "MAN-63_kofemashina-delonghi-ecam310-60-gb_p051",
+              "rank": 10,
+              "score": 0.13420334375149723
+            }
+          ]
+        },
+        {
+          "q_id": "15",
+          "question": "Нужно ли производить у данной модели очистку от кофейных масел?",
+          "annotation_status": "confirmed",
+          "query_ns": 7716567,
+          "relevant_pages": [
+            [
+              "MAN-71",
+              15
+            ],
+            [
+              "MAN-71",
+              17
+            ],
+            [
+              "MAN-71",
+              18
+            ]
+          ],
+          "metrics": {
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "reciprocal_rank_at_10": 0.0
+          },
+          "hits": [
+            {
+              "doc_id": "MAN-78",
+              "page_num": 26,
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p026",
+              "rank": 1,
+              "score": 0.1239130614202904
+            },
+            {
+              "doc_id": "MAN-85",
+              "page_num": 8,
+              "page_id": "MAN-85_Polaris_PUH_6060_p008",
+              "rank": 2,
+              "score": 0.09012679763902642
+            },
+            {
+              "doc_id": "MAN-78",
+              "page_num": 20,
+              "page_id": "MAN-78_Haier_Coral_HSU-09HPL303_p020",
+              "rank": 3,
+              "score": 0.08907099205664118
+            },
+            {
+              "doc_id": "MAN-22",
+              "page_num": 13,
+              "page_id": "MAN-22_REDMOND_RMC-M25_RMC-M252_RMC-M253_p013",
+              "rank": 4,
+              "score": 0.08062484746594803
+            },
+            {
+              "doc_id": "MAN-25",
+              "page_num": 15,
+              "page_id": "MAN-25_REDMOND_SkyCooker_RMC-M42S_p015",
+              "rank": 5,
+              "score": 0.0747173258994162
+            },
+            {
+              "doc_id": "MAN-85",
+              "page_num": 29,
+              "page_id": "MAN-85_Polaris_PUH_6060_p029",
+              "rank": 6,
+              "score": 0.0740225067404443
+            },
+            {
+              "doc_id": "MAN-69",
+              "page_num": 68,
+              "page_id": "MAN-69_kofemashina-delonghi-ecam450-55-g-ex-4_p068",
+              "rank": 7,
+              "score": 0.07289780084397068
+            },
+            {
+              "doc_id": "MAN-65",
+              "page_num": 92,
+              "page_id": "MAN-65_kofemashina-delonghi-ecam630-75-tsm_p092",
+              "rank": 8,
+              "score": 0.06598204242127745
+            },
+            {
+              "doc_id": "MAN-64",
+              "page_num": 33,
+              "page_id": "MAN-64_kofemashina-delonghi-ecam470-85-mb_p033",
+              "rank": 9,
+              "score": 0.0651715371877142
+            },
+            {
+              "doc_id": "MAN-23",
+              "page_num": 15,
+              "page_id": "MAN-23_REDMOND_RMC-M90_p015",
+              "rank": 10,
+              "score": 0.06478037517814172
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
