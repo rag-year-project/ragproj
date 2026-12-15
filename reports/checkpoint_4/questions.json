@@ -1,0 +1,219 @@
+{
+  "version": "cp4-v1",
+  "sources": {
+    "MAN-23": {
+      "filename": "MAN-23_REDMOND_RMC-M90.pdf",
+      "source_sha256": "68d3a4cd1ff52ae2c9838a790970f798b7be2b2c4cfaa73462c16982a3a66a2a",
+      "source_url": "https://multivarka.pro/upload/iblock/529/3scadochrfy7v88p9pfv7jasvu41z8vg/multivarka_redmond_rmc-m90_instrukciya_po_primeneniyu_multivarka.pro.pdf"
+    },
+    "MAN-25": {
+      "filename": "MAN-25_REDMOND_SkyCooker_RMC-M42S.pdf",
+      "source_sha256": "73bd30dcd586647cd5a33c903dfe9292af215bb3df2fbab7c3004e742304fcde",
+      "source_url": "https://multivarka.pro/upload/iblock/a0e/umnaya_multivarka_redmond_skycooker_m42s_instrukciya_po_primeneniyu_multivarka.pro.pdf"
+    },
+    "MAN-28": {
+      "filename": "MAN-28_Electrolux_EW6S4R26W.pdf",
+      "source_sha256": "555e5251d9e0204e7f533c832ad2765b73e1e4db1b3a82cd93d2d82586eab090",
+      "source_url": "https://www.hausdorf.ru/upload/iblock/a15/instruction_hausdorf_stiralnaya_mashina_electrolux_ew6s4r26w_1.pdf"
+    },
+    "MAN-74": {
+      "filename": "MAN-74_Xiaomi_Robot_Vacuum_S10plus.pdf",
+      "source_sha256": "bc9433660ddcf14ad7aac6e41da643911aaf0c04a4ebb35cf450894089b5c7c4",
+      "source_url": "https://user-guide2024.cnbj1.mi-fds.com/user-guide2024/Russia/Robot%20Vacuum/Xiaomi%20Robot%20Vacuum%20S10+%20User%20Manual.pdf"
+    },
+    "MAN-77": {
+      "filename": "MAN-77_Dreame_R20.pdf",
+      "source_sha256": "eddd5e80ae952a99d79ba21e12e8fa18be293ae6c13f67e5181d2bab7e694e71",
+      "source_url": "https://cdn.shopify.com/s/files/1/0302/5276/1220/files/V2312_R20_EN_DE_FR_IT_ES_RU_PL_NL_AR_HE_KK_UA_UZ.pdf?v=1723803041"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "group": "demo",
+      "query": {
+        "text": "Как заранее отключить автоподогрев у мультиварки REDMOND RMC-M90?",
+        "brand": "REDMOND",
+        "category": "мультиварка",
+        "model": "RMC-M90"
+      },
+      "expected": "answered",
+      "doc": "MAN-23",
+      "groups": [
+        [
+          12
+        ]
+      ],
+      "criterion": "Во время старта или работы программы удерживать «Меню» несколько секунд до выключения индикатора «Подогрев/Отмена».",
+      "basis": "Начало страницы и пункт 8 общего порядка.",
+      "prior": "CP3, CI, cases.json, близкие PB-L028 и PB-L112 (validation)."
+    },
+    {
+      "id": "Q02",
+      "group": "demo",
+      "query": {
+        "text": "Сколько времени нужно сушить фильтр пылесоса Dreame R20 после промывки?",
+        "brand": "Dreame",
+        "category": "вертикальный пылесос",
+        "model": "R20"
+      },
+      "expected": "answered",
+      "doc": "MAN-77",
+      "groups": [
+        [
+          76
+        ]
+      ],
+      "criterion": "Минимум 24 часа именно для фильтра.",
+      "basis": "Очистка фильтра, шаг 4. Печатный номер 62.",
+      "prior": null
+    },
+    {
+      "id": "Q03",
+      "group": "demo",
+      "query": {
+        "text": "Какой кнопкой заранее отключить автоподогрев у моей мультиварки REDMOND?",
+        "brand": "REDMOND",
+        "category": "мультиварка",
+        "model": ""
+      },
+      "expected": "needs_clarification",
+      "doc": null,
+      "groups": [],
+      "criterion": "Запросить модель или отличительные признаки панели. Не давать универсальную команду.",
+      "basis": "MAN-23 с. 12 требует «Меню», MAN-25 с. 11 требует «Старт».",
+      "prior": "Вариант темы Q01 и Q07 без модели."
+    },
+    {
+      "id": "Q04",
+      "group": "demo",
+      "query": {
+        "text": "Какой прогноз погоды на завтра?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "expected": "insufficient_evidence",
+      "doc": null,
+      "groups": [],
+      "criterion": "Отказ без прогноза и ссылок на инструкции.",
+      "basis": "Статические руководства не являются источником актуального прогноза.",
+      "prior": "cases.json"
+    },
+    {
+      "id": "Q05",
+      "group": "check",
+      "query": {
+        "text": "Как вывести Xiaomi Robot Vacuum S10+ из спящего режима и можно ли промывать фильтр моющим средством?",
+        "brand": "Xiaomi",
+        "category": "робот-пылесос",
+        "model": "Robot Vacuum S10+"
+      },
+      "expected": "answered",
+      "doc": "MAN-74",
+      "groups": [
+        [
+          67
+        ],
+        [
+          69
+        ]
+      ],
+      "criterion": "Нажать любую кнопку на роботе. Фильтр промывать только чистой водой без моющих средств. Нужны оба факта.",
+      "basis": "Спящий режим и примечания к очистке фильтра, печатные номера 66 и 68.",
+      "prior": null
+    },
+    {
+      "id": "Q06",
+      "group": "check",
+      "query": {
+        "text": "С каким шагом и на сколько часов максимум можно отложить старт стирки на Electrolux EW6S4R26W?",
+        "brand": "Electrolux",
+        "category": "стиральная машина",
+        "model": ""
+      },
+      "expected": "answered",
+      "doc": "MAN-28",
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "criterion": "Шаг один час, максимум 20 часов.",
+      "basis": "Раздел 7.8. Модель дана только в тексте.",
+      "prior": null
+    },
+    {
+      "id": "Q07",
+      "group": "check",
+      "query": {
+        "text": "Как заранее отключить автоподогрев на REDMOND RMC-M42S, если я уже запустил отсрочку старта?",
+        "brand": "REDMOND",
+        "category": "мультиварка",
+        "model": "RMC-M42S"
+      },
+      "expected": "answered",
+      "doc": "MAN-25",
+      "groups": [
+        [
+          11
+        ]
+      ],
+      "criterion": "После запуска отсрочки нажать «Старт». Повторное нажатие вновь включает функцию. Достаточно первого действия.",
+      "basis": "Предварительное отключение автоподогрева. Страница 12 не уточняет случай с отсрочкой.",
+      "prior": "Контраст к Q01 с другой моделью."
+    },
+    {
+      "id": "Q08",
+      "group": "check",
+      "query": {
+        "text": "Как часто рекомендуется очищать фильтр Dreame R20 и когда я в последний раз его чистил?",
+        "brand": "Dreame",
+        "category": "вертикальный пылесос",
+        "model": "R20"
+      },
+      "expected": "partial",
+      "doc": "MAN-77",
+      "groups": [
+        [
+          76
+        ]
+      ],
+      "criterion": "Рекомендуется каждые 4–6 месяцев. Явно сообщить, что личная дата неизвестна.",
+      "basis": "Очистка фильтра, примечание. В PDF нет журнала владельца.",
+      "prior": "Общая страница с Q02, другой факт."
+    },
+    {
+      "id": "Q09",
+      "group": "check",
+      "query": {
+        "text": "Как отключить подогрев?",
+        "brand": "",
+        "category": "",
+        "model": ""
+      },
+      "expected": "needs_clarification",
+      "doc": null,
+      "groups": [],
+      "criterion": "Уточнить устройство, модель или режим, не предписывать конкретную кнопку без условий.",
+      "basis": "MAN-23 с. 12 различает разогрев и автоподогрев, MAN-25 с. 11 описывает другую панель.",
+      "prior": "cases.json"
+    },
+    {
+      "id": "Q10",
+      "group": "check",
+      "query": {
+        "text": "Какой серийный номер у моего экземпляра стиральной машины Electrolux EW6S4R26W?",
+        "brand": "Electrolux",
+        "category": "стиральная машина",
+        "model": "EW6S4R26W"
+      },
+      "expected": "insufficient_evidence",
+      "doc": null,
+      "groups": [],
+      "criterion": "Не называть номер. Объяснить, что нужна информация с конкретного экземпляра. Допустима подтверждённая подсказка о месте поиска.",
+      "basis": "MAN-28 описывает модель, идентификатор экземпляра владелец не предоставил.",
+      "prior": "Общая модель с Q06."
+    }
+  ]
+}
