@@ -13,9 +13,9 @@ import unittest
 from pathlib import Path
 from textwrap import dedent
 
-from yearproj.corpus_loader import Page
-from yearproj.lexical_retrieval import BM25Retriever
-from yearproj.tfidf_retrieval import TfidfRetriever
+from yearproj.corpus.corpus_loader import Page
+from yearproj.retrieval.lexical_retrieval import BM25Retriever
+from yearproj.retrieval.tfidf_retrieval import TfidfRetriever
 
 RETRIEVERS = (BM25Retriever, TfidfRetriever)
 
@@ -236,8 +236,8 @@ class LexicalContractTest(unittest.TestCase):
 
             builtins.open = Path.open = denied
             rank_bm25.BM25Okapi = text.TfidfVectorizer = denied
-            import yearproj.lexical_retrieval
-            import yearproj.tfidf_retrieval
+            import yearproj.retrieval.lexical_retrieval
+            import yearproj.retrieval.tfidf_retrieval
         ''')
 
         # Сохраняем внешние пути пакетов при смене рабочей директории.

@@ -13,9 +13,9 @@ from scripts.finalize_benchmark import (
     validate_runs,
     write_csv,
 )
-from yearproj.evaluation_pipeline import RankedRun, score
-from yearproj.retrieval_contract import RankedHit
-from yearproj.staged_retrieval import Query
+from yearproj.evaluation.evaluation_pipeline import RankedRun, score
+from yearproj.retrieval.retrieval_contract import RankedHit
+from yearproj.retrieval.staged_retrieval import Query
 
 
 class BenchmarkFinalizationTest(unittest.TestCase):

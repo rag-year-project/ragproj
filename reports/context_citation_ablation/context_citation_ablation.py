@@ -8,7 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-import yearproj.context_builder as cb
+import yearproj.context.context_builder as cb
 
 
 def compact(evidence):
@@ -71,9 +71,9 @@ def main():
     from evaluate_checkpoint3 import _gold, _predictions
     from regrade_lexical_pilot import _approved_gold
 
-    from yearproj.evaluation_pipeline import RankedRun, evaluate
-    from yearproj.retrieval_contract import RankedHit, unique_pages
-    from yearproj.staged_retrieval import Query
+    from yearproj.evaluation.evaluation_pipeline import RankedRun, evaluate
+    from yearproj.retrieval.retrieval_contract import RankedHit, unique_pages
+    from yearproj.retrieval.staged_retrieval import Query
 
     builder = cb.ContextBuilder.from_export(args.chunks)
     with (args.repo / "data/meta/lexical_v3/query_scenarios.csv").open(

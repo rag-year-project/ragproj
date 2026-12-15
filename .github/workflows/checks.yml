@@ -1,0 +1,37 @@
+name: Проверка текстового RAG
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.13"
+          require-checksums: true
+      - run: uv sync --locked --extra eda
+      - run: uv run --no-sync ruff check --select E9,F --exclude '*.ipynb' src scripts tests
+      - run: uv run --no-sync python -m unittest discover -s tests
+      - name: Проверить корпус и подготовить поиск
+        run: |
+          uv run --no-sync python -m yearproj.corpus_release_audit
+          uv run --no-sync yearproj --prepare
+      - name: Сверить метрики на опубликованной выдаче
+        run: |
+          uv run --no-sync python scripts/regrade_lexical_pilot.py --output-dir .tmp/gold
+          diff -rq -x README.md reports/lexical_finalization/official_gold_v2 .tmp/gold
+          uv run --no-sync python scripts/finalize_benchmark.py --chunks .tmp/rag-mvp/chunks.jsonl --output .tmp/open
+          cmp .tmp/open/metrics.csv reports/benchmark_finalization/metrics.csv
+          uv run --no-sync python scripts/finalize_benchmark.py --chunks .tmp/rag-mvp/chunks.jsonl --ai-review --output .tmp/ai
+          cmp .tmp/ai/metrics.csv reports/benchmark_finalization/ai/metrics.csv

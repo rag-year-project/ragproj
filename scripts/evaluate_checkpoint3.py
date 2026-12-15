@@ -5,15 +5,15 @@ import gzip
 import json
 from pathlib import Path
 
-from yearproj.benchmark_csv import load_benchmark
-from yearproj.evaluation_pipeline import (
+from yearproj.evaluation.benchmark_csv import load_benchmark
+from yearproj.evaluation.evaluation_pipeline import (
     EvidenceGroup,
     GoldQuestion,
     PageJudgment,
     RankedRun,
     evaluate,
 )
-from yearproj.retrieval_contract import RankedHit
+from yearproj.retrieval.retrieval_contract import RankedHit
 
 
 def _key(row: dict) -> tuple[str, int]:

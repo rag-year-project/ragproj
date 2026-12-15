@@ -1,7 +1,7 @@
 import unittest
 
-from yearproj.corpus_expansion import expanded_rows, validate_rows
-from yearproj.semantic_expansion import Limits
+from yearproj.corpus.corpus_expansion import expanded_rows, validate_rows
+from yearproj.corpus.semantic_expansion import Limits
 
 
 class TestCorpusExpansion(unittest.TestCase):

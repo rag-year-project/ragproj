@@ -1,6 +1,6 @@
 import unittest
 
-from yearproj.semantic_expansion import Limits, PageVocabulary, limit_fragments
+from yearproj.corpus.semantic_expansion import Limits, PageVocabulary, limit_fragments
 
 
 def form(term, *, ambiguous=False):

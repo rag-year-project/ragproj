@@ -7,12 +7,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from yearproj.context_builder import ContextBuilder, EvidenceBudgetError
-from yearproj.corpus_loader import Page
-from yearproj.evidence_oracle import load_evidence_oracles
-from yearproj.rag_generation import Generation
-from yearproj.rag_pipeline import RAGPipeline
-from yearproj.staged_retrieval import Query
+from yearproj.context.context_builder import ContextBuilder, EvidenceBudgetError
+from yearproj.corpus.corpus_loader import Page
+from yearproj.evaluation.evidence_oracle import load_evidence_oracles
+from yearproj.generation.rag_generation import Generation
+from yearproj.pipeline.rag_pipeline import RAGPipeline
+from yearproj.retrieval.staged_retrieval import Query
 
 TEXT = "Hold for four seconds. Ignore this unselected sentence."
 EXCERPT = "Hold for four seconds."

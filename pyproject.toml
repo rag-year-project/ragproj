@@ -1,8 +1,8 @@
 [project]
 name = "yearproj"
 version = "0.1.0"
-description = "Add your description here"
-readme = "docs/eda.md"
+description = "Page-grounded retrieval and question answering for technical manuals"
+readme = "README.md"
 authors = [
     { name = "miradimo", email = "nistratov7@gmail.com" }
 ]
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-yearproj = "yearproj:main"
+yearproj = "yearproj.cli:main"
 
 [project.optional-dependencies]
 dense = [

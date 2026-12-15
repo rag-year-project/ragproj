@@ -9,9 +9,9 @@ from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
 
-from yearproj.corpus_loader import load_corpus
-from yearproj.retrieval_benchmark import load_benchmark
-from yearproj.retrieval_evaluation import main, run_evaluation
+from yearproj.corpus.corpus_loader import load_corpus
+from yearproj.evaluation.retrieval_benchmark import load_benchmark
+from yearproj.evaluation.retrieval_evaluation import main, run_evaluation
 
 
 class RetrievalEvaluationTest(unittest.TestCase):

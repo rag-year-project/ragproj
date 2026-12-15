@@ -10,18 +10,19 @@ from time import perf_counter
 from evaluate_checkpoint3 import _gold
 from regrade_lexical_pilot import ROOT, _approved_gold
 
-from yearproj.dense_encoder import MODELS, SentenceEncoder
-from yearproj.dense_pipeline import (
+from yearproj.config import LEXICAL_CONFIG
+from yearproj.evaluation.evaluation_pipeline import RankedRun, evaluate
+from yearproj.retrieval.dense_encoder import MODELS, SentenceEncoder
+from yearproj.retrieval.dense_pipeline import (
     archived_bm25_plan,
     diagnostic_oracle,
     load_dense_corpus,
     retrieve,
 )
-from yearproj.dense_retrieval import DenseRetriever, EmbeddingIndex
-from yearproj.evaluation_pipeline import RankedRun, evaluate
-from yearproj.retrieval_contract import evidence_records
-from yearproj.retrieval_v3_data import load_release
-from yearproj.staged_retrieval import Query, StagedRetriever, extract_query
+from yearproj.retrieval.dense_retrieval import DenseRetriever, EmbeddingIndex
+from yearproj.retrieval.retrieval_contract import evidence_records
+from yearproj.retrieval.retrieval_v3_data import load_release
+from yearproj.retrieval.staged_retrieval import Query, StagedRetriever, extract_query
 
 MODES = ("global", "routed-bm25", "semantic-maxp")
 
@@ -62,7 +63,7 @@ def main() -> None:
     lexical = plan = None
     if args.mode == "routed-bm25" or getattr(args, "with_evidence", False):
         release = load_release(args.corpus_root, expanded_snapshot=args.expanded_snapshot)
-        plan, analyzer, params = archived_bm25_plan(ROOT / "configs/retrieval/lexical_v3.json")
+        plan, analyzer, params = archived_bm25_plan(LEXICAL_CONFIG)
         lexical = StagedRetriever(release, analyzer=analyzer, **params)
     if args.command == "search":
         context = extract_query(args.question, lexical.release) if lexical is not None else Query(args.question)

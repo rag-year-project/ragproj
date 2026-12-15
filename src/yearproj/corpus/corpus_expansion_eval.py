@@ -88,7 +88,7 @@ def check_build_releases(args, last, prior):
         raise ValueError(f"--freeze должен ссылаться на {expected_freeze}")
     frozen = json.loads(args.freeze.read_text(encoding="utf-8"))
     for scope, directory in (
-        ("implementation_sha256", args.root / "src/yearproj"),
+        ("implementation_sha256", args.root / "src/yearproj/corpus"),
         ("input_sha256", args.root / "data/jsons"),
     ):
         for name, digest in frozen[scope].items():

@@ -89,9 +89,9 @@ LEXICAL_INPUTS="$inputs" uv run --locked python - <<'PY'
 from os import environ
 from pathlib import Path
 
-from yearproj.lexical_preprocessing import TextFeatures
-from yearproj.retrieval_v3_data import load_release
-from yearproj.staged_retrieval import Query, SearchPlan, StagedRetriever
+from yearproj.retrieval.lexical_preprocessing import TextFeatures
+from yearproj.retrieval.retrieval_v3_data import load_release
+from yearproj.retrieval.staged_retrieval import Query, SearchPlan, StagedRetriever
 
 release = load_release(Path(environ["LEXICAL_INPUTS"]) / "data/jsons")
 retriever = StagedRetriever(release, family="bm25", analyzer=TextFeatures(ngrams="chars"))

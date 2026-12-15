@@ -1,7 +1,6 @@
 """Сквозные проверки терминала на небольшом корпусе и управляемом генераторе."""
 
 import json
-import sys
 import unittest
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from io import StringIO
@@ -9,13 +8,34 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-
-import run_text_rag
 from test_rag_pipeline import StubRetriever, fake_context
 
-from yearproj.rag_generation import Generation, GeneratorError
-from yearproj.staged_retrieval import Query
+from yearproj import cli as run_text_rag
+from yearproj.generation.rag_generation import Generation, GeneratorError
+from yearproj.retrieval.staged_retrieval import Query
+
+
+class TestPreparation(unittest.TestCase):
+    def test_prepare_uses_terminal_defaults(self):
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(run_text_rag, "MVP_DATA", Path(folder)),
+            patch("yearproj.corpus_rag.export_chunks", return_value=10077) as export,
+            patch("yearproj.corpus_release_audit.materialize") as snapshot,
+            redirect_stdout(StringIO()),
+        ):
+            self.assertEqual(run_text_rag.main(["--prepare"]), 0)
+            export.assert_called_once_with(Path(folder) / "chunks.jsonl")
+            snapshot.assert_called_once_with(
+                run_text_rag.CORPUS_DIR, "v2_3", Path(folder) / "e7"
+            )
+
+    def test_gold_mode_uses_approved_questions(self):
+        from argparse import Namespace
+
+        cases = list(run_text_rag._cases(Namespace(case_set="gold")))
+        self.assertEqual(len({case[0] for case in cases}), 15)
+        self.assertTrue(all(qid == str(ref["q_id"]) for qid, _, ref in cases))
 
 
 class TerminalGenerator:

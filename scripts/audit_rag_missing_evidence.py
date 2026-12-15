@@ -9,10 +9,11 @@ from dataclasses import asdict
 from hashlib import file_digest
 from pathlib import Path
 
-from yearproj.lexical_retrieval import tokenize
-from yearproj.rag_retrieval import RetrievalBackend, RetrievalRun
-from yearproj.retrieval_context import model_key
-from yearproj.staged_retrieval import Query, extract_query
+from yearproj.config import LEXICAL_CONFIG
+from yearproj.retrieval.lexical_retrieval import tokenize
+from yearproj.retrieval.rag_retrieval import RetrievalBackend, RetrievalRun
+from yearproj.retrieval.retrieval_context import model_key
+from yearproj.retrieval.staged_retrieval import Query, extract_query
 
 ROOT = Path(__file__).resolve().parents[1]
 GPU_STUDY = (
@@ -316,7 +317,7 @@ def main() -> None:
     )
     parser.add_argument("--e5-model-dir", type=Path, required=True)
     parser.add_argument(
-        "--plans", type=Path, default=ROOT / "configs/retrieval/lexical_v3.json"
+        "--plans", type=Path, default=LEXICAL_CONFIG
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

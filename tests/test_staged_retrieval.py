@@ -5,11 +5,18 @@ import inspect
 import unittest
 from dataclasses import replace
 
-from yearproj.corpus_loader import Corpus, Document, Page, ValidationReport
-from yearproj.lexical_retrieval import BM25Retriever, SearchResult
-from yearproj.retrieval_v3_data import Release, check_expansions
-from yearproj.staged_retrieval import (
-    Query, SearchPlan, StagedRetriever, aggregate_pages, category_key, content_query, extract_query, rrf,
+from yearproj.corpus.corpus_loader import Corpus, Document, Page, ValidationReport
+from yearproj.retrieval.lexical_retrieval import BM25Retriever, SearchResult
+from yearproj.retrieval.retrieval_v3_data import Release, check_expansions
+from yearproj.retrieval.staged_retrieval import (
+    Query,
+    SearchPlan,
+    StagedRetriever,
+    aggregate_pages,
+    category_key,
+    content_query,
+    extract_query,
+    rrf,
 )
 
 

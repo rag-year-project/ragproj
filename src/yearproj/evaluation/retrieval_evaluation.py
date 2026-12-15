@@ -16,11 +16,12 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter_ns
 
-from .corpus_loader import Corpus, load_corpus
-from .lexical_retrieval import BM25Retriever, LexicalRetriever
+from yearproj.corpus.corpus_loader import Corpus, load_corpus
+from yearproj.retrieval.lexical_retrieval import BM25Retriever, LexicalRetriever
+from yearproj.retrieval.tfidf_retrieval import TfidfRetriever
+
 from .retrieval_benchmark import Benchmark, load_benchmark
 from .retrieval_metrics import QuestionMetrics, aggregate_metrics, evaluate_question
-from .tfidf_retrieval import TfidfRetriever
 
 _BM25_PARAMETERS = {"k1": 1.5, "b": 0.75, "epsilon": 0.25}
 

@@ -9,10 +9,10 @@ from pathlib import Path
 from evaluate_checkpoint3 import _gold, _predictions
 from regrade_lexical_pilot import ROOT, _approved_gold
 
-from yearproj.context_builder import ContextBuilder
-from yearproj.evaluation_pipeline import evaluate
-from yearproj.retrieval_contract import unique_pages
-from yearproj.staged_retrieval import Query
+from yearproj.context.context_builder import ContextBuilder
+from yearproj.evaluation.evaluation_pipeline import evaluate
+from yearproj.retrieval.retrieval_contract import unique_pages
+from yearproj.retrieval.staged_retrieval import Query
 
 
 def main() -> None:

@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from yearproj.answer_evaluation import (
+from yearproj.evaluation.answer_evaluation import (
     AnswerReview,
     ClaimReview,
     grounded_answer_success,

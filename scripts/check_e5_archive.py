@@ -6,9 +6,13 @@ from pathlib import Path
 
 import numpy as np
 
-from yearproj.dense_encoder import E5, SentenceEncoder
-from yearproj.dense_pipeline import load_dense_corpus
-from yearproj.dense_retrieval import EmbeddingIndex, normalize_rows, sha256_file
+from yearproj.retrieval.dense_encoder import E5, SentenceEncoder
+from yearproj.retrieval.dense_pipeline import load_dense_corpus
+from yearproj.retrieval.dense_retrieval import (
+    EmbeddingIndex,
+    normalize_rows,
+    sha256_file,
+)
 
 
 def main() -> None:

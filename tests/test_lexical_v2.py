@@ -7,11 +7,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from yearproj.corpus_loader import Document, Page
-from yearproj.lexical_preprocessing import TextFeatures, query_factors
-from yearproj.lexical_retrieval import BM25Retriever
-from yearproj.retrieval_context import Device, DeviceCatalog, load_devices, model_key
-from yearproj.tfidf_retrieval import TfidfRetriever
+from yearproj.corpus.corpus_loader import Document, Page
+from yearproj.retrieval.lexical_preprocessing import TextFeatures, query_factors
+from yearproj.retrieval.lexical_retrieval import BM25Retriever
+from yearproj.retrieval.retrieval_context import (
+    Device,
+    DeviceCatalog,
+    load_devices,
+    model_key,
+)
+from yearproj.retrieval.tfidf_retrieval import TfidfRetriever
 
 
 class LexicalV2Tests(unittest.TestCase):

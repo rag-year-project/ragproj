@@ -26,7 +26,7 @@
 
 ```powershell
 uv sync --locked --extra eda
-.venv/Scripts/python -m yearproj.corpus_expansion --output .tmp/v23/variants --full --reviews .tmp/v23/reviews
+.venv/Scripts/python -m yearproj.corpus.corpus_expansion --output .tmp/v23/variants --full --reviews .tmp/v23/reviews
 ```
 
 В отдельном worktree нужен чистый checkout `8828a9335b459976b0bc105b70f3d920fb895dd5` с окружением из его `uv.lock`. Основной и расширенный наборы читаются из этой ревизии. Сначала оцените E0–E7 на историческом holdout, затем соберите E9 по конфигурации из `selection.json`.
@@ -35,10 +35,10 @@ uv sync --locked --extra eda
 $lexical = 'C:/path/to/lexical-worktree'
 $retrievalPython = "$lexical/.venv/Scripts/python.exe"
 $freeze = '.tmp/v23/variants/E8/release.json'
-& $retrievalPython -I -B src/yearproj/corpus_expansion_eval.py --root . --lexical $lexical --variants .tmp/v23/variants --output .tmp/v23/dev --stage development --freeze $freeze
+& $retrievalPython -I -B src/yearproj/corpus/corpus_expansion_eval.py --root . --lexical $lexical --variants .tmp/v23/variants --output .tmp/v23/dev --stage development --freeze $freeze
 $base = (Get-Content -Raw .tmp/v23/dev/selection.json | ConvertFrom-Json).selected_for_e9
-.venv/Scripts/python -m yearproj.corpus_expansion --variant E9 --base-for-e9 $base --output .tmp/v23/variants/E9 --full
-& $retrievalPython -I -B src/yearproj/corpus_expansion_eval.py --root . --lexical $lexical --variants .tmp/v23/variants --output .tmp/v23/eval --stage final --freeze $freeze --selection .tmp/v23/dev/selection.json
+.venv/Scripts/python -m yearproj.corpus.corpus_expansion --variant E9 --base-for-e9 $base --output .tmp/v23/variants/E9 --full
+& $retrievalPython -I -B src/yearproj/corpus/corpus_expansion_eval.py --root . --lexical $lexical --variants .tmp/v23/variants --output .tmp/v23/eval --stage final --freeze $freeze --selection .tmp/v23/dev/selection.json
 ```
 
 Для повторной сборки опубликованного снимка передайте его `configuration` из `release.json` в `--variant`, а для E9 дополнительно передайте `base_for_e9`. Используйте `--full` и новый выходной каталог. Сравните `SHA256SUMS`. Доступен более строгий режим `--conservative`. Опубликованные параметры записаны в `release.json`.

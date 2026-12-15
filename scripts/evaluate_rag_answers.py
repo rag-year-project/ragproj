@@ -17,7 +17,7 @@ from time import perf_counter_ns
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
-from yearproj.answer_evaluation import (
+from yearproj.evaluation.answer_evaluation import (
     AnswerReview,
     ClaimReview,
     grounded_answer_success,

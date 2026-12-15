@@ -5,8 +5,13 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from yearproj.lexical_retrieval import tokenize
-from yearproj.retrieval_v3_data import _references, load_release, read_jsonl, verify_checksums
+from yearproj.retrieval.lexical_retrieval import tokenize
+from yearproj.retrieval.retrieval_v3_data import (
+    _references,
+    load_release,
+    read_jsonl,
+    verify_checksums,
+)
 
 
 def audit(root: Path) -> dict:

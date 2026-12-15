@@ -11,20 +11,24 @@ from unittest.mock import Mock, patch
 import numpy as np
 from test_staged_retrieval import release
 
-from yearproj.corpus_loader import Page
-from yearproj.dense_encoder import BGE_M3, E5, EncoderSpec, SentenceEncoder
-from yearproj.dense_mlp import pair_features
-from yearproj.dense_pipeline import diagnostic_oracle, eligible_pages, retrieve
-from yearproj.dense_retrieval import DenseRetriever, EmbeddingIndex
-from yearproj.evaluation_pipeline import (
+from yearproj.corpus.corpus_loader import Page
+from yearproj.evaluation.evaluation_pipeline import (
     EvidenceGroup,
     GoldQuestion,
     PageJudgment,
     RankedRun,
     evaluate,
 )
-from yearproj.retrieval_contract import evidence_records
-from yearproj.staged_retrieval import Query, SearchPlan, StagedRetriever
+from yearproj.retrieval.dense_encoder import BGE_M3, E5, EncoderSpec, SentenceEncoder
+from yearproj.retrieval.dense_mlp import pair_features
+from yearproj.retrieval.dense_pipeline import (
+    diagnostic_oracle,
+    eligible_pages,
+    retrieve,
+)
+from yearproj.retrieval.dense_retrieval import DenseRetriever, EmbeddingIndex
+from yearproj.retrieval.retrieval_contract import evidence_records
+from yearproj.retrieval.staged_retrieval import Query, SearchPlan, StagedRetriever
 
 SPEC = EncoderSpec("mock", "revision-fixture", 2, 512)
 

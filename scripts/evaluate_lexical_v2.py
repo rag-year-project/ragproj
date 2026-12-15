@@ -5,9 +5,9 @@ import csv
 import hashlib
 import json
 import platform
-import unicodedata
 import re
-from collections import Counter, defaultdict
+import unicodedata
+from collections import defaultdict
 from dataclasses import asdict
 from functools import lru_cache
 from importlib.metadata import version
@@ -15,13 +15,13 @@ from pathlib import Path
 from statistics import mean, median
 from time import perf_counter_ns
 
-from yearproj.corpus_loader import load_corpus
-from yearproj.lexical_preprocessing import TextFeatures, query_factors
-from yearproj.lexical_retrieval import BM25Retriever, tokenize
-from yearproj.retrieval_benchmark import load_benchmark
-from yearproj.retrieval_context import exact_model_pattern, load_devices
-from yearproj.retrieval_metrics import aggregate_metrics, evaluate_question
-from yearproj.tfidf_retrieval import TfidfRetriever
+from yearproj.corpus.corpus_loader import load_corpus
+from yearproj.evaluation.retrieval_benchmark import load_benchmark
+from yearproj.evaluation.retrieval_metrics import aggregate_metrics, evaluate_question
+from yearproj.retrieval.lexical_preprocessing import TextFeatures, query_factors
+from yearproj.retrieval.lexical_retrieval import BM25Retriever, tokenize
+from yearproj.retrieval.retrieval_context import exact_model_pattern, load_devices
+from yearproj.retrieval.tfidf_retrieval import TfidfRetriever
 
 _BASE = "dfbb7cbde06b3d43cf35233b0660d0ce8f858c7f"
 _V2 = "ef2af5389d2722b6548490b78f82b7b5449c6736"

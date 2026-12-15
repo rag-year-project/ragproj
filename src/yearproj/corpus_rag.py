@@ -4,12 +4,13 @@ import argparse
 import re
 from pathlib import Path
 
-from .corpus_expansion import read_json, read_jsonl, sha
-from .corpus_io import write_jsonl
-from .document_ids import canonical_doc_id
+from yearproj.corpus.corpus_expansion import read_json, read_jsonl, sha
+from yearproj.corpus.corpus_io import write_jsonl
+from yearproj.corpus.document_ids import canonical_doc_id
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data/jsons"
+from .config import CORPUS_DIR as DATA
+from .config import PROJECT_ROOT as ROOT
+
 PAGES = "corpus_pages.jsonl"
 MANIFEST = "corpus_manifest.json"
 V2_SHA256 = "ea327511d47c8c72e64887f2888299367293af39da15a9f6f1a17b1ec69c8b73"

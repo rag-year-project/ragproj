@@ -22,7 +22,7 @@ from .semantic_expansion import (
 )
 from .technical_lexicon import build_lexicon, build_review_queue
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 VARIANTS = {
     "E0": (),
     "E1": ("semantic",),

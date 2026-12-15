@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from .corpus_loader import Corpus, load_corpus
+from yearproj.corpus.corpus_loader import Corpus, load_corpus
 
 PageKey = tuple[str, int]
 

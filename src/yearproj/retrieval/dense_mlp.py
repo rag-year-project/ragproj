@@ -5,8 +5,8 @@ from collections.abc import Mapping, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from .evaluation_pipeline import PageJudgment
-from .retrieval_metrics import PageKey
+from yearproj.evaluation.evaluation_pipeline import PageJudgment
+from yearproj.evaluation.retrieval_metrics import PageKey
 
 
 def pair_features(queries: Mapping[str, NDArray], pages: Mapping[PageKey, NDArray],

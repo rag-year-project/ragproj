@@ -6,6 +6,8 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Literal
 
+from yearproj.config import LEXICAL_CONFIG
+
 from .dense_encoder import E5, SentenceEncoder
 from .dense_pipeline import load_dense_corpus, retrieve
 from .dense_retrieval import DenseRetriever, EmbeddingIndex
@@ -67,7 +69,7 @@ class RetrievalBackend:
         chunks: Path | None = None,
         e5_index: Path | None = None,
         e5_model_dir: Path | None = None,
-        plans: Path = Path("configs/retrieval/lexical_v3.json"),
+        plans: Path = LEXICAL_CONFIG,
     ) -> "RetrievalBackend":
         """Прочитать опубликованные настройки и один раз построить рабочие индексы."""
         if method not in {"bm25", "tfidf", "e5"}:

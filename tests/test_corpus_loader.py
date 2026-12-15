@@ -16,7 +16,7 @@ import unittest
 from contextlib import chdir
 from pathlib import Path
 
-from yearproj.corpus_loader import (
+from yearproj.corpus.corpus_loader import (
     Corpus,
     CorpusValidationError,
     ValidationReport,
@@ -417,7 +417,7 @@ class CorpusLoaderTest(unittest.TestCase):
                 "    raise AssertionError('file I/O during import')\n"
                 "import builtins\n"
                 "builtins.open = Path.open = deny_io\n"
-                "import yearproj.corpus_loader\n",
+                "import yearproj.corpus.corpus_loader\n",
             ],
             cwd=self.root,
             env={**os.environ, "PYTHONPATH": str(src)},

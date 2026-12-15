@@ -8,9 +8,9 @@ from time import perf_counter
 
 import numpy as np
 
-from yearproj.dense_encoder import BGE_M3, SentenceEncoder
-from yearproj.dense_pipeline import load_dense_corpus
-from yearproj.dense_retrieval import normalize_rows, sha256_file
+from yearproj.retrieval.dense_encoder import BGE_M3, SentenceEncoder
+from yearproj.retrieval.dense_pipeline import load_dense_corpus
+from yearproj.retrieval.dense_retrieval import normalize_rows, sha256_file
 
 
 def write_state(path: Path, state: dict) -> None:

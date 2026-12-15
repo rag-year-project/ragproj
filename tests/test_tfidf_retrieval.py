@@ -11,9 +11,9 @@ from unittest.mock import patch
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from yearproj.corpus_loader import Page
-from yearproj.lexical_retrieval import LexicalRetriever
-from yearproj.tfidf_retrieval import TfidfRetriever
+from yearproj.corpus.corpus_loader import Page
+from yearproj.retrieval.lexical_retrieval import LexicalRetriever
+from yearproj.retrieval.tfidf_retrieval import TfidfRetriever
 
 
 class TfidfRetrieverTest(unittest.TestCase):

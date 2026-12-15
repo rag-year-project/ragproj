@@ -13,19 +13,29 @@ from evaluate_checkpoint3 import _gold, _predictions
 from regrade_lexical_pilot import ROOT, _approved_gold, _write_csv
 from run_dense_search import MODES
 
-from yearproj.dense_encoder import MODELS, SentenceEncoder
-from yearproj.dense_pipeline import (
+from yearproj.config import LEXICAL_CONFIG
+from yearproj.evaluation.evaluation_pipeline import RankedRun, _coverage, evaluate
+from yearproj.retrieval.dense_encoder import MODELS, SentenceEncoder
+from yearproj.retrieval.dense_pipeline import (
     archived_bm25_plan,
     diagnostic_oracle,
     load_dense_corpus,
     retrieve,
 )
-from yearproj.dense_retrieval import DenseRetriever, EmbeddingIndex, sha256_file
-from yearproj.evaluation_pipeline import RankedRun, _coverage, evaluate
-from yearproj.lexical_preprocessing import TextFeatures
-from yearproj.retrieval_contract import RankedHit, unique_pages
-from yearproj.retrieval_v3_data import load_release
-from yearproj.staged_retrieval import Query, SearchPlan, StagedRetriever, content_query
+from yearproj.retrieval.dense_retrieval import (
+    DenseRetriever,
+    EmbeddingIndex,
+    sha256_file,
+)
+from yearproj.retrieval.lexical_preprocessing import TextFeatures
+from yearproj.retrieval.retrieval_contract import RankedHit, unique_pages
+from yearproj.retrieval.retrieval_v3_data import load_release
+from yearproj.retrieval.staged_retrieval import (
+    Query,
+    SearchPlan,
+    StagedRetriever,
+    content_query,
+)
 
 TOP_K = 100  # Глубина архива PR №12. Основное сравнение ограничено @10.
 METRICS = ("complete_evidence_10", "page_recall_1", "page_recall_5", "page_recall_10",
@@ -184,7 +194,7 @@ def main():
         raise ValueError("Сценарии Q3 и утверждённый Gold должны покрывать один набор вопросов")
     release = load_release(args.corpus_root, expanded_snapshot=args.expanded_snapshot)
     release = replace(release, original=replace(release.original, pages=eligible))
-    config = ROOT / "configs/retrieval/lexical_v3.json"
+    config = LEXICAL_CONFIG
     plan, analyzer, params = archived_bm25_plan(config)
     router = StagedRetriever(release, analyzer=analyzer, **params)
     model_load_ms, dense = _dense(args, index, gold, queries, router, plan)

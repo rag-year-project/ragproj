@@ -7,12 +7,8 @@ MVP отвечает по тексту проверенных руководст
 Из корня репозитория:
 
 ```bash
-uv sync --locked --extra eda --extra dense
-mkdir -p .tmp/rag-mvp
-uv run --locked --extra eda --extra dense python -m yearproj.corpus_rag \
-  --output .tmp/rag-mvp/chunks.jsonl
-uv run --locked --extra eda --extra dense python -m yearproj.corpus_release_audit \
-  --variant v2_3 --output .tmp/rag-mvp/e7
+uv sync --locked --extra eda
+uv run --no-sync yearproj --prepare
 ```
 
 Команды экспортируют опубликованные чанки и восстанавливают закреплённый снимок E7 из данных репозитория. После подготовки CLI будет использовать эти файлы по умолчанию. Ретривер загружается один раз на интерактивную сессию. Дополнительный индекс E5 для BM25 не нужен.
@@ -30,9 +26,9 @@ llama-server -m "$GGUF" --alias qwen2.5-0.5b-instruct-q4_k_m \
 Во втором терминале выполните интерактивный или одноразовый запуск. Бренд, категория и модель задаются только из явно известных пользователю данных.
 
 ```bash
-uv run --locked --extra eda --extra dense python scripts/run_text_rag.py --interactive
+uv run --no-sync yearproj --interactive
 
-uv run --locked --extra eda --extra dense python scripts/run_text_rag.py \
+uv run --no-sync yearproj \
   --question "Как заранее отключить автоматический подогрев у мультиварки REDMOND RMC-M90?" \
   --brand REDMOND --category мультиварка --model RMC-M90 --verbose
 ```

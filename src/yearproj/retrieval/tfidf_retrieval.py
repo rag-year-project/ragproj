@@ -14,7 +14,8 @@ from collections.abc import Callable, Iterable, Mapping
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
-from .corpus_loader import Page
+from yearproj.corpus.corpus_loader import Page
+
 from .lexical_retrieval import (
     SearchResult,
     _prepare_corpus,
