@@ -9,8 +9,8 @@
 На этапе интеграции E5 адаптер получает только рабочий `Query` и область, вычисленную из его контекста. Архивные эмбеддинги PR №9 содержат 4 971 страницу. Для общего MVP дополнительно фильтруйте их по 4 969 пригодным страницам выпуска PR №11 и сверяйте физические ключи с v2. В эксперименте с известным кодом модели укажите предоставленный пользователем код явно и публикуйте метрики этого режима отдельно от Q3. Передача эталонного MAN разрешена только при диагностике Oracle.
 
 ```python
-from yearproj.retrieval_contract import search_external
-from yearproj.staged_retrieval import Query
+from yearproj.retrieval.retrieval_contract import search_external
+from yearproj.retrieval.staged_retrieval import Query
 
 query = Query("Как очистить поддон?", brand="DeLonghi", category="кофемашина")
 selection = lexical.rank_documents(query)

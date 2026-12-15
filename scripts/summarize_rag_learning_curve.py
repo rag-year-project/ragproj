@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dataclasses import asdict
 from pathlib import Path
 
-from yearproj.rag_study_design import CurvePoint, CurveRun, summarize_curve
+from yearproj.evaluation.rag_study_design import CurvePoint, CurveRun, summarize_curve
 
 
 def plot_curve(points: Sequence[CurvePoint], output: Path) -> None:

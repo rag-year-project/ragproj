@@ -12,8 +12,8 @@ from unittest.mock import patch
 
 from rank_bm25 import BM25Okapi
 
-from yearproj.corpus_loader import Page
-from yearproj.lexical_retrieval import (
+from yearproj.corpus.corpus_loader import Page
+from yearproj.retrieval.lexical_retrieval import (
     BM25Retriever,
     LexicalRetriever,
     tokenize,
@@ -178,7 +178,7 @@ class BM25RetrieverTest(unittest.TestCase):
         при повторном поиске или смене фильтра документа.
         """
         with patch(
-            "yearproj.lexical_retrieval.BM25Okapi", wraps=BM25Okapi
+            "yearproj.retrieval.lexical_retrieval.BM25Okapi", wraps=BM25Okapi
         ) as factory:
             retriever: LexicalRetriever = BM25Retriever(iter(self.pages))
             first = retriever.search("F49")

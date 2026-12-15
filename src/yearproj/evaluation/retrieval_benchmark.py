@@ -15,7 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, cast
 
-from .corpus_loader import Document
+from yearproj.corpus.corpus_loader import Document
+
 from .retrieval_metrics import PageKey
 
 type AnnotationStatus = Literal["unverified", "confirmed", "unanswerable"]

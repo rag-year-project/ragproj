@@ -8,8 +8,9 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from yearproj.corpus.corpus_expansion import read_json, read_jsonl, validate_rows
+
 from .corpus_context import contextual_pages
-from .corpus_expansion import read_json, read_jsonl, validate_rows
 from .corpus_rag import (
     DATA,
     MANIFEST,

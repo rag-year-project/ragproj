@@ -4,9 +4,10 @@ import json
 import re
 from dataclasses import dataclass
 
-from .lexical_retrieval import tokenize
+from yearproj.retrieval.lexical_retrieval import tokenize
+from yearproj.retrieval.rag_retrieval import source_matches_model
+
 from .rag_generation import Generation, Generator, GeneratorError
-from .rag_retrieval import source_matches_model
 
 CHOICE_SCHEMA = {
     "type": "object",

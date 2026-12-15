@@ -10,7 +10,8 @@ from pathlib import Path
 from statistics import median
 
 from evaluate_lexical_v3 import ROOT, read_csv, write_csv
-from yearproj.retrieval_v3_data import read_jsonl
+
+from yearproj.retrieval.retrieval_v3_data import read_jsonl
 
 FINAL_RUNS = {"Final", "R08", "R08.rare", "R14", "R14.split", "R16.e7", "R17.full"}
 

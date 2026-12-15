@@ -5,7 +5,7 @@ from dataclasses import replace
 from math import sqrt
 from unittest import TestCase
 
-from yearproj.rag_study_design import (
+from yearproj.evaluation.rag_study_design import (
     CurveRun,
     assign_family_splits,
     augment_question,

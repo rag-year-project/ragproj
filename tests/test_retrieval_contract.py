@@ -5,8 +5,12 @@ from dataclasses import replace
 
 from test_staged_retrieval import release
 
-from yearproj.retrieval_contract import RankedHit, evidence_records, search_external
-from yearproj.staged_retrieval import Query, SearchPlan, StagedRetriever
+from yearproj.retrieval.retrieval_contract import (
+    RankedHit,
+    evidence_records,
+    search_external,
+)
+from yearproj.retrieval.staged_retrieval import Query, SearchPlan, StagedRetriever
 
 
 class ScopedRetriever:

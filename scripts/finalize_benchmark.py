@@ -11,16 +11,16 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import mean
 
-from yearproj.evaluation_pipeline import (
+from yearproj.evaluation.evaluation_pipeline import (
     EvidenceGroup,
     GoldQuestion,
     PageJudgment,
     RankedRun,
     score,
 )
-from yearproj.pilot_evaluation import load_gold_v2_overlay
-from yearproj.retrieval_contract import RankedHit, unique_pages
-from yearproj.staged_retrieval import Query
+from yearproj.evaluation.pilot_evaluation import load_gold_v2_overlay
+from yearproj.retrieval.retrieval_contract import RankedHit, unique_pages
+from yearproj.retrieval.staged_retrieval import Query
 
 META = Path("data/meta")
 BANK = META / "benchmark_pilot_v1/development_validation.jsonl"

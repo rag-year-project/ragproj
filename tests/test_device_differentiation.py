@@ -1,6 +1,6 @@
 import unittest
 
-from yearproj.device_differentiation import build_device_matrix
+from yearproj.corpus.device_differentiation import build_device_matrix
 
 
 def profile(doc_id):

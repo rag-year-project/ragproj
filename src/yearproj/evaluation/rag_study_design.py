@@ -9,8 +9,8 @@ from random import Random
 from statistics import mean, stdev
 from typing import Literal
 
-from .retrieval_context import model_key
-from .staged_retrieval import category_key
+from yearproj.retrieval.retrieval_context import model_key
+from yearproj.retrieval.staged_retrieval import category_key
 
 DeviceFamily = tuple[str, str]
 Split = Literal["train", "validation", "test"]

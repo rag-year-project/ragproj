@@ -69,7 +69,7 @@ def compare(args):
                     "-I",
                     "-B",
                     "-m",
-                    "yearproj.retrieval_evaluation",
+                    "yearproj.evaluation.retrieval_evaluation",
                     "--manifest",
                     str(release / "corpus_manifest.json"),
                     "--pages",

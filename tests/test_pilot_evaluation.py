@@ -5,15 +5,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from yearproj.evaluation_pipeline import RankedRun, score
-from yearproj.pilot_evaluation import (
+from yearproj.evaluation.evaluation_pipeline import RankedRun, score
+from yearproj.evaluation.pilot_evaluation import (
     adapt_answer_review,
     adapt_bank_row,
     build_gold_v2_overlay,
     load_gold_v2_overlay,
     score_human_answer,
 )
-from yearproj.retrieval_contract import RankedHit
+from yearproj.retrieval.retrieval_contract import RankedHit
 
 META = Path(__file__).resolve().parents[1] / "data" / "meta"
 OVERLAY = META / "benchmark_pilot_v1_review" / "gold_v2_overlay.json"

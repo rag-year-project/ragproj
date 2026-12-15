@@ -8,9 +8,9 @@ from pathlib import Path
 from time import perf_counter
 
 from evaluate_checkpoint3 import _gold
-from rag_run_journal import RunJournal, configuration_key
 from regrade_lexical_pilot import _approved_gold
-from run_text_rag import (
+
+from yearproj.cli import (
     DECODING,
     GOLD_QUERIES,
     PROMPTS,
@@ -18,15 +18,15 @@ from run_text_rag import (
     response_schema,
     run_configuration,
 )
-
-from yearproj.context_builder import ContextBuilder
-from yearproj.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
-from yearproj.rag_generation import GeneratorError, LlamaCppGenerator
-from yearproj.rag_pipeline import RAGPipeline
-from yearproj.rag_prompt import FRAGMENT_PROMPTS
-from yearproj.rag_retrieval import RetrievalRun
-from yearproj.retrieval_contract import RankedHit
-from yearproj.staged_retrieval import Query
+from yearproj.context.context_builder import ContextBuilder
+from yearproj.generation.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
+from yearproj.generation.rag_generation import GeneratorError, LlamaCppGenerator
+from yearproj.generation.rag_prompt import FRAGMENT_PROMPTS
+from yearproj.pipeline.rag_pipeline import RAGPipeline
+from yearproj.rag_run_journal import RunJournal, configuration_key
+from yearproj.retrieval.rag_retrieval import RetrievalRun
+from yearproj.retrieval.retrieval_contract import RankedHit
+from yearproj.retrieval.staged_retrieval import Query
 
 
 class Oracle:
@@ -72,7 +72,7 @@ def _oracle(args, questions, ids):
         "control_code": Path(__file__),
     }
     if args.control == "evidence-oracle":
-        from yearproj import evidence_oracle
+        from yearproj.evaluation import evidence_oracle
 
         cases = evidence_oracle.load_evidence_oracles(
             args.evidence_catalog, builder, pdf_root=args.pdf_root

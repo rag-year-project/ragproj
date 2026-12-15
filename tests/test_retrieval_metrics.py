@@ -6,7 +6,7 @@
 
 import unittest
 
-from yearproj.retrieval_metrics import (
+from yearproj.evaluation.retrieval_metrics import (
     PageKey,
     QuestionMetrics,
     RetrievalSummary,

@@ -17,12 +17,22 @@ from pathlib import Path
 from statistics import mean, median
 from time import perf_counter_ns
 
-from yearproj.lexical_preprocessing import TextFeatures
-from yearproj.lexical_retrieval import tokenize
-from yearproj.retrieval_benchmark import load_benchmark
-from yearproj.retrieval_v3_data import PageKey, Release, load_release, read_jsonl
-from yearproj.staged_retrieval import (
-    Query, SearchPlan, StagedResult, StagedRetriever, category_key, content_query,
+from yearproj.evaluation.retrieval_benchmark import load_benchmark
+from yearproj.retrieval.lexical_preprocessing import TextFeatures
+from yearproj.retrieval.lexical_retrieval import tokenize
+from yearproj.retrieval.retrieval_v3_data import (
+    PageKey,
+    Release,
+    load_release,
+    read_jsonl,
+)
+from yearproj.retrieval.staged_retrieval import (
+    Query,
+    SearchPlan,
+    StagedResult,
+    StagedRetriever,
+    category_key,
+    content_query,
 )
 
 ROOT = Path(__file__).resolve().parents[1]

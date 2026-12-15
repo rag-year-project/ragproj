@@ -13,23 +13,28 @@ from secrets import token_hex
 from time import perf_counter
 from typing import TYPE_CHECKING, Literal, Protocol
 
-from .context_builder import (
+from yearproj.context.context_builder import (
     ContextBuilder,
     ContextResult,
     ContextSource,
     EvidenceFragment,
     render_context,
 )
-from .rag_extract import CitedExtractGenerator
-from .rag_generation import GeneratorError, ScopedGenerator
-from .rag_prompt import FRAGMENT_PROMPTS, REASONS, PromptVersion, messages
-from .rag_recovery import rejection_reason
-from .rag_retrieval import RetrievalRun, source_matches_model
-from .retrieval_context import model_key
-from .staged_retrieval import Query
+from yearproj.generation.rag_extract import CitedExtractGenerator
+from yearproj.generation.rag_generation import GeneratorError, ScopedGenerator
+from yearproj.generation.rag_prompt import (
+    FRAGMENT_PROMPTS,
+    REASONS,
+    PromptVersion,
+    messages,
+)
+from yearproj.generation.rag_recovery import rejection_reason
+from yearproj.retrieval.rag_retrieval import RetrievalRun, source_matches_model
+from yearproj.retrieval.retrieval_context import model_key
+from yearproj.retrieval.staged_retrieval import Query
 
 if TYPE_CHECKING:
-    from .rag_generation import Generator
+    from yearproj.generation.rag_generation import Generator
 
 Status = Literal["answered", "partial", "needs_clarification", "insufficient_evidence"]
 STATUSES = ("answered", "partial", "needs_clarification", "insufficient_evidence")

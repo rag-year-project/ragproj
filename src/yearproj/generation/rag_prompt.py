@@ -3,7 +3,7 @@
 import json
 from typing import Literal
 
-from .staged_retrieval import Query
+from yearproj.retrieval.staged_retrieval import Query
 
 PromptVersion = Literal[
     "grounded-v1",

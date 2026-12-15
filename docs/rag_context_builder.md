@@ -19,8 +19,8 @@ uv run --locked python -m yearproj.corpus_rag --output .tmp/rag-context/chunks.j
 ~~~python
 from pathlib import Path
 
-from yearproj.context_builder import ContextBuilder
-from yearproj.staged_retrieval import Query
+from yearproj.context.context_builder import ContextBuilder
+from yearproj.retrieval.staged_retrieval import Query
 
 builder = ContextBuilder.from_export(Path(".tmp/rag-context/chunks.jsonl"))
 context = builder.build(

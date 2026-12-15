@@ -8,10 +8,11 @@ from dataclasses import dataclass, replace
 from time import perf_counter_ns
 from typing import TypeVar
 
-from .corpus_loader import Page
+from yearproj.corpus.corpus_loader import Page
+
 from .lexical_retrieval import BM25Retriever, SearchResult, tokenize
 from .retrieval_context import exact_model_pattern, model_key
-from .retrieval_v3_data import PageKey, Release
+from .retrieval_v3_data import Release
 from .tfidf_retrieval import TfidfRetriever
 
 Key = TypeVar("Key", bound=Hashable)

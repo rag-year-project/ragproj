@@ -3,10 +3,10 @@
 import re
 import unicodedata
 
-from .context_builder import ContextSource
-from .lexical_retrieval import tokenize
-from .rag_retrieval import source_matches_model
-from .staged_retrieval import Query
+from yearproj.context.context_builder import ContextSource
+from yearproj.retrieval.lexical_retrieval import tokenize
+from yearproj.retrieval.rag_retrieval import source_matches_model
+from yearproj.retrieval.staged_retrieval import Query
 
 _BOUNDARY = re.compile(r"(?<=[.!?])\s+|\n\s*\n")
 _STOP_WORDS = {

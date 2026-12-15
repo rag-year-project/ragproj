@@ -19,7 +19,7 @@ import pandas as pd
 import pymupdf
 from langdetect import DetectorFactory, LangDetectException, detect_langs
 
-from yearproj.document_ids import canonical_doc_id
+from yearproj.corpus.document_ids import canonical_doc_id
 
 DetectorFactory.seed = 42
 

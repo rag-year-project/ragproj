@@ -1,6 +1,6 @@
 import unittest
 
-from yearproj.section_mapping import build_section_mapping
+from yearproj.corpus.section_mapping import build_section_mapping
 
 
 def fixture(texts, languages=None):

@@ -6,8 +6,12 @@ from math import log2
 from pathlib import Path
 from runpy import run_path
 
-from yearproj.answer_evaluation import AnswerReview, ClaimReview, score_answer
-from yearproj.evaluation_pipeline import (
+from yearproj.evaluation.answer_evaluation import (
+    AnswerReview,
+    ClaimReview,
+    score_answer,
+)
+from yearproj.evaluation.evaluation_pipeline import (
     EvidenceGroup,
     GoldQuestion,
     PageJudgment,
@@ -15,7 +19,7 @@ from yearproj.evaluation_pipeline import (
     evaluate,
     score,
 )
-from yearproj.retrieval_contract import RankedHit
+from yearproj.retrieval.retrieval_contract import RankedHit
 
 
 class OfficialCoverageTests(unittest.TestCase):

@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from yearproj.benchmark_csv import load_benchmark
-from yearproj.evaluation_pipeline import RankedRun, score
-from yearproj.retrieval_contract import RankedHit
+from yearproj.evaluation.benchmark_csv import load_benchmark
+from yearproj.evaluation.evaluation_pipeline import RankedRun, score
+from yearproj.retrieval.retrieval_contract import RankedHit
 
 
 class BenchmarkTests(unittest.TestCase):

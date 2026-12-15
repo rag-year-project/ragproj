@@ -4,8 +4,12 @@ import json
 import unittest
 from unittest.mock import patch
 
-from yearproj.rag_generation import Generation, GeneratorError, LlamaCppGenerator
-from yearproj.rag_pipeline import RESPONSE_SCHEMA, fragment_schema
+from yearproj.generation.rag_generation import (
+    Generation,
+    GeneratorError,
+    LlamaCppGenerator,
+)
+from yearproj.pipeline.rag_pipeline import RESPONSE_SCHEMA, fragment_schema
 
 
 class LlamaCppGeneratorTest(unittest.TestCase):
@@ -20,7 +24,7 @@ class LlamaCppGeneratorTest(unittest.TestCase):
         response.status = status
         response.read.return_value = json.dumps(body).encode()
 
-    @patch("yearproj.rag_generation.HTTPConnection")
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
     def test_generation_sends_schema_and_returns_usage(self, connection):
         self.reply(
             connection,
@@ -46,7 +50,7 @@ class LlamaCppGeneratorTest(unittest.TestCase):
         )
         connection.return_value.close.assert_called_once()
 
-    @patch("yearproj.rag_generation.HTTPConnection")
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
     def test_token_count_uses_chat_template_endpoint(self, connection):
         self.reply(connection, 200, {"input_tokens": 42})
         self.assertEqual(self.generator.count_messages("Система", "Вопрос"), 42)
@@ -59,7 +63,7 @@ class LlamaCppGeneratorTest(unittest.TestCase):
             self.generator.count_messages("Система", "Вопрос")
         self.assertEqual(raised.exception.kind, "invalid_response")
 
-    @patch("yearproj.rag_generation.HTTPConnection")
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
     def test_incomplete_output_and_timeout_are_technical_errors(self, connection):
         self.reply(
             connection,
@@ -88,7 +92,7 @@ class LlamaCppGeneratorTest(unittest.TestCase):
             with self.subTest(budget=budget), self.assertRaises(ValueError):
                 self.generator.generate("Система", "Вопрос", max_tokens=budget)
 
-    @patch("yearproj.rag_generation.HTTPConnection")
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
     def test_scoped_schema_uses_only_current_ids_and_free_omits_constraints(
         self, connection
     ):
@@ -113,7 +117,7 @@ class LlamaCppGeneratorTest(unittest.TestCase):
         request = json.loads(connection.return_value.request.call_args.args[2])
         self.assertNotIn("response_format", request)
 
-    @patch("yearproj.rag_generation.HTTPConnection")
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
     def test_tagged_schema_constrains_status_and_current_fragment_ids(self, connection):
         self.reply(
             connection,
@@ -159,7 +163,7 @@ class LlamaCppGeneratorTest(unittest.TestCase):
                     self.assertNotIn("partial", branches)
         self.assertNotIn("oneOf", original)
 
-    @patch("yearproj.rag_generation.HTTPConnection")
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
     def test_minimal_tagged_ids_are_strings_and_clarification_reason_is_actionable(
         self, connection
     ):

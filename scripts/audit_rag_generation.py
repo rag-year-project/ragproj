@@ -8,7 +8,11 @@ from pathlib import Path
 
 from evaluate_rag_answers import case_id, read_jsonl
 
-from yearproj.answer_evaluation import AnswerReview, ClaimReview, score_answer
+from yearproj.evaluation.answer_evaluation import (
+    AnswerReview,
+    ClaimReview,
+    score_answer,
+)
 
 FINDINGS = {
     ("G4-gold", "8"): (

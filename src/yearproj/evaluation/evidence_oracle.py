@@ -5,10 +5,10 @@ from dataclasses import dataclass
 from hashlib import file_digest, sha256
 from pathlib import Path
 
-from .context_builder import ContextBuilder, EvidenceBudgetError
-from .rag_retrieval import RetrievalRun
-from .retrieval_contract import RankedHit, unique_pages
-from .staged_retrieval import Query
+from yearproj.context.context_builder import ContextBuilder, EvidenceBudgetError
+from yearproj.retrieval.rag_retrieval import RetrievalRun
+from yearproj.retrieval.retrieval_contract import RankedHit, unique_pages
+from yearproj.retrieval.staged_retrieval import Query
 
 _SPAN_FIELDS = {
     "doc_id",

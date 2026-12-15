@@ -1,15 +1,10 @@
 """Проверка возобновляемой записи и целостности конфигурации."""
 
-import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-try:
-    from rag_run_journal import RunJournal, runtime_identity
-finally:
-    sys.path.pop(0)
+from yearproj.rag_run_journal import RunJournal, runtime_identity
 
 
 class JournalTest(unittest.TestCase):

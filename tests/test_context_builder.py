@@ -1,10 +1,10 @@
 import json
 import unittest
 
-from yearproj.context_builder import ContextBuilder
-from yearproj.corpus_loader import Page
-from yearproj.retrieval_contract import RankedHit
-from yearproj.staged_retrieval import Query
+from yearproj.context.context_builder import ContextBuilder
+from yearproj.corpus.corpus_loader import Page
+from yearproj.retrieval.retrieval_contract import RankedHit
+from yearproj.retrieval.staged_retrieval import Query
 
 
 class CorpusSource:

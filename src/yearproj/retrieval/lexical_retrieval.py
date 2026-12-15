@@ -15,7 +15,7 @@ from typing import Protocol
 
 from rank_bm25 import BM25Okapi
 
-from .corpus_loader import Page
+from yearproj.corpus.corpus_loader import Page
 
 
 def tokenize(text: str) -> list[str]:

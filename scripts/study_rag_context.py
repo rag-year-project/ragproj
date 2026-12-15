@@ -19,12 +19,16 @@ from typing import get_args
 from evaluate_checkpoint3 import _gold, _predictions
 from regrade_lexical_pilot import ROOT, _approved_gold
 
-from yearproj.context_builder import ContextBuilder, ContextResult, render_context
-from yearproj.evaluation_pipeline import GoldQuestion, RankedRun, score
-from yearproj.rag_prompt import PromptVersion
-from yearproj.rag_retrieval import RetrievalBackend
-from yearproj.retrieval_contract import RankedHit, unique_pages
-from yearproj.staged_retrieval import Query
+from yearproj.context.context_builder import (
+    ContextBuilder,
+    ContextResult,
+    render_context,
+)
+from yearproj.evaluation.evaluation_pipeline import GoldQuestion, RankedRun, score
+from yearproj.generation.rag_prompt import PromptVersion
+from yearproj.retrieval.rag_retrieval import RetrievalBackend
+from yearproj.retrieval.retrieval_contract import RankedHit, unique_pages
+from yearproj.retrieval.staged_retrieval import Query
 
 BANK = ROOT / "data/meta/benchmark_pilot_v1/development_validation.jsonl"
 OVERLAY = ROOT / "data/meta/benchmark_pilot_v1_review/gold_v2_overlay.json"
@@ -408,7 +412,10 @@ def _score_set(builder, runs, references, banks, dataset, *, context: bool):
 
 def measure(args) -> None:
     """Применить Gold после поиска и сравнить стратегии на тех же физических рангах."""
-    from yearproj.pilot_evaluation import adapt_bank_row, load_gold_v2_overlay
+    from yearproj.evaluation.pilot_evaluation import (
+        adapt_bank_row,
+        load_gold_v2_overlay,
+    )
 
     rows = {row["id"]: row for row in _jsonl(args.bank)}
     overlays = load_gold_v2_overlay(args.overlay)
@@ -489,9 +496,9 @@ def measure(args) -> None:
 
 def tokenizer_study(args) -> None:
     """Проверить оба формата при одинаковом токен-бюджете полного входа Qwen."""
-    from yearproj.rag_generation import LlamaCppGenerator
-    from yearproj.rag_pipeline import RESPONSE_SCHEMA
-    from yearproj.rag_prompt import FRAGMENT_PROMPTS, messages
+    from yearproj.generation.rag_generation import LlamaCppGenerator
+    from yearproj.generation.rag_prompt import FRAGMENT_PROMPTS, messages
+    from yearproj.pipeline.rag_pipeline import RESPONSE_SCHEMA
 
     model = LlamaCppGenerator(args.url, args.model_id, schema=RESPONSE_SCHEMA)
     builder = ContextBuilder.from_export(args.chunks, data=args.corpus_root)

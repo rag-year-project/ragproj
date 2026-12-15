@@ -9,11 +9,12 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import NDArray
 
-from .corpus_loader import Page
+from yearproj.corpus.corpus_loader import Page
+from yearproj.evaluation.retrieval_metrics import PageKey
+
 from .dense_encoder import E5, EncoderSpec
 from .lexical_retrieval import SearchResult, _LexicalCorpus, _rank_pages
 from .retrieval_contract import RankedHit
-from .retrieval_metrics import PageKey
 from .staged_retrieval import Query
 
 E5_ARCHIVE_SHA256 = "a70c30a8bf26912d2b36b5edac14885743ae45f4ab82bf066d94605b459bea73"

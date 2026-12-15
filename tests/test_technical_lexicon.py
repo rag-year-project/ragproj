@@ -1,6 +1,6 @@
 import unittest
 
-from yearproj.technical_lexicon import (
+from yearproj.corpus.technical_lexicon import (
     build_lexicon,
     build_review_queue,
     normalize,

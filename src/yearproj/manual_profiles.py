@@ -6,10 +6,14 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from yearproj.corpus.manual_features import LEADER, extract_features
+from yearproj.corpus.manual_model_index import build_model_index
+from yearproj.corpus.manual_sections import (
+    HEADING_CUES,
+    SECTION_NUMBER,
+    extract_sections,
+)
 from yearproj.corpus_v2 import load_jsonl, sha, write_json
-from yearproj.manual_features import LEADER, extract_features
-from yearproj.manual_model_index import build_model_index
-from yearproj.manual_sections import HEADING_CUES, SECTION_NUMBER, extract_sections
 from yearproj.preprocess_corpus import ROOT
 from yearproj.repair_corpus_ocr import write_jsonl
 

@@ -3,8 +3,8 @@
 import json
 import unittest
 
-from yearproj.rag_extract import CitedExtractGenerator
-from yearproj.rag_generation import Generation, GeneratorError
+from yearproj.generation.rag_extract import CitedExtractGenerator
+from yearproj.generation.rag_generation import Generation, GeneratorError
 
 
 class ChoiceBackend:

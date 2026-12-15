@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from test_staged_retrieval import release
-from yearproj.staged_retrieval import Query
+
+from yearproj.retrieval.staged_retrieval import Query
 
 # CLI-скрипты находятся в checkout. Изолированный Python исключает cwd из sys.path.
 with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1]), *sys.path]):

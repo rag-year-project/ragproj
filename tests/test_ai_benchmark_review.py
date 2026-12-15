@@ -12,7 +12,7 @@ from scripts.finalize_benchmark import (
     export_ai,
     write_csv,
 )
-from yearproj.pilot_evaluation import adapt_bank_row
+from yearproj.evaluation.pilot_evaluation import adapt_bank_row
 
 
 class AIReviewTest(unittest.TestCase):

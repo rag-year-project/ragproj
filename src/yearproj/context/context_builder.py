@@ -9,14 +9,18 @@ from math import log
 from pathlib import Path
 from typing import Literal, Protocol
 
-from .corpus_loader import Page
-from .corpus_rag import DATA, load_corpus
-from .lexical_retrieval import tokenize
-from .retrieval_context import model_key
-from .retrieval_contract import EvidenceSource, RankedHit, evidence_records
-from .retrieval_metrics import PageKey
-from .retrieval_v3_data import read_jsonl
-from .staged_retrieval import Query, content_query
+from yearproj.corpus.corpus_loader import Page
+from yearproj.corpus_rag import DATA, load_corpus
+from yearproj.evaluation.retrieval_metrics import PageKey
+from yearproj.retrieval.lexical_retrieval import tokenize
+from yearproj.retrieval.retrieval_context import model_key
+from yearproj.retrieval.retrieval_contract import (
+    EvidenceSource,
+    RankedHit,
+    evidence_records,
+)
+from yearproj.retrieval.retrieval_v3_data import read_jsonl
+from yearproj.retrieval.staged_retrieval import Query, content_query
 
 CitationFormat = Literal["expanded", "compact", "fragments"]
 ContextStrategy = Literal["C1", "C2", "C3", "C4"]

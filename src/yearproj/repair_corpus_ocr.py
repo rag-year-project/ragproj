@@ -15,7 +15,7 @@ from statistics import median
 
 import pymupdf
 
-from yearproj.corpus_io import write_jsonl
+from yearproj.corpus.corpus_io import write_jsonl
 from yearproj.preprocess_corpus import ROOT
 
 # PDFs use BEL and backspace for bullets and table-of-contents leaders.

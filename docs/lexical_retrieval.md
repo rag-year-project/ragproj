@@ -35,9 +35,9 @@ uv run --locked python -I -B -m unittest discover -s tests
 ```python
 from os import environ
 
-from yearproj.corpus_loader import load_corpus
-from yearproj.lexical_retrieval import BM25Retriever
-from yearproj.tfidf_retrieval import TfidfRetriever
+from yearproj.corpus.corpus_loader import load_corpus
+from yearproj.retrieval.lexical_retrieval import BM25Retriever
+from yearproj.retrieval.tfidf_retrieval import TfidfRetriever
 
 corpus = load_corpus(environ["CORPUS_MANIFEST"], environ["CORPUS_PAGES"])
 bm25 = BM25Retriever(corpus.pages, k1=1.5, b=0.75, epsilon=0.25)
@@ -91,8 +91,8 @@ for retriever in (bm25, tfidf):
 ```python
 from collections.abc import Iterable
 
-from yearproj.lexical_retrieval import SearchResult
-from yearproj.retrieval_metrics import (
+from yearproj.retrieval.lexical_retrieval import SearchResult
+from yearproj.evaluation.retrieval_metrics import (
     PageKey,
     QuestionMetrics,
     RetrievalSummary,
@@ -142,7 +142,7 @@ Recall@1, Recall@5 и Recall@10 также усредняются с одина�
 
 ## Парный прогон
 
-`yearproj.retrieval_benchmark` принимает CSV в UTF-8 (допустим BOM).
+`yearproj.evaluation.retrieval_benchmark` принимает CSV в UTF-8 (допустим BOM).
 Обязательные колонки `q_id`, `question` и `doc_id` задают уникальный
 идентификатор вопроса, его исходный текст и точный ID инструкции. Укажите
 один физический номер в `target_page` или несколько физических номеров
@@ -178,7 +178,7 @@ CSV и новому файлу результата. Используйте ок
 
 ```sh
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 \
-uv run --locked python -I -B -m yearproj.retrieval_evaluation \
+uv run --locked python -I -B -m yearproj.evaluation.retrieval_evaluation \
   --manifest "$CORPUS_MANIFEST" --pages "$CORPUS_PAGES" \
   --benchmark data/meta/lexical_pilot/extended.csv \
   --primary-benchmark data/meta/lexical_pilot/primary.csv \

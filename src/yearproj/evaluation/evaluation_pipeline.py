@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from math import ceil, log2
 from statistics import mean, median
 
-from .retrieval_contract import RankedHit, unique_pages
+from yearproj.retrieval.retrieval_contract import RankedHit, unique_pages
+
 from .retrieval_metrics import PageKey, _validate_page_key, evaluate_question
 
 PAGE_CUTOFFS = (1, 3, 5, 10, 20, 50, 100)
