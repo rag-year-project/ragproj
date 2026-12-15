@@ -52,3 +52,6 @@ data/meta/lexical_v3/query_scenarios.csv text eol=lf
 
 # Published GPU experiment journals and checksums use canonical line endings.
 reports/rag_gpu_iteration/** text eol=lf
+
+# Hash the exact question bank used by the replacement run.
+data/meta/benchmark_finalization/replacements.jsonl text eol=lf
