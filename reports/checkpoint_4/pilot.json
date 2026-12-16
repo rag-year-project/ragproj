@@ -1,0 +1,206 @@
+{
+  "config": {
+    "mode": "pilot",
+    "runtime": "34bd0b4e7384ef3364e05e86f50ddfacbb9c6d53",
+    "benchmark_sha256": "962c7cbf8caec6d8d3d0213d790112fac9dd373cc1cf977e236511a1430ce824",
+    "questions_sha256": "cbe1432fd1e8daa66ceebfb850baa3b017213a587901743aa1a2939edb92ae9e",
+    "corpus": "corpus-v2-e7.1",
+    "archive_sha256": "671b4df61a2cfea891dc0c9aad45f2c84b98dfd36227a38a5e1cfce70178ad61",
+    "retrieval": {
+      "stage1": "R05",
+      "stage2": "R09.5",
+      "configuration": "R13",
+      "plan": {
+        "first": "maxp",
+        "mode": "hard",
+        "depth": 5,
+        "restrict_context": true,
+        "limit_eligible": true,
+        "matrix": "",
+        "expand": true,
+        "sections": false,
+        "split": false,
+        "legacy": false
+      },
+      "analyzer": "chars",
+      "parameters": {},
+      "repeat_rank_sha256": "6754eebdbd357e9f4a48a03000725af223c13b3d59ab43f1429a7c633bdeb548"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+    "logical": 32,
+    "ram_bytes": 33959657472,
+    "python": "3.12.14",
+    "uv": "uv 0.12.17 (635500036 2026-09-18 x86_64-pc-windows-msvc)",
+    "packages": {
+      "rank-bm25": "0.2.2",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1"
+    },
+    "server": {
+      "build": "b13098-7b9a6d7ec",
+      "alias": "qwen2.5-7b-instruct-q4_k_m",
+      "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "type": "Q4_K - Medium",
+      "slots": 1,
+      "context": 8192
+    }
+  },
+  "sessions": [
+    {
+      "started": "2026-12-15T15:07:26.528570+00:00",
+      "tool_commit": "47ddea6029b12884c5940744077ab05a99b2ac10",
+      "cached": true,
+      "prepare_s": 0.03436900000087917,
+      "build_including_prepare_s": 11.594384000010905,
+      "pipeline": {
+        "method": "bm25",
+        "top_k": 10,
+        "strategy": "C3",
+        "context": 4096,
+        "output": 512,
+        "prompt": "fragments-minimal-v2",
+        "repair": true,
+        "recovery": true,
+        "model": "qwen2.5-7b-instruct-q4_k_m",
+        "timeout_s": 180.0,
+        "temperature": 0.0,
+        "seed": 42,
+        "decoding": "tagged",
+        "fallback": "static"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q01",
+      "session": 1,
+      "first": true,
+      "started": "2026-12-15T15:07:38.179491+00:00",
+      "seconds": 89.28185739999753,
+      "response": {
+        "status": "answered",
+        "answer": "Чтобы отключить функцию автоподогрева заранее, нажмите и удерживайте кнопку «Меню», пока не погаснет индикатор кнопки «Подогрев/Отмена». [MAN-23, стр. 12]",
+        "clarification": null,
+        "visual_check_required": false,
+        "sources": [
+          {
+            "doc_id": "MAN-23",
+            "page": 12,
+            "quote": "8.\t При необходимости можно заранее отключить функцию автоподогрева, нажав\nи удерживая кнопку «Меню», пока не погаснет индикатор кнопки «Подогрев/Отмена».",
+            "url": "https://drive.google.com/file/d/1VnY25j88TLen761qS1I1lVMIfHa2fQDJ/view"
+          }
+        ]
+      },
+      "ranking": {
+        "manuals": [
+          "MAN-23",
+          "MAN-26",
+          "MAN-25",
+          "MAN-22"
+        ],
+        "pages": [
+          [
+            "MAN-23",
+            12
+          ],
+          [
+            "MAN-23",
+            11
+          ],
+          [
+            "MAN-23",
+            3
+          ],
+          [
+            "MAN-23",
+            9
+          ],
+          [
+            "MAN-23",
+            10
+          ],
+          [
+            "MAN-23",
+            14
+          ],
+          [
+            "MAN-23",
+            15
+          ],
+          [
+            "MAN-23",
+            17
+          ],
+          [
+            "MAN-23",
+            16
+          ],
+          [
+            "MAN-23",
+            13
+          ]
+        ],
+        "scope": [
+          "MAN-23"
+        ],
+        "model_status": "confirmed",
+        "routing_question": ""
+      },
+      "timings_ms": {
+        "retrieval": 85.1503000012599,
+        "context": 6151.872800008277,
+        "generation": 83019.07209999627,
+        "validation": 1.6287000034935772,
+        "total": 89281.72910001012
+      },
+      "attempts": 1,
+      "validation_errors": [
+        null
+      ],
+      "prompt_tokens": 3481,
+      "completion_tokens": 108,
+      "context_pages": [
+        [
+          "MAN-23",
+          12
+        ],
+        [
+          "MAN-23",
+          11
+        ],
+        [
+          "MAN-23",
+          10
+        ],
+        [
+          "MAN-23",
+          13
+        ],
+        [
+          "MAN-23",
+          15
+        ],
+        [
+          "MAN-23",
+          3
+        ]
+      ],
+      "answer_mode": "generative",
+      "reason": null,
+      "claims": [
+        {
+          "text": "Чтобы отключить функцию автоподогрева заранее, нажмите и удерживайте кнопку «Меню», пока не погаснет индикатор кнопки «Подогрев/Отмена».",
+          "citations": [
+            {
+              "doc_id": "MAN-23",
+              "page": 12,
+              "quote": "8.\t При необходимости можно заранее отключить функцию автоподогрева, нажав\nи удерживая кнопку «Меню», пока не погаснет индикатор кнопки «Подогрев/Отмена»."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
