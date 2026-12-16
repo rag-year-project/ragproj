@@ -2,28 +2,26 @@
 
 import argparse
 import json
+import os
 import sys
 from contextlib import nullcontext
-from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 
 from yearproj.config import CORPUS_DIR, prepare
-from yearproj.context.context_builder import ContextBuilder, EvidenceBudgetError
-from yearproj.generation.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
-from yearproj.generation.rag_generation import GeneratorError, LlamaCppGenerator
-from yearproj.generation.rag_prompt import FRAGMENT_PROMPTS, PromptVersion
+from yearproj.context.context_builder import EvidenceBudgetError
+from yearproj.generation.rag_extract import CitedExtractGenerator
+from yearproj.generation.rag_generation import GeneratorError
+from yearproj.generation.rag_prompt import FRAGMENT_PROMPTS
 from yearproj.pipeline.rag_pipeline import (
-    RESPONSE_SCHEMA,
     GenerationRunError,
     PromptBudgetError,
     RAGPipeline,
-    fragment_schema,
 )
 from yearproj.rag_cli_output import format_result
-from yearproj.retrieval.rag_retrieval import RetrievalBackend
 from yearproj.retrieval.staged_retrieval import Query
+from yearproj.service import DEFAULT_MODEL, DEFAULT_PROMPT, DEFAULT_URL, build_pipeline
 
 PROMPTS = (
     "grounded-v1",
@@ -193,25 +191,6 @@ def _run(pipeline, query, args):
     return row
 
 
-def focused_schema() -> dict:
-    """Ограниченный объём ответа для диагностического сравнения на малых LLM."""
-    schema = deepcopy(RESPONSE_SCHEMA)
-    claims = schema["properties"]["claims"]
-    claims["maxItems"] = 1
-    links = claims["items"]["properties"]["citations"]
-    links["maxItems"] = 1
-    links["items"]["properties"]["quote"]["maxLength"] = 90
-    return schema
-
-
-def response_schema(prompt: PromptVersion) -> dict:
-    if prompt == "fragments-minimal-v2":
-        return fragment_schema(id_only=True, minimal=True)
-    if prompt in FRAGMENT_PROMPTS:
-        return fragment_schema(id_only=prompt == "fragments-id-v1")
-    return focused_schema() if prompt == "focused-v1" else RESPONSE_SCHEMA
-
-
 def _questions(args: argparse.Namespace):
     if args.question is not None:
         yield args.question
@@ -287,15 +266,19 @@ def main(argv=None):
     parser.add_argument("--retriever", choices=("bm25", "tfidf", "e5"), default="bm25")
     parser.add_argument("--e5-index", type=Path)
     parser.add_argument("--e5-model-dir", type=Path)
-    parser.add_argument("--url", default="http://127.0.0.1:18081")
-    parser.add_argument("--generator-model", default="qwen2.5-0.5b-instruct-q4_k_m")
+    parser.add_argument("--url", default=os.getenv("LLAMA_URL", DEFAULT_URL))
+    parser.add_argument(
+        "--generator-model", default=os.getenv("LLAMA_MODEL", DEFAULT_MODEL)
+    )
     parser.add_argument("--extractive", action="store_true")
     parser.add_argument(
         "--strict", action="store_true", help="Не восстанавливать частичный ответ"
     )
     parser.add_argument("--decoding", choices=DECODING)
     parser.add_argument("--no-repair", action="store_true")
-    parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument(
+        "--timeout", type=float, default=os.getenv("RAG_TIMEOUT_SECONDS", "120")
+    )
     parser.add_argument("--context-window", type=int, default=4096)
     parser.add_argument("--max-output-tokens", type=int, default=512)
     parser.add_argument("--top-k", type=int, default=10)
@@ -321,11 +304,9 @@ def main(argv=None):
         parser.error("--prepare работает только со штатным каталогом кеша")
     if args.question is not None and not args.question.strip():
         parser.error("--question не должен быть пустым")
-    args.prompt = args.prompt or (
-        "grounded-v1" if args.extractive else "fragments-minimal-v2"
-    )
+    args.prompt = args.prompt or ("grounded-v1" if args.extractive else DEFAULT_PROMPT)
     args.strategy = args.strategy or "C3"
-    if args.prompt == "fragments-minimal-v2" and args.decoding is None:
+    if args.prompt == DEFAULT_PROMPT and args.decoding is None:
         args.decoding = "tagged"
     if args.extractive and args.decoding in {"scoped", "tagged"}:
         parser.error(
@@ -345,49 +326,32 @@ def main(argv=None):
     args.chunks = args.chunks or args.data / "chunks.jsonl"
     if not args.chunks.is_file():
         parser.error(f"Не найдены фрагменты: {args.chunks}")
-    if args.retriever == "e5" and args.e5_index is None:
-        args.e5_index = args.data / "e5.npz"
-    backend = RetrievalBackend.load(
-        args.retriever,
-        args.data,
-        expanded_snapshot=args.expanded_snapshot,
+    prompts = []
+    pipeline = build_pipeline(
+        data=args.data,
         chunks=args.chunks,
+        retriever=args.retriever,
+        expanded_snapshot=args.expanded_snapshot,
         e5_index=args.e5_index,
         e5_model_dir=args.e5_model_dir,
-    )
-    prompts = []
-
-    def generator(*, extractive: bool, decoding: str | None):
-        backend = LlamaCppGenerator(
-            base_url=args.url,
-            model_id=args.generator_model,
-            schema=CHOICE_SCHEMA if extractive else response_schema(args.prompt),
-            decoding=decoding,
-            timeout=args.timeout,
-        )
-        if args.verbose or args.json or args.output:
-            backend = _ObservedBackend(backend, prompts)
-        return CitedExtractGenerator(backend) if extractive else backend
-
-    recovery = {}
-    if not args.strict:
-        recovery["allow_recovery"] = True
-        if not args.extractive:
-            recovery["extractive_fallback"] = generator(
-                extractive=True, decoding="static"
-            )
-    pipeline = RAGPipeline(
-        backend,
-        ContextBuilder.from_export(args.chunks, data=args.data.resolve()),
-        generator(extractive=args.extractive, decoding=args.decoding),
-        prompt_version=args.prompt,
+        url=args.url,
+        model=args.generator_model,
+        timeout=args.timeout,
+        prompt=args.prompt,
+        decoding=args.decoding,
+        extractive=args.extractive,
+        allow_recovery=not args.strict,
         citation_format=args.citation_format,
         strategy=args.strategy,
         context_window=args.context_window,
         max_output_tokens=args.max_output_tokens,
         top_k=args.top_k,
         repair_enabled=not args.no_repair,
-        **recovery,
+        wrap_generator=(
+            (lambda backend: _ObservedBackend(backend, prompts))
+            if args.verbose or args.json or args.output
+            else None
+        ),
     )
     try:
         return _terminal(pipeline, args, prompts)

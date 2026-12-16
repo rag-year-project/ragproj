@@ -1,6 +1,7 @@
 """Сквозные проверки терминала на небольшом корпусе и управляемом генераторе."""
 
 import json
+import os
 import unittest
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from io import StringIO
@@ -11,6 +12,7 @@ from unittest.mock import patch
 from test_rag_pipeline import StubRetriever, fake_context
 
 from yearproj import cli as run_text_rag
+from yearproj import service
 from yearproj.generation.rag_generation import Generation, GeneratorError
 from yearproj.retrieval.staged_retrieval import Query
 
@@ -59,18 +61,16 @@ class TestTerminalRag(unittest.TestCase):
         self.builder = fake_context("Удерживайте клавишу 4 секунды.")
         self.retriever = StubRetriever()
         self.load = cleanup.enter_context(
-            patch.object(
-                run_text_rag.RetrievalBackend, "load", return_value=self.retriever
-            )
+            patch.object(service.RetrievalBackend, "load", return_value=self.retriever)
         )
         self.build = cleanup.enter_context(
             patch.object(
-                run_text_rag.ContextBuilder, "from_export", return_value=self.builder
+                service.ContextBuilder, "from_export", return_value=self.builder
             )
         )
         self.generator = TerminalGenerator()
         self.backend = cleanup.enter_context(
-            patch.object(run_text_rag, "LlamaCppGenerator", return_value=self.generator)
+            patch.object(service, "LlamaCppGenerator", return_value=self.generator)
         )
         cleanup.enter_context(patch.object(run_text_rag, "prepare"))
         self.stdout, self.stderr = StringIO(), StringIO()
@@ -79,6 +79,65 @@ class TestTerminalRag(unittest.TestCase):
 
     def run_cli(self, *args):
         return run_text_rag.main(["--chunks", str(self.chunks), "--strict", *args])
+
+    @patch.dict(
+        os.environ,
+        LLAMA_URL="http://host.docker.internal:18081",
+        LLAMA_MODEL="local-7b",
+        RAG_TIMEOUT_SECONDS="180",
+    )
+    def test_model_environment_and_cli_overrides(self):
+        self.run_cli("--question", "Вопрос")
+        settings = self.backend.call_args.kwargs
+        self.assertEqual(settings["base_url"], "http://host.docker.internal:18081")
+        self.assertEqual(settings["model_id"], "local-7b")
+        self.assertEqual(settings["timeout"], 180.0)
+        self.run_cli(
+            "--question",
+            "Вопрос",
+            "--url",
+            "http://localhost:19191",
+            "--generator-model",
+            "other",
+            "--timeout",
+            "45",
+        )
+        settings = self.backend.call_args.kwargs
+        self.assertEqual(settings["base_url"], "http://localhost:19191")
+        self.assertEqual(settings["model_id"], "other")
+        self.assertEqual(settings["timeout"], 45.0)
+
+    def test_custom_options_reach_shared_factory(self):
+        with patch.object(run_text_rag, "_terminal", return_value=0) as terminal:
+            code = self.run_cli(
+                "--question",
+                "Вопрос",
+                "--retriever",
+                "e5",
+                "--extractive",
+                "--generator-model",
+                "local",
+                "--timeout",
+                "45",
+                "--no-repair",
+                "--strategy",
+                "C2",
+                "--top-k",
+                "3",
+            )
+        self.assertEqual(code, 0)
+        pipeline = terminal.call_args.args[0]
+        self.assertEqual(self.load.call_args.args[0], "e5")
+        self.assertEqual(
+            self.load.call_args.kwargs["e5_index"], run_text_rag.CORPUS_DIR / "e5.npz"
+        )
+        self.assertEqual(self.backend.call_args.kwargs["timeout"], 45)
+        self.assertEqual(self.backend.call_args.kwargs["model_id"], "local")
+        self.assertIsInstance(pipeline.generator, run_text_rag.CitedExtractGenerator)
+        self.assertEqual((pipeline.strategy, pipeline.top_k), ("C2", 3))
+        self.assertFalse(pipeline.allow_recovery)
+        self.assertFalse(pipeline.repair_enabled)
+        self.assertFalse(pipeline.propagate_backend_errors)
 
     def test_one_shot_displays_validated_sources_and_diagnostics(self):
         with patch.object(

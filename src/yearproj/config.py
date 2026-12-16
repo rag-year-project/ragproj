@@ -13,9 +13,14 @@ RELEASE = "corpus-v2-e7.1"
 BASE_URL = f"https://github.com/rag-year-project/ragproj/releases/download/{RELEASE}"
 ASSETS = json.loads(Path(__file__).with_name("assets.json").read_bytes())
 LEXICAL_CONFIG = Path(__file__).with_name("lexical_v3.json")
-CORPUS_DIR = (
-    Path(os.environ.get("YEARPROJ_CACHE", Path.home() / ".cache/yearproj")) / RELEASE
-)
+
+
+def corpus_dir() -> Path:
+    """Определить каталог релиза по окружению текущего запуска."""
+    return Path(os.getenv("YEARPROJ_CACHE", Path.home() / ".cache/yearproj")) / RELEASE
+
+
+CORPUS_DIR = corpus_dir()
 
 
 def _check(path: Path, expected: str) -> None:

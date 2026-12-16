@@ -63,10 +63,12 @@ class GeneratorError(RuntimeError):
         *,
         kind: str = "generator_error",
         partial: Generation | None = None,
+        http_status: int | None = None,
     ) -> None:
         super().__init__(message)
         self.kind = kind
         self.partial = partial
+        self.http_status = http_status
 
 
 class LlamaCppGenerator:
@@ -86,7 +88,8 @@ class LlamaCppGenerator:
         address = urlsplit(base_url)
         if (
             address.scheme != "http"
-            or address.hostname not in {"127.0.0.1", "::1", "localhost"}
+            or address.hostname
+            not in {"127.0.0.1", "::1", "localhost", "host.docker.internal"}
             or address.username is not None
             or address.password is not None
             or address.path not in {"", "/"}
@@ -218,7 +221,9 @@ class LlamaCppGenerator:
         if status in {404, 405, 501}:
             return None
         if reply is None:
-            raise GeneratorError(f"Подсчёт токенов · HTTP {status}", kind="http")
+            raise GeneratorError(
+                f"Подсчёт токенов · HTTP {status}", kind="http", http_status=status
+            )
         count = reply.get("input_tokens")
         if type(count) is not int or count < 0:
             raise GeneratorError(
@@ -259,7 +264,9 @@ class LlamaCppGenerator:
         )
         status, reply = self._post("/v1/chat/completions", payload)
         if reply is None:
-            raise GeneratorError(f"Генерация · HTTP {status}", kind="http")
+            raise GeneratorError(
+                f"Генерация · HTTP {status}", kind="http", http_status=status
+            )
         try:
             (choice,) = reply["choices"]
             text = choice["message"]["content"]
