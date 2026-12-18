@@ -1,6 +1,10 @@
 """Типизированные контракты HTTP-интерфейса."""
 
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from yearproj.pipeline.rag_pipeline import Status
 
 
 class InfoResponse(BaseModel):
@@ -9,3 +13,100 @@ class InfoResponse(BaseModel):
     corpus_version: str = Field(description="Версия подготовленного корпуса")
     default_retriever: str = Field(description="Метод поиска по умолчанию в RAG")
     default_generator: str = Field(description="Модель генерации по умолчанию в RAG")
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ready", "not_ready"]
+    corpus_ready: bool = Field(description="Корпус проверен, индекс загружен")
+    generator_ready: bool = Field(description="Сервер llama.cpp ответил на /health")
+
+
+class ErrorResponse(BaseModel):
+    detail: str
+
+
+class ModelResponse(BaseModel):
+    id: str
+    retriever: Literal["bm25"]
+    retriever_version: str
+    generator_model: str
+    generator_backend: Literal["llama.cpp"]
+    corpus_version: str
+    prompt_version: str
+
+
+class ForwardRequest(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+        json_schema_extra={
+            "examples": [
+                {
+                    "question": "Как заранее отключить автоподогрев?",
+                    "brand": "REDMOND",
+                    "category": "мультиварка",
+                    "model": "RMC-M90",
+                }
+            ]
+        },
+    )
+
+    question: str = Field(
+        min_length=1, max_length=2000, description="Вопрос пользователя"
+    )
+    brand: str = Field(default="", max_length=100, description="Бренд устройства")
+    category: str = Field(
+        default="", max_length=100, description="Категория устройства"
+    )
+    model: str = Field(default="", max_length=150, description="Модель устройства")
+
+
+class CitationResponse(BaseModel):
+    id: str
+    document_id: str
+    page_num: int = Field(ge=1, description="Физическая страница PDF (с единицы)")
+    pdf_url: str | None
+    quote: str
+    pdf_sha256: str | None
+    source_span: tuple[int, int] | None = None
+    page_span: tuple[int, int] | None = None
+
+
+class ClaimResponse(BaseModel):
+    text: str
+    citations: list[CitationResponse]
+
+
+class TimingResponse(BaseModel):
+    retrieval: float = Field(ge=0)
+    context: float = Field(ge=0)
+    generation: float = Field(ge=0)
+    validation: float = Field(ge=0)
+    total: float = Field(ge=0)
+
+
+class ForwardResponse(BaseModel):
+    answer: str
+    status: Status
+    claims: list[ClaimResponse]
+    conditional: bool
+    models_in_evidence: list[str]
+    clarification: str | None
+    reason: str | None
+    visual_check_required: bool
+    retriever: str
+    generator_model: str
+    corpus_version: str
+    answer_mode: Literal["generative", "partial_recovery", "extractive"]
+    timings_ms: TimingResponse
+    prompt_tokens: int | None
+    completion_tokens: int | None
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+
+
+class UserResponse(BaseModel):
+    username: str

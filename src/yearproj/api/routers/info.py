@@ -1,16 +1,22 @@
-"""Описание сервиса без загрузки моделей или корпуса."""
+"""Информация о сервисе, модели и состоянии зависимостей."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Response
 
-from yearproj.api.schemas import InfoResponse
+from yearproj.api.dependencies import RagDependency
+from yearproj.api.schemas import (
+    ErrorResponse,
+    HealthResponse,
+    InfoResponse,
+    ModelResponse,
+)
 from yearproj.config import RELEASE
 
 router = APIRouter(tags=["service"])
 
 
 @router.get("/info", response_model=InfoResponse, summary="Информация о сервисе")
-def get_info() -> InfoResponse:
-    """Вернуть назначение, версию данных и штатную конфигурацию RAG."""
+def get_info(service: RagDependency) -> InfoResponse:
+    """Публичный маршрут. Не требует загрузки корпуса или модели."""
     return InfoResponse(
         name="Помощник по техническим руководствам",
         description=(
@@ -19,5 +25,40 @@ def get_info() -> InfoResponse:
         ),
         corpus_version=RELEASE,
         default_retriever="bm25",
-        default_generator="qwen2.5-0.5b-instruct-q4_k_m",
+        default_generator=service.generator_model,
     )
+
+
+@router.get(
+    "/health",
+    response_model=HealthResponse,
+    summary="Готовность RAG-сервиса",
+    responses={
+        503: {"model": HealthResponse, "description": "Не все компоненты готовы"}
+    },
+)
+def get_health(response: Response, service: RagDependency) -> HealthResponse:
+    """200: корпус и генератор готовы; 503: один из них недоступен."""
+    health = service.health()
+    if health.status == "not_ready":
+        response.status_code = 503
+    return health
+
+
+@router.get("/models", response_model=list[ModelResponse], summary="Модели сервиса")
+def list_models(service: RagDependency) -> list[ModelResponse]:
+    """Доступная в API конфигурация поиска и генерации."""
+    return [service.model()]
+
+
+@router.get(
+    "/models/{model_id}",
+    response_model=ModelResponse,
+    summary="Конфигурация модели по идентификатору",
+    responses={404: {"model": ErrorResponse, "description": "Модель не найдена"}},
+)
+def get_model(model_id: str, service: RagDependency) -> ModelResponse:
+    model = service.model()
+    if model_id != model.id:
+        raise HTTPException(404, detail="Модель не найдена.")
+    return model
