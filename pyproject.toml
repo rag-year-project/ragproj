@@ -8,9 +8,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.115,<1",
     "numpy>=1.24",
+    "pydantic>=2,<3",
     "rank-bm25>=0.2.2",
     "scikit-learn==1.8.0",
+    "uvicorn>=0.34,<1",
 ]
 
 [project.scripts]
@@ -30,6 +33,8 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.27,<1",
+    "pytest>=8,<10",
     "ruff",
 ]
 

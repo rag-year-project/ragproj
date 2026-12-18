@@ -31,6 +31,28 @@ uv run --no-sync yearproj --interactive
 uv run --no-sync yearproj --brand REDMOND --category мультиварка --model RMC-M90 --question "Как заранее отключить автоподогрев?"
 ```
 
+## HTTP API (чекпойнт 4)
+
+Первый этап веб-сервиса: `GET /info` возвращает описание проекта и штатную
+конфигурацию RAG без загрузки корпуса и запуска llama.cpp.
+
+```bash
+uv sync --locked
+uv run --no-sync uvicorn yearproj.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Swagger UI: <http://127.0.0.1:8000/docs>. Пример запроса из другого терминала:
+
+```bash
+curl http://127.0.0.1:8000/info
+```
+
+Тесты API без внешних сервисов:
+
+```bash
+uv run --no-sync pytest -q tests/test_api_info.py
+```
+
 ## Разработка
 
 [CLI](src/yearproj/cli.py) создаёт [RAGPipeline](src/yearproj/pipeline/rag_pipeline.py). Он связывает [поиск](src/yearproj/retrieval/), [сборку контекста](src/yearproj/context/) и [генерацию](src/yearproj/generation/). Настройки поиска хранятся в [lexical_v3.json](src/yearproj/lexical_v3.json).
