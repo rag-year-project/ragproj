@@ -55,3 +55,9 @@ explicit = true
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/yearproj/api", "alembic", "scripts/run_api_demo.py", "scripts/run_llama_container.py", "scripts/configure_env.py"]
+check_untyped_defs = true
+warn_unused_ignores = true

@@ -31,6 +31,55 @@ uv run --no-sync yearproj --interactive
 uv run --no-sync yearproj --brand REDMOND --category мультиварка --model RMC-M90 --question "Как заранее отключить автоподогрев?"
 ```
 
+## Запуск всего сервиса в Docker (чекпойнт 4 PRO)
+
+Потребуются Docker Engine/Desktop с Docker Compose v2, Git, Python 3.12 и uv
+(для первоначальной генерации паролей). Linux-контейнеры. После клонирования
+репозитория и перехода в его корень выполните:
+
+```bash
+uv run --locked python scripts/configure_env.py
+docker compose up --build -d
+docker compose ps
+```
+
+Первая команда создаёт `.env` с случайными секретами и Argon2-хешами
+введённых паролей. Она не перезаписывает существующий файл. Если у вас уже
+есть `.env`, дополните его значениями из `.env.example`, включая
+`POSTGRES_PASSWORD`; не публикуйте эти значения. Если нужен пользователь
+без права удаления истории, задайте пароль viewer при настройке.
+
+Compose запускает три контейнера: PostgreSQL 16, API и CPU llama.cpp с
+Qwen2.5-0.5B Q4_K_M. Миграции и проверка корпуса выполняются перед запуском
+FastAPI, Dockerfile запускает приложение от пользователя `rag` (UID 10001).
+Корпус и веса (около 0,5 ГБ при первой загрузке) проверяются по SHA-256 и
+кэшируются в томах. База доступна только внутри сети Compose, Swagger —
+только через loopback хоста.
+
+Дождитесь статуса healthy у сервисов. Откройте **<http://127.0.0.1:8000/docs>**
+и выполните `GET /health`, затем `POST /forward` с примером ниже.
+В Swagger **Authorize** используйте `admin` и пароль, заданный при настройке.
+Для проверки 403 войдите как viewer (если настроен).
+
+```bash
+curl http://127.0.0.1:8000/info
+curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/forward -H "Content-Type: application/json" -d '{"question":"Как заранее отключить автоподогрев?","brand":"REDMOND","category":"мультиварка","model":"RMC-M90"}'
+curl http://127.0.0.1:8000/stats
+```
+
+На Windows PowerShell используйте Swagger или `curl.exe` с правилами
+кавычек PowerShell. Первый ответ CPU может занимать более минуты.
+
+Диагностика: `docker compose logs -f api llama`, проверка Compose:
+`docker compose config --quiet`. Остановка: `docker compose down`.
+Тома сохраняют данные после остановки. Команда `docker compose down -v`
+**необратимо удаляет локальную историю и кэш** — используйте её только
+при осознанном сбросе.
+
+Docker-конфигурация адаптирует наработки команды из [PR №26](https://github.com/rag-year-project/ragproj/pull/26)
+для запуска HTTP API, отдельного генератора и PostgreSQL.
+
 ## HTTP API (чекпойнт 4)
 
 ### Попробовать сервис в браузере
@@ -171,6 +220,24 @@ uv run --no-sync pytest -q tests/test_api_info.py tests/test_api_routes.py tests
 ```
 
 ## Разработка
+
+Проверки инженерного сервиса:
+
+```bash
+uv sync --locked
+uv run --no-sync ruff check .
+uv run --no-sync mypy
+uv run --no-sync pytest -q
+```
+
+Ruff проверяет Python-файлы репозитория (E4/E7/E9/F/I). Mypy проверяет
+слои API, ORM, миграции и скрипты запуска согласно `[tool.mypy]` в
+`pyproject.toml`; исторический RAG/CLI пока не приведён к полной
+типизации, алгоритмы не менялись. API-тесты можно повторить с выделенным
+PostgreSQL: задайте `YEARPROJ_TEST_POSTGRES_URL` (URL с драйвером psycopg)
+и запустите `pytest -q tests/test_api_routes.py tests/test_api_info.py
+tests/test_api_migrations.py`. Тесты создают собственные временные схемы.
+
 
 [CLI](src/yearproj/cli.py) создаёт [RAGPipeline](src/yearproj/pipeline/rag_pipeline.py). Он связывает [поиск](src/yearproj/retrieval/), [сборку контекста](src/yearproj/context/) и [генерацию](src/yearproj/generation/). Настройки поиска хранятся в [lexical_v3.json](src/yearproj/lexical_v3.json).
 

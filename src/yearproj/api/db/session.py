@@ -18,7 +18,16 @@ from yearproj.config import CORPUS_DIR
 def database_url() -> str:
     if configured := os.environ.get("YEARPROJ_DATABASE_URL"):
         return configured
-    # В Compose URL PostgreSQL задаётся через окружение.
+    if host := os.environ.get("YEARPROJ_DB_HOST"):
+        # URL.create корректно экранирует специальные символы пароля.
+        return URL.create(
+            "postgresql+psycopg",
+            username="yearproj",
+            password=os.environ["POSTGRES_PASSWORD"],
+            host=host,
+            database="yearproj",
+        ).render_as_string(hide_password=False)
+    # Локальное демо без Docker.
     return URL.create(
         "sqlite", database=str((CORPUS_DIR.parent / "history.sqlite3").resolve())
     ).render_as_string(hide_password=False)
