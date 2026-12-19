@@ -11,7 +11,7 @@ from functools import lru_cache
 from hashlib import sha256
 from secrets import token_hex
 from time import perf_counter
-from typing import TYPE_CHECKING, Literal, Protocol
+from typing import TYPE_CHECKING, Literal, NotRequired, Protocol, TypedDict
 
 from yearproj.context.context_builder import (
     ContextBuilder,
@@ -165,7 +165,8 @@ class PromptBudgetError(ValueError):
 class Retriever(Protocol):
     """Рабочий поиск принимает вопрос, контекст пользователя и глубину выдачи."""
 
-    method: str
+    @property
+    def method(self) -> str: ...
 
     def search(self, query: Query, top_k: int = 10) -> RetrievalRun: ...
 
@@ -322,7 +323,7 @@ def _claims(
         links = item["citations"]
         if not isinstance(links, list) or not 1 <= len(links) <= 3:
             raise InvalidResponse("У утверждения должно быть от одной до трёх цитат")
-        citations = []
+        citations: list[Citation] = []
         seen = set()
         for link in links:
             if direct_ids and isinstance(link, str):
@@ -540,6 +541,19 @@ def _sum_known(first: int | None, second: int | None) -> int | None:
     return first + second if first is not None and second is not None else None
 
 
+def _total_known(values: list[int | None]) -> int | None:
+    if not values or any(value is None for value in values):
+        return None
+    return sum(value for value in values if value is not None)
+
+
+class _RecoveryCandidate(TypedDict):
+    status: str
+    claims: list[object]
+    reason: str
+    clarification: NotRequired[str | None]
+
+
 @dataclass
 class RAGPipeline:
     """Связать неизменённый retrieval, Context Builder, генератор и валидацию."""
@@ -597,7 +611,7 @@ class RAGPipeline:
                 or not 1 <= len(payload["claims"]) <= 6
             ):
                 continue
-            candidate = {
+            candidate: _RecoveryCandidate = {
                 "status": "partial",
                 "claims": [],
                 "reason": "insufficient_support",
@@ -652,6 +666,7 @@ class RAGPipeline:
         system, user = messages(context.question, rendered, "grounded-v1")
         max_tokens = min(self.max_output_tokens, 32)
         result = generated = None
+        reason: str | None
         validation_ms = 0.0
         try:
             cost = backend.count_messages(system, user)
@@ -777,7 +792,7 @@ class RAGPipeline:
         if not self.allow_recovery:
             return trace
         if isinstance(self.generator, CitedExtractGenerator):
-            rejections = tuple(
+            rejected = tuple(
                 reason
                 for claim in trace.response.claims
                 if (
@@ -787,12 +802,12 @@ class RAGPipeline:
                 )
                 is not None
             )
-            result = _refusal(trace.context) if rejections else trace.response
+            result = _refusal(trace.context) if rejected else trace.response
             return replace(
                 trace,
                 response=result,
                 answer_mode="extractive",
-                recovery=RecoveryReport(len(result.claims), rejections, False),
+                recovery=RecoveryReport(len(result.claims), rejected, False),
             )
         if (
             trace.response.status == "insufficient_evidence"
@@ -900,10 +915,11 @@ class RAGPipeline:
         )
         context_at = perf_counter()
         generation_ms = validation_ms = 0.0
-        inputs, outputs = [], []
-        attempts = []
-        finish_reasons = []
-        validation_errors = []
+        inputs: list[int | None] = []
+        outputs: list[int | None] = []
+        attempts: list[str] = []
+        finish_reasons: list[str | None] = []
+        validation_errors: list[str | None] = []
         shown_contexts = None
 
         def timings() -> dict[str, float]:
@@ -931,8 +947,8 @@ class RAGPipeline:
                         context,
                         tuple(attempts),
                         timings(),
-                        sum(inputs) if inputs and None not in inputs else None,
-                        sum(outputs) if outputs and None not in outputs else None,
+                        _total_known(inputs),
+                        _total_known(outputs),
                         finish_reasons=tuple(finish_reasons),
                         validation_errors=tuple(validation_errors),
                         budget_unit="tokens" if exact else "utf8_bytes_estimate",
@@ -970,8 +986,8 @@ class RAGPipeline:
                         context,
                         tuple(attempts),
                         timings(),
-                        sum(inputs) if inputs and None not in inputs else None,
-                        sum(outputs) if outputs and None not in outputs else None,
+                        _total_known(inputs),
+                        _total_known(outputs),
                         finish_reasons=tuple(finish_reasons),
                         validation_errors=tuple(validation_errors),
                         budget_unit="tokens" if exact else "utf8_bytes_estimate",
@@ -1000,8 +1016,8 @@ class RAGPipeline:
                             context,
                             tuple(attempts),
                             timings(),
-                            sum(inputs) if inputs and None not in inputs else None,
-                            sum(outputs) if outputs and None not in outputs else None,
+                            _total_known(inputs),
+                            _total_known(outputs),
                             finish_reasons=tuple(finish_reasons),
                             validation_errors=tuple(validation_errors),
                             budget_unit="tokens" if exact else "utf8_bytes_estimate",
@@ -1019,8 +1035,8 @@ class RAGPipeline:
             self.prompt_version,
             tuple(attempts),
             timings(),
-            sum(inputs) if inputs and None not in inputs else None,
-            sum(outputs) if outputs and None not in outputs else None,
+            _total_known(inputs),
+            _total_known(outputs),
             "tokens" if exact else "utf8_bytes_estimate",
             shown_contexts,
             tuple(finish_reasons),

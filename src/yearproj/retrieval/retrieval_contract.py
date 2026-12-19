@@ -93,7 +93,7 @@ class EvidenceSource(Protocol):
 def evidence_records(
     engine: EvidenceSource, hits: Sequence[RankedHit], manifest: Mapping[str, dict], *,
     method: str, corpus_revision: str, chunking: Mapping | None = None,
-    chunks: Mapping[str, dict] | None = None,
+    chunks: Mapping[str, dict] | Mapping[str | None, dict] | None = None,
 ) -> list[dict]:
     """Собрать контекст из оригинального текста. Поисковое расширение сюда не попадает."""
     result = []

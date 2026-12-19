@@ -58,6 +58,12 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src/yearproj/api", "alembic", "scripts/run_api_demo.py", "scripts/run_llama_container.py", "scripts/configure_env.py"]
+files = ["src", "alembic", "scripts"]
 check_untyped_defs = true
 warn_unused_ignores = true
+
+# External packages without PEP 561 type metadata or optional dense dependencies.
+# Keep application code checked even when those packages provide no stubs.
+[[tool.mypy.overrides]]
+module = ["rank_bm25", "sklearn.*", "sentence_transformers.*"]
+ignore_missing_imports = true

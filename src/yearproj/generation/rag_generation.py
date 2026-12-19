@@ -8,7 +8,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 from math import isfinite
-from typing import Literal, Protocol, runtime_checkable
+from typing import Any, Literal, Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
 DecodingMode = Literal["free", "json", "static", "scoped", "tagged"]
@@ -30,7 +30,8 @@ class Generation:
 class Generator(Protocol):
     """Узкий интерфейс модели для пайплайна и тестовых реализаций."""
 
-    model_id: str
+    @property
+    def model_id(self) -> str: ...
 
     def generate(self, system: str, user: str, *, max_tokens: int) -> Generation:
         """Вернуть сырой структурированный вывод."""
@@ -125,7 +126,7 @@ class LlamaCppGenerator:
         self._schema = deepcopy(dict(schema)) if schema is not None else None
 
     def _payload(self, system: str, user: str) -> dict:
-        payload = {
+        payload: dict[str, object] = {
             "model": self.model_id,
             "messages": [
                 {"role": "system", "content": system},
@@ -150,8 +151,11 @@ class LlamaCppGenerator:
             raise ValueError(
                 "Идентификаторы доказательств должны быть уникальными строками"
             )
-        schema = deepcopy(self._schema)
+        # JSON Schema is a dynamic document supplied by the caller.
+        schema: dict[str, Any] | None = deepcopy(self._schema)
         try:
+            if schema is None:
+                raise TypeError("Missing schema")
             properties = schema["properties"]
             claims = properties["claims"]
             citations = claims["items"]["properties"]["citations"]

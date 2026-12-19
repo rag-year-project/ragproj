@@ -233,9 +233,10 @@ uv run --no-sync pytest -q
 ```
 
 Ruff проверяет Python-файлы репозитория (E4/E7/E9/F/I). Mypy проверяет
-слои API, ORM, миграции и скрипты запуска согласно `[tool.mypy]` в
-`pyproject.toml`; исторический RAG/CLI пока не приведён к полной
-типизации, алгоритмы не менялись. API-тесты можно повторить с выделенным
+весь каталог `src` (включая RAG, CLI, API и ORM), миграции и скрипты
+согласно `[tool.mypy]` в `pyproject.toml`. Для внешних библиотек
+без типовых описаний и опционального dense-энкодера заданы точечные
+исключения ошибок импорта; собственный код проверяется полностью. API-тесты можно повторить с выделенным
 PostgreSQL: задайте `YEARPROJ_TEST_POSTGRES_URL` (URL с драйвером psycopg)
 и запустите `pytest -q tests/test_api_routes.py tests/test_api_info.py
 tests/test_api_migrations.py`. Тесты создают собственные временные схемы.

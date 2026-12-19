@@ -35,7 +35,7 @@ def _verbose(row: dict, response: dict) -> list[str]:
     lines.append(f"Retrieval — {row['retriever']}, документы {', '.join(docs) or '—'}")
     if row.get("routing_clarification"):
         lines.append(f"  {row['routing_clarification']}")
-    pages = {}
+    pages: dict[tuple[str, int], float] = {}
     for hit in hits:
         pages.setdefault((hit["doc_id"], hit["page_num"]), hit["score"])
     for rank, ((doc, page), score) in enumerate(pages.items(), 1):

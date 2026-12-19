@@ -3,7 +3,6 @@
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 from threading import Lock
-from typing import cast
 from urllib.parse import urlsplit
 
 from yearproj.api.schemas import (
@@ -24,7 +23,6 @@ from yearproj.pipeline.rag_pipeline import (
     Citation,
     FragmentCitation,
     RAGPipeline,
-    Retriever,
     fragment_schema,
 )
 from yearproj.retrieval.rag_retrieval import RetrievalBackend
@@ -121,7 +119,7 @@ class RagService:
                 )
                 # Те же штатные параметры, что в CLI: BM25, C3, tagged и recovery.
                 self._pipeline = RAGPipeline(
-                    cast(Retriever, backend),
+                    backend,
                     builder,
                     self._generator,
                     prompt_version=PROMPT_VERSION,

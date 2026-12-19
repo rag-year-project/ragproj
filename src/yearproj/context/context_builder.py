@@ -7,7 +7,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from math import log
 from pathlib import Path
-from typing import Literal, Protocol
+from typing import Literal, Protocol, cast
 
 from yearproj.corpus.corpus_loader import Page, PageKey
 from yearproj.corpus_rag import DATA, load_corpus
@@ -169,8 +169,8 @@ def _source(record: dict, hit: RankedHit, rank: int) -> ContextSource:
 
 def _deduplicate(items: Sequence[ContextEvidence]) -> tuple[ContextEvidence, ...]:
     """Union overlapping original ranges, then share identical text with all citations."""
-    pages = defaultdict(list)
-    ordered = []
+    pages: defaultdict[PageKey, list[ContextEvidence]] = defaultdict(list)
+    ordered: list[ContextEvidence] = []
     position = {item.sources[0].hit: i for i, item in enumerate(items)}
     for item in items:
         hit = item.sources[0].hit
@@ -179,27 +179,29 @@ def _deduplicate(items: Sequence[ContextEvidence]) -> tuple[ContextEvidence, ...
         else:
             pages[hit.key].append(item)
     for fragments in pages.values():
-        fragments.sort(key=lambda item: item.sources[0].hit.start)
+        # Only chunk hits with validated integer ranges enter these groups.
+        fragments.sort(key=lambda item: cast(int, item.sources[0].hit.start))
         merged = fragments[0]
-        start = merged.sources[0].hit.start
-        end = merged.sources[0].hit.end
+        start = cast(int, merged.sources[0].hit.start)
+        end = cast(int, merged.sources[0].hit.end)
         for item in fragments[1:]:
             hit = item.sources[0].hit
-            if hit.start > end:
+            hit_start, hit_end = cast(int, hit.start), cast(int, hit.end)
+            if hit_start > end:
                 ordered.append(merged)
-                merged, start, end = item, hit.start, hit.end
+                merged, start, end = item, hit_start, hit_end
                 continue
             merged = ContextEvidence(
-                merged.source_text + item.source_text[end - hit.start :],
+                merged.source_text + item.source_text[end - hit_start :],
                 (
                     *merged.sources,
-                    replace(item.sources[0], context_start=hit.start - start),
+                    replace(item.sources[0], context_start=hit_start - start),
                 ),
             )
-            end = max(end, hit.end)
+            end = max(end, hit_end)
         ordered.append(merged)
     ordered.sort(key=lambda item: min(position[source.hit] for source in item.sources))
-    identical = defaultdict(list)
+    identical: defaultdict[tuple[str, str], list[ContextSource]] = defaultdict(list)
     for item in ordered:
         identical[item.sources[0].hit.kind, item.source_text].extend(item.sources)
     return tuple(
@@ -259,7 +261,7 @@ def _fragment_spans(text: str) -> Iterable[tuple[int, int]]:
 def _fragments(
     evidence: Sequence[ContextEvidence], scope: str
 ) -> dict[str, EvidenceFragment]:
-    result = {}
+    result: dict[str, EvidenceFragment] = {}
     for item in evidence:
         for source in item.sources:
             for start, end in _fragment_spans(source.source_text):
@@ -299,8 +301,8 @@ def render_context(
 
     lines = []
     for block, item in enumerate(evidence, 1):
-        sources = []
-        spans = {}
+        sources: list[list[str | int | None] | dict[str, object]] = []
+        spans: dict[str, tuple[int, int]] = {}
         for n, source in enumerate(item.sources, 1):
             label = _citation_id(reference_scope, block, n)
             span = source.context_span
@@ -324,7 +326,7 @@ def render_context(
                         **source.citation(),
                     }
                 )
-        row = {"source_text": item.source_text, "sources": sources}
+        row: dict[str, object] = {"source_text": item.source_text, "sources": sources}
         if spans:
             row["source_spans"] = spans
         lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
@@ -342,7 +344,7 @@ def _strategy_order(
     if strategy == "C2":
         return sorted(order, key=lambda i: candidates[i][0])
 
-    pages = defaultdict(list)
+    pages: defaultdict[PageKey, list[int]] = defaultdict(list)
     for index in order:
         pages[candidates[index][1].key].append(index)
     if strategy == "C3":
@@ -358,16 +360,17 @@ def _strategy_order(
         anchor = candidates[group[0]][1]
         if anchor.start is None:
             continue
+        # The filter guarantees that starts are integers; RankedHit validates ends.
         chunks = sorted(
             (i for i in group if candidates[i][1].start is not None),
-            key=lambda i: candidates[i][1].start,
+            key=lambda i: cast(int, candidates[i][1].start),
         )
-        before = [i for i in chunks if candidates[i][1].start < anchor.start]
-        after = [i for i in chunks if candidates[i][1].start > anchor.start]
+        before = [i for i in chunks if cast(int, candidates[i][1].start) < anchor.start]
+        after = [i for i in chunks if cast(int, candidates[i][1].start) > anchor.start]
         surrounding = []
-        if before and candidates[before[-1]][1].end >= anchor.start:
+        if before and cast(int, candidates[before[-1]][1].end) >= anchor.start:
             surrounding.append(before[-1])
-        if after and candidates[after[0]][1].start <= anchor.end:
+        if after and cast(int, candidates[after[0]][1].start) <= cast(int, anchor.end):
             surrounding.append(after[0])
         neighbors[group[0]] = surrounding
     return list(
@@ -423,7 +426,7 @@ class ContextBuilder:
         self.manifest = manifest
         self.corpus_revision = corpus_revision
         self._require_all = require_all
-        self.chunks = {}
+        self.chunks: dict[str | None, dict] = {}
         self.by_page: dict[PageKey, list[RankedHit]] = defaultdict(list)
         for row in chunks:
             hit = RankedHit.from_corpus_chunk(row, 0)
@@ -551,7 +554,7 @@ class ContextBuilder:
                 )
         else:
             order = _rank_context(question, records, candidates)
-            selected = []
+            selected: list[ContextEvidence] = []
             evidence, text, used = (), "", 0
             for index in _strategy_order(order, candidates, strategy):
                 candidate = item(index)
