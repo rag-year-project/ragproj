@@ -3,6 +3,7 @@
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 from threading import Lock
+from typing import cast
 from urllib.parse import urlsplit
 
 from yearproj.api.schemas import (
@@ -18,10 +19,12 @@ from yearproj.config import CORPUS_DIR, RELEASE, prepare
 from yearproj.context.context_builder import ContextBuilder
 from yearproj.generation.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
 from yearproj.generation.rag_generation import LlamaCppGenerator
+from yearproj.generation.rag_prompt import PromptVersion
 from yearproj.pipeline.rag_pipeline import (
     Citation,
     FragmentCitation,
     RAGPipeline,
+    Retriever,
     fragment_schema,
 )
 from yearproj.retrieval.rag_retrieval import RetrievalBackend
@@ -30,7 +33,7 @@ from yearproj.retrieval.staged_retrieval import Query
 DEFAULT_GENERATOR = "qwen2.5-0.5b-instruct-q4_k_m"
 DEFAULT_LLAMA_URL = "http://127.0.0.1:18081"
 MODEL_ID = "manuals-rag-bm25"
-PROMPT_VERSION = "fragments-minimal-v2"
+PROMPT_VERSION: PromptVersion = "fragments-minimal-v2"
 
 
 class RagUnavailable(RuntimeError):
@@ -114,7 +117,7 @@ class RagService:
                 )
                 # Те же штатные параметры, что в CLI: BM25, C3, tagged и recovery.
                 self._pipeline = RAGPipeline(
-                    backend,
+                    cast(Retriever, backend),
                     builder,
                     self._generator,
                     prompt_version=PROMPT_VERSION,
@@ -131,6 +134,8 @@ class RagService:
 
     def _generator_ready(self) -> bool:
         address = urlsplit(self.llama_url)
+        if address.hostname is None:
+            return False
         connection = HTTPConnection(address.hostname, address.port or 80, timeout=2)
         try:
             connection.request("GET", "/health")

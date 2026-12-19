@@ -164,6 +164,7 @@ def test_health_ready_and_models(
             "status": "ready",
             "corpus_ready": True,
             "generator_ready": True,
+            "database_ready": True,
         }
         assert client.get("/health").status_code == 200
         models = client.get("/models").json()
@@ -187,6 +188,7 @@ def test_missing_corpus_does_not_prevent_docs_and_info(
             "status": "not_ready",
             "corpus_ready": False,
             "generator_ready": False,
+            "database_ready": True,
         }
         assert client.post("/forward", json=QUESTION).status_code == 503
 
@@ -297,6 +299,7 @@ def test_health_when_only_generator_is_unavailable(
         "status": "not_ready",
         "corpus_ready": True,
         "generator_ready": False,
+        "database_ready": True,
     }
 
 
@@ -314,3 +317,136 @@ def test_auth_without_configuration_fails_closed(
             ).status_code
             == 503
         )
+
+
+def _login(client: TestClient, username: str = "tester") -> dict[str, str]:
+    response = client.post(
+        "/auth/token", data={"username": username, "password": "test-password"}
+    )
+    assert response.status_code == 200
+    return {"Authorization": "Bearer " + response.json()["access_token"]}
+
+
+def test_history_persisted_and_clear_requires_admin(
+    rag_service: RagService, auth_secret: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("YEARPROJ_API_READER_USERNAME", "reader")
+    monkeypatch.setenv(
+        "YEARPROJ_API_READER_PASSWORD_HASH",
+        PasswordHash.recommended().hash("test-password"),
+    )
+    with TestClient(create_app(rag_service)) as client:
+        assert client.get("/stats").json() == {
+            "total_calls": 0,
+            "successful_calls": 0,
+            "failed_calls": 0,
+            "duration_ms": {"mean": None, "p50": None, "p95": None, "p99": None},
+        }
+        answer = client.post("/forward", json=QUESTION)
+        assert answer.status_code == 200
+        assert (
+            client.post("/forward", json={**QUESTION, "brand": "OTHER"}).status_code
+            == 200
+        )
+        assert client.post("/forward", json={}).status_code == 422
+        assert client.get("/history").status_code == 401
+        assert client.delete("/history").status_code == 401
+        reader = _login(client, "reader")
+        assert client.delete("/history", headers=reader).status_code == 403
+        history = client.get(
+            "/history", headers=reader, params={"brand": "acme"}
+        ).json()
+        assert history["total"] == 1
+        entry = history["items"][0]
+        assert entry["request"] == QUESTION
+        assert entry["response"] == answer.json()
+        assert entry["status_code"] == 200
+        assert entry["duration_ms"] >= 0
+        assert entry["created_at"].endswith("Z")
+        page = client.get("/history?limit=1&offset=1", headers=reader).json()
+        assert page["total"] == 2
+        assert len(page["items"]) == 1
+        assert page["items"][0]["id"] == entry["id"]
+        assert client.get("/history?limit=101", headers=reader).status_code == 422
+
+    # После закрытия приложения новая сессия читает те же записи с диска.
+    with TestClient(create_app(rag_service)) as client:
+        assert client.get("/stats").json()["total_calls"] == 2
+        admin = _login(client)
+        assert (
+            client.delete(
+                "/history", headers={"Authorization": "Bearer fake"}
+            ).status_code
+            == 401
+        )
+        assert client.delete("/history", headers=admin).json() == {"deleted": 2}
+        assert client.get("/stats").json()["total_calls"] == 0
+        assert client.get("/history", headers=admin).json()["items"] == []
+        assert client.delete("/history", headers=admin).json() == {"deleted": 0}
+
+
+def test_failed_rag_call_is_recorded(
+    rag_service: RagService, auth_secret: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fail(_query: object) -> None:
+        raise TimeoutError("test timeout")
+
+    monkeypatch.setattr(rag_service._get_pipeline(), "answer", fail)
+    with TestClient(create_app(rag_service)) as client:
+        assert client.post("/forward", json=QUESTION).status_code == 504
+        stats = client.get("/stats").json()
+        assert stats["total_calls"] == 1
+        assert stats["successful_calls"] == 0
+        assert stats["failed_calls"] == 1
+        admin = _login(client)
+        item = client.get("/history?status_code=504", headers=admin).json()["items"][0]
+        assert item["status_code"] == 504
+        assert item["response"] is None
+        assert item["error_detail"]
+
+
+def test_stats_quantiles(rag_service: RagService) -> None:
+    from sqlalchemy.orm import Session
+
+    from yearproj.api.schemas import ForwardRequest
+    from yearproj.api.services.history import record_call
+
+    application = create_app(rag_service)
+    with TestClient(application) as client:
+        with Session(application.state.db_engine) as session:
+            for i in range(1, 21):
+                record_call(
+                    session,
+                    ForwardRequest(question="Тест"),
+                    float(i),
+                    status_code=200 if i < 20 else 503,
+                )
+        assert client.get("/stats").json() == {
+            "total_calls": 20,
+            "successful_calls": 19,
+            "failed_calls": 1,
+            "duration_ms": {"mean": 10.5, "p50": 10.0, "p95": 19.0, "p99": 20.0},
+        }
+
+
+def test_unmigrated_database_returns_503(
+    rag_service: RagService, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(rag_service, "_generator_ready", lambda: True)
+    application = create_app(rag_service, db_url=f"sqlite:///{tmp_path / 'empty.db'}")
+    with TestClient(application) as client:
+        health = client.get("/health")
+        assert health.status_code == 503
+        assert not health.json()["database_ready"]
+        assert client.get("/info").status_code == 200
+        assert client.get("/stats").status_code == 503
+        assert client.post("/forward", json=QUESTION).status_code == 503
+
+
+def test_new_endpoints_in_openapi(rag_service: RagService) -> None:
+    with TestClient(create_app(rag_service)) as client:
+        routes = client.get("/openapi.json").json()["paths"]
+        assert routes["/history"]["get"]["security"]
+        assert routes["/history"]["delete"]["security"]
+        assert "403" in routes["/history"]["delete"]["responses"]
+        assert "security" not in routes["/stats"]["get"]

@@ -21,6 +21,7 @@ from zipfile import ZipFile
 import uvicorn
 from pwdlib import PasswordHash
 
+from yearproj.api.db.migrate import migrate
 from yearproj.config import CORPUS_DIR, prepare
 
 LLAMA_RELEASE = "b13098"
@@ -165,6 +166,9 @@ def main() -> None:
         parser.error(str(exc))
     if args.auth:
         configure_demo_auth()
+
+    print("Применяю миграции базы данных…", flush=True)
+    migrate()
 
     cache = CORPUS_DIR.parent / "api-demo"
     cache.mkdir(parents=True, exist_ok=True)

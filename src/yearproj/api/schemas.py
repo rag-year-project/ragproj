@@ -1,5 +1,6 @@
 """Типизированные контракты HTTP-интерфейса."""
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -19,6 +20,7 @@ class HealthResponse(BaseModel):
     status: Literal["ready", "not_ready"]
     corpus_ready: bool = Field(description="Корпус проверен, индекс загружен")
     generator_ready: bool = Field(description="Сервер llama.cpp ответил на /health")
+    database_ready: bool = Field(default=False, description="БД доступна и мигрирована")
 
 
 class ErrorResponse(BaseModel):
@@ -110,3 +112,38 @@ class TokenResponse(BaseModel):
 
 class UserResponse(BaseModel):
     username: str
+
+
+class HistoryEntry(BaseModel):
+    id: int
+    created_at: datetime
+    request: ForwardRequest
+    status_code: int
+    duration_ms: float = Field(ge=0)
+    response: ForwardResponse | None
+    error_detail: str | None
+
+
+class HistoryResponse(BaseModel):
+    items: list[HistoryEntry]
+    total: int = Field(ge=0)
+    limit: int
+    offset: int
+
+
+class LatencyQuantiles(BaseModel):
+    mean: float | None = Field(description="Средняя задержка, мс")
+    p50: float | None = Field(description="50-й перцентиль, мс")
+    p95: float | None = Field(description="95-й перцентиль, мс")
+    p99: float | None = Field(description="99-й перцентиль, мс")
+
+
+class StatsResponse(BaseModel):
+    total_calls: int = Field(ge=0)
+    successful_calls: int = Field(ge=0)
+    failed_calls: int = Field(ge=0)
+    duration_ms: LatencyQuantiles
+
+
+class DeleteHistoryResponse(BaseModel):
+    deleted: int = Field(ge=0)

@@ -32,17 +32,27 @@ class AuthSettings:
     username: str
     jwt_secret: str
     password_hash: str
+    reader_username: str = ""
+    reader_password_hash: str = ""
 
 
 def _auth_config() -> AuthSettings:
     username = os.environ.get("YEARPROJ_API_USERNAME", "")
     secret = os.environ.get("YEARPROJ_API_JWT_SECRET", "")
     hashed = os.environ.get("YEARPROJ_API_PASSWORD_HASH", "")
-    if not username or len(secret.encode("utf-8")) < 32 or not hashed:
+    reader = os.environ.get("YEARPROJ_API_READER_USERNAME", "")
+    reader_hash = os.environ.get("YEARPROJ_API_READER_PASSWORD_HASH", "")
+    if (
+        not username
+        or len(secret.encode("utf-8")) < 32
+        or not hashed
+        or bool(reader) != bool(reader_hash)
+        or reader == username
+    ):
         raise HTTPException(
             503, detail="JWT-авторизация не настроена. Проверьте переменные окружения."
         )
-    return AuthSettings(username=username, jwt_secret=secret, password_hash=hashed)
+    return AuthSettings(username, secret, hashed, reader, reader_hash)
 
 
 def _unauthorized() -> HTTPException:
@@ -53,24 +63,30 @@ def _unauthorized() -> HTTPException:
     )
 
 
+def _matches(username: str, configured: str) -> bool:
+    return bool(configured) and compare_digest(
+        username.encode("utf-8"), configured.encode("utf-8")
+    )
+
+
 def issue_token(username: str, password: str) -> TokenResponse:
     settings = _auth_config()
+    is_admin = _matches(username, settings.username)
+    is_reader = _matches(username, settings.reader_username)
+    hashed = settings.reader_password_hash if is_reader else settings.password_hash
     try:
         # Проверяем хеш даже для неверного имени пользователя.
-        valid_password = password_hash.verify(password, settings.password_hash)
+        valid_password = password_hash.verify(password, hashed)
     except (UnknownHashError, ValueError) as exc:
         raise HTTPException(
             503, detail="Настройки JWT-авторизации некорректны."
         ) from exc
-    valid_username = compare_digest(
-        username.encode("utf-8"), settings.username.encode("utf-8")
-    )
-    if not (valid_password and valid_username):
+    if not (valid_password and (is_admin or is_reader)):
         raise _unauthorized()
     now = datetime.now(UTC)
     token = jwt.encode(
         {
-            "sub": settings.username,
+            "sub": username,
             "iat": now,
             "exp": now + timedelta(minutes=TOKEN_MINUTES),
             "iss": ISSUER,
@@ -100,8 +116,17 @@ def get_current_user(
     except jwt.InvalidTokenError as exc:
         raise _unauthorized() from exc
     username = claims["sub"]
-    if not isinstance(username, str) or not compare_digest(
-        username.encode("utf-8"), settings.username.encode("utf-8")
+    if not isinstance(username, str) or not (
+        _matches(username, settings.username)
+        or _matches(username, settings.reader_username)
     ):
         raise _unauthorized()
     return UserResponse(username=username)
+
+
+def require_admin(
+    user: Annotated[UserResponse, Depends(get_current_user)],
+) -> UserResponse:
+    if not _matches(user.username, _auth_config().username):
+        raise HTTPException(403, detail="Для операции нужны права администратора.")
+    return user

@@ -1,29 +1,51 @@
 """Точка входа сервиса FastAPI."""
 
+import logging
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from importlib.metadata import version
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
+from yearproj.api.db.session import database_engine, database_url
 from yearproj.api.routers.auth import router as auth_router
 from yearproj.api.routers.forward import router as forward_router
+from yearproj.api.routers.history import router as history_router
 from yearproj.api.routers.info import router as info_router
 from yearproj.api.services.rag import DEFAULT_GENERATOR, DEFAULT_LLAMA_URL, RagService
 
+logger = logging.getLogger(__name__)
 
-def create_app(rag_service: RagService | None = None) -> FastAPI:
+
+def create_app(
+    rag_service: RagService | None = None, *, db_url: str | None = None
+) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        engine = database_engine(db_url or database_url())
+        application.state.db_engine = engine
+        try:
+            yield
+        finally:
+            engine.dispose()
+
     application = FastAPI(
         title="Помощник по техническим руководствам",
         description=(
             "HTTP-интерфейс RAG по PDF-инструкциям. "
             "Публичные маршруты: /info, /health, /models, /forward. "
-            "JWT выдаётся через /auth/token; кнопка Authorize позволяет "
-            "проверить защищённый /auth/me."
+            "JWT через /auth/token. История доступна по токену; "
+            "удаление — только администратору. /stats показывает статистику."
         ),
         version=version("yearproj"),
+        lifespan=lifespan,
         openapi_tags=[
             {"name": "service", "description": "Информация и готовность сервиса"},
             {"name": "rag", "description": "Ответы модели с источниками"},
+            {"name": "history", "description": "История и статистика запросов"},
             {"name": "auth", "description": "JWT-авторизация"},
         ],
     )
@@ -31,6 +53,16 @@ def create_app(rag_service: RagService | None = None) -> FastAPI:
         llama_url=os.environ.get("YEARPROJ_LLAMA_URL", DEFAULT_LLAMA_URL),
         generator_model=os.environ.get("YEARPROJ_GENERATOR_MODEL", DEFAULT_GENERATOR),
     )
+
+    @application.exception_handler(SQLAlchemyError)
+    async def database_error(request: Request, exc: SQLAlchemyError) -> JSONResponse:
+        # Не раскрываем SQL, параметры запроса, пароль БД и внутренние пути.
+        logger.warning("Database operation failed: %s", type(exc).__name__)
+        return JSONResponse(
+            status_code=503, content={"detail": "База данных недоступна."}
+        )
+
+    application.include_router(history_router)
     application.include_router(info_router)
     application.include_router(forward_router)
     application.include_router(auth_router)

@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, HTTPException, Response
 
+from yearproj.api.db.session import SessionDependency, database_ready
 from yearproj.api.dependencies import RagDependency
 from yearproj.api.schemas import (
     ErrorResponse,
@@ -37,12 +38,21 @@ def get_info(service: RagDependency) -> InfoResponse:
         503: {"model": HealthResponse, "description": "Не все компоненты готовы"}
     },
 )
-def get_health(response: Response, service: RagDependency) -> HealthResponse:
-    """200: корпус и генератор готовы; 503: один из них недоступен."""
+def get_health(
+    response: Response, service: RagDependency, session: SessionDependency
+) -> HealthResponse:
+    """200: корпус, генератор и база данных готовы; иначе 503."""
     health = service.health()
-    if health.status == "not_ready":
+    db_ready = database_ready(session)
+    ready = health.status == "ready" and db_ready
+    if not ready:
         response.status_code = 503
-    return health
+    return HealthResponse(
+        status="ready" if ready else "not_ready",
+        corpus_ready=health.corpus_ready,
+        generator_ready=health.generator_ready,
+        database_ready=db_ready,
+    )
 
 
 @router.get("/models", response_model=list[ModelResponse], summary="Модели сервиса")

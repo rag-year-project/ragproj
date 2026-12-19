@@ -1,6 +1,6 @@
 """Выдача JWT и демонстрация проверки токена в Swagger UI."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Response
 from fastapi.security import OAuth2PasswordRequestForm
@@ -10,7 +10,7 @@ from yearproj.api.services.auth import get_current_user, issue_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-_AUTH_ERRORS = {
+_AUTH_ERRORS: dict[int | str, dict[str, Any]] = {
     401: {"model": ErrorResponse, "description": "Неверные данные или токен"},
     503: {"model": ErrorResponse, "description": "Авторизация не настроена"},
 }

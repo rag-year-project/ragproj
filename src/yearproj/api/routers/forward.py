@@ -1,9 +1,13 @@
 """Выполнение запросов к настоящему RAG-пайплайну."""
 
+from time import perf_counter
+
 from fastapi import APIRouter, HTTPException
 
+from yearproj.api.db.session import SessionDependency
 from yearproj.api.dependencies import RagDependency
 from yearproj.api.schemas import ErrorResponse, ForwardRequest, ForwardResponse
+from yearproj.api.services.history import record_call
 from yearproj.api.services.rag import RagUnavailable
 from yearproj.context.context_builder import EvidenceBudgetError
 from yearproj.generation.rag_generation import GeneratorError
@@ -35,18 +39,21 @@ def _translate_failure(error: Exception) -> HTTPException:
     responses={
         400: {"model": ErrorResponse, "description": "Превышен бюджет контекста"},
         502: {"model": ErrorResponse, "description": "Некорректный ответ генератора"},
-        503: {"model": ErrorResponse, "description": "Корпус или модель не готовы"},
+        503: {"model": ErrorResponse, "description": "Корпус, модель или БД не готовы"},
         504: {"model": ErrorResponse, "description": "Тайм-аут генерации"},
     },
 )
-def forward(payload: ForwardRequest, service: RagDependency) -> ForwardResponse:
+def forward(
+    payload: ForwardRequest, service: RagDependency, session: SessionDependency
+) -> ForwardResponse:
     """Публичный маршрут. Принимает JSON, возвращает проверенные цитаты и время.
 
     Частичный ответ или недостаточность доказательств — результат RAG,
     а не техническая ошибка HTTP.
     """
+    started = perf_counter()
     try:
-        return service.answer(payload)
+        result = service.answer(payload)
     except (
         RagUnavailable,
         GenerationRunError,
@@ -55,4 +62,14 @@ def forward(payload: ForwardRequest, service: RagDependency) -> ForwardResponse:
         GeneratorError,
         TimeoutError,
     ) as exc:
-        raise _translate_failure(exc) from exc
+        error = _translate_failure(exc)
+        record_call(
+            session,
+            payload,
+            (perf_counter() - started) * 1000,
+            status_code=error.status_code,
+            error_detail=str(error.detail),
+        )
+        raise error from exc
+    record_call(session, payload, (perf_counter() - started) * 1000, response=result)
+    return result
