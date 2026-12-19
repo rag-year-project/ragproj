@@ -51,6 +51,7 @@ def create_app(
     )
     application.state.rag_service = rag_service or RagService(
         llama_url=os.environ.get("YEARPROJ_LLAMA_URL", DEFAULT_LLAMA_URL),
+        allow_docker_host=os.environ.get("YEARPROJ_ALLOW_DOCKER_LLAMA") == "1",
         generator_model=os.environ.get("YEARPROJ_GENERATOR_MODEL", DEFAULT_GENERATOR),
     )
 

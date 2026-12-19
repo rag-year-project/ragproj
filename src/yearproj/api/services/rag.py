@@ -61,15 +61,18 @@ class RagService:
         llama_url: str = DEFAULT_LLAMA_URL,
         generator_model: str = DEFAULT_GENERATOR,
         pipeline: RAGPipeline | None = None,
+        allow_docker_host: bool = False,
     ) -> None:
         self.corpus_dir = corpus_dir
         self.llama_url = llama_url
         self.generator_model = generator_model
+        self._allow_docker_host = allow_docker_host
         self._generator = LlamaCppGenerator(
             base_url=llama_url,
             model_id=generator_model,
             schema=fragment_schema(id_only=True, minimal=True),
             decoding="tagged",
+            allow_docker_host=allow_docker_host,
         )
         self._pipeline = pipeline
         self._load_lock = Lock()
@@ -113,6 +116,7 @@ class RagService:
                         model_id=self.generator_model,
                         schema=CHOICE_SCHEMA,
                         decoding="static",
+                        allow_docker_host=self._allow_docker_host,
                     )
                 )
                 # Те же штатные параметры, что в CLI: BM25, C3, tagged и recovery.

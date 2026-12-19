@@ -33,6 +33,7 @@ services:
       YEARPROJ_DB_HOST: db
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env using scripts/configure_env.py}
       YEARPROJ_LLAMA_URL: http://llama:18081
+      YEARPROJ_ALLOW_DOCKER_LLAMA: "1"
       YEARPROJ_GENERATOR_MODEL: qwen2.5-0.5b-instruct-q4_k_m
       YEARPROJ_API_USERNAME: ${YEARPROJ_API_USERNAME:-admin}
       YEARPROJ_API_JWT_SECRET: ${YEARPROJ_API_JWT_SECRET:-}

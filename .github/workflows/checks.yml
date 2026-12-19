@@ -55,7 +55,12 @@ jobs:
       - name: Создать временную конфигурацию
         run: printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 32)" > .env
       - run: docker compose config --quiet
-      - run: docker compose up --build -d --wait --wait-timeout 600
+      - run: docker compose build api llama
+      - name: Настроить временные JWT в контейнере
+        run: |
+          hash="$(docker compose run --rm --no-deps -T api python -c 'from pwdlib import PasswordHash; print(PasswordHash.recommended().hash("local-ci-only"))')"
+          printf "YEARPROJ_API_JWT_SECRET=%s\nYEARPROJ_API_PASSWORD_HASH='%s'\nYEARPROJ_API_READER_USERNAME=viewer\nYEARPROJ_API_READER_PASSWORD_HASH='%s'\n" "$(openssl rand -hex 32)" "$hash" "$hash" >> .env
+      - run: docker compose up -d --wait --wait-timeout 600
       - name: Проверка реального HTTP вызова и записи в PostgreSQL
         run: |
           curl --fail --max-time 10 http://127.0.0.1:8000/info
@@ -64,6 +69,15 @@ jobs:
           curl --fail --max-time 240 -X POST http://127.0.0.1:8000/forward -H 'Content-Type: application/json' -d '{"question":"Как заранее отключить автоподогрев?","brand":"REDMOND","category":"мультиварка","model":"RMC-M90"}' > /tmp/answer.json
           python -c 'import json; d=json.load(open("/tmp/answer.json")); assert d["status"] in {"answered","partial","needs_clarification","insufficient_evidence"}; assert "claims" in d'
           curl --fail http://127.0.0.1:8000/stats | python -c 'import json,sys; d=json.load(sys.stdin); assert d["total_calls"] == 1 and d["successful_calls"] == 1; assert d["duration_ms"]["p95"] > 0'
+      - name: Проверка JWT и истории в контейнерах
+        run: |
+          endpoint=http://127.0.0.1:8000
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "$endpoint/history")" = 401
+          viewer="$(curl --fail -s -X POST "$endpoint/auth/token" -d 'username=viewer&password=local-ci-only' | python -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "$endpoint/history" -H "Authorization: Bearer $viewer")" = 403
+          curl --fail -s "$endpoint/history" -H "Authorization: Bearer $viewer" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["total"] == 1'
+          admin="$(curl --fail -s -X POST "$endpoint/auth/token" -d 'username=admin&password=local-ci-only' | python -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')"
+          curl --fail -s -X DELETE "$endpoint/history" -H "Authorization: Bearer $admin" | python -c 'import json,sys; assert json.load(sys.stdin)["deleted"] == 1'
       - if: failure()
         run: docker compose logs --no-color api llama db
       - if: always()

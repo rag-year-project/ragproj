@@ -82,11 +82,15 @@ class LlamaCppGenerator:
         timeout: float = 120.0,
         temperature: float = 0.0,
         seed: int = 42,
+        allow_docker_host: bool = False,
     ) -> None:
         address = urlsplit(base_url)
+        allowed_hosts = {"127.0.0.1", "::1", "localhost"}
+        if allow_docker_host:
+            allowed_hosts.add("llama")  # Внутреннее имя сервиса Compose.
         if (
             address.scheme != "http"
-            or address.hostname not in {"127.0.0.1", "::1", "localhost"}
+            or address.hostname not in allowed_hosts
             or address.username is not None
             or address.password is not None
             or address.path not in {"", "/"}
