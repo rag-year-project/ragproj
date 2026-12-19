@@ -1,9 +1,11 @@
 """API-контракт, настоящая цепочка RAG с управляемым генератором, JWT."""
 
 import json
+import logging
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from secrets import token_urlsafe
+from uuid import UUID
 
 import jwt
 import pytest
@@ -125,7 +127,11 @@ def test_insufficient_evidence_is_not_http_failure() -> None:
     )
     with TestClient(create_app(service)) as client:
         response = client.post("/forward", json=QUESTION)
+        stats = client.get("/stats").json()
     assert response.status_code == 200
+    assert stats["successful_calls"] == 1
+    assert stats["answer_statuses"]["insufficient_evidence"] == 1
+    assert stats["answer_statuses"]["answered"] == 0
     assert response.json()["status"] == "insufficient_evidence"
     assert response.json()["claims"] == []
 
@@ -341,6 +347,13 @@ def test_history_persisted_and_clear_requires_admin(
             "successful_calls": 0,
             "failed_calls": 0,
             "duration_ms": {"mean": None, "p50": None, "p95": None, "p99": None},
+            "answer_statuses": {
+                "answered": 0,
+                "partial": 0,
+                "needs_clarification": 0,
+                "insufficient_evidence": 0,
+                "unclassified": 0,
+            },
         }
         answer = client.post("/forward", json=QUESTION)
         assert answer.status_code == 200
@@ -371,7 +384,9 @@ def test_history_persisted_and_clear_requires_admin(
 
     # После закрытия приложения новая сессия читает те же записи с диска.
     with TestClient(create_app(rag_service)) as client:
-        assert client.get("/stats").json()["total_calls"] == 2
+        stats = client.get("/stats").json()
+        assert stats["total_calls"] == 2
+        assert stats["answer_statuses"]["answered"] == 2
         admin = _login(client)
         assert (
             client.delete(
@@ -380,24 +395,36 @@ def test_history_persisted_and_clear_requires_admin(
             == 401
         )
         assert client.delete("/history", headers=admin).json() == {"deleted": 2}
-        assert client.get("/stats").json()["total_calls"] == 0
+        stats = client.get("/stats").json()
+        assert stats["total_calls"] == 0
+        assert all(value == 0 for value in stats["answer_statuses"].values())
         assert client.get("/history", headers=admin).json()["items"] == []
         assert client.delete("/history", headers=admin).json() == {"deleted": 0}
 
 
 def test_failed_rag_call_is_recorded(
-    rag_service: RagService, auth_secret: str, monkeypatch: pytest.MonkeyPatch
+    rag_service: RagService,
+    auth_secret: str,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     def fail(_query: object) -> None:
-        raise TimeoutError("test timeout")
+        raise TimeoutError("sensitive exception details")
 
     monkeypatch.setattr(rag_service._get_pipeline(), "answer", fail)
     with TestClient(create_app(rag_service)) as client:
-        assert client.post("/forward", json=QUESTION).status_code == 504
+        response = client.post("/forward", json=QUESTION)
+        assert response.status_code == 504
+        assert (
+            f"rag_failure request_id={response.headers['X-Request-ID']}" in caplog.text
+        )
+        assert "error_type=TimeoutError" in caplog.text
+        assert "sensitive exception details" not in caplog.text
         stats = client.get("/stats").json()
         assert stats["total_calls"] == 1
         assert stats["successful_calls"] == 0
         assert stats["failed_calls"] == 1
+        assert all(value == 0 for value in stats["answer_statuses"].values())
         admin = _login(client)
         item = client.get("/history?status_code=504", headers=admin).json()["items"][0]
         assert item["status_code"] == 504
@@ -426,6 +453,13 @@ def test_stats_quantiles(rag_service: RagService) -> None:
             "successful_calls": 19,
             "failed_calls": 1,
             "duration_ms": {"mean": 10.5, "p50": 10.0, "p95": 19.0, "p99": 20.0},
+            "answer_statuses": {
+                "answered": 0,
+                "partial": 0,
+                "needs_clarification": 0,
+                "insufficient_evidence": 0,
+                "unclassified": 19,
+            },
         }
 
 
@@ -450,3 +484,72 @@ def test_new_endpoints_in_openapi(rag_service: RagService) -> None:
         assert routes["/history"]["delete"]["security"]
         assert "403" in routes["/history"]["delete"]["responses"]
         assert "security" not in routes["/stats"]["get"]
+
+
+def test_answer_statuses_are_separate_from_http_success(
+    rag_service: RagService, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from yearproj.api.schemas import ForwardRequest
+
+    result = rag_service.answer(ForwardRequest(**QUESTION))
+    statuses = ("answered", "partial", "needs_clarification", "insufficient_evidence")
+    replies = iter(result.model_copy(update={"status": status}) for status in statuses)
+    monkeypatch.setattr(rag_service, "answer", lambda _request: next(replies))
+    with TestClient(create_app(rag_service)) as client:
+        for status in statuses:
+            response = client.post("/forward", json=QUESTION)
+            assert response.status_code == 200
+            assert response.json()["status"] == status
+        assert client.post("/forward", json={}).status_code == 422
+        stats = client.get("/stats").json()
+        assert stats["total_calls"] == stats["successful_calls"] == 4
+        assert stats["failed_calls"] == 0
+        assert stats["answer_statuses"] == {
+            **dict.fromkeys(statuses, 1),
+            "unclassified": 0,
+        }
+
+
+def test_request_ids_and_logs_do_not_include_request_content(
+    rag_service: RagService, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger="uvicorn.error.yearproj")
+    with TestClient(create_app(rag_service)) as client:
+        response = client.post(
+            "/forward",
+            json={**QUESTION, "question": "private-question-284"},
+            headers={
+                "Authorization": "Bearer private-token-284",
+                "X-Request-ID": "client-id",
+            },
+        )
+        invalid = client.post("/forward", json={})
+        missing = client.get("/not-a-route/private-path-284?secret=private-query-284")
+    assert response.status_code == 200
+    assert invalid.status_code == 422
+    assert missing.status_code == 404
+    ids = {item.headers["X-Request-ID"] for item in (response, invalid, missing)}
+    assert len(ids) == 3
+    for request_id in ids:
+        assert UUID(hex=request_id).version == 4
+        assert f"http_request request_id={request_id}" in caplog.text
+    request_id = response.headers["X-Request-ID"]
+    assert f"rag_result request_id={request_id} rag_status=answered" in caplog.text
+    assert "route=/forward status_code=200" in caplog.text
+    assert "route=/forward status_code=422" in caplog.text
+    assert "route=<unmatched> status_code=404" in caplog.text
+    assert "model=test-generator" in caplog.text
+    assert "generation_ms=" in caplog.text
+    records = "\n".join(
+        record.getMessage()
+        for record in caplog.records
+        if record.name == "uvicorn.error.yearproj"
+    )
+    for value in (
+        "private-question-284",
+        "private-token-284",
+        "private-path-284",
+        "private-query-284",
+        "client-id",
+    ):
+        assert value not in records

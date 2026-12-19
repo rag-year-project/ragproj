@@ -138,11 +138,28 @@ class LatencyQuantiles(BaseModel):
     p99: float | None = Field(description="99-й перцентиль, мс")
 
 
+class AnswerStatusCounts(BaseModel):
+    """Содержательные статусы только успешных HTTP-вызовов RAG."""
+
+    answered: int = Field(default=0, ge=0, description="Полный ответ")
+    partial: int = Field(default=0, ge=0, description="Частичный ответ")
+    needs_clarification: int = Field(default=0, ge=0, description="Нужно уточнение")
+    insufficient_evidence: int = Field(
+        default=0, ge=0, description="Недостаточно доказательств"
+    )
+    unclassified: int = Field(
+        default=0,
+        ge=0,
+        description="Успешные вызовы без известного сохранённого статуса RAG",
+    )
+
+
 class StatsResponse(BaseModel):
     total_calls: int = Field(ge=0)
     successful_calls: int = Field(ge=0)
     failed_calls: int = Field(ge=0)
     duration_ms: LatencyQuantiles
+    answer_statuses: AnswerStatusCounts
 
 
 class DeleteHistoryResponse(BaseModel):

@@ -1,6 +1,5 @@
 """Точка входа сервиса FastAPI."""
 
-import logging
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -11,13 +10,12 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from yearproj.api.db.session import database_engine, database_url
+from yearproj.api.observability import logger, trace_request
 from yearproj.api.routers.auth import router as auth_router
 from yearproj.api.routers.forward import router as forward_router
 from yearproj.api.routers.history import router as history_router
 from yearproj.api.routers.info import router as info_router
 from yearproj.api.services.rag import DEFAULT_GENERATOR, DEFAULT_LLAMA_URL, RagService
-
-logger = logging.getLogger(__name__)
 
 
 def create_app(
@@ -55,10 +53,16 @@ def create_app(
         generator_model=os.environ.get("YEARPROJ_GENERATOR_MODEL", DEFAULT_GENERATOR),
     )
 
+    application.middleware("http")(trace_request)
+
     @application.exception_handler(SQLAlchemyError)
     async def database_error(request: Request, exc: SQLAlchemyError) -> JSONResponse:
         # Не раскрываем SQL, параметры запроса, пароль БД и внутренние пути.
-        logger.warning("Database operation failed: %s", type(exc).__name__)
+        logger.warning(
+            "database_failure request_id=%s error_type=%s",
+            getattr(request.state, "request_id", "-"),
+            type(exc).__name__,
+        )
         return JSONResponse(
             status_code=503, content={"detail": "База данных недоступна."}
         )

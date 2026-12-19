@@ -68,7 +68,18 @@ jobs:
           curl --fail --max-time 10 http://127.0.0.1:8000/docs > /dev/null
           curl --fail --max-time 240 -X POST http://127.0.0.1:8000/forward -H 'Content-Type: application/json' -d '{"question":"Как заранее отключить автоподогрев?","brand":"REDMOND","category":"мультиварка","model":"RMC-M90"}' > /tmp/answer.json
           python -c 'import json; d=json.load(open("/tmp/answer.json")); assert d["status"] in {"answered","partial","needs_clarification","insufficient_evidence"}; assert "claims" in d'
-          curl --fail http://127.0.0.1:8000/stats | python -c 'import json,sys; d=json.load(sys.stdin); assert d["total_calls"] == 1 and d["successful_calls"] == 1; assert d["duration_ms"]["p95"] > 0'
+          curl --fail http://127.0.0.1:8000/stats > /tmp/stats.json
+          python - <<'PY_CHECK'
+          import json
+          with open("/tmp/answer.json") as answer, open("/tmp/stats.json") as stats:
+              status = json.load(answer)["status"]
+              data = json.load(stats)
+          assert data["total_calls"] == data["successful_calls"] == 1
+          assert data["duration_ms"]["p95"] > 0
+          assert data["answer_statuses"][status] == 1
+          assert sum(data["answer_statuses"].values()) == 1
+          assert data["answer_statuses"]["unclassified"] == 0
+          PY_CHECK
       - name: Проверка JWT и истории в контейнерах
         run: |
           endpoint=http://127.0.0.1:8000

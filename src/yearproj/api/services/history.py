@@ -1,5 +1,7 @@
 """Сохранение вызовов RAG и статистика по сохранённой истории."""
 
+import json
+from collections import Counter
 from datetime import UTC, datetime
 from math import ceil
 from statistics import mean
@@ -9,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from yearproj.api.db.models import Prediction
 from yearproj.api.schemas import (
+    AnswerStatusCounts,
     ForwardRequest,
     ForwardResponse,
     HistoryEntry,
@@ -91,15 +94,42 @@ def list_history(
     )
 
 
+def _answer_status(response_json: str | None) -> str:
+    """Прочитать статус из существующей записи, не изменяя историю."""
+    if response_json is not None:
+        try:
+            payload = json.loads(response_json)
+        except (json.JSONDecodeError, TypeError):
+            return "unclassified"
+        if isinstance(payload, dict):
+            status = payload.get("status")
+            if isinstance(status, str) and status in (
+                "answered",
+                "partial",
+                "needs_clarification",
+                "insufficient_evidence",
+            ):
+                return status
+    return "unclassified"
+
+
 def statistics(session: Session) -> StatsResponse:
+    # A single query gives a consistent snapshot of latency and outcomes.
+    # The stored response already contains the RAG status, so no migration is needed.
     rows = session.execute(
-        select(Prediction.duration_ms, Prediction.status_code).order_by(
-            Prediction.duration_ms
-        )
-    ).all()
-    durations = [duration for duration, _ in rows]
+        select(
+            Prediction.duration_ms, Prediction.status_code, Prediction.response_json
+        ).order_by(Prediction.duration_ms)
+    )
+    durations: list[float] = []
+    successful = 0
+    outcomes: Counter[str] = Counter()
+    for duration, code, response_json in rows:
+        durations.append(duration)
+        if 200 <= code < 300:
+            successful += 1
+            outcomes[_answer_status(response_json)] += 1
     total = len(durations)
-    successful = sum(200 <= code < 300 for _, code in rows)
 
     def percentile(q: float) -> float | None:
         # Nearest rank: для одной записи все квантили равны её длительности.
@@ -109,6 +139,13 @@ def statistics(session: Session) -> StatsResponse:
         total_calls=total,
         successful_calls=successful,
         failed_calls=total - successful,
+        answer_statuses=AnswerStatusCounts(
+            answered=outcomes["answered"],
+            partial=outcomes["partial"],
+            needs_clarification=outcomes["needs_clarification"],
+            insufficient_evidence=outcomes["insufficient_evidence"],
+            unclassified=outcomes["unclassified"],
+        ),
         duration_ms=LatencyQuantiles(
             mean=mean(durations) if total else None,
             p50=percentile(0.50),
