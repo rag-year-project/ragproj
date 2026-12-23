@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: yearproj
+      POSTGRES_USER: yearproj
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env using scripts/configure_env.py}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yearproj -d yearproj"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  llama:
+    build: .
+    command: ["python", "scripts/run_llama_container.py"]
+    volumes:
+      - model_cache:/var/lib/yearproj
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:18081/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment:
+      YEARPROJ_DB_HOST: db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env using scripts/configure_env.py}
+      YEARPROJ_LLAMA_URL: http://llama:18081
+      YEARPROJ_ALLOW_DOCKER_LLAMA: "1"
+      YEARPROJ_GENERATOR_MODEL: qwen2.5-0.5b-instruct-q4_k_m
+      YEARPROJ_API_USERNAME: ${YEARPROJ_API_USERNAME:-admin}
+      YEARPROJ_API_JWT_SECRET: ${YEARPROJ_API_JWT_SECRET:-}
+      YEARPROJ_API_PASSWORD_HASH: ${YEARPROJ_API_PASSWORD_HASH:-}
+      YEARPROJ_API_READER_USERNAME: ${YEARPROJ_API_READER_USERNAME:-}
+      YEARPROJ_API_READER_PASSWORD_HASH: ${YEARPROJ_API_READER_PASSWORD_HASH:-}
+    volumes:
+      - corpus_cache:/var/lib/yearproj
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      llama:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=15).close()"]
+      interval: 15s
+      timeout: 20s
+      start_period: 120s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  corpus_cache:
+  model_cache:

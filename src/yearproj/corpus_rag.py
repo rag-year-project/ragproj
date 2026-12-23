@@ -39,7 +39,7 @@ def load_corpus(data=DATA):
     ):
         raise ValueError("Duplicate or missing page/document key")
 
-    physical_pages = {doc_id: set() for doc_id in documents}
+    physical_pages: dict[str, set[int]] = {doc_id: set() for doc_id in documents}
     for page in pages:
         doc_id, page_id, number = page_key(page)
         document = documents[doc_id]

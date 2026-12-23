@@ -4,6 +4,7 @@ import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Literal
 
 _RUSSIAN = re.compile(r"[а-яё]+\Z")
 _TOKEN = re.compile(r"[^\W_]+(?:[-./,′’'][^\W_]+)*", re.UNICODE)
@@ -22,7 +23,7 @@ def is_technical(token: str) -> bool:
 class TextFeatures:
     """Параметры токенизации и морфологии для одной экспериментальной пары."""
 
-    unicode_form: str = "NFKC"
+    unicode_form: Literal["NFC", "NFD", "NFKC", "NFKD"] = "NFKC"
     fold_yo: bool = False
     technical: bool = False
     drop_stops: bool = False

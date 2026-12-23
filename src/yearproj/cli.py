@@ -8,11 +8,17 @@ from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
+from typing import TypedDict
 
 from yearproj.config import CORPUS_DIR, prepare
 from yearproj.context.context_builder import ContextBuilder, EvidenceBudgetError
 from yearproj.generation.rag_extract import CHOICE_SCHEMA, CitedExtractGenerator
-from yearproj.generation.rag_generation import GeneratorError, LlamaCppGenerator
+from yearproj.generation.rag_generation import (
+    DecodingMode,
+    Generation,
+    GeneratorError,
+    LlamaCppGenerator,
+)
 from yearproj.generation.rag_prompt import FRAGMENT_PROMPTS, PromptVersion
 from yearproj.pipeline.rag_pipeline import (
     RESPONSE_SCHEMA,
@@ -40,19 +46,21 @@ DECODING = ("free", "json", "static", "scoped", "tagged")
 class _ObservedBackend:
     """Записать только сообщения, фактически переданные локальному генератору."""
 
-    def __init__(self, backend, prompts: list[dict[str, str]]):
+    def __init__(self, backend: LlamaCppGenerator, prompts: list[dict[str, str]]) -> None:
         self.backend = backend
         self.prompts = prompts
         self.model_id = backend.model_id
 
-    def count_messages(self, system, user):
+    def count_messages(self, system: str, user: str) -> int | None:
         return self.backend.count_messages(system, user)
 
-    def generate(self, system, user, *, max_tokens):
+    def generate(self, system: str, user: str, *, max_tokens: int) -> Generation:
         self.prompts.append({"system": system, "user": user})
         return self.backend.generate(system, user, max_tokens=max_tokens)
 
-    def generate_scoped(self, system, user, *, max_tokens, citation_ids):
+    def generate_scoped(
+        self, system: str, user: str, *, max_tokens: int, citation_ids: tuple[str, ...]
+    ) -> Generation:
         self.prompts.append({"system": system, "user": user})
         return self.backend.generate_scoped(
             system,
@@ -60,6 +68,11 @@ class _ObservedBackend:
             max_tokens=max_tokens,
             citation_ids=citation_ids,
         )
+
+
+class _RecoveryOptions(TypedDict, total=False):
+    allow_recovery: bool
+    extractive_fallback: CitedExtractGenerator
 
 
 def _diagnostics(row, context, retrieval, outcome, pipeline):
@@ -355,9 +368,11 @@ def main(argv=None):
         e5_index=args.e5_index,
         e5_model_dir=args.e5_model_dir,
     )
-    prompts = []
+    prompts: list[dict[str, str]] = []
 
-    def generator(*, extractive: bool, decoding: str | None):
+    def generator(
+        *, extractive: bool, decoding: DecodingMode | None
+    ) -> CitedExtractGenerator | LlamaCppGenerator | _ObservedBackend:
         backend = LlamaCppGenerator(
             base_url=args.url,
             model_id=args.generator_model,
@@ -366,16 +381,17 @@ def main(argv=None):
             timeout=args.timeout,
         )
         if args.verbose or args.json or args.output:
-            backend = _ObservedBackend(backend, prompts)
+            observed = _ObservedBackend(backend, prompts)
+            return CitedExtractGenerator(observed) if extractive else observed
         return CitedExtractGenerator(backend) if extractive else backend
 
-    recovery = {}
+    recovery: _RecoveryOptions = {}
     if not args.strict:
         recovery["allow_recovery"] = True
         if not args.extractive:
-            recovery["extractive_fallback"] = generator(
-                extractive=True, decoding="static"
-            )
+            fallback = generator(extractive=True, decoding="static")
+            assert isinstance(fallback, CitedExtractGenerator)
+            recovery["extractive_fallback"] = fallback
     pipeline = RAGPipeline(
         backend,
         ContextBuilder.from_export(args.chunks, data=args.data.resolve()),

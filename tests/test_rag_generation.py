@@ -80,6 +80,18 @@ class LlamaCppGeneratorTest(unittest.TestCase):
             self.generator.generate("Система", "Вопрос", max_tokens=64)
         self.assertEqual(raised.exception.kind, "timeout")
 
+    @patch("yearproj.generation.rag_generation.HTTPConnection")
+    def test_docker_service_host_requires_explicit_opt_in(self, connection):
+        url = "http://llama:18081"
+        with self.assertRaises(ValueError):
+            LlamaCppGenerator(base_url=url)
+        self.reply(connection, 200, {"input_tokens": 42})
+        generator = LlamaCppGenerator(base_url=url, allow_docker_host=True)
+        self.assertEqual(generator.count_messages("Система", "Вопрос"), 42)
+        self.assertEqual(connection.call_args.args[:2], ("llama", 18081))
+        with self.assertRaises(ValueError):
+            LlamaCppGenerator(base_url="http://example.org", allow_docker_host=True)
+
     def test_remote_and_invalid_generation_args_are_rejected(self):
         for url in (
             "https://example.org",

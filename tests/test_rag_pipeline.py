@@ -196,6 +196,25 @@ class TextRagTest(unittest.TestCase):
         self.assertEqual(trace.validation_errors[1], None)
         self.assertTrue(trace.validation_errors[0])
 
+    def test_repair_preserves_unknown_token_counts(self):
+        class UnknownUsageGenerator(StubGenerator):
+            def generate(self, system, user, *, max_tokens):
+                result = super().generate(system, user, max_tokens=max_tokens)
+                return replace(result, input_tokens=None) if self.calls == 1 else result
+
+        generator = UnknownUsageGenerator(("not json", "valid"))
+        trace = RAGPipeline(StubRetriever(), self.builder, generator).answer(self.query)
+        self.assertEqual(generator.calls, 2)
+        self.assertIsNone(trace.prompt_tokens)
+        self.assertEqual(trace.completion_tokens, 40)
+
+    def test_no_evidence_has_no_token_counts(self):
+        generator = StubGenerator()
+        trace = RAGPipeline(StubRetriever(hits=()), self.builder, generator).answer(self.query)
+        self.assertEqual(generator.calls, 0)
+        self.assertIsNone(trace.prompt_tokens)
+        self.assertIsNone(trace.completion_tokens)
+
     def test_explicit_no_repair_records_single_failure(self):
         generator = StubGenerator(("not json", "valid"))
         with self.assertRaises(GenerationRunError) as ctx:

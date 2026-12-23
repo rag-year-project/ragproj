@@ -211,7 +211,7 @@ def aggregate_pages(hits: Iterable[SearchResult], top_n: int) -> dict[str, float
     """Взять MaxP при N=1 или среднее лучших N совпавших страниц."""
     if top_n < 1:
         raise ValueError("N должно быть положительным")
-    scores = defaultdict(list)
+    scores: defaultdict[str, list[float]] = defaultdict(list)
     for hit in hits:
         if len(scores[hit.doc_id]) < top_n:
             scores[hit.doc_id].append(hit.score)
@@ -333,7 +333,7 @@ class StagedRetriever:
             if category in {category_key(c) for c in form["attested_categories"]}
             and _contains(tokens, phrase)
         }
-        additions = {}
+        additions: dict[str, float] = {}
         for entry, form, phrase in self._phrase_terms:
             if entry["concept_id"] not in concepts:
                 continue
@@ -405,7 +405,7 @@ class StagedRetriever:
         rankings = [(list(lookup), 1.0)]
         if plan.sections:
             terms = set(self.analyzer(query.text))
-            overlap = {key: len(terms & self._titles.get(key, ()))
+            overlap = {key: len(terms & self._titles[key])
                        if key in self._titles else 0 for key in lookup}
             headings = sorted((key for key in lookup if overlap[key]), key=lambda key: -overlap[key])
             rankings.append((headings, 0.35))

@@ -1,0 +1,17 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!alembic.ini
+!alembic/
+!alembic/**/*.py
+!alembic/script.py.mako
+!src/
+!src/yearproj/
+!src/yearproj/**/*.py
+!src/yearproj/assets.json
+!src/yearproj/lexical_v3.json
+!scripts/
+!scripts/run_api_demo.py
+!scripts/run_llama_container.py
+**/__pycache__/
