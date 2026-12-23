@@ -5,7 +5,7 @@
 | Где работать | Содержание |
 | --- | --- |
 | [main](https://github.com/rag-year-project/ragproj/tree/main) | Приложение, терминальный интерфейс, тесты |
-| [polina/checkpoint-4-tests](https://github.com/rag-year-project/ragproj/tree/polina/checkpoint-4-tests) | FastAPI-сервис и инженерная реализация чекпойнта 4 PRO |
+| [checkpoint-4-final](https://github.com/rag-year-project/ragproj/tree/checkpoint-4-final) | FastAPI-сервис и инженерная реализация чекпойнта 4 PRO |
 | [research](https://github.com/rag-year-project/ragproj/tree/research) | Подготовка корпуса, эксперименты, все ноутбуки, бенчмарки и отчёты |
 | [GitHub Releases](https://github.com/rag-year-project/ragproj/releases/tag/corpus-v2-e7.1) | Подготовленный корпус v2, снимок E7, индекс E5 и контрольные суммы |
 
