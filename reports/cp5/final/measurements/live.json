@@ -1,0 +1,166 @@
+{
+  "live": {
+    "answer": "Какие кнопки или названия программ видны на панели?",
+    "citations": [],
+    "claims": [],
+    "model_status": "unspecified",
+    "retrieval_ms": 535.3615999920294,
+    "status": "needs_clarification",
+    "total_ms": 535.3615999920294
+  },
+  "live-hints": {
+    "answer": "Какие кнопки или названия программ видны на панели?",
+    "citations": [],
+    "claims": [],
+    "model_status": "catalogue_or_conflict",
+    "retrieval_ms": 164.12959998706356,
+    "status": "needs_clarification",
+    "total_ms": 164.12959998706356
+  },
+  "live-global": {
+    "answer": "Переверните резервуар и откройте крышку резервуара против часовой стрелки.",
+    "citations": [
+      {
+        "bbox": null,
+        "doc_id": "MAN-84",
+        "id": "E1",
+        "image_sha256": "7660e4efe89d2515dd9f9148a7f2f4162dd58eb9e49bef96bf17536df26cdbad",
+        "kind": "page",
+        "page_id": "MAN-84_Ballu_UHB-1500_p006",
+        "page_num": 6,
+        "pdf_sha256": "d5f0248ca69e821b133752a95ba650b30c1bd1db16af28630aa9187945c877a4",
+        "quote": "",
+        "region_id": null,
+        "text": "",
+        "visual_id": "MAN-84_Ballu_UHB-1500_p006"
+      }
+    ],
+    "claims": [
+      {
+        "citations": [
+          {
+            "id": "E1",
+            "quote": ""
+          }
+        ],
+        "text": "Переверните резервуар и откройте крышку резервуара против часовой стрелки."
+      }
+    ],
+    "context_ms": 115.93630001880229,
+    "evidence": [
+      {
+        "bbox": null,
+        "doc_id": "MAN-84",
+        "id": "E1",
+        "image_sha256": "7660e4efe89d2515dd9f9148a7f2f4162dd58eb9e49bef96bf17536df26cdbad",
+        "kind": "page",
+        "page_id": "MAN-84_Ballu_UHB-1500_p006",
+        "page_num": 6,
+        "pdf_sha256": "d5f0248ca69e821b133752a95ba650b30c1bd1db16af28630aa9187945c877a4",
+        "region_id": null,
+        "text": "",
+        "visual_id": "MAN-84_Ballu_UHB-1500_p006"
+      }
+    ],
+    "generation_ms": 2726.824499986833,
+    "hits": [
+      {
+        "doc_id": "MAN-84",
+        "page_num": 6
+      },
+      {
+        "doc_id": "MAN-85",
+        "page_num": 13
+      },
+      {
+        "doc_id": "MAN-74",
+        "page_num": 66
+      },
+      {
+        "doc_id": "MAN-24",
+        "page_num": 7
+      },
+      {
+        "doc_id": "MAN-64",
+        "page_num": 69
+      },
+      {
+        "doc_id": "MAN-85",
+        "page_num": 28
+      },
+      {
+        "doc_id": "MAN-84",
+        "page_num": 10
+      },
+      {
+        "doc_id": "MAN-62",
+        "page_num": 27
+      },
+      {
+        "doc_id": "MAN-71",
+        "page_num": 19
+      },
+      {
+        "doc_id": "MAN-27",
+        "page_num": 54
+      }
+    ],
+    "id": "live",
+    "model_status": "unspecified",
+    "pipeline_ms": 2844.267500011483,
+    "response": {
+      "claims": [
+        {
+          "citations": [
+            {
+              "id": "E1",
+              "quote": ""
+            }
+          ],
+          "text": "Переверните резервуар и откройте крышку резервуара против часовой стрелки."
+        }
+      ],
+      "clarification": "",
+      "reason": "",
+      "status": "answered"
+    },
+    "retrieval_ms": 304.47810000623576,
+    "status": "answered",
+    "total_ms": 4882.171699980972,
+    "usage": {
+      "completion_tokens": 94,
+      "count_ms": 47.78189997887239,
+      "dropped_evidence_ids": [],
+      "finish_reason": "stop",
+      "generation_ms": 2678.2340000208933,
+      "input_tokens_preflight": 1435,
+      "prompt_tokens": 1435,
+      "shown_evidence_ids": [
+        "E1"
+      ]
+    },
+    "validation": {
+      "citation_errors": [],
+      "claims": [
+        {
+          "claim": 1,
+          "quantities": [],
+          "text_citations": [],
+          "visual_citations": [
+            "E1"
+          ]
+        }
+      ],
+      "errors": [],
+      "required_facts": null,
+      "semantic_verified": false,
+      "structural_errors": [],
+      "valid": true,
+      "warnings": [
+        "claims[1]:visual_review_required",
+        "semantic_review_required"
+      ]
+    },
+    "validation_ms": 1.4885000127833337
+  }
+}

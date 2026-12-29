@@ -2,11 +2,12 @@
 
 import argparse
 import csv
+import json
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-from .inputs import write
+from .inputs import MANIFEST, write
 from .metrics import score_at_cutoffs
 from .protocol import load, paired
 
@@ -15,6 +16,7 @@ def tables(paths: list[Path], output: Path, *, contrasts: bool = False) -> None:
     if len({p.name for p in paths}) != len(paths):
         raise ValueError("Имена каталогов прогонов должны быть уникальны")
     manifests = []
+    documents = {d["doc_id"]: d for d in json.loads(MANIFEST.read_bytes())}
     runs = {}
     output.mkdir(parents=True, exist_ok=False)
     with (
@@ -24,6 +26,9 @@ def tables(paths: list[Path], output: Path, *, contrasts: bool = False) -> None:
         aggregate, detail = csv.writer(scores), csv.writer(ranks)
         columns = ["bank", "mode", "pool", "method", "configuration", "source", "run"]
         metrics = [
+            "cer@1",
+            "cer@5",
+            "cer@10",
             "recall@1",
             "recall@5",
             "recall@10",
@@ -68,6 +73,9 @@ def tables(paths: list[Path], output: Path, *, contrasts: bool = False) -> None:
             for row, pred in zip(rows, preds, strict=True):
                 values = score_at_cutoffs(row, pred)
                 groups["overall", "all"].append(values)
+                doc = documents.get(row.get("doc_id"), {})
+                for field in ("macro_category", "category"):
+                    groups[field, doc.get(field) or "unknown"].append(values)
                 for field in ("task", "difficulty", "modality", "visual_required"):
                     value = row.get(field)
                     groups[field, "unknown" if value is None else str(value)].append(

@@ -202,7 +202,12 @@ def request_hash(rows: list[dict], preds: list[dict], mode: str) -> str:
 
 
 def export(
-    path: Path, output: Path, configuration: str | None, pool: str = "common"
+    path: Path,
+    output: Path,
+    configuration: str | None,
+    pool: str = "common",
+    *,
+    include_regions: bool = False,
 ) -> None:
     meta, rows, preds = load(path)
     mode = meta["controls"]["mode"]
@@ -226,11 +231,19 @@ def export(
             encoding="utf-8",
         )
         return
-    write(output, contexts(meta, rows, preds, configuration))
+    write(
+        output,
+        contexts(meta, rows, preds, configuration, include_regions=include_regions),
+    )
 
 
 def contexts(
-    meta: dict, rows: list[dict], preds: list[dict], configuration: str
+    meta: dict,
+    rows: list[dict],
+    preds: list[dict],
+    configuration: str,
+    *,
+    include_regions: bool = False,
 ) -> Iterator[dict]:
     """Reconstruct the exact input independently of external generation results."""
     if configuration != meta["system"].get("configuration") and not (
@@ -248,8 +261,10 @@ def contexts(
     def context(hit: dict) -> dict:
         key = hit["doc_id"], hit["page_num"]
         item = {"doc_id": key[0], "page_num": key[1]}
-        if texts:
+        if texts and key in texts:
             item["text"] = texts[key]
+        if include_regions and hit.get("regions") and images:
+            item["regions"] = hit["regions"]
         if images:
             page = images[key]
             if digest(VISUAL / page["image_path"]) != page["image_sha256"]:
@@ -309,7 +324,13 @@ def attach(
         ):
             raise ValueError(letter)
         expected = sha256()
-        for record in contexts(meta, rows, base, letter):
+        for record in contexts(
+            meta,
+            rows,
+            base,
+            letter,
+            include_regions=params.get("include_regions", False),
+        ):
             expected.update((encode(record) + "\n").encode())
         if config.get("contexts_sha256") != expected.hexdigest():
             raise ValueError("Контекст не соответствует экспорту генератора")

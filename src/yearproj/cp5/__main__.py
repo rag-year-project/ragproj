@@ -32,6 +32,7 @@ def main() -> None:
             sub.add_argument("base", type=Path)
             if action == "export":
                 sub.add_argument("--context", choices=list(CONTEXT))
+                sub.add_argument("--include-regions", action="store_true")
                 sub.add_argument(
                     "--pool", choices=["common", "rendered"], default="common"
                 )
@@ -47,7 +48,13 @@ def main() -> None:
         with args.output.open("x", encoding="utf-8") as out:
             print(encode(comparison), file=out)
     elif args.action == "export":
-        export(args.base, args.output, args.context, args.pool)
+        export(
+            args.base,
+            args.output,
+            args.context,
+            args.pool,
+            include_regions=args.include_regions,
+        )
     elif args.action in ("retrieve", "generate"):
         attach(
             args.base,

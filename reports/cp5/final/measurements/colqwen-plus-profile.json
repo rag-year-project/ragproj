@@ -1,0 +1,1 @@
+{"build_verify_s": 21.751125400012825, "bytes": 11045854, "estimated_build_s": 2140.9931276091056, "estimated_pool_bytes": 972810300, "index_pages": 57, "load_s": 8.066661399992881, "new_pages": 51, "pages": 57, "peak_cuda_allocated": 4588857856, "peak_rss_bytes": 5199486976, "rss_bytes": 1805717504, "search_s": 0.5200343999895267}

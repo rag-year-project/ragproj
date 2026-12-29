@@ -103,7 +103,10 @@ def search(
         scope = result.effective_page_scope
     latency = 1000 * (perf_counter() - start)
     out = {
-        "hits": [{"doc_id": h.doc_id, "page_num": h.page_num} for h in hits],
+        "hits": [
+            {"doc_id": h.doc_id, "page_num": h.page_num, "score": float(h.score)}
+            for h in hits
+        ],
         "scope": sorted(scope),
         "retrieval_ms": latency,
     }
