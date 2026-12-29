@@ -43,6 +43,12 @@ _MAX_CITATIONS = 2
 _MAX_PARTIAL_CHARS = 2048
 
 
+class ContextBudgetExceeded(ValueError):
+    """The measured prompt and configured answer budget cannot fit."""
+
+    kind = "context_overflow"
+
+
 def _object(properties: dict) -> dict:
     return {
         "type": "object",
@@ -309,7 +315,7 @@ class Generator:
             raise _invalid("llama.cpp вернул некорректный счётчик входных токенов")
         self.last_usage["input_tokens_preflight"] = count
         if count + self._max_tokens > self._context_tokens:
-            raise ValueError(
+            raise ContextBudgetExceeded(
                 f"Контекст CP5 превышен: {count} входных токенов + "
                 f"{self._max_tokens} токенов ответа > {self._context_tokens}"
             )
