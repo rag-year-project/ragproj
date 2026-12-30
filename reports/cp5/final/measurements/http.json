@@ -1,0 +1,72 @@
+{
+  "forward": {
+    "answer": "Переверните резервуар и откройте крышку резервуара против часовой стрелки.",
+    "status": "answered",
+    "claims": [
+      {
+        "text": "Переверните резервуар и откройте крышку резервуара против часовой стрелки.",
+        "citations": [
+          {
+            "id": "E1",
+            "document_id": "MAN-84",
+            "page_num": 6,
+            "pdf_url": null,
+            "quote": "",
+            "pdf_sha256": "d5f0248ca69e821b133752a95ba650b30c1bd1db16af28630aa9187945c877a4",
+            "source_span": null,
+            "page_span": null
+          }
+        ]
+      }
+    ],
+    "conditional": true,
+    "models_in_evidence": [
+      "UHB-1500"
+    ],
+    "clarification": null,
+    "reason": null,
+    "visual_check_required": true,
+    "retriever": "bm25",
+    "generator_model": "Qwen3-VL-8B-Instruct-Q4_K_M",
+    "corpus_version": "v2",
+    "answer_mode": "generative",
+    "timings_ms": {
+      "retrieval": 304.47810000623576,
+      "context": 115.93630001880229,
+      "generation": 2726.824499986833,
+      "validation": 1.4885000127833337,
+      "total": 4882.171699980972
+    },
+    "prompt_tokens": 1435,
+    "completion_tokens": 94
+  },
+  "visual": {
+    "schema_version": 1,
+    "model_status": "unspecified",
+    "visual_check_required": true,
+    "semantic_verified": false,
+    "visual_evidence": [
+      {
+        "id": "E1",
+        "kind": "page",
+        "document_id": "MAN-84",
+        "page_num": 6,
+        "page_id": "MAN-84_Ballu_UHB-1500_p006",
+        "pdf_sha256": "d5f0248ca69e821b133752a95ba650b30c1bd1db16af28630aa9187945c877a4",
+        "image_sha256": "7660e4efe89d2515dd9f9148a7f2f4162dd58eb9e49bef96bf17536df26cdbad",
+        "visual_id": "MAN-84_Ballu_UHB-1500_p006",
+        "region_id": null,
+        "bbox": null,
+        "bbox_verified": null
+      }
+    ],
+    "visual_citations": [
+      {
+        "claim_index": 1,
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

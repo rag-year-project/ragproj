@@ -1,0 +1,1224 @@
+{
+  "profile": {
+    "extract_s": 1.9400673999916762,
+    "index_s": 0.014554800000041723,
+    "method": "BM25Okapi on native PDF text with positive lexical overlap",
+    "nonempty_page_tokens": 105,
+    "nonempty_region_tokens": 187,
+    "page_text_bytes": 212568,
+    "pages": 161,
+    "pilot_sha256": "16093fc015d4660af22843d50ef6deeca519cb67ed1d711204dea254713778ba",
+    "pymupdf": "2.1",
+    "questions": 4,
+    "rank_bm25": "0.2.2",
+    "region_text_bytes": 59291,
+    "regions": 264,
+    "search_all_s": 0.004939000005833805,
+    "threads": 1
+  },
+  "pilot": {
+    "files": {
+      "pages": "f8cbaf178bc28d068fde9a2c03bcbdaccf2c1757d4c112b5ec8602520540f7ff",
+      "queries": "1a4fd694c4a71e4df5c75ace0c53cd5b44c30c2a1cc4cdc795fa0b2323597d2e",
+      "regions": "4ccfb0ed96697831fe22f689ec05d858c89d247af1c3442dc84351be8b21554b"
+    },
+    "kinds_in_priority_order": [
+      "table",
+      "diagram",
+      "plot",
+      "embedded_image",
+      "vector_graphic"
+    ],
+    "limit_per_page": 4,
+    "mode": "end_to_end_on_fixed_pilot_pool",
+    "rerank_depth": 20,
+    "rerank_region_weight": 0.25,
+    "sources": {
+      "MAN-1": "MAN-1_Baxi_800_Combi_2.pdf",
+      "MAN-54": "MAN-54_Panasonic_SD-RD250.pdf",
+      "MAN-70": "MAN-70_kofemashinaa-delonghi-ecam220-60-b.pdf"
+    },
+    "visual_manifest": "4f589a7945ba5bad9de63207c79330b6ee4394ba3401cd06aa78d2a3b4cafaf5"
+  },
+  "runs": {
+    "page": {
+      "metrics": {
+        "recall@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@1": {
+          "n": 0,
+          "missing": 4,
+          "mean": null,
+          "sum": null,
+          "zero_count": 0,
+          "full_score_count": 0
+        },
+        "grounded_cer@1": {
+          "n": 0,
+          "missing": 4,
+          "mean": null,
+          "sum": null,
+          "zero_count": 0,
+          "full_score_count": 0
+        },
+        "recall@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@5": {
+          "n": 0,
+          "missing": 4,
+          "mean": null,
+          "sum": null,
+          "zero_count": 0,
+          "full_score_count": 0
+        },
+        "grounded_cer@5": {
+          "n": 0,
+          "missing": 4,
+          "mean": null,
+          "sum": null,
+          "zero_count": 0,
+          "full_score_count": 0
+        },
+        "recall@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@10": {
+          "n": 0,
+          "missing": 4,
+          "mean": null,
+          "sum": null,
+          "zero_count": 0,
+          "full_score_count": 0
+        },
+        "grounded_cer@10": {
+          "n": 0,
+          "missing": 4,
+          "mean": null,
+          "sum": null,
+          "zero_count": 0,
+          "full_score_count": 0
+        },
+        "retrieval_ms": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.5489500108524226,
+          "sum": 2.1958000434096903,
+          "p50": 0.542900015716441,
+          "p95": 0.6763999990653247
+        }
+      },
+      "errors": {
+        "document_miss@10": 3,
+        "page_miss@10": 3
+      },
+      "ranks": [
+        {
+          "id": "V053",
+          "hits": [
+            [
+              "MAN-70",
+              27,
+              []
+            ],
+            [
+              "MAN-70",
+              8,
+              []
+            ],
+            [
+              "MAN-70",
+              11,
+              []
+            ],
+            [
+              "MAN-70",
+              14,
+              []
+            ],
+            [
+              "MAN-70",
+              9,
+              []
+            ],
+            [
+              "MAN-70",
+              26,
+              []
+            ],
+            [
+              "MAN-70",
+              10,
+              []
+            ],
+            [
+              "MAN-70",
+              5,
+              []
+            ],
+            [
+              "MAN-70",
+              18,
+              []
+            ],
+            [
+              "MAN-70",
+              6,
+              []
+            ]
+          ]
+        },
+        {
+          "id": "V054",
+          "hits": [
+            [
+              "MAN-70",
+              27,
+              []
+            ],
+            [
+              "MAN-70",
+              4,
+              []
+            ],
+            [
+              "MAN-70",
+              1,
+              []
+            ],
+            [
+              "MAN-70",
+              19,
+              []
+            ],
+            [
+              "MAN-70",
+              14,
+              []
+            ]
+          ]
+        },
+        {
+          "id": "V055",
+          "hits": [
+            [
+              "MAN-70",
+              27,
+              []
+            ],
+            [
+              "MAN-70",
+              4,
+              []
+            ],
+            [
+              "MAN-70",
+              14,
+              []
+            ],
+            [
+              "MAN-70",
+              19,
+              []
+            ],
+            [
+              "MAN-70",
+              8,
+              []
+            ],
+            [
+              "MAN-70",
+              24,
+              []
+            ],
+            [
+              "MAN-70",
+              15,
+              []
+            ],
+            [
+              "MAN-70",
+              23,
+              []
+            ],
+            [
+              "MAN-1",
+              72,
+              []
+            ],
+            [
+              "MAN-70",
+              6,
+              []
+            ]
+          ]
+        },
+        {
+          "id": "V069",
+          "hits": [
+            [
+              "MAN-70",
+              3,
+              []
+            ],
+            [
+              "MAN-70",
+              17,
+              []
+            ],
+            [
+              "MAN-70",
+              26,
+              []
+            ],
+            [
+              "MAN-70",
+              20,
+              []
+            ],
+            [
+              "MAN-70",
+              5,
+              []
+            ],
+            [
+              "MAN-70",
+              6,
+              []
+            ],
+            [
+              "MAN-70",
+              27,
+              []
+            ],
+            [
+              "MAN-70",
+              18,
+              []
+            ],
+            [
+              "MAN-1",
+              45,
+              []
+            ],
+            [
+              "MAN-70",
+              21,
+              []
+            ]
+          ]
+        }
+      ]
+    },
+    "region": {
+      "metrics": {
+        "recall@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@1": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "grounded_cer@1": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "recall@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@5": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "grounded_cer@5": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "recall@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@10": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "grounded_cer@10": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "retrieval_ms": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.3383250077604316,
+          "sum": 1.3533000310417265,
+          "p50": 0.3403500159038231,
+          "p95": 0.3589999978430569
+        }
+      },
+      "errors": {
+        "document_miss@10": 3,
+        "page_miss@10": 3
+      },
+      "ranks": [
+        {
+          "id": "V053",
+          "hits": [
+            [
+              "MAN-70",
+              9,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p009_r8ef6a6573a956bdd7c32"
+              ]
+            ],
+            [
+              "MAN-70",
+              14,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p014_r9272c82653df104cde85"
+              ]
+            ],
+            [
+              "MAN-70",
+              11,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p011_r235fdff6ac4c142a8123"
+              ]
+            ],
+            [
+              "MAN-70",
+              18,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p018_r3918fccce2dbee2b265b"
+              ]
+            ],
+            [
+              "MAN-70",
+              26,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p026_rdf76ff72e4eeef011202"
+              ]
+            ],
+            [
+              "MAN-70",
+              25,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p025_r8ed844ca73bd97264966"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "V054",
+          "hits": [
+            [
+              "MAN-70",
+              1,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p001_re42b6127f199f5360ba2"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "V055",
+          "hits": [
+            [
+              "MAN-1",
+              17,
+              [
+                "MAN-1_Baxi_800_Combi_2_p017_rb47ca600049198f7d102"
+              ]
+            ],
+            [
+              "MAN-1",
+              32,
+              [
+                "MAN-1_Baxi_800_Combi_2_p032_rf8ce0fda278226c58db4"
+              ]
+            ],
+            [
+              "MAN-70",
+              11,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p011_r235fdff6ac4c142a8123"
+              ]
+            ],
+            [
+              "MAN-70",
+              12,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p012_rbd9a2e1aea30eb0f89ac"
+              ]
+            ],
+            [
+              "MAN-70",
+              6,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p006_r0ce9426445bc48de68c9"
+              ]
+            ],
+            [
+              "MAN-70",
+              14,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p014_rffe8b31e27a6962d5a11"
+              ]
+            ],
+            [
+              "MAN-70",
+              15,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p015_rf2c023d7b931a15e5488"
+              ]
+            ],
+            [
+              "MAN-70",
+              24,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p024_r2d9df251087704b8c1e5"
+              ]
+            ],
+            [
+              "MAN-1",
+              41,
+              [
+                "MAN-1_Baxi_800_Combi_2_p041_r434f9bcb41cfaaf92a08"
+              ]
+            ],
+            [
+              "MAN-1",
+              72,
+              [
+                "MAN-1_Baxi_800_Combi_2_p072_rd1ad78c1768e9fee3f48"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "V069",
+          "hits": [
+            [
+              "MAN-70",
+              3,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p003_ra8cdbfd754c673cc845b"
+              ]
+            ],
+            [
+              "MAN-70",
+              17,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p017_rd8b800384d2c7a8f92a5"
+              ]
+            ],
+            [
+              "MAN-70",
+              18,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p018_r3918fccce2dbee2b265b"
+              ]
+            ],
+            [
+              "MAN-1",
+              30,
+              [
+                "MAN-1_Baxi_800_Combi_2_p030_r3ef86c9bca5475a30362"
+              ]
+            ],
+            [
+              "MAN-70",
+              22,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p022_r9b3d45a0706490668e38"
+              ]
+            ],
+            [
+              "MAN-70",
+              9,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p009_rdf1b52245bc6024839ab"
+              ]
+            ],
+            [
+              "MAN-70",
+              8,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p008_r1b6d64c43ea4e4388820"
+              ]
+            ],
+            [
+              "MAN-70",
+              24,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p024_r2d9df251087704b8c1e5"
+              ]
+            ],
+            [
+              "MAN-70",
+              23,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p023_r18798a469f1d3f4571d2"
+              ]
+            ],
+            [
+              "MAN-70",
+              20,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p020_rb6062d21db8854e9785d"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "rerank": {
+      "metrics": {
+        "recall@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@1": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@1": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "grounded_cer@1": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "recall@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@5": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@5": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "grounded_cer@5": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "recall@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "mrr@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "ndcg@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "cer@10": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.25,
+          "sum": 1.0,
+          "zero_count": 3,
+          "full_score_count": 1
+        },
+        "region_hit@10": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "grounded_cer@10": {
+          "n": 3,
+          "missing": 1,
+          "mean": 0.3333333333333333,
+          "sum": 1.0,
+          "zero_count": 2,
+          "full_score_count": 1
+        },
+        "retrieval_ms": {
+          "n": 4,
+          "missing": 0,
+          "mean": 0.8155250034178607,
+          "sum": 3.262100013671443,
+          "p50": 0.8062999986577779,
+          "p95": 0.9346000151708722
+        }
+      },
+      "errors": {
+        "document_miss@10": 3,
+        "page_miss@10": 3
+      },
+      "ranks": [
+        {
+          "id": "V053",
+          "hits": [
+            [
+              "MAN-70",
+              11,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p011_r235fdff6ac4c142a8123"
+              ]
+            ],
+            [
+              "MAN-70",
+              14,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p014_r9272c82653df104cde85"
+              ]
+            ],
+            [
+              "MAN-70",
+              9,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p009_r8ef6a6573a956bdd7c32"
+              ]
+            ],
+            [
+              "MAN-70",
+              26,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p026_rdf76ff72e4eeef011202"
+              ]
+            ],
+            [
+              "MAN-70",
+              18,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p018_r3918fccce2dbee2b265b"
+              ]
+            ],
+            [
+              "MAN-70",
+              25,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p025_r8ed844ca73bd97264966"
+              ]
+            ],
+            [
+              "MAN-70",
+              27,
+              []
+            ],
+            [
+              "MAN-70",
+              8,
+              []
+            ],
+            [
+              "MAN-70",
+              10,
+              []
+            ],
+            [
+              "MAN-70",
+              5,
+              []
+            ]
+          ]
+        },
+        {
+          "id": "V054",
+          "hits": [
+            [
+              "MAN-70",
+              1,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p001_re42b6127f199f5360ba2"
+              ]
+            ],
+            [
+              "MAN-70",
+              27,
+              []
+            ],
+            [
+              "MAN-70",
+              4,
+              []
+            ],
+            [
+              "MAN-70",
+              19,
+              []
+            ],
+            [
+              "MAN-70",
+              14,
+              []
+            ]
+          ]
+        },
+        {
+          "id": "V055",
+          "hits": [
+            [
+              "MAN-70",
+              14,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p014_rffe8b31e27a6962d5a11"
+              ]
+            ],
+            [
+              "MAN-70",
+              24,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p024_r2d9df251087704b8c1e5"
+              ]
+            ],
+            [
+              "MAN-70",
+              19,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p019_rd841f47b75111c73b9d7"
+              ]
+            ],
+            [
+              "MAN-70",
+              15,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p015_rf2c023d7b931a15e5488"
+              ]
+            ],
+            [
+              "MAN-70",
+              23,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p023_r18798a469f1d3f4571d2"
+              ]
+            ],
+            [
+              "MAN-70",
+              6,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p006_r0ce9426445bc48de68c9"
+              ]
+            ],
+            [
+              "MAN-1",
+              72,
+              [
+                "MAN-1_Baxi_800_Combi_2_p072_rd1ad78c1768e9fee3f48"
+              ]
+            ],
+            [
+              "MAN-1",
+              17,
+              [
+                "MAN-1_Baxi_800_Combi_2_p017_rb47ca600049198f7d102"
+              ]
+            ],
+            [
+              "MAN-70",
+              12,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p012_rbd9a2e1aea30eb0f89ac"
+              ]
+            ],
+            [
+              "MAN-70",
+              16,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p016_r9dfc24011477df300237"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "V069",
+          "hits": [
+            [
+              "MAN-70",
+              3,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p003_ra8cdbfd754c673cc845b"
+              ]
+            ],
+            [
+              "MAN-70",
+              17,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p017_rd8b800384d2c7a8f92a5"
+              ]
+            ],
+            [
+              "MAN-70",
+              26,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p026_rdf76ff72e4eeef011202"
+              ]
+            ],
+            [
+              "MAN-70",
+              20,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p020_rb6062d21db8854e9785d"
+              ]
+            ],
+            [
+              "MAN-70",
+              18,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p018_r3918fccce2dbee2b265b"
+              ]
+            ],
+            [
+              "MAN-70",
+              22,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p022_r9b3d45a0706490668e38"
+              ]
+            ],
+            [
+              "MAN-70",
+              21,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p021_rdaaf371f1cac97fb0a43"
+              ]
+            ],
+            [
+              "MAN-70",
+              24,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p024_r2d9df251087704b8c1e5"
+              ]
+            ],
+            [
+              "MAN-70",
+              9,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p009_rdf1b52245bc6024839ab"
+              ]
+            ],
+            [
+              "MAN-70",
+              23,
+              [
+                "MAN-70_kofemashinaa-delonghi-ecam220-60-b_p023_r18798a469f1d3f4571d2"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "paired_cer_at_10": {
+    "seed": 42,
+    "resamples": 2000,
+    "method": "paired PDF-cluster percentile bootstrap, question-weighted B minus A",
+    "contrasts": {
+      "region_minus_page": {
+        "a_mean": 0.25,
+        "a_sum": 1.0,
+        "b_mean": 0.25,
+        "b_sum": 1.0,
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "delta": 0.0,
+        "n_clusters": 2,
+        "n_pairs": 4
+      },
+      "rerank_minus_page": {
+        "a_mean": 0.25,
+        "a_sum": 1.0,
+        "b_mean": 0.25,
+        "b_sum": 1.0,
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "delta": 0.0,
+        "n_clusters": 2,
+        "n_pairs": 4
+      },
+      "rerank_minus_region": {
+        "a_mean": 0.25,
+        "a_sum": 1.0,
+        "b_mean": 0.25,
+        "b_sum": 1.0,
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "delta": 0.0,
+        "n_clusters": 2,
+        "n_pairs": 4
+      }
+    }
+  }
+}

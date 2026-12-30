@@ -36,6 +36,10 @@ reports/rag_stabilization/*.md text eol=lf
 reports/rag_stabilization/SHA256SUMS text eol=lf
 scripts/*rag*gpu*.sh text eol=lf
 scripts/run_qwen_gpu.sh text eol=lf
+scripts/cp5_vlm.sh text eol=lf
+reports/cp5/final/*.json text eol=lf
+reports/cp5/final/measurements/*.json* text eol=lf
+reports/cp5/final/measurements/*.gz binary
 
 # These files are hashed into resumable RAG experiments.
 src/yearproj/context/context_builder.py text eol=lf

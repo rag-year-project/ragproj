@@ -1,0 +1,159 @@
+{
+  "gen-A": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 2,
+      "partial": 1
+    },
+    "context_to_validation_ms_p50": 57348.96026300004,
+    "context_to_validation_ms_p95": 60884.03418799999,
+    "server_memory": [
+      "VmHWM:\t 7265444 kB",
+      "VmRSS:\t 7265444 kB"
+    ]
+  },
+  "gen-B": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 3
+    },
+    "context_to_validation_ms_p50": 81758.21849800007,
+    "context_to_validation_ms_p95": 83543.545242,
+    "server_memory": [
+      "VmHWM:\t 7912336 kB",
+      "VmRSS:\t 7781528 kB"
+    ]
+  },
+  "gen-C": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 2,
+      "insufficient_evidence": 1
+    },
+    "context_to_validation_ms_p50": 102872.23858999994,
+    "context_to_validation_ms_p95": 108513.58600900005,
+    "server_memory": [
+      "VmHWM:\t 8671340 kB",
+      "VmRSS:\t 8540796 kB"
+    ]
+  },
+  "gpu-A": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 1,
+      "partial": 2
+    },
+    "context_to_validation_ms_p50": 5368.687148000021,
+    "context_to_validation_ms_p95": 6290.771279000011,
+    "server_memory": [
+      "VmHWM:\t 5269468 kB",
+      "VmRSS:\t 3400808 kB"
+    ]
+  },
+  "gpu-B": {
+    "n": 3,
+    "statuses": {
+      "partial": 1,
+      "invalid_response": 2
+    },
+    "context_to_validation_ms_p50": 3615.4351659999975,
+    "context_to_validation_ms_p95": 5483.7717139999995,
+    "server_memory": [
+      "VmHWM:\t 5269468 kB",
+      "VmRSS:\t 1714124 kB"
+    ]
+  },
+  "gpu-C": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 3
+    },
+    "context_to_validation_ms_p50": 5244.009069000001,
+    "context_to_validation_ms_p95": 5296.068418999994,
+    "server_memory": [
+      "VmHWM:\t 5269468 kB",
+      "VmRSS:\t 2745448 kB"
+    ]
+  },
+  "v3-A": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 1,
+      "partial": 2
+    },
+    "context_to_validation_ms_p50": 5543.466502999991,
+    "context_to_validation_ms_p95": 5752.481781,
+    "server_memory": [
+      "VmHWM:\t 5269468 kB",
+      "VmRSS:\t 3590756 kB"
+    ]
+  },
+  "v3-B": {
+    "n": 3,
+    "statuses": {
+      "partial": 1,
+      "answered": 1,
+      "insufficient_evidence": 1
+    },
+    "context_to_validation_ms_p50": 2888.2460769999907,
+    "context_to_validation_ms_p95": 5112.7880909999985,
+    "server_memory": [
+      "VmHWM:\t 5269468 kB",
+      "VmRSS:\t 3404048 kB"
+    ]
+  },
+  "v3-C": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 2,
+      "insufficient_evidence": 1
+    },
+    "context_to_validation_ms_p50": 5138.680812000019,
+    "context_to_validation_ms_p95": 5224.258598000006,
+    "server_memory": [
+      "VmHWM:\t 5269468 kB",
+      "VmRSS:\t 3472728 kB"
+    ]
+  },
+  "v3-D1": {
+    "n": 3,
+    "statuses": {
+      "partial": 1,
+      "answered": 1,
+      "insufficient_evidence": 1
+    },
+    "context_to_validation_ms_p50": 2808.5217710000024,
+    "context_to_validation_ms_p95": 5486.038768999997,
+    "server_memory": [
+      "VmHWM:\t 5269596 kB",
+      "VmRSS:\t 1707136 kB"
+    ]
+  },
+  "v3-D2": {
+    "n": 3,
+    "statuses": {
+      "partial": 1,
+      "answered": 1,
+      "insufficient_evidence": 1
+    },
+    "context_to_validation_ms_p50": 2857.1607570000024,
+    "context_to_validation_ms_p95": 5425.0281820000055,
+    "server_memory": [
+      "VmHWM:\t 5269596 kB",
+      "VmRSS:\t 1827032 kB"
+    ]
+  },
+  "v3-E": {
+    "n": 3,
+    "statuses": {
+      "invalid_response": 2,
+      "insufficient_evidence": 1
+    },
+    "context_to_validation_ms_p50": 4983.018924000006,
+    "context_to_validation_ms_p95": 7529.7612300000055,
+    "server_memory": [
+      "VmHWM:\t 5269596 kB",
+      "VmRSS:\t 2835068 kB"
+    ]
+  }
+}
