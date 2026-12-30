@@ -2,7 +2,7 @@
 
 [CP5 Visual Benchmark & Evaluation](reports/cp5/README.md) · [Воспроизведение и интерфейсы](docs/cp5_evaluation.md) · [Проверка визуальных доказательств](docs/cp5_annotation.md)
 
-[CP5 — отчёт для команды](reports/cp5/TEAM.md) · [Результаты мультимодального пилота](reports/cp5/final/README.md) · [Запуск ColPali, ColQwen2, гибридного поиска и Qwen3-VL](docs/cp5_multimodal.md)
+[CP5 — отчёт для команды](reports/cp5/TEAM.md) · [Результаты полного мультимодального эксперимента](reports/cp5/final/README.md) · [Запуск ColPali, ColQwen2, гибридного поиска и Qwen3-VL](docs/cp5_multimodal.md)
 
 Здесь хранятся полная история экспериментов, корпус, разметка и ноутбуки. Компактное приложение находится в [main](https://github.com/rag-year-project/ragproj/tree/main). Для сборки данных приложения после установки зависимостей запустите `uv run --no-sync python scripts/build_runtime_bundle.py`. Архив и манифест появятся в `.tmp/runtime/`. При обновлении архива выпустите новый тег данных и обновите манифест в приложении.
 
