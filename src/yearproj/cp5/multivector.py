@@ -7,6 +7,7 @@ import json
 import os
 import re
 import tempfile
+import time
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from itertools import pairwise
@@ -66,6 +67,28 @@ def _write_bytes(path: Path, value: bytes) -> None:
         file.write(value)
         file.flush()
         os.fsync(file.fileno())
+
+
+def _publish_shard(draft: Path, target: Path) -> None:
+    """Keep the completed draft while Windows briefly holds an open handle."""
+    for attempt in range(16):
+        try:
+            draft.rename(target)
+            return
+        except OSError as error:
+            if (
+                getattr(error, "winerror", None) not in (5, 32, 33)
+                or attempt == 15
+                or target.exists()
+            ):
+                raise
+            delay = min(0.1 * 2**attempt, 2.0)
+            print(
+                f"{target.name}: WinError {error.winerror}, "
+                f"retry {attempt + 1}/15 in {delay:.1f}s",
+                flush=True,
+            )
+            time.sleep(delay)
 
 
 def _shard_sha256(
@@ -303,7 +326,7 @@ class Index:
             )
             # Same-filesystem directory rename publishes the shard atomically.
             # A stale writer encounters a non-empty destination and must reopen.
-            draft.rename(target)
+            _publish_shard(draft, target)
         self._register(
             _Shard(
                 target / vector_path.name,

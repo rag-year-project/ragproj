@@ -11,6 +11,49 @@ from yearproj.cp5.multivector import Index, maxsim_reference
 
 
 class MaxSimTests(unittest.TestCase):
+    def test_windows_lock_retries_same_shard(self):
+        error = PermissionError("locked")
+        error.winerror = 5
+        rename = Path.rename
+        attempts = []
+
+        def busy_once(src, dest):
+            attempts.append((src, dest))
+            if len(attempts) == 1:
+                raise error
+            return rename(src, dest)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = Index(root, {})
+            with (
+                patch.object(Path, "rename", busy_once),
+                patch("yearproj.cp5.multivector.time.sleep") as wait,
+            ):
+                store.append(["a"], [np.ones((2, 3))])
+            wait.assert_called_once_with(0.1)
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(attempts[0], attempts[1])
+            reopened = Index(root, {})
+            reopened.verify()
+            self.assertEqual(reopened.ids, {"a"})
+
+    def test_publish_errors_are_bounded(self):
+        for code, retries in ((5, 15), (32, 15), (33, 15), (112, 0)):
+            error = OSError("publish failed")
+            error.winerror = code
+            with tempfile.TemporaryDirectory() as tmp:
+                store = Index(Path(tmp), {})
+                with (
+                    patch.object(Path, "rename", side_effect=error),
+                    patch("yearproj.cp5.multivector.time.sleep") as wait,
+                    patch("builtins.print"),
+                    self.assertRaises(OSError),
+                ):
+                    store.append(["a"], [np.ones((2, 3))])
+                self.assertEqual(wait.call_count, retries)
+                self.assertFalse(store.ids)
+
     @unittest.skipUnless(os.environ.get("CP5_CHECK_CUDA") == "1", "opt-in CUDA check")
     def test_native_singleton_scores_match_cuda(self):
         import torch
